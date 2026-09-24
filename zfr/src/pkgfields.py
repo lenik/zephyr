@@ -199,6 +199,25 @@ def meson_project_fields(root: Path) -> dict[str, str]:
     out: dict[str, str] = {}
     if not meson.is_file():
         return out
+    try:
+        from mesondoc import parse
+        from mesondoc.ast import StringLiteral
+        from mesondoc.edit import get_kwarg
+
+        text = meson.read_text(encoding="utf-8", errors="ignore")
+        result = parse(text, path=str(meson))
+        doc = result.root
+        if doc is not None:
+            call = doc.find_calls("project").first()
+            if call is not None:
+                if call.positional and isinstance(call.positional[0], StringLiteral):
+                    out["name"] = call.positional[0].value
+                lic = get_kwarg(call, "license")
+                if isinstance(lic, StringLiteral):
+                    out["license"] = lic.value
+            return out
+    except Exception:
+        pass
     text = meson.read_text(encoding="utf-8", errors="ignore")
     m = re.search(r"project\s*\(\s*['\"]([^'\"]+)['\"]", text)
     if m:

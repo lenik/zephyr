@@ -32,7 +32,7 @@ def collect_findings(
     from lint.scanner import scan_project, select_scheduled
     from lint.session import Session
 
-    root = _resolve_lint_root(root)
+    root = _resolve_lint_root(root).resolve()
     role = _role(root)
     if role == "meta":
         lang = "meta"
@@ -58,15 +58,21 @@ def collect_findings(
     _file_to_rules, rule_to_files = scan_project(root, rules, session)
     scheduled = select_scheduled(rules, rule_to_files, require_files=True)
 
+    from lint.util import bind_session, reset_session
+
     findings: list[Finding] = []
     seen: set[tuple[str, str | None, int | None, str]] = set()
-    for spec, files in scheduled:
-        for f in spec.lint(files, session):
-            key = (f.code, f.file, f.line, f.message)
-            if key in seen:
-                continue
-            seen.add(key)
-            findings.append(f)
+    token = bind_session(session)
+    try:
+        for spec, files in scheduled:
+            for f in spec.lint(files, session):
+                key = (f.code, f.file, f.line, f.message)
+                if key in seen:
+                    continue
+                seen.add(key)
+                findings.append(f)
+    finally:
+        reset_session(token)
     return name, lang, role, findings
 
 

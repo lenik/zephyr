@@ -136,6 +136,7 @@ def scan_project(
     session: Any = None,
 ) -> tuple[dict[str, list[RuleSpec]], dict[str, list[Path]]]:
     """Return ``(file→rules, rule→files)`` for *root*."""
+    root = root.resolve()
     file_to_rules: dict[str, list[RuleSpec]] = {}
     rule_to_files: dict[str, list[Path]] = defaultdict(list)
     seen: dict[str, set[str]] = defaultdict(set)

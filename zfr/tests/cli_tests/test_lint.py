@@ -72,20 +72,22 @@ class LintStyleInfoDefaultsTests(unittest.TestCase):
 
 class GitignoreLintTests(unittest.TestCase):
     def test_backend_requires_generated_ignore(self) -> None:
-        from lint.gitignore import check_gitignore
+        from lint.rules.ZL0083.rule import lint
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-gi-") as tmp:
             root = Path(tmp)
             (root / "package.json").write_text("{}\n", encoding="utf-8")
             (root / ".gitignore").write_text("node_modules/\ndist/\n", encoding="utf-8")
             (root / "backend").mkdir()
-            findings = check_gitignore(root, "app")
+            findings = lint([], Session(root=root, role="app"))
             missing = [f for f in findings if f.code == "layout.gitignore.backend"]
             self.assertTrue(missing)
             self.assertEqual(missing[0].severity, "warn")
 
     def test_backend_gitignore_ok(self) -> None:
-        from lint.gitignore import check_gitignore
+        from lint.rules.ZL0083.rule import lint
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-gi-ok-") as tmp:
             root = Path(tmp)
@@ -96,7 +98,7 @@ class GitignoreLintTests(unittest.TestCase):
                 "src/generated/\nnode_modules/\ndist/\n",
                 encoding="utf-8",
             )
-            findings = check_gitignore(root, "app")
+            findings = lint([], Session(root=root, role="app"))
             self.assertTrue(
                 any(
                     f.severity == "ok" and f.code == "layout.gitignore.backend"
@@ -159,7 +161,8 @@ class AiHintReportTests(unittest.TestCase):
 
 class ZephyrLintSourceTests(unittest.TestCase):
     def test_skips_example_commons_module(self) -> None:
-        from lint.source_size import check_source_size
+        from lint.rules.ZL0001.rule import lint
+        from lint.session import Session
         from lint.util import is_example_shared_src
 
         with tempfile.TemporaryDirectory(prefix="zfr-lint-src-") as tmp:
@@ -168,7 +171,7 @@ class ZephyrLintSourceTests(unittest.TestCase):
             commons = root / "src" / "commons.py"
             commons.write_text("\n".join(f"x = {i}" for i in range(800)), encoding="utf-8")
             self.assertTrue(is_example_shared_src(root, commons))
-            findings = check_source_size(root, "app")
+            findings = lint([commons], Session(root=root, role="app"))
             # Example commons skipped — only the clean ok for source.long/size.
             self.assertTrue(
                 any(f.code == "source.long" and f.severity == "ok" for f in findings)
@@ -178,7 +181,9 @@ class ZephyrLintSourceTests(unittest.TestCase):
             )
 
     def test_template_coverage_skips_commons_and_renames_spec(self) -> None:
-        from lint.template import check_template_gaps, _expected_rel, is_optional_scaffold
+        from lint.rules.ZL0079.rule import lint
+        from lint.session import Session
+        from lint.template import _expected_rel, is_optional_scaffold
         from lint.util import is_example_shared_rel
 
         self.assertTrue(is_example_shared_rel(Path("src/commons.c")))
@@ -212,7 +217,7 @@ class ZephyrLintSourceTests(unittest.TestCase):
             )
             (root / "debian" / "demo.substvars").write_text("misc:Depends=\n", encoding="utf-8")
             (root / "meson.build").write_text("project('demo')\n", encoding="utf-8")
-            findings = check_template_gaps(root, "c", "app")
+            findings = lint([], Session(root=root, lang="c", role="app"))
             msgs = " ".join(f.message for f in findings if f.code == "template.coverage")
             self.assertNotIn("commons", msgs)
             self.assertNotIn("zephyr.spec", msgs)
@@ -221,7 +226,8 @@ class ZephyrLintSourceTests(unittest.TestCase):
             self.assertNotRegex(msgs, r"packaging/rpm/\S+\.spec")
 
     def test_clib_optional_scaffold_not_required_gap(self) -> None:
-        from lint.template import check_template_gaps
+        from lint.rules.ZL0079.rule import lint
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-clib-opt-") as tmp:
             root = Path(tmp)
@@ -234,7 +240,7 @@ class ZephyrLintSourceTests(unittest.TestCase):
                 "Source: demo\n\nPackage: demo\nDescription: demo\n",
                 encoding="utf-8",
             )
-            findings = check_template_gaps(root, "clib", "app")
+            findings = lint([], Session(root=root, lang="clib", role="app"))
             msgs = " ".join(f.message for f in findings if f.code == "template.coverage")
             for path in ("src/Makefile", "src/bulk.h", "src/lib.h", "src/c_pch.h", "src/lib.c"):
                 if path in msgs:
@@ -243,32 +249,63 @@ class ZephyrLintSourceTests(unittest.TestCase):
             if "packaging/arch/" in msgs or "packaging/arch" in msgs:
                 self.assertRegex(msgs, r"packaging/arch/\S+ \[optional\]")
     def test_warns_on_very_long_source(self) -> None:
-        from lint.source_size import check_source_size
+        from lint.rules.ZL0001.rule import lint
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-lint-long-") as tmp:
             root = Path(tmp)
             (root / "src").mkdir()
             long = root / "src" / "big.py"
             long.write_text("\n".join(f"x = {i}" for i in range(1100)), encoding="utf-8")
-            findings = check_source_size(root, "app")
+            findings = lint([long], Session(root=root, role="app"))
             warns = [f for f in findings if f.code == "source.long" and f.severity == "warn"]
             self.assertTrue(warns)
             self.assertIn("big.py", warns[0].file or "")
 
     def test_medium_source_emits_lint_note(self) -> None:
-        from lint.source_size import check_source_size, _extract_subdir_fix
+        from lint.rules.ZL0001.rule import _extract_subdir_fix, lint
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-lint-med-") as tmp:
             root = Path(tmp)
             (root / "src").mkdir()
             med = root / "src" / "mid.py"
             med.write_text("\n".join(f"x = {i}" for i in range(650)), encoding="utf-8")
-            findings = check_source_size(root, "app")
+            findings = lint([med], Session(root=root, role="app"))
             notes = [f for f in findings if f.severity == "note" and f.code == "source.long"]
             self.assertEqual(len(notes), 1)
             self.assertIn("mid.py", notes[0].file or "")
             self.assertIn("src/mid/", notes[0].fix or "")
             self.assertIn("package subdirectory", _extract_subdir_fix("src/mid.py"))
+
+    def test_session_reads_and_parses_once(self) -> None:
+        from lint.session import Session
+
+        with tempfile.TemporaryDirectory(prefix="zfr-session-cache-") as tmp:
+            root = Path(tmp)
+            src = root / "src"
+            src.mkdir()
+            py = src / "a.py"
+            py.write_text("x = 1\n", encoding="utf-8")
+            reads = {"n": 0}
+            orig = Path.read_text
+
+            def counting(self, *args, **kwargs):
+                if self == py:
+                    reads["n"] += 1
+                return orig(self, *args, **kwargs)
+
+            session = Session(root=root, role="app")
+            with patch.object(Path, "read_text", counting):
+                lines = session.getTextFileLines(py)
+                again = session.getTextFileLines("src/a.py")
+                tree = session.parseFile(py)
+                again_tree = session.parseFile(py)
+            self.assertEqual(lines, ["x = 1"])
+            self.assertIs(lines, again)
+            self.assertEqual(reads["n"], 1)
+            self.assertIs(tree, again_tree)
+            self.assertEqual(tree.body[0].targets[0].id, "x")
 
     def test_zfr_package_has_no_source_size_notes(self) -> None:
         from lint import collect_findings

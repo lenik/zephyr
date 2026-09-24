@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 
 from i18n import _
 from ..util import _rel
+from .cache import cached_text
 
 if TYPE_CHECKING:
     from . import Ize
@@ -145,7 +146,7 @@ def ensure_scripts_externalized(
         # Still move root *.sh when no meson.
         _move_root_shells(ize, wanted)
         return
-    text = meson.read_text(encoding="utf-8")
+    text = cached_text(ize, meson)
     scripts_dir = ize.root / "scripts"
     changed = False
     new_text = text

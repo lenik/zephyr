@@ -14,10 +14,13 @@ GLOBS = ['/debian/rules', '/debian/']
 TITLE = "Align debian/rules with Meson dh helper"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: eng.ensure_debian_rules())
-
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.debian_pkg import ensure_debian_rules
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        ensure_debian_rules(eng)
+    return edits

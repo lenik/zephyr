@@ -23,8 +23,26 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    del files
+    from finding import Finding
+    from i18n import _
+    from lint.rpm_ctx import rpm_makefile
+    from lint.util import _specs
+    from pkgfields import makefile_uses_local_rpmbuild
+
+    if not _specs(session.root):
+        return []
+    path, mk = rpm_makefile(session)
+    if not mk or makefile_uses_local_rpmbuild(mk):
+        return []
+    return [
+        Finding(
+            "ok",
+            CODE,
+            _("packaging/rpm/Makefile TOPDIR uses %_topdir / $HOME/rpmbuild"),
+            "packaging/rpm/Makefile",
+        )
+    ]

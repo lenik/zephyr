@@ -14,10 +14,13 @@ GLOBS = ['/rpmbuild/', '/']
 TITLE = "Remove project-local rpmbuild/ leftover tree"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: eng.remove_local_rpmbuild())
-
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.rpm import remove_local_rpmbuild
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        remove_local_rpmbuild(eng)
+    return edits

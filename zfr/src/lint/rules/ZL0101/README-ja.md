@@ -1,6 +1,6 @@
 # CI マトリクス arch 方針（debian armhf/v7；raspi armhf/v6；uos/kylin loong64）
 
-Debian armhf は linux/arm/v7；raspi_* は linux/arm/v6。loong64 は uos_*/kylin_* のみ。Ubuntu は i386/amd64v3 を足すことがあり、Windows ネイティブ向けに mingw/cygwin 行列セクションもあります。
+Debian armhf は linux/arm/v7；raspi_* は linux/arm/v6。loong64 は uos_*/kylin_* のみ。EL8（Python 3.6）と Ubuntu i386（Docker イメージなし）は除外。Ubuntu は amd64v3 を足せます。Windows ネイティブ向けに mingw/ucrt 行列セクションもあります。
 
 ### {title}
 

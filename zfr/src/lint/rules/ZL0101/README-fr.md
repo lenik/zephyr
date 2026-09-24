@@ -1,6 +1,6 @@
 # Politique d'arch de la matrice CI (debian armhf/v7 ; raspi armhf/v6 ; uos/kylin loong64)
 
-Debian armhf utilise linux/arm/v7 ; raspi_* utilise linux/arm/v6. loong64 seulement pour uos_*/kylin_*. Ubuntu peut ajouter i386/amd64v3 ; aussi des sections de matrice mingw/cygwin pour les builds natifs Windows.
+Debian armhf utilise linux/arm/v7 ; raspi_* utilise linux/arm/v6. loong64 seulement pour uos_*/kylin_*. Retirer EL8 (Python 3.6) et Ubuntu i386 (pas d’image Docker). Ubuntu peut ajouter amd64v3 ; aussi des sections de matrice mingw/ucrt pour les builds natifs Windows.
 
 ### {title}
 

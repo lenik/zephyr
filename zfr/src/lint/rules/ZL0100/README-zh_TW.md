@@ -2,7 +2,7 @@
 
 ### {title}
 
-規則 {id}（`{code}`）屬於 zephyr packaging/
+scripts/ci 須包含 build-deb/rpm/mingw/ucrt、matrix 輔助、publish-private，以及 verify-release-assets（按 debian Source 解析套件名）。build-deb：bullseye 用 snapshot + allow-downgrades + apt 重試；loong64 改用官方 deb.debian.org。build-rpm：必要時 gem 安裝 asciidoctor。build-mingw：PYTHONUTF8=1。
 版面配置約定。預設嚴重程度提示：{sev}。
 
 ### lint 做什麼

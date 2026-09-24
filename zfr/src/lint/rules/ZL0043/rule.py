@@ -23,8 +23,30 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    del files
+    from finding import Finding
+    from i18n import _
+    from lib import TEMPLATE_PUFF
+    from lint.rpm_ctx import iter_specs
+
+    out = []
+    for _path, rel, doc in iter_specs(session):
+        body = doc.files_body()
+        if TEMPLATE_PUFF in body or "some_puff1" in body:
+            files = doc.section("files")
+            out.append(
+                Finding(
+                    "error",
+                    CODE,
+                    _("RPM %files still lists template puff {}").format(TEMPLATE_PUFF),
+                    rel,
+                    line=files.line if files else None,
+                    fix=_(
+                        "Replace {} with real command names (or run `zfr ize`)."
+                    ).format(TEMPLATE_PUFF),
+                )
+            )
+    return out

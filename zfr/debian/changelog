@@ -22,8 +22,26 @@ zephyr (2.10.0) testing; urgency=medium
   * CI: install release-packages.yml at git root with working-directory
     for monorepos (Actions ignores package-local .github).
   * share/ci: sync matrix arch-specific images; release asset verify.
+  * CI: merge NaaN verify-release-assets; overlay scripts onto tags in
+    share scaffold; lint checks for
+    verify/overlay/bullseye/loong64/EL8/mingw UTF-8.
+  * lint/ize -b: WorldMan theme switcher (default Light Gal); tighten
+    ize EditList diff line spacing.
+  * lint/ize -b: View source toggle beside Add Comment; rule sources
+    with highlighting, no README.
+  * lint/ize: Session caches each source file and its AST (read once,
+    parse once); ZL0001 counts lines via getTextFileLines.
+  * lint: SpecDoc AST for .spec (Session.parseFile once); resolve lint
+    root for GLOBS.
+  * lint: sink business logic into each ZL* rule (no thin
+    check_*/family_findings wrappers); shared helpers stay data-only.
+  * lint: meson.* rules analyse meson.build via mesondoc AST
+    (session.meson_doc / mesondoc.query), not string scans.
+  * ize: sink step logic into each ZI* rule (engine_for +
+    capture_edits); drop run_step wrappers; extract convert/scaffold/
+    debian_pkg helpers.
 
- -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 22 Sep 2026 17:50:55 +0800
+ -- Lenik (谢继雷) <lenik@bodz.net>  Wed, 23 Sep 2026 01:11:42 +0800
 
 zephyr (2.9.3) testing; urgency=medium
 

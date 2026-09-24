@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from finding import Finding
 from i18n import _
 from ._puff_helpers import merge_puff, puff_paths
 from ._spec import LangSpec, WireSpec
@@ -27,19 +26,6 @@ def _puff(tmpl: Path, stem: str, pascal: str) -> list[Path]:
     )
 
 
-def _lint(root: Path, role: str) -> list[Finding]:
-    if (root / "tests").is_dir():
-        return [Finding("ok", "lang.pascal.tests", _("tests/ present"))]
-    return [
-        Finding(
-            "warn",
-            "lang.pascal.tests",
-            _("no tests/ (pascal template uses fpc + meson test)"),
-            "tests/",
-            fix=_("Add tests/test_commons.pas and meson test() with fpc."),
-        )
-    ]
-
 
 SPEC = LangSpec(
     name=NAME,
@@ -49,5 +35,4 @@ SPEC = LangSpec(
     meson_hints=(("find_program('fpc'", 16.0),),
     wire=WireSpec(kind="none", man=True),
     puff_fn=_puff,
-    lint_fn=_lint,
 )

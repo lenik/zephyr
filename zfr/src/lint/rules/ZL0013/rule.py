@@ -23,8 +23,26 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+
+    rules = session.getTextFile("debian/rules")
+    if not rules:
+        return []
+    if "buildsystem=meson" in rules and "debian/build" in rules:
+        return [Finding("ok", "debian.rules", _("dh meson debian/build"), "debian/rules")]
+    return [
+        Finding(
+            "warn",
+            "debian.rules",
+            _("debian/rules is not dh --buildsystem=meson --builddirectory=debian/build"),
+            "debian/rules",
+            # xgettext: no-python-format
+            fix=_(
+                "Use:\n#!/usr/bin/make -f\n\n%:\n\tdh $@ --buildsystem=meson --builddirectory=debian/build"
+            ),
+        )
+    ]

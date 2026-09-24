@@ -1,6 +1,6 @@
 # CI-Matrix-Arch-Richtlinie (debian armhf/v7; raspi armhf/v6; uos/kylin loong64)
 
-Debian armhf nutzt linux/arm/v7; raspi_* nutzt linux/arm/v6. loong64 nur für uos_*/kylin_*. Ubuntu kann i386/amd64v3 ergänzen; außerdem mingw/cygwin-Matrixabschnitte für native Windows-Builds.
+Debian-armhf nutzt linux/arm/v7; raspi_* nutzt linux/arm/v6. loong64 nur für uos_*/kylin_*. EL8 (Python 3.6) und Ubuntu-i386 (kein Docker-Image) entfallen. Ubuntu kann amd64v3 ergänzen; außerdem mingw/ucrt-Matrixabschnitte für native Windows-Builds.
 
 ### {title}
 

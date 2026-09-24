@@ -7,7 +7,9 @@ import re
 import shutil
 import subprocess
 import sys
+from contextvars import ContextVar
 from pathlib import Path
+from typing import Any
 
 from lib import (
     LANGS,
@@ -28,9 +30,26 @@ from csr import Csr
 from i18n import _
 from pkgfields import _meson_project_fields, _parse_control_stanzas
 from .finding import Finding
+
 _PLACEHOLDER_README = "THIS FILE IS GENERATED FROM A TEMPLATE"
 _PLACEHOLDER_README_ZH = "本文件由模板生成"
 _AGPL = "AGPL-3.0-or-later"
+
+# Active lint/ize session for on-demand file reads (set by collect_findings).
+_active_session: ContextVar[Any | None] = ContextVar("lint_active_session", default=None)
+
+
+def bind_session(session: Any | None):
+    """Push *session* for ``_read`` / helpers; return a reset token."""
+    return _active_session.set(session)
+
+
+def reset_session(token) -> None:
+    _active_session.reset(token)
+
+
+def current_session() -> Any | None:
+    return _active_session.get()
 
 
 def _rel(root: Path, path: Path) -> str:
@@ -41,6 +60,9 @@ def _rel(root: Path, path: Path) -> str:
 
 
 def _read(path: Path) -> str:
+    session = _active_session.get()
+    if session is not None:
+        return session.getTextFile(path)
     try:
         return path.read_text(encoding="utf-8", errors="ignore")
     except OSError:

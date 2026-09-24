@@ -17,7 +17,15 @@ BUILD = ROOT / "build"
 
 def _env() -> dict[str, str]:
     env = os.environ.copy()
-    extra = str(TOOLS)
+    parts = [str(TOOLS)]
+    for cand in (REPO.parent / "mesondoc" / "src", Path("/home/cursor/mesondoc/src")):
+        if cand.is_dir():
+            parts.insert(0, str(cand))
+            break
+    dist = Path("/usr/lib/python3/dist-packages")
+    if dist.is_dir():
+        parts.append(str(dist))
+    extra = os.pathsep.join(parts)
     prev = env.get("PYTHONPATH", "")
     env["PYTHONPATH"] = extra if not prev else extra + os.pathsep + prev
     env["ZFR_PKGDATADIR"] = str(REPO)
@@ -74,3 +82,15 @@ def run_wrapper(
 
 def add_src_to_path() -> None:
     sys.path.insert(0, str(TOOLS))
+    # Prefer in-tree mesondoc checkout when developing alongside zephyr.
+    for cand in (
+        REPO.parent / "mesondoc" / "src",
+        Path("/home/cursor/mesondoc/src"),
+        Path("/usr/lib/python3/dist-packages"),
+    ):
+        if cand.is_dir() and str(cand) not in sys.path:
+            # mesondoc src first; dist-packages last as fallback
+            if cand.name == "src":
+                sys.path.insert(0, str(cand))
+            else:
+                sys.path.append(str(cand))

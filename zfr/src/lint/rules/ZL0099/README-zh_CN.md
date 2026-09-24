@@ -1,6 +1,6 @@
 # GitHub Actions 的 release-packages 工作流（Docker 矩阵，无嵌套依赖）
 
-期望 .github/workflows/release-packages.yml 在 release published 时触发，并有 scripts/ci 辅助脚本。对等依赖使用 scripts/ci/deps.conf 与仅安装式拉取（绝不要嵌套构建）。Apt 组件为 main。
+期望在 release published 时触发 .github/workflows/release-packages.yml，并带 scripts/ci 辅助脚本。从带 workflow 的提交 overlay scripts/ci 到 release tag；私有发布前须运行 verify-release-assets.sh；上传步骤用 nullglob 并在无产物时跳过。对等依赖用 scripts/ci/deps.conf 且只安装不嵌套构建。Apt 组件为 main。
 
 ### {title}
 

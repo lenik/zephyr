@@ -14,10 +14,13 @@ GLOBS = ['/po/']
 TITLE = "Rewrite source .po catalogs without line wrapping"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: eng.ensure_po_no_wrap())
-
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.i18n import ensure_po_no_wrap
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        ensure_po_no_wrap(eng)
+    return edits

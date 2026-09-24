@@ -1,19 +1,14 @@
-:root {
-  --bg: #1a1b1e;
-  --fg: #e8e8ea;
-  --muted: #9a9aa0;
-  --panel: #24252a;
-  --border: #3a3b42;
-  --add: #1a3d2a;
-  --del: #3d1a1a;
-  --accent: #6cb6ff;
-}
+/* ize browse chrome — colors from WorldMan themes via bridge.css. */
 * { box-sizing: border-box; }
 body {
   margin: 0;
   font: 14px/1.45 system-ui, sans-serif;
   background: var(--bg);
   color: var(--fg);
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
 }
 .top {
   display: flex;
@@ -22,11 +17,29 @@ body {
   padding: 0.6rem 1rem;
   border-bottom: 1px solid var(--border);
   background: var(--panel);
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.top .right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.theme-wrap { display: inline-flex; align-items: center; margin-right: 0.35rem; }
+#theme {
+  max-width: 11rem;
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.3rem 0.45rem;
+  font: inherit;
 }
 .top button {
-  margin-left: 0.4rem;
+  margin-left: 0.15rem;
   background: var(--accent);
-  color: #111;
+  color: var(--accent-fg, #111);
   border: 0;
   padding: 0.35rem 0.75rem;
   border-radius: 4px;
@@ -34,7 +47,7 @@ body {
   font-weight: 600;
 }
 .top .show-all {
-  margin-right: 0.6rem;
+  margin-right: 0.4rem;
   color: var(--muted);
   font-size: 0.9rem;
   cursor: pointer;
@@ -58,7 +71,7 @@ body {
   border-radius: 4px;
   margin-bottom: 2px;
 }
-.rule:hover, .rule.active { background: #2e3038; }
+.rule:hover, .rule.active { background: var(--hover); }
 .rule .tri-wrap {
   flex: 0 0 auto;
   align-self: center;
@@ -74,8 +87,8 @@ body {
   cursor: pointer;
   accent-color: var(--muted);
 }
-.rule .tri.always { accent-color: #7dcea0; }
-.rule .tri.ignored { accent-color: #c39bd3; }
+.rule .tri.always { accent-color: var(--ok); }
+.rule .tri.ignored { accent-color: var(--note); }
 .rule .rule-body {
   flex: 1 1 auto;
   min-width: 0;
@@ -101,20 +114,29 @@ body {
   border-radius: 4px;
   cursor: pointer;
 }
-#apply-one { background: var(--accent); color: #111; font-weight: 600; border: 0; }
+#apply-one { background: var(--accent); color: var(--accent-fg, #111); font-weight: 600; border: 0; }
 .diff {
-  background: #121318;
+  background: var(--diff-bg);
   border: 1px solid var(--border);
-  padding: 0.75rem;
+  padding: 0.35rem 0.45rem;
   overflow: auto;
-  font: 12px/1.4 ui-monospace, monospace;
-  margin-bottom: 1rem;
+  font: 12px/1.15 ui-monospace, monospace;
+  margin-bottom: 0.75rem;
 }
-.diff-add { background: var(--add); display: block; }
-.diff-del { background: var(--del); display: block; }
-.diff-hunk { color: #8ab4f8; display: block; }
-.diff-file { color: var(--muted); display: block; }
-.diff-ctx { display: block; }
+.diff-add,
+.diff-del,
+.diff-hunk,
+.diff-file,
+.diff-ctx {
+  display: block;
+  line-height: 1.15;
+  margin: 0;
+  padding: 0 0.15rem;
+}
+.diff-add { background: var(--add); }
+.diff-del { background: var(--del); }
+.diff-hunk { color: var(--accent); }
+.diff-file { color: var(--muted); }
 #comment { width: 100%; background: var(--panel); color: var(--fg); border: 1px solid var(--border); }
 .loading { padding: 1rem; color: var(--muted); }
 #docs { color: var(--muted); margin-bottom: 1rem; white-space: pre-wrap; }

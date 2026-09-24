@@ -4,9 +4,57 @@ const STATE_TITLE = {
   always: '启用 — 强制启用（覆盖 ize.options 中的禁用）',
   ignored: '忽略 — 跳过此规则',
 };
+const THEME_KEY = 'zfr-browse-theme';
 
 let STATE = null;
 let currentId = null;
+
+function theme() {
+  return document.documentElement.getAttribute('data-theme')
+    || (window.ZFR_THEME_DEFAULT || 'light-gal');
+}
+function normalizeThemeId(t) {
+  if (!t) return window.ZFR_THEME_DEFAULT || 'light-gal';
+  if (t === 'dark') return 'dark-gal';
+  if (t === 'light') return 'light-gal';
+  return t;
+}
+function fillThemeSelect() {
+  const sel = document.getElementById('theme');
+  if (!sel || !window.ZFR_THEMES) return;
+  const cur = theme();
+  const groups = {};
+  for (const t of window.ZFR_THEMES) {
+    const g = t.group || t.type || 'other';
+    (groups[g] || (groups[g] = [])).push(t);
+  }
+  sel.innerHTML = '';
+  for (const [g, items] of Object.entries(groups)) {
+    const og = document.createElement('optgroup');
+    og.label = g;
+    for (const t of items) {
+      const opt = document.createElement('option');
+      opt.value = t.id;
+      opt.textContent = t.label;
+      if (t.id === cur) opt.selected = true;
+      og.appendChild(opt);
+    }
+    sel.appendChild(og);
+  }
+  sel.value = cur;
+}
+function setTheme(t) {
+  t = normalizeThemeId(t);
+  document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  const sel = document.getElementById('theme');
+  if (sel && sel.value !== t) sel.value = t;
+}
+(function initTheme() {
+  let t = window.ZFR_THEME_DEFAULT || 'light-gal';
+  try { t = normalizeThemeId(localStorage.getItem(THEME_KEY) || t); } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t);
+})();
 
 function showAll() {
   return document.getElementById('show-all').checked;
@@ -134,6 +182,65 @@ async function cycleRuleState(rid) {
   }
 }
 
+const sourceCache = {};
+const sourcePick = {};
+
+function installHighlightCss(css) {
+  if (!css || document.getElementById('pygments-css')) return;
+  const st = document.createElement('style');
+  st.id = 'pygments-css';
+  st.textContent = css;
+  document.head.appendChild(st);
+}
+
+function paintSource(rid) {
+  const files = sourceCache[rid] || [];
+  const ul = document.getElementById('src-files');
+  const box = document.getElementById('src-code');
+  if (!ul || !box) return;
+  if (!files.length) {
+    ul.innerHTML = '';
+    box.textContent = '(no source files)';
+    return;
+  }
+  let pick = sourcePick[rid];
+  if (!files.some(f => f.name === pick)) pick = files[0].name;
+  sourcePick[rid] = pick;
+  ul.innerHTML = files.map(f =>
+    '<li><button type="button" class="src-file' + (f.name === pick ? ' active' : '') +
+    '" data-name="' + esc(f.name) + '">' + esc(f.name) + '</button></li>'
+  ).join('');
+  const file = files.find(f => f.name === pick);
+  box.innerHTML = file ? file.html : '';
+  ul.querySelectorAll('.src-file').forEach(btn => {
+    btn.onclick = () => {
+      sourcePick[rid] = btn.dataset.name;
+      paintSource(rid);
+    };
+  });
+}
+
+async function ensureSource(rid) {
+  const on = document.getElementById('view-src').checked;
+  document.getElementById('docs').hidden = on;
+  document.getElementById('src-view').hidden = !on;
+  if (!on || !rid) return;
+  if (!sourceCache[rid]) {
+    document.getElementById('src-code').textContent = '…';
+    try {
+      const r = await fetch('/api/rule-source?rule_id=' + encodeURIComponent(rid));
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'source failed');
+      installHighlightCss(j.css);
+      sourceCache[rid] = j.files || [];
+    } catch (err) {
+      document.getElementById('src-code').textContent = String(err);
+      return;
+    }
+  }
+  paintSource(rid);
+}
+
 function selectRule(id) {
   currentId = id;
   const rule = (STATE.rules || []).find(r => r.rule_id === id);
@@ -155,6 +262,7 @@ function selectRule(id) {
   const c = rule.comments || {};
   document.getElementById('comments').textContent =
     [c.project, c.user].filter(Boolean).join('\n---\n') || '';
+  ensureSource(id);
 }
 
 function esc(s) {
@@ -210,4 +318,19 @@ document.getElementById('comment-submit').onclick = async () => {
   await loadData(true);
 };
 
+document.getElementById('theme').addEventListener('change', (e) => {
+  setTheme(e.target.value);
+});
+
+document.getElementById('view-src').onchange = () => {
+  if (currentId) ensureSource(currentId);
+  else {
+    const on = document.getElementById('view-src').checked;
+    document.getElementById('docs').hidden = on;
+    document.getElementById('src-view').hidden = !on;
+  }
+};
+
+fillThemeSelect();
+setTheme(theme());
 loadData(false);

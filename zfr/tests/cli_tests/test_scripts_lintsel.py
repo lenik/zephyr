@@ -14,7 +14,8 @@ add_src_to_path()
 
 class VersionSubstLintTests(unittest.TestCase):
     def test_ok_when_subst_and_used(self) -> None:
-        from lint.scripts_check import check_version_subst
+        from lint.rules.ZL0094.rule import lint
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-vsubst-") as tmp:
             root = Path(tmp)
@@ -26,11 +27,12 @@ class VersionSubstLintTests(unittest.TestCase):
             )
             (root / "src").mkdir()
             (root / "src" / "app.in").write_text("echo @VERSION@\n", encoding="utf-8")
-            findings = check_version_subst(root, "app")
+            findings = lint([], Session(root=root, role="app"))
             self.assertTrue(any(f.severity == "ok" and f.code == "meson.version_subst" for f in findings))
 
     def test_warn_when_subst_unused(self) -> None:
-        from lint.scripts_check import check_version_subst
+        from lint.rules.ZL0094.rule import lint
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-vsubst2-") as tmp:
             root = Path(tmp)
@@ -40,13 +42,14 @@ class VersionSubstLintTests(unittest.TestCase):
             )
             (root / "src").mkdir()
             (root / "src" / "main.c").write_text("int main(void){return 0;}\n", encoding="utf-8")
-            findings = check_version_subst(root, "app")
+            findings = lint([], Session(root=root, role="app"))
             self.assertTrue(any(f.severity == "warn" and f.code == "meson.version_subst" for f in findings))
 
 
 class PosyncLintTests(unittest.TestCase):
     def test_warn_inline_posync(self) -> None:
-        from lint.scripts_check import check_posync
+        from lint.rules.ZL0095.rule import lint
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-posync-") as tmp:
             root = Path(tmp)
@@ -65,11 +68,12 @@ class PosyncLintTests(unittest.TestCase):
                 ")\n",
                 encoding="utf-8",
             )
-            findings = check_posync(root, "app")
+            findings = lint([], Session(root=root, role="app"))
             self.assertTrue(any(f.code == "layout.posync" and f.severity == "warn" for f in findings))
 
     def test_ok_external_posync(self) -> None:
-        from lint.scripts_check import check_posync
+        from lint.rules.ZL0095.rule import lint
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-posync-ok-") as tmp:
             root = Path(tmp)
@@ -86,18 +90,19 @@ class PosyncLintTests(unittest.TestCase):
                 ")\n",
                 encoding="utf-8",
             )
-            findings = check_posync(root, "app")
+            findings = lint([], Session(root=root, role="app"))
             self.assertTrue(any(f.code == "layout.posync" and f.severity == "ok" for f in findings))
 
 
 class ScriptsLayoutLintTests(unittest.TestCase):
     def test_warn_root_deploy_sh(self) -> None:
-        from lint.scripts_check import check_scripts_layout
+        from lint.rules.ZL0096.rule import lint
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-scripts-") as tmp:
             root = Path(tmp)
             (root / "deploy-prod.sh").write_text("#!/bin/sh\n", encoding="utf-8")
-            findings = check_scripts_layout(root, "app")
+            findings = lint([], Session(root=root, role="app"))
             self.assertTrue(any(f.code == "layout.scripts" and f.severity == "warn" for f in findings))
 
 

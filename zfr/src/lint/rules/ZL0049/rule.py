@@ -23,8 +23,56 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    del files
+    import re
+    from finding import Finding
+    from i18n import _
+    from lint.rpm_ctx import iter_specs, project_name
+    from ize.rpm_files import meson_rpm_files
+
+    name = project_name(session)
+    expected = meson_rpm_files(session.root, name)
+    if not expected:
+        return []
+    out = []
+    for _path, rel, doc in iter_specs(session):
+        lines = doc.files_lines()
+        files = doc.section("files")
+        for ln in lines:
+            m = re.search(
+                r"%\{_datadir\}/bash-completion/completions/([^\s*]+)\s*$",
+                ln,
+            )
+            if not m:
+                continue
+            listed = m.group(1)
+            for e in expected:
+                if "/bash-completion/completions/" not in e:
+                    continue
+                want = e.rsplit("/", 1)[-1]
+                if want == listed + ".sh":
+                    line = None
+                    if files:
+                        for n, text in files.lines:
+                            if text.strip() == ln:
+                                line = n
+                                break
+                    out.append(
+                        Finding(
+                            "error",
+                            CODE,
+                            _(
+                                "%files lists completion {listed!r} but Meson "
+                                "installs {want!r} (File not found)"
+                            ).format(listed=listed, want=want),
+                            rel,
+                            line=line or (files.line if files else None),
+                            fix=_(
+                                "Use the installed basename ({}). Or run `zfr ize`."
+                            ).format(want),
+                        )
+                    )
+    return out

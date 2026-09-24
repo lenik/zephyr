@@ -23,8 +23,21 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
-    if session is None:
+    del files
+    if session is None or session.lang != 'd':
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+
+    root = session.root
+    if (root / "tests").is_dir() or (root / "test").is_dir():
+        return [Finding("ok", CODE, _("tests/ present"))]
+    return [
+        Finding(
+            'note',
+            CODE,
+            _('no tests/ (D template uses ldc/dmd + meson test)'),
+            "tests/",
+            fix=_('Add tests/test_commons.d and meson test() executable.'),
+        )
+    ]

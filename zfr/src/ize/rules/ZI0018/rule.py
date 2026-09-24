@@ -14,10 +14,13 @@ GLOBS = ['/po/']
 TITLE = "Ensure LINGUAS + .po for lint l10n level"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: eng.ensure_i18n_coverage())
-
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.i18n import ensure_i18n_coverage
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        ensure_i18n_coverage(eng)
+    return edits

@@ -19,12 +19,42 @@ DETAIL = None
 
 
 def matches(pathname: str, session: Any = None) -> bool:
+    del pathname, session
     return True
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+    from lang._c_bas import C_FAMILY_LANGS
+    from lint.meson_ast import has_localedir_config, try_meson_doc
+
+    if session.lang not in C_FAMILY_LANGS:
+        return []
+    doc = try_meson_doc(session)
+    if doc is None:
+        return []
+    if not has_localedir_config(doc):
+        return [
+            Finding(
+                "warn",
+                CODE,
+                _("meson.build missing LOCALEDIR in config.h"),
+                "meson.build",
+                fix=_(
+                    "localedir = prefix / get_option('localedir'); "
+                    "config_h.set_quoted('LOCALEDIR', localedir); Run `zfr ize`."
+                ),
+            )
+        ]
+    return [
+        Finding(
+            "ok",
+            CODE,
+            _("meson LOCALEDIR present"),
+            "meson.build",
+        )
+    ]

@@ -156,3 +156,27 @@ def ensure_rpm_spec(ize: "Ize") -> None:
             details.extend(patch_notes)
         if new != text:
             ize.write_text(specs[0], new, ", ".join(details) or "spec touch-up")
+
+
+def remove_local_rpmbuild(ize: "Ize") -> None:
+    """Drop project-local ``rpmbuild/`` (ZL0030); RPM builds use ``%_topdir``."""
+    import shutil
+
+    local = ize.root / "rpmbuild"
+    if not local.is_dir():
+        return
+    if ize.dry_run:
+        ize.note(
+            "would-update",
+            "rpmbuild/",
+            "remove project-local leftover",
+            rule="ize.rpm.leftover",
+        )
+        return
+    shutil.rmtree(local, ignore_errors=True)
+    ize.note(
+        "update",
+        "rpmbuild/",
+        "removed project-local leftover",
+        rule="ize.rpm.leftover",
+    )

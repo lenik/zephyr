@@ -23,8 +23,62 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+    from lint.debian import _has_meson_executable
+    from lint.util import _control
+
+    _src, pkg, text = _control(session.root)
+    if not text:
+        return []
+    rel = "debian/control"
+    arch = pkg.get("Architecture", "")
+    lang = session.lang
+    has_elf = _has_meson_executable(session.root, session=session)
+
+    if not arch:
+        return [
+            Finding(
+                "error",
+                "debian.Architecture",
+                _("Package stanza missing Architecture"),
+                rel,
+                fix=_("Architecture: all  (scripts) or any (compiled)."),
+            )
+        ]
+    if lang == "bash" and arch != "all":
+        if has_elf:
+            return [
+                Finding(
+                    "ok",
+                    "debian.Architecture",
+                    _("Architecture: %s (bash + Meson executable)") % arch,
+                    rel,
+                )
+            ]
+        return [
+            Finding(
+                "warn",
+                "debian.Architecture",
+                _("bash packages should be Architecture: all (got %s)") % arch,
+                rel,
+                fix=_("Architecture: all"),
+            )
+        ]
+    if lang in ("c", "clib", "cpp", "cpplib", "rust", "go", "haskell") and arch == "all":
+        return [
+            Finding(
+                "warn",
+                "debian.Architecture",
+                _("%s packages are usually Architecture: any (got all)") % lang,
+                rel,
+                fix=_("Architecture: any"),
+            )
+        ]
+    # ELF mismatch is owned by ZL0011 (debian.Architecture.elf).
+    if has_elf and arch == "all":
+        return []
+    return [Finding("ok", "debian.Architecture", _("Architecture: %s") % arch, rel)]

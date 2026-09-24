@@ -14,10 +14,13 @@ GLOBS = ['/debian/', '/man/']
 TITLE = "Sync debian/docs with installed mans"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: eng.fix_debian_docs())
-
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.debian_pkg import fix_debian_docs
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        fix_debian_docs(eng)
+    return edits

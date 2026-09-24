@@ -14,10 +14,13 @@ GLOBS = ['/']
 TITLE = "Bump patch version and git commit (--commit)"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: eng.commit_changes())
-
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.commit import commit_changes
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        commit_changes(eng)
+    return edits

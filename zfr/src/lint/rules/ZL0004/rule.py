@@ -19,12 +19,38 @@ DETAIL = None
 
 
 def matches(pathname: str, session: Any = None) -> bool:
+    del pathname, session
     return True
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    from finding import Finding
+    from i18n import _
+
+    root = session.root
+    adocs = list((root / "man").glob("*.adoc")) if (root / "man").is_dir() else []
+    if adocs:
+        return [
+            Finding(
+                "ok",
+                CODE,
+                _("AsciiDoc man sources: %s") % ", ".join(p.name for p in adocs),
+                "man/",
+            )
+        ]
+    return [
+        Finding(
+            "error",
+            CODE,
+            _("no man/*.adoc man page source"),
+            "man/",
+            fix=_(
+                "Add man/<puff>.adoc and a meson custom_target with asciidoctor -b manpage "
+                "(see any language template)."
+            ),
+        )
+    ]

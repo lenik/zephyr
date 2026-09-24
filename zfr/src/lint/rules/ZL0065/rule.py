@@ -23,8 +23,20 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
-    if session is None:
+    del files
+    if session is None or session.lang not in ('c', 'cpp', 'clib', 'cpplib', 'gcc', 'as', 'bison', 'antlr'):
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+
+    if (session.root / "tests").is_dir():
+        return [Finding("ok", CODE, _("tests/ present"))]
+    return [
+        Finding(
+            "note",
+            CODE,
+            _("no tests/ directory"),
+            "tests/",
+            fix=_("Add tests/ and meson test() entries like the C family templates."),
+        )
+    ]

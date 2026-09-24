@@ -23,8 +23,43 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+    from lint.util import _control
+
+    if session.lang != "bash":
+        return []
+    _src, pkg, text = _control(session.root)
+    if not text:
+        return []
+    from lib import project_uses_bash_shlib
+
+    rel = "debian/control"
+    deps = pkg.get("Depends", "")
+    uses = project_uses_bash_shlib(session.root)
+    if uses and "bash-shlib" not in deps:
+        return [
+            Finding(
+                "error",
+                "debian.Depends.bash-shlib",
+                _("bash-shlib used in sources but missing from Depends"),
+                rel,
+                fix=_("Depends: bash, bash-shlib, ${misc:Depends}"),
+            )
+        ]
+    if uses:
+        return [Finding("ok", "debian.Depends.bash-shlib", _("Depends includes bash-shlib"), rel)]
+    if "bash-shlib" in deps:
+        return [
+            Finding(
+                "note",
+                "debian.Depends.bash-shlib",
+                _("Depends lists bash-shlib but sources do not use it"),
+                rel,
+                fix=_("Drop bash-shlib from Depends unless scripts `. shlib` / shlib-import."),
+            )
+        ]
+    return []

@@ -14,10 +14,13 @@ GLOBS = ['/']
 TITLE = "Add bash-completion stubs for command puffs"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: eng.ensure_completion())
-
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.scaffold import ensure_completion
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        ensure_completion(eng)
+    return edits

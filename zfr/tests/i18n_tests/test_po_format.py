@@ -126,7 +126,9 @@ class PoQualityStatsTests(unittest.TestCase):
     def test_i18n_lint_warns_on_low_completion(self) -> None:
         import tempfile
 
-        from lint.i18n_check import check_i18n
+        from lint.rules.ZL0089.rule import lint as lint_quality
+        from lint.rules.ZL0093.rule import lint as lint_placeholder
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-po-qual-") as tmp:
             root = Path(tmp)
@@ -143,19 +145,21 @@ class PoQualityStatsTests(unittest.TestCase):
                 lines.append(f'msgid "msg{i}"\nmsgstr "msg{i}"\n\n')
             lines.append('msgid "ok"\nmsgstr "d\'accord"\n')
             (po / "fr.po").write_text("".join(lines), encoding="utf-8")
-            findings = check_i18n(root, "app", l10n_level="L1")
-            quals = [f for f in findings if f.code == "i18n.po.quality"]
+            session = Session(root=root, role="app", l10n_level="L1")
+            quals = [f for f in lint_quality([], session) if f.code == "i18n.po.quality"]
             self.assertTrue(quals)
             self.assertEqual(quals[0].severity, "warn")
             self.assertIn("poedit", (quals[0].fix or "").lower())
-            ph = [f for f in findings if f.code == "i18n.po.placeholder"]
+            ph = [f for f in lint_placeholder([], session) if f.code == "i18n.po.placeholder"]
             self.assertTrue(ph)
             self.assertEqual(ph[0].severity, "warn")
 
     def test_i18n_lint_warns_on_placeholder_even_when_mostly_done(self) -> None:
         import tempfile
 
-        from lint.i18n_check import check_i18n
+        from lint.rules.ZL0089.rule import lint as lint_quality
+        from lint.rules.ZL0093.rule import lint as lint_placeholder
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-po-ph-") as tmp:
             root = Path(tmp)
@@ -172,11 +176,11 @@ class PoQualityStatsTests(unittest.TestCase):
             lines.append('msgid "copy"\nmsgstr "copy"\n\n')
             lines.append('msgid "blank"\nmsgstr ""\n')
             (po / "de.po").write_text("".join(lines), encoding="utf-8")
-            findings = check_i18n(root, "app", l10n_level="L1")
-            quals = [f for f in findings if f.code == "i18n.po.quality"]
+            session = Session(root=root, role="app", l10n_level="L1")
+            quals = [f for f in lint_quality([], session) if f.code == "i18n.po.quality"]
             self.assertTrue(quals)
             self.assertEqual(quals[0].severity, "ok")
-            ph = [f for f in findings if f.code == "i18n.po.placeholder"]
+            ph = [f for f in lint_placeholder([], session) if f.code == "i18n.po.placeholder"]
             self.assertTrue(ph)
             self.assertEqual(ph[0].severity, "warn")
             self.assertIn("omitted", ph[0].message)
@@ -185,7 +189,8 @@ class PoQualityStatsTests(unittest.TestCase):
     def test_i18n_lint_skips_keep_english_field_literals(self) -> None:
         import tempfile
 
-        from lint.i18n_check import check_i18n
+        from lint.rules.ZL0093.rule import lint
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-po-keep-") as tmp:
             root = Path(tmp)
@@ -211,7 +216,7 @@ class PoQualityStatsTests(unittest.TestCase):
                 + 'msgid "  [derived]"\nmsgstr "  [derived]"\n',
                 encoding="utf-8",
             )
-            findings = check_i18n(root, "app", l10n_level="L1")
+            findings = lint([], Session(root=root, role="app", l10n_level="L1"))
             ph = [f for f in findings if f.code == "i18n.po.placeholder"]
             self.assertTrue(ph)
             self.assertIn("de.po", ph[0].message)

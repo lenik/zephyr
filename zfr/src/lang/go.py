@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from finding import Finding
 from i18n import _
 from ._puff_helpers import merge_puff, puff_dir_if_exists, puff_generic, puff_paths
 from ._spec import LangSpec, WireSpec
@@ -16,11 +15,6 @@ NAME = "go"
 def _puff(tmpl: Path, stem: str, pascal: str) -> list[Path]:
     return merge_puff(puff_dir_if_exists(tmpl, f"cmd/{stem}"), puff_paths(tmpl, stem, "{stem}.bash", "man/{stem}.adoc", "po/{stem}.pot"))
 
-def _lint(root: Path, role: str) -> list[Finding]:
-    if (root / "go.mod").is_file():
-        return []
-    return [Finding("error", "lang.go.mod", _("missing go.mod"), "go.mod",
-        fix=_("Add go.mod; meson should `go build` with -X main.buildVersion from meson.project_version()."))]
 
 SPEC = LangSpec(
     name=NAME,
@@ -29,5 +23,4 @@ SPEC = LangSpec(
     depends=((re.compile(r"\bgolang(?:-go)?\b", re.I), 12.0),),
     wire=WireSpec(kind="go"),
     puff_fn=_puff,
-    lint_fn=_lint,
 )

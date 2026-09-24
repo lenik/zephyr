@@ -60,6 +60,8 @@ def _browse_ui_msgids() -> dict[str, str]:
         "fdmux_missing": _("fdmux is required (install the fdmux package)."),
         "docs": _("Documentation"),
         "add_comment": _("Add Comment"),
+        "view_source": _("View source"),
+        "no_source": _("(no source files)"),
         "enter_comments": _("Enter comments…"),
         "project_only": _("This project only"),
         "submit": _("Submit"),
@@ -69,6 +71,7 @@ def _browse_ui_msgids() -> dict[str, str]:
         "pass_rate": _("pass"),
         "theme_light": _("Light"),
         "theme_dark": _("Dark"),
+        "theme": _("Theme"),
         "sort": _("Sort"),
         "sort_id": _("ID"),
         "sort_status": _("Status"),
@@ -387,6 +390,16 @@ def _make_handler(state: _BrowseState) -> type[BaseHTTPRequestHandler]:
             if parsed.path in ("/", "/index.html"):
                 body = _shell_html(state.default_lang).encode("utf-8")
                 self._send(200, body, "text/html; charset=utf-8")
+                return
+            if parsed.path == "/api/rule-source":
+                from lint.rule_source import rule_source_payload
+
+                qs = urllib.parse.parse_qs(parsed.query)
+                rid = (qs.get("rule_id") or [""])[0]
+                if not rid:
+                    self._json({"ok": False, "error": "missing rule_id"}, 400)
+                    return
+                self._json(rule_source_payload(rid))
                 return
             if parsed.path == "/api/data":
                 qs = urllib.parse.parse_qs(parsed.query)

@@ -19,12 +19,31 @@ DETAIL = None
 
 
 def matches(pathname: str, session: Any = None) -> bool:
+    del pathname, session
     return True
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    from finding import Finding
+    from i18n import _
+    from lint.util import _has_file
+
+    if _has_file(session.root, "VERSION"):
+        return [Finding("ok", CODE, _("VERSION file present"), "VERSION")]
+    return [
+        Finding(
+            "warn",
+            CODE,
+            _("no VERSION file (changelog snapshot for tarball builds)"),
+            "VERSION",
+            fix=_(
+                "Create VERSION with the latest debian/changelog version "
+                "(one line). Run `zfr ize` for `.githooks/pre-commit`, then "
+                "`git config core.hooksPath .githooks`."
+            ),
+        )
+    ]

@@ -19,12 +19,31 @@ DETAIL = None
 
 
 def matches(pathname: str, session: Any = None) -> bool:
+    del pathname, session
     return True
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+    from lint.meson_ast import project_version_script_text, try_meson_doc
+
+    doc = try_meson_doc(session)
+    if doc is None:
+        return []
+    rel = "meson.build"
+    script = project_version_script_text(doc)
+    if "FIXED TO 0.0.0" in script or 'v="0.0.0"' in script or "v='0.0.0'" in script:
+        return [Finding("ok", CODE, _("0.0.0 fallback present"), rel)]
+    return [
+        Finding(
+            "note",
+            CODE,
+            _("no explicit 0.0.0 fallback for missing git/VERSION"),
+            rel,
+            fix=_('Keep fallback v="0.0.0" # FIXED TO 0.0.0, DO NOT MODIFY'),
+        )
+    ]

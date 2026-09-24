@@ -23,8 +23,43 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    del files
+    import re
+    from finding import Finding
+    from i18n import _
+    from lint.rpm_ctx import iter_specs
+    from lint.rpm_util import has_meson_executable
+
+    if not has_meson_executable(session.root):
+        return []
+    out = []
+    for _path, rel, doc in iter_specs(session):
+        ba = doc.tag("BuildArch")
+        if ba and re.search(r"\bnoarch\b", ba.value):
+            continue
+        debug_nil = any(
+            m.name == "debug_package" and "%{nil}" in m.value
+            for m in doc.macros
+        ) or re.search(r"(?m)^%global\s+debug_package\s+%\{nil\}", doc.source)
+        if debug_nil:
+            line = next(
+                (m.line for m in doc.macros if m.name == "debug_package"),
+                doc.line_of("%global debug_package"),
+            )
+            out.append(
+                Finding(
+                    "warn",
+                    CODE,
+                    _(
+                        "%global debug_package %{nil} on a package with Meson "
+                        "executable() — debuginfo would be useful"
+                    ),
+                    rel,
+                    line=line,
+                    fix=_("Drop %global debug_package %{nil} for ELF packages."),
+                )
+            )
+    return out

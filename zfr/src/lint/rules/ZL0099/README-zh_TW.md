@@ -1,6 +1,6 @@
 # GitHub Actions 的 release-packages 工作流程（Docker 矩陣，無巢狀依賴）
 
-期望 .github/workflows/release-packages.yml 在 release published 時觸發，並有 scripts/ci 輔助腳本。對等相依使用 scripts/ci/deps.conf 與僅安裝式拉取（絕不要巢狀建置）。Apt 元件為 main。
+期望在 release published 時觸發 .github/workflows/release-packages.yml，並帶 scripts/ci 輔助腳本。從帶 workflow 的提交 overlay scripts/ci 到 release tag；私有發佈前須執行 verify-release-assets.sh；上傳步驟用 nullglob 並在無產物時跳過。對等依賴用 scripts/ci/deps.conf 且只安裝不巢狀建置。Apt 組件為 main。
 
 ### {title}
 

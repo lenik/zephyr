@@ -23,8 +23,35 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    del files
+    from finding import Finding
+    from i18n import _
+    from lint.rpm_ctx import iter_specs
+
+    out = []
+    for _path, rel, doc in iter_specs(session):
+        for tag in doc.tags:
+            if tag.name not in {"Requires", "BuildRequires", "Recommends", "Suggests"}:
+                continue
+            if "${" in tag.value:
+                out.append(
+                    Finding(
+                        "error",
+                        CODE,
+                        _(
+                            "{} still contains Debian ${{…}} substvars "
+                            "(rpmbuild treats them as literal deps)"
+                        ).format(tag.name),
+                        rel,
+                        line=tag.line,
+                        fix=_(
+                            "Strip ${misc:Depends} / ${shlibs:Depends} etc. "
+                            "(or run `zfr ize`)."
+                        ),
+                    )
+                )
+                break
+    return out

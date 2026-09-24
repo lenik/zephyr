@@ -23,8 +23,39 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    del files
+    from finding import Finding
+    from i18n import _
+    from lint.rpm_ctx import rpm_makefile
+    from lint.util import _line_of, _specs
+    from pkgfields import makefile_uses_local_rpmbuild
+
+    if not _specs(session.root):
+        return []
+    path, mk = rpm_makefile(session)
+    if not mk or not makefile_uses_local_rpmbuild(mk):
+        return []
+    return [
+        Finding(
+            "error",
+            CODE,
+            _(
+                "packaging/rpm/Makefile uses project-local <project>/rpmbuild; "
+                "zephyr style uses %_topdir ($HOME/rpmbuild, "
+                "override via ~/.rpmmacros)"
+            ),
+            "packaging/rpm/Makefile",
+            line=_line_of(mk, "TOPDIR"),
+            fix=_(
+                "TOPDIR ?= $(shell rpm --eval '%{_topdir}' 2>/dev/null)\n"
+                "ifeq ($(strip $(TOPDIR)),)\n"
+                "TOPDIR := $(HOME)/rpmbuild\n"
+                "endif\n"
+                "And make clean remove only this package's artifacts "
+                "(not rm -rf $(TOPDIR)). Or run `zfr ize`."
+            ),
+        )
+    ]

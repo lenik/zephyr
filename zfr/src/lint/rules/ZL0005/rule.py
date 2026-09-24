@@ -19,12 +19,58 @@ DETAIL = None
 
 
 def matches(pathname: str, session: Any = None) -> bool:
+    del pathname, session
     return True
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    from finding import Finding
+    from i18n import _
+
+    root = session.root
+    role = session.role
+    completions = list(root.glob("*.bash"))
+    if not completions and (root / "tools").is_dir():
+        completions = list((root / "tools").glob("*.bash"))
+    comp_dir = root / "completions"
+    if not completions and comp_dir.is_dir():
+        completions = [
+            p
+            for p in sorted(comp_dir.iterdir())
+            if p.is_file()
+            and not p.name.startswith(".")
+            and (
+                p.suffix in {".bash", ".in", ".sh"}
+                or p.name.endswith(".bash.in")
+            )
+        ]
+    if completions:
+        return [
+            Finding(
+                "ok",
+                CODE,
+                _("bash completion: %s")
+                % ", ".join(
+                    p.relative_to(root).as_posix() if p.parent != root else p.name
+                    for p in completions
+                ),
+            )
+        ]
+    if role == "meta":
+        return []
+    return [
+        Finding(
+            "warn",
+            CODE,
+            _("no *.bash bash-completion script at project root"),
+            fix=_(
+                "Add <puff>.bash (or completions/<puff>.in) and install it to "
+                "datadir/bash-completion/completions renamed to the command name "
+                "(see meson.build in the template)."
+            ),
+        )
+    ]

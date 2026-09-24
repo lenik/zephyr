@@ -14,10 +14,13 @@ GLOBS = ['/man/']
 TITLE = "Create AsciiDoc man page stubs"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: eng.ensure_man_stubs())
-
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.meson import ensure_man_stubs
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        ensure_man_stubs(eng)
+    return edits

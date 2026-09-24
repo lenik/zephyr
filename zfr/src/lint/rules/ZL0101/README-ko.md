@@ -1,6 +1,6 @@
 # CI 매트릭스 arch 정책 (debian armhf/v7; raspi armhf/v6; uos/kylin loong64)
 
-Debian armhf는 linux/arm/v7을 쓰고; raspi_*는 linux/arm/v6을 씁니다. loong64는 uos_*/kylin_*만. Ubuntu는 i386/amd64v3를 추가할 수 있고; Windows 네이티브 빌드용 mingw/cygwin 매트릭스 섹션도 있습니다.
+Debian armhf는 linux/arm/v7을 쓰고; raspi_*는 linux/arm/v6을 씁니다. loong64는 uos_*/kylin_*만. EL8(Python 3.6)과 Ubuntu i386(Docker 이미지 없음)은 제외. Ubuntu는 amd64v3를 추가할 수 있고; Windows 네이티브용 mingw/ucrt 매트릭스 섹션도 있습니다.
 
 ### {title}
 

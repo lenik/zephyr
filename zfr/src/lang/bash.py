@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from finding import Finding
 from i18n import _
 from ._puff_helpers import merge_puff, puff_dir_if_exists, puff_generic, puff_paths
 from ._spec import LangSpec, WireSpec
@@ -54,79 +53,6 @@ def _score_bash(root: Path, scores: dict[str, float], meson_txt: str, depends: s
 def _puff(tmpl: Path, stem: str, pascal: str) -> list[Path]:
     return merge_puff(puff_paths(tmpl, stem, "src/{stem}.in", "{stem}.bash", "man/{stem}.adoc"))
 
-def _lint(root: Path, role: str) -> list[Finding]:
-    src = root / "src"
-    ins = list(src.glob("*.in")) if src.is_dir() else []
-    if ins:
-        return [
-            Finding(
-                "ok",
-                "lang.bash.src",
-                _("src scripts: %s") % ", ".join(p.name for p in ins),
-            )
-        ]
-    # 2meson / older trees keep configured scripts at the project root.
-    skip = {"postinst.in", "prerm.in", "preinst.in", "postrm.in"}
-    root_ins = sorted(
-        p for p in root.glob("*.in") if p.is_file() and p.name not in skip
-    )
-    if root_ins:
-        return [
-            Finding(
-                "ok",
-                "lang.bash.src",
-                _("root scripts: %s") % ", ".join(p.name for p in root_ins),
-            )
-        ]
-    setup_only = sorted(
-        p.name for p in root.glob("*.in") if p.is_file() and p.name in skip
-    )
-    if setup_only:
-        return [
-            Finding(
-                "ok",
-                "lang.bash.src",
-                _("setup-only package (%s); no bindir script puffs")
-                % ", ".join(setup_only),
-            )
-        ]
-    # Hybrid C packages detected as bash (completions + scripts) need no .in.
-    meson = root / "meson.build"
-    if meson.is_file():
-        try:
-            mtxt = meson.read_text(encoding="utf-8", errors="ignore")
-        except OSError:
-            mtxt = ""
-        if re.search(r"\bexecutable\s*\(", mtxt) and list(root.glob("*.c")):
-            return [
-                Finding(
-                    "ok",
-                    "lang.bash.src",
-                    _("Meson executable + .c present; script .in not required"),
-                )
-            ]
-        # Pure install_data / docs packages (no configured script puffs).
-        if "configure_file" not in mtxt and "executable" not in mtxt:
-            return [
-                Finding(
-                    "ok",
-                    "lang.bash.src",
-                    _("no configure_file/executable; script .in not required"),
-                )
-            ]
-    return [
-        Finding(
-            "warn",
-            "lang.bash.src",
-            _("no src/*.in or root *.in scripts"),
-            "src/",
-            fix=_(
-                "Keep configured scripts as src/<puff>.in (preferred) or <puff>.in "
-                "with @PACKAGE@/@VERSION@ and meson configure_file + install_mode "
-                "rwxr-xr-x."
-            ),
-        )
-    ]
 
 SPEC = LangSpec(
     name=NAME,
@@ -135,6 +61,5 @@ SPEC = LangSpec(
     depends=((re.compile(r"\bbash-shlib\b", re.I), 18.0), (re.compile(r"\bbash\b", re.I), 8.0)),
     wire=WireSpec(kind="script", app_list="app_scripts", script_ext="in"),
     puff_fn=_puff,
-    lint_fn=_lint,
     score_fn=_score_bash,
 )

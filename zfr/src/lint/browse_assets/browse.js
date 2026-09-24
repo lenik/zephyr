@@ -3,27 +3,67 @@ let UI = {};
 const izeCache = {};
 const expanded = new Set();
 const commenting = new Set();
+const viewingSource = new Set();
+const sourceCache = {};
+const sourcePick = {};
 let sortBy = 'id';
 let loading = false;
 
 const MARK = { default: ' ', always: '*', ignored: '-' };
 const CYCLE = ['default', 'ignored', 'always'];
 const SEV_ORDER = { error: 0, warn: 1, note: 2, ok: 3 };
+const THEME_KEY = 'zfr-browse-theme';
 
 function theme() {
-  return document.documentElement.getAttribute('data-theme') || 'dark';
+  return document.documentElement.getAttribute('data-theme')
+    || (window.ZFR_THEME_DEFAULT || 'light-gal');
+}
+function normalizeThemeId(t) {
+  if (!t) return window.ZFR_THEME_DEFAULT || 'light-gal';
+  if (t === 'dark') return 'dark-gal';
+  if (t === 'light') return 'light-gal';
+  return t;
+}
+function fillThemeSelect() {
+  const sel = document.getElementById('theme');
+  if (!sel || !window.ZFR_THEMES) return;
+  const cur = theme();
+  const groups = {};
+  for (const t of window.ZFR_THEMES) {
+    const g = t.group || t.type || 'other';
+    (groups[g] || (groups[g] = [])).push(t);
+  }
+  sel.innerHTML = '';
+  for (const [g, items] of Object.entries(groups)) {
+    const og = document.createElement('optgroup');
+    og.label = g;
+    for (const t of items) {
+      const opt = document.createElement('option');
+      opt.value = t.id;
+      opt.textContent = t.label;
+      if (t.id === cur) opt.selected = true;
+      og.appendChild(opt);
+    }
+    sel.appendChild(og);
+  }
+  sel.value = cur;
 }
 function setTheme(t) {
+  t = normalizeThemeId(t);
   document.documentElement.setAttribute('data-theme', t);
-  try { localStorage.setItem('zfr-lint-theme', t); } catch (e) {}
-  const btn = document.getElementById('theme');
-  if (btn && UI.theme_light) {
-    btn.textContent = t === 'dark' ? UI.theme_light : UI.theme_dark;
-  }
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  const sel = document.getElementById('theme');
+  if (sel && sel.value !== t) sel.value = t;
 }
 (function initTheme() {
-  let t = 'dark';
-  try { t = localStorage.getItem('zfr-lint-theme') || t; } catch (e) {}
+  let t = window.ZFR_THEME_DEFAULT || 'light-gal';
+  try {
+    t = normalizeThemeId(
+      localStorage.getItem(THEME_KEY)
+        || localStorage.getItem('zfr-lint-theme')
+        || t
+    );
+  } catch (e) {}
   document.documentElement.setAttribute('data-theme', t);
 })();
 
@@ -119,6 +159,7 @@ function applyChrome() {
   document.getElementById('request-existing').innerHTML = reqExist
     ? esc(reqExist) : '';
   document.getElementById('request-existing').style.display = reqExist ? '' : 'none';
+  fillThemeSelect();
   setTheme(theme());
   const sel = document.getElementById('locale');
   const locales = STATE.locales || Object.keys(STATE.ui_maps || {});
@@ -296,10 +337,15 @@ function cardHtml(g) {
 
   let panel = '';
   if (open) {
+    const srcOn = viewingSource.has(rid);
     panel =
       '<tr class="panel-row' + hide + '" data-ok="' + (g.severity === 'ok' ? '1' : '0') +
       '" data-rid="' + esc(rid) + '"><td colspan="3">' +
-      '<div class="docs">' + docsHtml(g.docs) + '</div>' +
+      (srcOn
+        ? '<div class="src-view" data-rid="' + esc(rid) + '">' +
+          '<ul class="src-files" data-rid="' + esc(rid) + '"></ul>' +
+          '<div class="src-code" data-rid="' + esc(rid) + '"></div></div>'
+        : '<div class="docs">' + docsHtml(g.docs) + '</div>') +
       relatedFilesHtml(members) +
       (existing && !cmtOpen ? '<div class="existing">' + existing + '</div>' : '') +
       (cmtOpen
@@ -313,9 +359,14 @@ function cardHtml(g) {
           '<button type="button" class="submit-cmt" data-rid="' + esc(rid) + '">' + esc(UI.submit) + '</button> ' +
           '<span class="code cmt-status" data-rid="' + esc(rid) + '"></span>' +
           '</span></div></div>'
-        : '<div class="panel-actions">' +
-          '<button type="button" class="add-cmt" data-rid="' + esc(rid) + '">' + esc(UI.add_comment) + '</button>' +
-          '</div>') +
+        : '') +
+      '<div class="panel-actions">' +
+      '<label class="src-toggle"><input type="checkbox" class="view-src" data-rid="' + esc(rid) + '"' +
+      (srcOn ? ' checked' : '') + '> ' + esc(UI.view_source || 'View source') + '</label>' +
+      (cmtOpen
+        ? ''
+        : '<button type="button" class="add-cmt" data-rid="' + esc(rid) + '">' + esc(UI.add_comment) + '</button>') +
+      '</div>' +
       '</td></tr>';
   }
 
@@ -364,6 +415,7 @@ function toggleExpand(rid) {
   if (expanded.has(rid)) {
     expanded.delete(rid);
     commenting.delete(rid);
+    viewingSource.delete(rid);
   } else {
     expanded.add(rid);
   }
@@ -387,6 +439,62 @@ function patchComments(rid, projectOnly, text) {
   }
 }
 
+function installHighlightCss(css) {
+  if (!css || document.getElementById('pygments-css')) return;
+  const st = document.createElement('style');
+  st.id = 'pygments-css';
+  st.textContent = css;
+  document.head.appendChild(st);
+}
+
+function paintSource(rid) {
+  const files = sourceCache[rid] || [];
+  const ul = document.querySelector('.src-files[data-rid="' + rid + '"]');
+  const box = document.querySelector('.src-code[data-rid="' + rid + '"]');
+  if (!ul || !box) return;
+  if (!files.length) {
+    ul.innerHTML = '';
+    box.textContent = UI.no_source || '(no source files)';
+    return;
+  }
+  let pick = sourcePick[rid];
+  if (!files.some(f => f.name === pick)) pick = files[0].name;
+  sourcePick[rid] = pick;
+  ul.innerHTML = files.map(f =>
+    '<li><button type="button" class="src-file' + (f.name === pick ? ' active' : '') +
+    '" data-rid="' + esc(rid) + '" data-name="' + esc(f.name) + '">' +
+    esc(f.name) + '</button></li>'
+  ).join('');
+  const file = files.find(f => f.name === pick);
+  box.innerHTML = file ? file.html : '';
+  ul.querySelectorAll('.src-file').forEach(btn => {
+    btn.onclick = (ev) => {
+      ev.stopPropagation();
+      sourcePick[rid] = btn.dataset.name;
+      paintSource(rid);
+    };
+  });
+}
+
+async function ensureSource(rid) {
+  if (!viewingSource.has(rid)) return;
+  if (!sourceCache[rid]) {
+    const box = document.querySelector('.src-code[data-rid="' + rid + '"]');
+    if (box) box.textContent = UI.running || '…';
+    try {
+      const r = await fetch('/api/rule-source?rule_id=' + encodeURIComponent(rid));
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'source failed');
+      installHighlightCss(j.css);
+      sourceCache[rid] = j.files || [];
+    } catch (err) {
+      if (box) box.textContent = String(err);
+      return;
+    }
+  }
+  paintSource(rid);
+}
+
 function bindCards() {
   document.querySelectorAll('.expand-btn').forEach(btn => {
     btn.onclick = (ev) => {
@@ -398,6 +506,15 @@ function bindCards() {
     el.onclick = (ev) => {
       if (ev.target.closest('.mark, a.act, button, input, textarea, label')) return;
       toggleExpand(el.dataset.rid);
+    };
+  });
+  document.querySelectorAll('.view-src').forEach(cb => {
+    cb.onchange = (ev) => {
+      ev.stopPropagation();
+      const rid = cb.dataset.rid;
+      if (cb.checked) viewingSource.add(rid);
+      else viewingSource.delete(rid);
+      renderCards();
     };
   });
   document.querySelectorAll('.add-cmt').forEach(btn => {
@@ -496,6 +613,7 @@ function bindCards() {
       renderCards();
     };
   });
+  viewingSource.forEach(rid => { ensureSource(rid); });
 }
 
 document.getElementById('show-all').addEventListener('change', applyShowAll);
@@ -510,8 +628,8 @@ document.getElementById('locale').addEventListener('change', (e) => {
 document.getElementById('refresh').addEventListener('click', () =>
   loadData(STATE.ui_lang, { refresh: true })
 );
-document.getElementById('theme').addEventListener('click', () => {
-  setTheme(theme() === 'dark' ? 'light' : 'dark');
+document.getElementById('theme').addEventListener('change', (e) => {
+  setTheme(e.target.value);
 });
 document.getElementById('request-submit').addEventListener('click', async () => {
   const ta = document.getElementById('request-text');

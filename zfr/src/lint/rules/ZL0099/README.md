@@ -1,6 +1,6 @@
 # GitHub Actions release-packages workflow (Docker matrix, no nested deps)
 
-Expect .github/workflows/release-packages.yml triggered on release published, plus scripts/ci helpers. Peer deps use scripts/ci/deps.conf and install-only fetch (never nested-build). Apt component is main.
+Expect .github/workflows/release-packages.yml triggered on release published, plus scripts/ci helpers. Overlay scripts/ci from the workflow commit onto release tags; verify-release-assets.sh must run before private publish; upload steps use nullglob and skip empty dirs. Peer deps use scripts/ci/deps.conf and install-only fetch (never nested-build). Apt component is main.
 
 ### {title}
 

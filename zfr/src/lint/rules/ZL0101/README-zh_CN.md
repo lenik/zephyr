@@ -1,6 +1,6 @@
 # CI 矩阵架构策略（debian armhf/v7；raspi armhf/v6；uos/kylin loong64）
 
-Debian armhf 使用 linux/arm/v7；raspi_* 使用 linux/arm/v6。loong64 仅用于 uos_*/kylin_*。Ubuntu 可能增加 i386/amd64v3；另有 mingw/cygwin 矩阵段用于 Windows 原生构建。
+Debian armhf 使用 linux/arm/v7；raspi_* 使用 linux/arm/v6。loong64 仅用于 uos_*/kylin_*。去掉 EL8（Python 3.6）与 Ubuntu i386（无 Docker 镜像）。Ubuntu 可保留 amd64v3；另有 mingw/ucrt 矩阵段用于 Windows 原生构建。
 
 ### {title}
 

@@ -23,8 +23,20 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
-    if session is None:
+    del files
+    if session is None or session.lang != "zig":
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+
+    if (session.root / "build.zig").is_file():
+        return []
+    return [
+        Finding(
+            "error",
+            CODE,
+            _("missing build.zig"),
+            "build.zig",
+            fix=_("Add build.zig; meson should invoke `zig build -Doptimize=ReleaseFast`."),
+        )
+    ]

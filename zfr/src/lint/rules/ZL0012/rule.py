@@ -23,8 +23,26 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+    from lint.util import _control
+
+    src, _pkg, text = _control(session.root)
+    if not text:
+        return []
+    rel = "debian/control"
+    homepage = src.get("Homepage", "")
+    if homepage:
+        return [Finding("ok", "debian.Homepage", _("Homepage: %s") % homepage, rel)]
+    return [
+        Finding(
+            "warn",
+            "debian.Homepage",
+            _("no Homepage"),
+            rel,
+            fix=_("Set Homepage: to the project URL."),
+        )
+    ]

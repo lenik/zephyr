@@ -23,8 +23,29 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    del files
+    from finding import Finding
+    from i18n import _
+    from lint.util import _specs
+
+    if _specs(session.root):
+        return []
+    return [
+        Finding(
+            "note",
+            CODE,
+            _(
+                "no packaging/rpm/*.spec (optional, but zephyr style includes RPM next to debian/)"
+            ),
+            "packaging/rpm/",
+            fix=_(
+                "Copy packaging/rpm/ from a language template; name the spec after the package "
+                "(packaging/rpm/<Source>.spec, not zephyr.spec) and keep a Makefile using "
+                "`zfr version`. Align Name/Summary/Requires/URL with debian/control. "
+                "Or run `zfr ize`."
+            ),
+        )
+    ]

@@ -19,12 +19,30 @@ DETAIL = None
 
 
 def matches(pathname: str, session: Any = None) -> bool:
+    del pathname, session
     return True
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+    from lint.meson_ast import run_target_calls, try_meson_doc
+
+    doc = try_meson_doc(session)
+    if doc is None:
+        return []
+    rel = "meson.build"
+    if any(name == "look" for name, _call in run_target_calls(doc)):
+        return [Finding("ok", CODE, _("run_target look present"), rel)]
+    return [
+        Finding(
+            "note",
+            CODE,
+            _("no run_target('look') DESTDIR preview"),
+            rel,
+            fix=_("Add run_target look that meson install's into a tempdir and runs tree (see templates)."),
+        )
+    ]

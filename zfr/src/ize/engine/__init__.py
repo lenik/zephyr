@@ -4,16 +4,6 @@ from __future__ import annotations
 
 from .. import man as _man
 from .. import spec as _spec
-from ..debian import (
-    ensure_debian_docs,
-    ensure_debian_rules_meson,
-    ensure_rpm_bash_shlib,
-    ensure_rpm_noarch_nodebug,
-    strip_rpm_substvars,
-    patch_debian_control,
-    strip_readme_banner,
-)
-from ..rpm_files import _all_meson_texts, sync_rpm_files
 from ..util import *  # noqa: F403
 from i18n import _
 
@@ -74,6 +64,7 @@ class Ize:
         src, _, _ = _control(root)
         self.name = src.get("Source") or meson.get("name") or root.name
         self.pairs = instantiation_pairs(self.name)
+        self.session = None
 
     def note(self, kind: str, path: str, detail: str, *, rule: str | None = None) -> None:
         self.changes.append(
@@ -154,318 +145,42 @@ class Ize:
         if self.do_commit:
             self._step("ize.commit", self.commit_changes)
         return 0
-    def mesonize(self) -> None:
-        """Convert Autotools/CMake to Meson via 2meson (default on)."""
-        from ..mesonize import find_2meson, has_foreign_build, run_2meson
 
-        if not self.do_mesonize:
-            if self.verbose:
-                self.note("skip", "2meson", "--no-mesonize")
-            return
-        if not has_foreign_build(self.root):
-            if self.verbose:
-                self.note("skip", "2meson", "no Autotools/CMake sources")
-            return
-        exe = find_2meson()
-        if exe is None:
-            raise SystemExit(
-                "zfr ize: Autotools/CMake detected but 2meson not found in PATH "
-                "(install 2meson or set ZFR_2MESON)"
-            )
-        # Force overwrite when meson.build already exists alongside configure.ac
-        # so a prior partial conversion can be refreshed.
-        force = True
-        detail = f"via {exe}"
-        if self.dry_run:
-            self.note("convert", "meson.build", f"would run 2meson {detail}")
-            code, out = run_2meson(
-                self.root, dry_run=True, force=force, verbose=self.verbose
-            )
-            if code != 0:
-                raise SystemExit(f"zfr ize: 2meson dry-run failed (exit {code}):\n{out}")
-            self._mesonized = True
-            return
-        code, out = run_2meson(
-            self.root, dry_run=False, force=force, verbose=self.verbose
-        )
-        if code != 0:
-            raise SystemExit(f"zfr ize: 2meson failed (exit {code}):\n{out}")
-        self._mesonized = True
-        self.note("convert", "meson.build", f"2meson {detail}")
-        if self.verbose and out.strip():
-            for line in out.strip().splitlines()[:20]:
-                self.note("note", "2meson", line.strip())
+    def mesonize(self) -> None:
+        from .convert import mesonize as _fn
+        _fn(self)
+
     def add_missing_files(self) -> None:
-        try:
-            tmpl = template_dir(self.lang)
-        except SystemExit:
-            tmpl = None
-        if tmpl is not None and tmpl.resolve() == self.root.resolve():
-            tmpl_copy = tmpl
-        else:
-            tmpl_copy = tmpl
-        meson_dest = self.root / "meson.build"
-        if (
-            not meson_dest.is_file()
-            and not self._mesonized
-            and tmpl_copy is not None
-        ):
-            src = tmpl_copy / "meson.build"
-            if src.is_file():
-                self.copy_file(src, meson_dest, "meson.build from language template")
-        if tmpl_copy is None:
-            return
-        debian_fallback: Path | None = None
-        for rel in SCAFFOLD:
-            dest = self.root / rel
-            src = tmpl_copy / rel
-            if dest.exists():
-                if self.verbose:
-                    self.note("skip", rel, "already present")
-                continue
-            if not src.is_file() and rel.startswith("debian/"):
-                if debian_fallback is None:
-                    for fb_lang in ("c", "cpp", "bash"):
-                        try:
-                            cand = template_dir(fb_lang)
-                        except SystemExit:
-                            continue
-                        if (cand / "debian" / "control").is_file():
-                            debian_fallback = cand
-                            break
-                if debian_fallback is not None:
-                    src = debian_fallback / rel
-            if not src.is_file():
-                continue
-            if rel in ("README.md", "README-zh_CN.md"):
-                raw = src.read_text(encoding="utf-8", errors="ignore")
-                text = strip_readme_banner(raw, self.name)
-                # Also swap template puff placeholders.
-                text = text.replace(TEMPLATE_PUFF, self.name)
-                text = text.replace("some_puff1", self.name)
-                self.write_text(dest, text, f"from {self.lang} template (banner stripped)")
-            else:
-                self.copy_file(src, dest, f"from {self.lang} template")
+        from .scaffold import add_missing_files as _fn
+        _fn(self)
 
     def patch_debian_control(self) -> None:
-        path = self.root / "debian" / "control"
-        if not path.is_file():
-            return
-        text = path.read_text(encoding="utf-8")
-        from ..rpm_files import _all_meson_texts
-
-        arch_bins = bool(re.search(r"\bexecutable\s*\(", _all_meson_texts(self.root)))
-        from lib import project_uses_bash_shlib
-
-        new, notes = patch_debian_control(
-            text,
-            lang=self.lang,
-            arch_binaries=arch_bins,
-            uses_bash_shlib=project_uses_bash_shlib(self.root),
-        )
-        if new != text:
-            self.write_text(path, new, ", ".join(notes) or "debian/control lint alignment")
-
-        compat = self.root / "debian" / "compat"
-        if compat.is_file():
-            # debhelper-compat in control supersedes debian/compat; drop stale levels.
-            try:
-                compat.unlink()
-                self.note("convert", "debian/compat", "removed (use debhelper-compat in control)")
-            except OSError:
-                pass
+        from .debian_pkg import patch_debian_control as _fn
+        _fn(self)
 
     def ensure_debian_rules(self) -> None:
-        path = self.root / "debian" / "rules"
-        if not path.is_file():
-            return
-        text = path.read_text(encoding="utf-8", errors="ignore")
-        new, notes = ensure_debian_rules_meson(text)
-        if new != text:
-            # Keep executable bit.
-            mode = path.stat().st_mode
-            self.write_text(path, new, ", ".join(notes) or "debian/rules")
-            path.chmod(mode)
+        from .debian_pkg import ensure_debian_rules as _fn
+        _fn(self)
 
     def fix_debian_docs(self) -> None:
-        notes = ensure_debian_docs(self.root)
-        if notes:
-            self.note("update", "debian/docs", ", ".join(notes))
+        from .debian_pkg import fix_debian_docs as _fn
+        _fn(self)
+
     def ensure_man_stubs(self) -> None:
-        """Create man/*.adoc stubs when Autotools mans were help2man-only."""
-        docs = self.root / "man"
-        existing = list(docs.glob("*.adoc")) if docs.is_dir() else []
-        stems = discover_man_stems(self.root, self.name)
-        # Only create stubs for stems that lack adoc.
-        missing = [(s, sec) for s, sec in stems if not (docs / f"{s}.adoc").is_file()]
-        if not missing and existing:
-            # Still strip help2man if we already have adoc.
-            meson = self.root / "meson.build"
-            if meson.is_file():
-                text = meson.read_text(encoding="utf-8")
-                cleaned = strip_help2man_blocks(text)
-                if cleaned != text:
-                    self.write_text(meson, cleaned, "remove help2man blocks (AsciiDoc mans)")
-            return
-        if not missing:
-            missing = [(self.name, "1")]
-        summary = ""
-        control = self.root / "debian" / "control"
-        if control.is_file():
-            m = re.search(
-                r"^Description:\s*(.+)$",
-                control.read_text(encoding="utf-8", errors="ignore"),
-                re.M,
-            )
-            if m:
-                summary = m.group(1).strip()
-        for stem, section in missing:
-            dest = docs / f"{stem}.adoc"
-            body = stub_man_adoc(stem, section, summary=summary or f"{stem} utility")
-            self.write_text(dest, body, "AsciiDoc man stub for lint/layout.docs")
-        meson = self.root / "meson.build"
-        if meson.is_file():
-            text = meson.read_text(encoding="utf-8")
-            cleaned = strip_help2man_blocks(text)
-            if cleaned != text:
-                self.write_text(meson, cleaned, "remove help2man blocks (AsciiDoc mans)")
+        from .meson import ensure_man_stubs as _fn
+        _fn(self)
 
     def ensure_completion(self) -> None:
-        """Ensure a bash-completion stub exists for each command puff.
-
-        Stubs live under ``completions/`` so a root ``*.bash`` file does not
-        flip language detection toward bash. Locale-suffixed names
-        (``cmd-ar.bash``) are never created — bash completion is not translated.
-        """
-        from l10n import stem_locale_suffix
-
-        # Drop mistaken locale-suffixed stubs from older ize runs.
-        comp = self.root / "completions"
-        if comp.is_dir():
-            for p in sorted(comp.iterdir()):
-                if not p.is_file():
-                    continue
-                stem = p.stem
-                if stem.endswith(".bash"):
-                    stem = Path(stem).stem
-                if stem_locale_suffix(stem) is None:
-                    continue
-                rel = str(p.relative_to(self.root))
-                if self.dry_run:
-                    self.note("would-update", rel, "remove locale-suffixed completion")
-                    continue
-                p.unlink(missing_ok=True)
-                self.note("update", rel, "remove locale-suffixed completion")
-
-        puffs = _puff_names(self.root) or [self.name]
-        for puff in puffs:
-            if stem_locale_suffix(puff) is not None:
-                continue
-            dest = self.root / f"{puff}.bash"
-            if dest.is_file():
-                continue
-            alt = self.root / "completions" / f"{puff}.bash"
-            if alt.is_file():
-                continue
-            alt_in = self.root / "completions" / f"{puff}.in"
-            if alt_in.is_file():
-                continue
-            body = (
-                f"# bash completion for {puff} (stub; extend as needed)\n"
-                f"complete -F _longopt {puff} 2>/dev/null || true\n"
-            )
-            self.write_text(
-                self.root / "completions" / f"{puff}.bash",
-                body,
-                f"bash-completion stub {puff}",
-            )
+        from .scaffold import ensure_completion as _fn
+        _fn(self)
 
     def ensure_changelog_version(self) -> None:
-        changelog = self.root / "debian" / "changelog"
-        if not changelog.is_file():
-            if self.dry_run:
-                self.note("add", "debian/changelog", "initial changelog")
-            else:
-                author, email = _maintainer(self.root)
-                ver = version_file_version(self.root) or DEFAULT_INIT_VERSION
-                _write_debian_changelog(
-                    self.root,
-                    package=self.name,
-                    version=ver,
-                    distribution=DEFAULT_DISTRIBUTION,
-                    author=author,
-                    email=email,
-                )
-                self.note("add", "debian/changelog", f"{self.name} ({ver})")
-        ver = changelog_version(self.root)
-        version_path = self.root / "VERSION"
-        if ver and (not version_path.is_file() or version_file_version(self.root) != ver):
-            self.write_text(version_path, ver + "\n", "snapshot of debian/changelog")
+        from .debian_pkg import ensure_changelog_version as _fn
+        _fn(self)
 
     def ensure_std_files(self) -> None:
-        """Reset LICENSE, .githooks, and .cursor/rules to zfr canonical copies.
-
-        Cursor rules are always refreshed from the running zfr's shipped
-        copies of monorepo ``.cursor/rules`` (installed as
-        ``share/zephyr/.cursor/rules/``) so projects pick up rule updates on
-        ``zfr ize``.
-        Also drops ``.cursor`` from ``.gitignore`` and ``git add -f`` the
-        installed rules so they are trackable.
-        """
-        from lib import apply_name_replacements, instantiation_pairs
-        from .gitignore import ensure_gitignore_tracks_cursor
-
-        ensure_gitignore_tracks_cursor(self)
-
-        sources = std_file_sources()
-        if not sources:
-            return
-        dirty = False
-        for rel, src in sources.items():
-            dest = self.root / rel
-            existed = dest.is_file()
-            if rel == "LICENSE":
-                expected = src.read_text(encoding="utf-8")
-                if self.name and self.name != "zephyr":
-                    expected = apply_name_replacements(
-                        expected, instantiation_pairs(self.name)
-                    )
-                same = existed and dest.read_text(encoding="utf-8") == expected
-            else:
-                same = existed and dest.read_bytes() == src.read_bytes()
-            if same:
-                if self.verbose:
-                    self.note("skip", rel, "already up to date")
-                continue
-            dirty = True
-            action = "update" if existed else "add"
-            if rel == "LICENSE":
-                detail = "standard file (name-substituted)"
-            elif rel.startswith(".cursor/rules/"):
-                detail = "cursor-rules"
-            else:
-                detail = "standard file"
-            self.note(action, rel, detail)
-        if self.dry_run:
-            return
-        if dirty:
-            install_std_files(self.root, project=self.name)
-        git = shutil.which("git")
-        if git and (self.root / ".git").exists():
-            subprocess.run(
-                [git, "config", "core.hooksPath", ".githooks"],
-                cwd=self.root,
-                check=False,
-            )
-            if (self.root / ".cursor" / "rules").is_dir():
-                subprocess.run(
-                    [git, "add", "-f", "--", ".cursor/"],
-                    cwd=self.root,
-                    check=False,
-                    capture_output=True,
-                )
-                if self.verbose or dirty:
-                    self.note("update", ".cursor/", "git add -f")
+        from .scaffold import ensure_std_files as _fn
+        _fn(self)
 
     def patch_meson(self) -> None:
         from .meson import patch_meson_build
@@ -516,27 +231,8 @@ class Ize:
         _fn(self)
 
     def remove_local_rpmbuild(self) -> None:
-        """Drop project-local ``rpmbuild/`` (ZL0030); RPM builds use ``%_topdir``."""
-        import shutil
-
-        local = self.root / "rpmbuild"
-        if not local.is_dir():
-            return
-        if self.dry_run:
-            self.note(
-                "would-update",
-                "rpmbuild/",
-                "remove project-local leftover",
-                rule="ize.rpm.leftover",
-            )
-            return
-        shutil.rmtree(local, ignore_errors=True)
-        self.note(
-            "update",
-            "rpmbuild/",
-            "removed project-local leftover",
-            rule="ize.rpm.leftover",
-        )
+        from .rpm import remove_local_rpmbuild as _fn
+        _fn(self)
 
     def report(self) -> None:
         csr = self.csr

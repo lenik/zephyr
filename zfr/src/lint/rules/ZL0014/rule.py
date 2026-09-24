@@ -23,8 +23,23 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+
+    copyr = session.getTextFile("debian/copyright")
+    if not copyr:
+        return []
+    if "AGPL" in copyr:
+        return [Finding("ok", "debian.copyright", _("copyright mentions AGPL"), "debian/copyright")]
+    return [
+        Finding(
+            "warn",
+            "debian.copyright",
+            _("debian/copyright does not mention AGPL"),
+            "debian/copyright",
+            fix=_("Use the template debian/copyright (License: AGPL-3+)."),
+        )
+    ]

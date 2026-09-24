@@ -14,10 +14,13 @@ GLOBS = ['/debian/changelog', '/VERSION']
 TITLE = "Ensure debian/changelog and VERSION file"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: eng.ensure_changelog_version())
-
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.debian_pkg import ensure_changelog_version
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        ensure_changelog_version(eng)
+    return edits

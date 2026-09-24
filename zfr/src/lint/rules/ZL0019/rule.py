@@ -19,12 +19,35 @@ DETAIL = None
 
 
 def matches(pathname: str, session: Any = None) -> bool:
+    del pathname, session
     return True
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+    from lint.meson_ast import kwarg_string, project_call, try_meson_doc
+    from lint.util import _AGPL
+
+    doc = try_meson_doc(session)
+    if doc is None:
+        return []
+    rel = "meson.build"
+    call = project_call(doc)
+    license_val = kwarg_string(call, "license") if call is not None else None
+    line = call.span.start_line if call is not None and call.span.start_line else None
+    if license_val == _AGPL:
+        return [Finding("ok", CODE, _("license %s") % _AGPL, rel)]
+    return [
+        Finding(
+            "warn",
+            CODE,
+            _("meson license is not AGPL-3.0-or-later"),
+            rel,
+            line=line,
+            fix=_("Set license: '%s' in project().") % _AGPL,
+        )
+    ]

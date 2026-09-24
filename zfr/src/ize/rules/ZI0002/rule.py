@@ -14,10 +14,13 @@ GLOBS = ['/']
 TITLE = "Add missing language-template scaffold files"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: eng.add_missing_files())
-
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.scaffold import add_missing_files
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        add_missing_files(eng)
+    return edits

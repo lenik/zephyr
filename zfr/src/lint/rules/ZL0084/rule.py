@@ -19,12 +19,44 @@ DETAIL = None
 
 
 def matches(pathname: str, session: Any = None) -> bool:
+    del pathname, session
     return True
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+    from lint.meson_ast import count_foreach_puff_man_loops, try_meson_doc
+
+    doc = try_meson_doc(session)
+    if doc is None:
+        return []
+    rel = "meson.build"
+    n_foreach = count_foreach_puff_man_loops(doc)
+    if n_foreach > 1:
+        return [
+            Finding(
+                "warn",
+                CODE,
+                _("meson.build has %s foreach puff man loops; keep exactly one") % n_foreach,
+                rel,
+                fix=_(
+                    "Merge into a single `foreach puff : puffs` (or apps.keys()) loop. "
+                    "`zfr ize` consolidates duplicate puffs foreach blocks "
+                    "(legacy man_puffs is rewritten to puffs)."
+                ),
+            )
+        ]
+    if n_foreach == 1:
+        return [
+            Finding(
+                "ok",
+                CODE,
+                _("single foreach puff man loop"),
+                rel,
+            )
+        ]
+    return []

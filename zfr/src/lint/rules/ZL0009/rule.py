@@ -23,8 +23,26 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+    from lint.util import _control
+
+    src, _pkg, text = _control(session.root)
+    if not text:
+        return []
+    rel = "debian/control"
+    bd = src.get("Build-Depends", "")
+    if "debhelper-compat" in bd:
+        return [Finding("ok", "debian.debhelper", _("debhelper-compat present"), rel)]
+    return [
+        Finding(
+            "warn",
+            "debian.debhelper",
+            _("Build-Depends missing debhelper-compat (= 13)"),
+            rel,
+            fix=_("Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"),
+        )
+    ]

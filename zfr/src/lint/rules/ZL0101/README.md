@@ -1,6 +1,6 @@
 # CI matrix arch policy (debian armhf/v7; raspi armhf/v6; uos/kylin loong64)
 
-Debian armhf uses linux/arm/v7; raspi_* uses linux/arm/v6. loong64 only for uos_*/kylin_*. Ubuntu may add i386/amd64v3; also mingw/cygwin matrix sections for Windows native builds.
+Debian armhf uses linux/arm/v7; raspi_* uses linux/arm/v6. loong64 only for uos_*/kylin_*. Drop EL8 (Python 3.6) and Ubuntu i386 (no Docker image). Ubuntu may add amd64v3; also mingw/ucrt matrix sections for Windows native builds.
 
 ### {title}
 

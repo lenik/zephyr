@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light-gal">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,9 @@ $css
 <header class="top">
   <div class="left" id="meta">zfr ize</div>
   <div class="right">
+    <label class="theme-wrap"><span class="sr-only">Theme</span>
+      <select id="theme" title="Theme"></select>
+    </label>
     <label class="show-all"><input type="checkbox" id="show-all"> Show All</label>
     <button type="button" id="apply-all">Apply All</button>
     <button type="button" id="apply-one">Apply</button>
@@ -23,12 +26,17 @@ $css
   <aside class="rules" id="rules"></aside>
   <main class="detail">
     <h2 id="title"></h2>
+    <div id="src-view" class="src-view" hidden>
+      <ul id="src-files" class="src-files"></ul>
+      <div id="src-code" class="src-code"></div>
+    </div>
     <div id="docs"></div>
     <h3>EditList preview</h3>
     <div id="diffs"></div>
     <h3>Comments</h3>
     <textarea id="comment" rows="3" placeholder="Add comment…"></textarea>
     <div class="row">
+      <label class="src-toggle"><input type="checkbox" id="view-src"> 查看源码</label>
       <label><input type="checkbox" id="proj-only"> This project only</label>
       <button type="button" id="comment-submit">Submit</button>
     </div>

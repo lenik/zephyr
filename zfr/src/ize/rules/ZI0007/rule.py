@@ -14,10 +14,13 @@ GLOBS = ['/']
 TITLE = "Refresh LICENSE, .githooks, .cursor/rules from shipped zfr copies"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: eng.ensure_std_files())
-
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.scaffold import ensure_std_files
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        ensure_std_files(eng)
+    return edits

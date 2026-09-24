@@ -23,8 +23,21 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
-    if session is None:
+    del files
+    if session is None or session.lang != 'lua':
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+
+    root = session.root
+    if (root / "tests").is_dir():
+        return [Finding("ok", CODE, _("tests/ present"))]
+    return [
+        Finding(
+            'warn',
+            CODE,
+            _('no tests/ (lua template uses lua tests + meson test)'),
+            "tests/",
+            fix=_('Add tests/test_*.lua and meson test() invoking lua with LUA_PATH=src/?.lua.'),
+        )
+    ]

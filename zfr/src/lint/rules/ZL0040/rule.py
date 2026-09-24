@@ -23,8 +23,36 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    del files
+    import re
+    from finding import Finding
+    from i18n import _
+    from lint.rpm_ctx import iter_specs
+    from lint.rpm_util import has_meson_executable
+
+    if not has_meson_executable(session.root):
+        return []
+    out = []
+    for _path, rel, doc in iter_specs(session):
+        ba = doc.tag("BuildArch")
+        if ba and re.search(r"\bnoarch\b", ba.value):
+            out.append(
+                Finding(
+                    "error",
+                    CODE,
+                    _(
+                        "BuildArch: noarch but Meson has executable(); "
+                        "rpmbuild rejects arch-dependent binaries in a noarch package"
+                    ),
+                    rel,
+                    line=ba.line,
+                    fix=_(
+                        "Remove BuildArch: noarch (and %global debug_package %{nil} "
+                        "if present). Or run `zfr ize`."
+                    ),
+                )
+            )
+    return out

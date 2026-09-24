@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from finding import Finding
 from i18n import _
 from ._puff_helpers import merge_puff, puff_paths
 from ._spec import LangSpec, WireSpec
@@ -27,19 +26,6 @@ def _puff(tmpl: Path, stem: str, pascal: str) -> list[Path]:
     )
 
 
-def _lint(root: Path, role: str) -> list[Finding]:
-    if (root / "tests").is_dir():
-        return [Finding("ok", "lang.fortran.tests", _("tests/ present"))]
-    return [
-        Finding(
-            "warn",
-            "lang.fortran.tests",
-            _("no tests/ (fortran template uses gfortran + meson test)"),
-            "tests/",
-            fix=_("Add tests/test_commons.f90 and meson test() executable."),
-        )
-    ]
-
 
 SPEC = LangSpec(
     name=NAME,
@@ -48,5 +34,4 @@ SPEC = LangSpec(
     meson_tokens={"fortran": 18.0},
     wire=WireSpec(kind="none", man=True),
     puff_fn=_puff,
-    lint_fn=_lint,
 )

@@ -7,6 +7,7 @@ import re
 from typing import TYPE_CHECKING
 
 from lib import iter_files
+from .cache import cached_text
 from .. import man as _man
 from ..util import *  # noqa: F403
 
@@ -17,6 +18,7 @@ discover_man_stems = _man.discover_man_stems
 strip_help2man_blocks = _man.strip_help2man_blocks
 ensure_meson_man_targets = _man.ensure_meson_man_targets
 has_foreach_man_targets = _man.has_foreach_man_targets
+stub_man_adoc = _man.stub_man_adoc
 
 
 def _migrate_legacy_docs_man(ize: "Ize") -> None:
@@ -51,7 +53,7 @@ def _migrate_legacy_docs_man(ize: "Ize") -> None:
     if moved:
         meson = ize.root / "meson.build"
         if meson.is_file():
-            text = meson.read_text(encoding="utf-8")
+            text = cached_text(ize, meson)
             new = (
                 text.replace("'docs/", "'man/")
                 .replace('"docs/', '"man/')
@@ -70,7 +72,7 @@ def patch_meson_build(ize: "Ize") -> None:
     path = ize.root / "meson.build"
     if not path.is_file():
         return
-    text = path.read_text(encoding="utf-8")
+    text = cached_text(ize, path)
     orig = text
     details: list[str] = []
 
@@ -289,7 +291,7 @@ def convert_manpages(ize: "Ize") -> None:
                 path.unlink(missing_ok=True)
         meson = ize.root / "meson.build"
         if meson.is_file():
-            text = meson.read_text(encoding="utf-8")
+            text = cached_text(ize, meson)
             new = strip_install_man_paths(
                 text, {rel_src, path.name, f"{stem}.{section}"}
             )
@@ -300,7 +302,7 @@ def patch_meson_man_targets(ize: "Ize") -> None:
     path = ize.root / "meson.build"
     if not path.is_file() or not (ize.root / "man").is_dir():
         return
-    text = path.read_text(encoding="utf-8")
+    text = cached_text(ize, path)
     orig = text
     details: list[str] = []
     if "asciidoctor" not in text:
@@ -322,3 +324,43 @@ def patch_meson_man_targets(ize: "Ize") -> None:
     details.extend(man_details)
     if text != orig:
         ize.write_text(path, text if text.endswith("\n") else text + "\n", ", ".join(details))
+
+
+def ensure_man_stubs(ize: "Ize") -> None:
+    """Create man/*.adoc stubs when Autotools mans were help2man-only."""
+    docs = ize.root / "man"
+    existing = list(docs.glob("*.adoc")) if docs.is_dir() else []
+    stems = discover_man_stems(ize.root, ize.name)
+    # Only create stubs for stems that lack adoc.
+    missing = [(s, sec) for s, sec in stems if not (docs / f"{s}.adoc").is_file()]
+    if not missing and existing:
+        # Still strip help2man if we already have adoc.
+        meson = ize.root / "meson.build"
+        if meson.is_file():
+            text = cached_text(ize, meson)
+            cleaned = strip_help2man_blocks(text)
+            if cleaned != text:
+                ize.write_text(meson, cleaned, "remove help2man blocks (AsciiDoc mans)")
+        return
+    if not missing:
+        missing = [(ize.name, "1")]
+    summary = ""
+    control = ize.root / "debian" / "control"
+    if control.is_file():
+        m = re.search(
+            r"^Description:\s*(.+)$",
+            control.read_text(encoding="utf-8", errors="ignore"),
+            re.M,
+        )
+        if m:
+            summary = m.group(1).strip()
+    for stem, section in missing:
+        dest = docs / f"{stem}.adoc"
+        body = stub_man_adoc(stem, section, summary=summary or f"{stem} utility")
+        ize.write_text(dest, body, "AsciiDoc man stub for lint/layout.docs")
+    meson = ize.root / "meson.build"
+    if meson.is_file():
+        text = cached_text(ize, meson)
+        cleaned = strip_help2man_blocks(text)
+        if cleaned != text:
+            ize.write_text(meson, cleaned, "remove help2man blocks (AsciiDoc mans)")

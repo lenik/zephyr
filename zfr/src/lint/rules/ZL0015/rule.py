@@ -23,8 +23,15 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+
+    fmt = session.getTextFile("debian/source/format").strip()
+    if fmt:
+        return [
+            Finding("ok", "debian.source.format", _("source format %s") % fmt, "debian/source/format")
+        ]
+    return []

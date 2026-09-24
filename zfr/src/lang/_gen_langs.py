@@ -53,13 +53,6 @@ def _score_bash(root: Path, scores: dict[str, float], meson_txt: str, depends: s
 def _puff(tmpl: Path, stem: str, pascal: str) -> list[Path]:
     return merge_puff(puff_paths(tmpl, stem, "src/{stem}.in", "{stem}.bash", "man/{stem}.adoc"))
 
-def _lint(root: Path, role: str) -> list[Finding]:
-    ins = list((root / "src").glob("*.in")) if (root / "src").is_dir() else []
-    if ins:
-        return [Finding("ok", "lang.bash.src", f"src scripts: {', '.join(p.name for p in ins)}")]
-    return [Finding("warn", "lang.bash.src", "no src/*.in scripts", "src/",
-        fix="Keep configured scripts as src/<puff>.in with @PACKAGE@/@VERSION@ "
-        "and meson configure_file + install_mode rwxr-xr-x.")]
 
 SPEC = LangSpec(
     name=NAME,
@@ -68,19 +61,12 @@ SPEC = LangSpec(
     depends=((re.compile(r"\\bbash-shlib\\b", re.I), 18.0), (re.compile(r"\\bbash\\b", re.I), 8.0)),
     wire=WireSpec(kind="script", app_list="app_scripts", script_ext="in"),
     puff_fn=_puff,
-    lint_fn=_lint,
     score_fn=_score_bash,
 )
 ''')
 
     c_lint = '''
-def _lint(root: Path, role: str) -> list[Finding]:
-    if (root / "tests").is_dir():
-        return [Finding("ok", "lang.tests", "tests/ present")]
-    return [Finding("note", "lang.tests", "no tests/ directory", "tests/",
-        fix="Add tests/ and meson test() entries like the C family templates.")]
-'''
-    c_puff = '''
+
 def _puff(tmpl: Path, stem: str, pascal: str) -> list[Path]:
     return merge_puff(puff_paths(tmpl, stem, "src/{stem}.c", "tests/{stem}_test.c", "{stem}.bash", "man/{stem}.adoc"))
 '''
@@ -90,7 +76,6 @@ SPEC = LangSpec(
     ext_weights={".c": 2.0},
     wire=WireSpec(kind="c", app_ext="c", test_ext="c"),
     puff_fn=_puff,
-    lint_fn=_lint,
 )
 ''')
 
@@ -119,7 +104,6 @@ SPEC = LangSpec(
     meson_tokens={"c": 18.0, "clib": 18.0},
     wire=WireSpec(kind="c", app_ext="c", test_ext="c"),
     puff_fn=_puff,
-    lint_fn=_lint,
     score_fn=_score_clib,
     skip_shared_example=True,
 )
@@ -135,7 +119,6 @@ SPEC = LangSpec(
     ext_weights={".cpp": 3.0, ".cc": 3.0, ".cxx": 3.0, ".hpp": 2.0, ".hh": 2.0, ".hxx": 2.0, ".h": 0.35},
     wire=WireSpec(kind="c", app_ext="cpp", test_ext="cpp"),
     puff_fn=_puff,
-    lint_fn=_lint,
 )
 ''')
 
@@ -164,7 +147,6 @@ SPEC = LangSpec(
     meson_tokens={"cpp": 18.0, "cpplib": 18.0},
     wire=WireSpec(kind="c", app_ext="cpp", test_ext="cpp"),
     puff_fn=_puff,
-    lint_fn=_lint,
     score_fn=_score_cpplib,
     skip_shared_example=True,
 )
@@ -201,11 +183,6 @@ SPEC = LangSpec(
 def _puff(tmpl: Path, stem: str, pascal: str) -> list[Path]:
     return merge_puff(puff_dir_if_exists(tmpl, f"cmd/{stem}"), puff_paths(tmpl, stem, "{stem}.bash", "man/{stem}.adoc", "po/{stem}.pot"))
 
-def _lint(root: Path, role: str) -> list[Finding]:
-    if (root / "go.mod").is_file():
-        return []
-    return [Finding("error", "lang.go.mod", "missing go.mod", "go.mod",
-        fix="Add go.mod; meson should `go build` with -X main.buildVersion from meson.project_version().")]
 
 SPEC = LangSpec(
     name=NAME,
@@ -214,7 +191,6 @@ SPEC = LangSpec(
     depends=((re.compile(r"\\bgolang(?:-go)?\\b", re.I), 12.0),),
     wire=WireSpec(kind="go"),
     puff_fn=_puff,
-    lint_fn=_lint,
 )
 ''')
 
@@ -274,11 +250,6 @@ SPEC = LangSpec(
 def _puff(tmpl: Path, stem: str, pascal: str) -> list[Path]:
     return merge_puff(puff_paths(tmpl, stem, "src/{stem}.py", "tests/test_{stem}.py", "{stem}.bash", "man/{stem}.adoc", "po/{stem}.pot"))
 
-def _lint(root: Path, role: str) -> list[Finding]:
-    if (root / "tests").is_dir():
-        return [Finding("ok", "lang.python.tests", "tests/ present")]
-    return [Finding("warn", "lang.python.tests", "no tests/ (python template uses unittest + meson test)", "tests/",
-        fix="Add tests/test_*.py and meson test() with PYTHONPATH=src.")]
 
 def _spec_files(puffs: list[str]) -> list[str]:
     return ["%{_bindir}/commons.py"]
@@ -292,7 +263,6 @@ SPEC = LangSpec(
     meson_hints=(("import('python')", 16.0), ('import("python")', 16.0)),
     wire=WireSpec(kind="python"),
     puff_fn=_puff,
-    lint_fn=_lint,
     spec_files_fn=_spec_files,
 )
 ''')
@@ -316,11 +286,6 @@ SPEC = LangSpec(
 def _puff(tmpl: Path, stem: str, pascal: str) -> list[Path]:
     return merge_puff(puff_paths(tmpl, stem, "src/main.rs", "src/lib.rs", "build-aux/cargo-build.sh", "{stem}.bash", "man/{stem}.adoc", "po/{stem}.pot"))
 
-def _lint(root: Path, role: str) -> list[Finding]:
-    if (root / "Cargo.toml").is_file():
-        return []
-    return [Finding("error", "lang.rust.cargo", "missing Cargo.toml", "Cargo.toml",
-        fix="Rust zephyr projects keep Cargo.toml plus meson custom_target for the binary.")]
 
 SPEC = LangSpec(
     name=NAME,
@@ -330,7 +295,6 @@ SPEC = LangSpec(
     meson_tokens={"rust": 20.0},
     wire=WireSpec(kind="none", man=True),
     puff_fn=_puff,
-    lint_fn=_lint,
 )
 ''')
 

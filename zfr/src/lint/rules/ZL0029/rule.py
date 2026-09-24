@@ -23,8 +23,34 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    del files
+    import re
+    from finding import Finding
+    from i18n import _
+    from lint.rpm_ctx import rpm_makefile
+    from lint.util import _line_of, _specs
+
+    if not _specs(session.root):
+        return []
+    path, mk = rpm_makefile(session)
+    if not mk or not re.search(r"(?m)^clean:\n\trm -rf \$\(TOPDIR\)\s*$", mk):
+        return []
+    return [
+        Finding(
+            "error",
+            CODE,
+            _(
+                "packaging/rpm/Makefile `clean` does rm -rf $(TOPDIR); "
+                "unsafe when TOPDIR is $HOME/rpmbuild"
+            ),
+            "packaging/rpm/Makefile",
+            line=_line_of(mk, "clean:"),
+            fix=_(
+                "Remove only this package's SPECS/SOURCES/RPMS/SRPMS/"
+                "BUILD/BUILDROOT entries under $(TOPDIR). Or run `zfr ize`."
+            ),
+        )
+    ]

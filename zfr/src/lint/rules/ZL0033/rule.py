@@ -23,8 +23,30 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    del files
+    from finding import Finding
+    from i18n import _
+    from lint.rpm_ctx import debian_fields, iter_specs
+
+    src, _pkg = debian_fields(session)
+    homepage = src.get("Homepage", "")
+    out = []
+    for _path, rel, doc in iter_specs(session):
+        url = doc.tag("URL")
+        if not url or not homepage:
+            continue
+        if url.value.rstrip("/") != homepage.rstrip("/"):
+            out.append(
+                Finding(
+                    "warn",
+                    CODE,
+                    _("spec URL={!r} != debian Homepage={!r}").format(url.value, homepage),
+                    rel,
+                    line=url.line,
+                    fix=_("Set URL: to the same Homepage as debian/control."),
+                )
+            )
+    return out

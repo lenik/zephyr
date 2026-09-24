@@ -14,14 +14,15 @@ GLOBS = ['/meson.build', '/scripts/', '/po/']
 TITLE = "Externalize posync run_target to scripts/posync.sh"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-    from ize.engine.scripts import ensure_scripts_externalized
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.scripts import ensure_scripts_externalized
     if not (session.root / "po").is_dir():
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: ensure_scripts_externalized(eng, targets=("posync",)))
-
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        ensure_scripts_externalized(eng, targets=("posync",))
+    return edits

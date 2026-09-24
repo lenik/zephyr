@@ -92,6 +92,10 @@ class BrowseUiTests(unittest.TestCase):
         self.assertEqual(ui["project_only"], "仅本项目")
         en = _ui("en")
         self.assertEqual(en["add_comment"], "Add Comment")
+        self.assertEqual(en["view_source"], "View source")
+        self.assertEqual(ui["view_source"], "查看源码")
+        self.assertIn("view-src", html)
+        self.assertIn("/api/rule-source", html)
         self.assertEqual(en["first_file"], "First file: %s …")
         self.assertEqual(en["related_files"], "Related files")
 
@@ -130,6 +134,22 @@ class BrowseUiTests(unittest.TestCase):
         self.assertIn('id="locale"', header)
         self.assertNotIn('id="refresh"', header)
         self.assertLess(html.index("show-all"), html.index('id="refresh"'))
+
+
+class RuleSourceTests(unittest.TestCase):
+    def test_lists_rule_py_not_readme(self) -> None:
+        from lint.rule_source import rule_source_paths, rule_source_payload
+
+        names = [p.name for p in rule_source_paths("ZL0100")]
+        self.assertIn("rule.py", names)
+        self.assertFalse(any(n.lower().startswith("readme") for n in names))
+        payload = rule_source_payload("ZL0100")
+        self.assertTrue(payload["ok"])
+        html = payload["files"][0]["html"]
+        self.assertIn("class=\"hl\"", html)
+        self.assertIn('class="k"', html)
+        self.assertIn("matches", html)
+        self.assertNotIn("README", html)
 
 
 if __name__ == "__main__":

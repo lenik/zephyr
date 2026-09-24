@@ -14,10 +14,13 @@ GLOBS = ['/packaging/rpm/', '/debian/', '/meson.build']
 TITLE = "Align packaging/rpm/Makefile and RPM spec with debian/Meson"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: eng.ensure_rpm())
-
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.rpm import ensure_rpm_spec
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        ensure_rpm_spec(eng)
+    return edits

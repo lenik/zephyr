@@ -23,8 +23,34 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+    from lint.debian import _has_meson_executable
+    from lint.util import _control
+
+    _src, pkg, text = _control(session.root)
+    if not text:
+        return []
+    rel = "debian/control"
+    arch = pkg.get("Architecture", "")
+    if not arch:
+        return []
+    has_elf = _has_meson_executable(session.root, session=session)
+    if has_elf and arch == "all":
+        return [
+            Finding(
+                "error",
+                "debian.Architecture.elf",
+                _(
+                    "Architecture: all but Meson has executable(); "
+                    "ELF binaries need Architecture: any "
+                    "(same class of bug as RPM BuildArch: noarch)"
+                ),
+                rel,
+                fix=_("Architecture: any"),
+            )
+        ]
+    return []

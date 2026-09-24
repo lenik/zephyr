@@ -23,8 +23,28 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+    from lint.util import _control
+
+    src, _pkg, text = _control(session.root)
+    if not text:
+        return []
+    rel = "debian/control"
+    priority = src.get("Priority", "")
+    if priority == "extra":
+        return [
+            Finding(
+                "warn",
+                "debian.Priority",
+                _("Priority: extra is deprecated"),
+                rel,
+                fix=_("Priority: optional (run `zfr ize` to fix)."),
+            )
+        ]
+    if priority:
+        return [Finding("ok", "debian.Priority", _("Priority: %s") % priority, rel)]
+    return []

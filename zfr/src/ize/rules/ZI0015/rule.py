@@ -14,10 +14,13 @@ GLOBS = ['/po/', '/meson.build']
 TITLE = "Meson build+install derived locale catalogs"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: eng.derive_i18n_locales())
-
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.i18n import derive_i18n_locales
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        derive_i18n_locales(eng)
+    return edits

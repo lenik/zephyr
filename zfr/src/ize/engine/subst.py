@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from lib import append_meson_list_entry, changelog_version, is_probably_text, iter_files, version_file_version
+from .cache import cached_text
 from ..util import *  # noqa: F403
 
 if TYPE_CHECKING:
@@ -180,7 +181,7 @@ def ensure_config_h(ize: "Ize") -> None:
     meson = ize.root / "meson.build"
     if not meson.is_file():
         return
-    text = meson.read_text(encoding="utf-8")
+    text = cached_text(ize, meson)
     if "PROJECT_VERSION" in text and "configure_file" in text and "config_h" in text:
         return
     snippet = """
@@ -240,7 +241,7 @@ def ensure_ize_scripts(ize: "Ize", ins: list[Path]) -> None:
         if not ize.dry_run:
             append_meson_list_entry(meson, "app_scripts", rel)
             append_meson_list_entry(meson, "ize_scripts", rel)
-    text = meson.read_text(encoding="utf-8")
+    text = cached_text(ize, meson)
     # Already has a full ize_cfg / app_scripts configure loop.
     if "ize_cfg" in text and "configure_file" in text and "ize_scripts" in text:
         # Ensure path keys exist when we added path placeholders.

@@ -14,10 +14,13 @@ GLOBS = ['/']
 TITLE = "Convert Autotools/CMake with 2meson"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: eng.mesonize())
-
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.convert import mesonize
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        mesonize(eng)
+    return edits

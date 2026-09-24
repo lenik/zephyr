@@ -19,12 +19,34 @@ DETAIL = None
 
 
 def matches(pathname: str, session: Any = None) -> bool:
+    del pathname, session
     return True
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    from finding import Finding
+    from i18n import _
+    from lint.i18n_check import required_locales, resolve_l10n_level
+
+    level = resolve_l10n_level(session.l10n_level)
+    required = required_locales(session.l10n_level)
+    if level == "L0" or not required:
+        return [
+            Finding(
+                "ok",
+                CODE,
+                _("l10n level %s: no locale coverage required") % level,
+            )
+        ]
+    return [
+        Finding(
+            "ok",
+            CODE,
+            _("l10n level %(level)s (%(count)d locales)")
+            % {"level": level, "count": len(required)},
+        )
+    ]

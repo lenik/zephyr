@@ -119,8 +119,11 @@ def install_ci_scaffold(dest: Path) -> list[Path]:
         ("scripts/ci/pack-nuget.py", 0o644),
         ("scripts/ci/submit-windows-packages.sh", 0o755),
         ("scripts/ci/publish-private.sh", 0o755),
+        ("scripts/ci/verify-release-assets.sh", 0o755),
         ("scripts/ci/fetch-dep.sh", 0o755),
         ("scripts/ci/deps.conf.example", 0o644),
+        ("scripts/ci/filter-build-depends.py", 0o644),
+        ("scripts/ci/patch-py39-aliases.py", 0o644),
     ]
     for rel, mode in script_files:
         src = src_root / rel

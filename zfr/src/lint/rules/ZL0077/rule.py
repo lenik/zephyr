@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""ZL0077: tokens.template"""
+"""ZL0077: tokens.template — template/meta trees may keep placeholders."""
 
 from __future__ import annotations
 
@@ -19,12 +19,25 @@ DETAIL = None
 
 
 def matches(pathname: str, session: Any = None) -> bool:
+    del pathname, session
     return True
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    from finding import Finding
+    from i18n import _
+
+    if session.role == "app":
+        return []
+    return [
+        Finding(
+            "ok",
+            CODE,
+            _("%s tree may contain zephyr/some_puff1 placeholders (expected)")
+            % session.role,
+        )
+    ]

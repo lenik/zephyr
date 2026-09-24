@@ -227,9 +227,21 @@ class _IzeBrowseState:
 
 @lru_cache(maxsize=4)
 def _shell_html() -> str:
+    themes = Path(__file__).resolve().parent.parent / "browse_themes"
     html_t = (_ASSETS / "shell.html").read_text(encoding="utf-8")
-    css = (_ASSETS / "browse.css").read_text(encoding="utf-8")
-    js = (_ASSETS / "browse.js").read_text(encoding="utf-8")
+    css = "\n".join(
+        [
+            (themes / "themes-web.css").read_text(encoding="utf-8"),
+            (themes / "bridge.css").read_text(encoding="utf-8"),
+            (_ASSETS / "browse.css").read_text(encoding="utf-8"),
+            (themes / "source.css").read_text(encoding="utf-8"),
+        ]
+    )
+    js = (
+        (themes / "catalog.js").read_text(encoding="utf-8")
+        + "\n"
+        + (_ASSETS / "browse.js").read_text(encoding="utf-8")
+    )
     return Template(html_t).safe_substitute(title="zfr ize", css=css, js=js)
 
 
@@ -265,6 +277,16 @@ def _make_handler(state: _IzeBrowseState):
                 self.send_header("Content-Length", str(len(body)))
                 self.end_headers()
                 self.wfile.write(body)
+                return
+            if parsed.path == "/api/rule-source":
+                from lint.rule_source import rule_source_payload
+
+                qs = parse_qs(parsed.query)
+                rid = (qs.get("rule_id") or [""])[0]
+                if not rid:
+                    self._json({"ok": False, "error": "missing rule_id"}, 400)
+                    return
+                self._json(rule_source_payload(rid))
                 return
             if parsed.path == "/api/data":
                 qs = parse_qs(parsed.query)

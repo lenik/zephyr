@@ -14,10 +14,13 @@ GLOBS = ['/debian/']
 TITLE = "Patch debian/control for zephyr style"
 
 def ize(files: list[Path], session: Any = None):
-    from ize._bridge import run_step
-
+    del files
+    from lint.editlist import EditList
     if session is None:
-        from lint.editlist import EditList
         return EditList()
-    return run_step(session, CODE, lambda eng: eng.patch_debian_control())
-
+    from ize._bridge import engine_for, capture_edits
+    from ize.engine.debian_pkg import patch_debian_control
+    eng = engine_for(session, CODE)
+    with capture_edits(session) as edits:
+        patch_debian_control(eng)
+    return edits

@@ -19,12 +19,30 @@ DETAIL = None
 
 
 def matches(pathname: str, session: Any = None) -> bool:
+    del pathname, session
     return True
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+    from lint.meson_ast import find_program_names, try_meson_doc
+
+    doc = try_meson_doc(session)
+    if doc is None:
+        return []
+    rel = "meson.build"
+    if "asciidoctor" in find_program_names(doc):
+        return [Finding("ok", CODE, _("asciidoctor man pages"), rel)]
+    return [
+        Finding(
+            "error",
+            CODE,
+            _("meson.build does not invoke asciidoctor"),
+            rel,
+            fix=_("find_program('asciidoctor') and custom_target(..., '-b', 'manpage', ...)."),
+        )
+    ]

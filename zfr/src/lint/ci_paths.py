@@ -82,6 +82,37 @@ def adapt_workflow_for_package_dir(text: str, pkg_rel: str) -> str:
         "CI_DEPS_DIR: ${{ github.workspace }}/ci-deps",
         f"CI_DEPS_DIR: ${{{{ github.workspace }}}}/{pkg_rel}/ci-deps",
     )
+
+    # Overlay sparse-checkout + copy paths (standalone template uses scripts/ci).
+    # Nested packages need <pkg>/scripts/ci under the git root checkout.
+    if f"{pkg_rel}/scripts/ci" not in text:
+        text = text.replace(
+            "sparse-checkout: |\n            scripts/ci\n            install_templates.py",
+            f"sparse-checkout: |\n            {pkg_rel}/scripts/ci\n"
+            f"            {pkg_rel}/install_templates.py",
+        )
+        text = text.replace(
+            "_ci_scripts/scripts/ci",
+            f"_ci_scripts/{pkg_rel}/scripts/ci",
+        )
+        text = text.replace(
+            "_ci_scripts/install_templates.py",
+            f"_ci_scripts/{pkg_rel}/install_templates.py",
+        )
+        # Destinations (workspace-root apply step)
+        text = text.replace(
+            f"cp -a _ci_scripts/{pkg_rel}/scripts/ci/. scripts/ci/",
+            f"cp -a _ci_scripts/{pkg_rel}/scripts/ci/. {pkg_rel}/scripts/ci/",
+        )
+        text = text.replace(
+            f"chmod +x scripts/ci/*.sh scripts/ci/pack-nuget.py",
+            f"chmod +x {pkg_rel}/scripts/ci/*.sh {pkg_rel}/scripts/ci/pack-nuget.py",
+        )
+        text = text.replace(
+            f"cp -a _ci_scripts/{pkg_rel}/install_templates.py install_templates.py",
+            f"cp -a _ci_scripts/{pkg_rel}/install_templates.py "
+            f"{pkg_rel}/install_templates.py",
+        )
     return text
 
 

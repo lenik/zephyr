@@ -23,8 +23,32 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    import re
+
+    from finding import Finding
+    from i18n import _
+    from lint.util import _control
+
+    src, _pkg, text = _control(session.root)
+    if not text:
+        return []
+    out: list[Finding] = []
+    rel = "debian/control"
+    bd = src.get("Build-Depends", "")
+    for dep in ("meson", "ninja-build", "asciidoctor"):
+        if re.search(rf"\b{re.escape(dep)}\b", bd):
+            out.append(Finding("ok", f"debian.build-depends.{dep}", _("Build-Depends has %s") % dep, rel))
+        else:
+            out.append(
+                Finding(
+                    "error",
+                    f"debian.build-depends.{dep}",
+                    _("Build-Depends missing %s") % dep,
+                    rel,
+                    fix=_("Add %s to Build-Depends (zephyr packages build with Meson + AsciiDoc man pages).") % dep,
+                )
+            )
+    return out

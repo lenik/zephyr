@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Detect hardcoded install paths and version strings in sources."""
+"""Detect hardcoded install paths and version strings — shared helpers."""
 
 from __future__ import annotations
 
@@ -9,13 +9,8 @@ from pathlib import Path
 from lib import (
     changelog_version,
     is_probably_text,
-    iter_files,
     version_file_version,
-    _is_zfr_cli_package,
 )
-from i18n import _
-from .finding import Finding
-from .util import _rel
 
 # Absolute FHS-style install paths (not shebangs). Longest matches preferred later.
 _ABS_PATH_RE = re.compile(
@@ -53,7 +48,6 @@ def _project_version_tokens(root: Path) -> set[str]:
     tokens = {ver, ver.lstrip("v")}
     if ver.startswith("v"):
         tokens.add(ver[1:])
-    # Ignore very short tokens (too many false positives).
     return {t for t in tokens if t and len(t) >= 3 and re.search(r"\d", t)}
 
 
@@ -64,15 +58,12 @@ def _is_installable_script(root: Path, path: Path) -> bool:
     except ValueError:
         return False
     parts = Path(rel).parts
-    # Skip Python/C packages and deep library trees.
     if any(p.endswith("_lib") or p == "lib" for p in parts[:-1]):
         return False
     if path.suffix in {".c", ".h", ".cpp", ".hpp", ".cc", ".hh"}:
-        # C/C++ version literals are handled; paths rarely belong in sources.
         return True
     if path.suffix.lower() not in _SCRIPT_SUFFIXES and path.suffix:
         return False
-    # Top-level src/foo.py or src/foo.sh (not src/pkg/module.py).
     if rel.startswith("src/"):
         rest = parts[1:]
         if len(rest) == 1:
@@ -100,6 +91,7 @@ def _is_candidate(root: Path, path: Path) -> bool:
         return False
     return _is_installable_script(root, path)
 
+
 def _line_is_shebang(line: str) -> bool:
     return line.lstrip().startswith("#!")
 
@@ -114,7 +106,6 @@ def _version_hits(text: str, tokens: set[str]) -> list[tuple[int, str]]:
         if stripped.startswith("#") or stripped.startswith("//") or stripped.startswith("*"):
             continue
         for tok in sorted(tokens, key=len, reverse=True):
-            # Quoted or simple assignment / echo contexts.
             if re.search(
                 rf"""(?x)
                 (?:
@@ -135,7 +126,6 @@ def _path_hits(text: str) -> list[tuple[int, str]]:
     for i, line in enumerate(text.splitlines(), 1):
         if _line_is_shebang(line):
             continue
-        # Skip commented-out examples.
         stripped = line.lstrip()
         if stripped.startswith("#") or stripped.startswith("//"):
             continue
@@ -146,98 +136,3 @@ def _path_hits(text: str) -> list[tuple[int, str]]:
                     continue
             hits.append((i, path))
     return hits
-
-
-def check_hardcoded(root: Path, role: str) -> list[Finding]:
-    """Warn about hardcoded FHS paths and project version strings in scripts."""
-    if role in {"meta"}:
-        return []
-    if _is_zfr_cli_package(root):
-        # zfr itself uses .in wrappers; library code probes /usr by design.
-        return [
-            Finding(
-                "ok",
-                "source.hardcoded",
-                _("zfr CLI package uses configure_file wrappers for install paths"),
-            )
-        ]
-    out: list[Finding] = []
-    tokens = _project_version_tokens(root)
-    path_files: list[str] = []
-    ver_files: list[str] = []
-    for path in iter_files(root):
-        from lint.lintignore import is_lint_ignored
-
-        if is_lint_ignored(root, path):
-            continue
-        if not _is_candidate(root, path):
-            continue
-        # C/C++: only check version literals (paths stay as lint-optional).
-        c_family = path.suffix in {".c", ".h", ".cpp", ".hpp", ".cc", ".hh"}
-        try:
-            text = path.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError):
-            continue
-        rel = _rel(root, path)
-        has_path_ph = bool(
-            re.search(
-                r"@(?:PREFIX|DATADIR|BINDIR|LIBDIR|LIBEXECDIR|SBINDIR|LOCALEDIR|PKGDATADIR)@",
-                text,
-            )
-        )
-        has_ver_ph = "@VERSION@" in text or "PROJECT_VERSION" in text
-
-        if not c_family:
-            paths = _path_hits(text)
-            if paths and not has_path_ph:
-                line, sample = paths[0]
-                more = len(paths) - 1
-                msg = _("hardcoded install path %(sample)s in %(rel)s") % {
-                    "sample": sample,
-                    "rel": rel,
-                }
-                if more:
-                    msg += _(" (+%d more)") % more
-                out.append(
-                    Finding(
-                        "warn",
-                        "source.hardcoded.path",
-                        msg,
-                        rel,
-                        line=line,
-                        fix=_(
-                            "Replace with meson configure_file placeholders "
-                            "(@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, "
-                            "@PKGDATADIR@): rename to *.in and run `zfr ize`."
-                        ),
-                    )
-                )
-                path_files.append(rel)
-        versions = _version_hits(text, tokens)
-        if versions and not has_ver_ph:
-            line, sample = versions[0]
-            out.append(
-                Finding(
-                    "warn",
-                    "source.hardcoded.version",
-                    _("hardcoded version %(sample)s in %(rel)s")
-                    % {"sample": sample, "rel": rel},
-                    rel,
-                    line=line,
-                    fix=_(
-                        "Use @VERSION@ (scripts → *.in + configure_file) or "
-                        "PROJECT_VERSION from config.h (C/C++). Run `zfr ize`."
-                    ),
-                )
-            )
-            ver_files.append(rel)
-
-    if not path_files and not ver_files:
-        out.append(
-            Finding(
-                "ok",
-                "source.hardcoded",
-                _("no hardcoded install paths or project version strings in sources"),
-            )
-        )
-    return out

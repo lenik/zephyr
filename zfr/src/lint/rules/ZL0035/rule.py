@@ -23,8 +23,31 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    del files
+    from finding import Finding
+    from i18n import _
+    from lint.rpm_ctx import iter_specs
+
+    out = []
+    for _path, rel, doc in iter_specs(session):
+        low = doc.source.lower()
+        if "meson" in low and "%configure" not in doc.source:
+            out.append(Finding("ok", CODE, _("spec uses Meson (not autotools)"), rel))
+        elif "%configure" in doc.source or "autoreconf" in doc.source:
+            out.append(
+                Finding(
+                    "error",
+                    CODE,
+                    _("spec still uses autotools; zephyr packages build with Meson"),
+                    rel,
+                    fix=_(
+                        "%build: meson setup build --prefix=%{_prefix} ... && "
+                        "meson compile -C build\n"
+                        "%install: meson install -C build --destdir=%{buildroot}"
+                    ),
+                )
+            )
+    return out

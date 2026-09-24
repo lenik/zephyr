@@ -16,18 +16,25 @@ add_src_to_path()
 
 class SourceSizeDocSkipTests(unittest.TestCase):
     def test_docs_and_bash_not_flagged(self) -> None:
-        from lint.source_size import check_source_size
+        from lint.rules.ZL0001.rule import lint
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-srcsize-") as tmp:
             root = Path(tmp)
             (root / "man").mkdir()
             long = "\n".join(f"line {i}" for i in range(1200))
-            (root / "man" / "app.adoc").write_text(long, encoding="utf-8")
-            (root / "README.md").write_text(long, encoding="utf-8")
-            (root / "app.bash").write_text(long, encoding="utf-8")
+            adoc = root / "man" / "app.adoc"
+            readme = root / "README.md"
+            bash = root / "app.bash"
+            tiny = root / "src" / "tiny.py"
             (root / "src").mkdir()
-            (root / "src" / "tiny.py").write_text("x = 1\n", encoding="utf-8")
-            findings = check_source_size(root, "app")
+            adoc.write_text(long, encoding="utf-8")
+            readme.write_text(long, encoding="utf-8")
+            bash.write_text(long, encoding="utf-8")
+            tiny.write_text("x = 1\n", encoding="utf-8")
+            findings = lint(
+                [adoc, readme, bash, tiny], Session(root=root, role="app")
+            )
             self.assertFalse(
                 any(f.code == "source.long" and f.severity != "ok" for f in findings),
                 [f.message for f in findings],
@@ -39,7 +46,9 @@ class SourceSizeDocSkipTests(unittest.TestCase):
 
 class HardcodedLintTests(unittest.TestCase):
     def test_flags_script_path_and_version(self) -> None:
-        from lint.hardcoded import check_hardcoded
+        from lint.rules.ZL0090.rule import lint as lint_path
+        from lint.rules.ZL0091.rule import lint as lint_ver
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-hc-") as tmp:
             root = Path(tmp)
@@ -54,13 +63,15 @@ class HardcodedLintTests(unittest.TestCase):
                 "#!/bin/sh\nDATADIR=/usr/share/demo\necho '1.2.3'\n",
                 encoding="utf-8",
             )
-            findings = check_hardcoded(root, "app")
-            codes = {f.code for f in findings if f.severity == "warn"}
-            self.assertIn("source.hardcoded.path", codes)
-            self.assertIn("source.hardcoded.version", codes)
+            session = Session(root=root, role="app")
+            path_codes = {f.code for f in lint_path([], session) if f.severity == "warn"}
+            ver_codes = {f.code for f in lint_ver([], session) if f.severity == "warn"}
+            self.assertIn("source.hardcoded.path", path_codes)
+            self.assertIn("source.hardcoded.version", ver_codes)
 
     def test_skips_already_templated(self) -> None:
-        from lint.hardcoded import check_hardcoded
+        from lint.rules.ZL0092.rule import lint
+        from lint.session import Session
 
         with tempfile.TemporaryDirectory(prefix="zfr-hc-ok-") as tmp:
             root = Path(tmp)
@@ -69,7 +80,7 @@ class HardcodedLintTests(unittest.TestCase):
                 "#!/bin/sh\necho @VERSION@ @DATADIR@\n",
                 encoding="utf-8",
             )
-            findings = check_hardcoded(root, "app")
+            findings = lint([], Session(root=root, role="app"))
             self.assertTrue(any(f.code == "source.hardcoded" and f.severity == "ok" for f in findings))
 
 

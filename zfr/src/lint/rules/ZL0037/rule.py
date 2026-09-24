@@ -23,8 +23,26 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
     if session is None:
         return []
-    return filter_findings(session, CODE)
+
+    del files
+    from finding import Finding
+    from i18n import _
+    from lint.rpm_ctx import rpm_makefile
+    from lint.util import _specs
+
+    if not _specs(session.root):
+        return []
+    path, mk = rpm_makefile(session)
+    if path.is_file():
+        return []
+    return [
+        Finding(
+            "note",
+            CODE,
+            _("no packaging/rpm/Makefile convenience targets"),
+            "packaging/rpm/Makefile",
+            fix=_("Copy bash/packaging/rpm/Makefile (srpm/rpm via zfr version)."),
+        )
+    ]

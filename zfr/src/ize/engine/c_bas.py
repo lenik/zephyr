@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from .cache import cached_text
 from lang._c_bas import (
     C_FAMILY_LANGS,
     bas_build_depends,
@@ -59,7 +60,7 @@ def ensure_c_bas(ize: "Ize") -> None:
 
     meson = ize.root / "meson.build"
     if meson.is_file():
-        text = meson.read_text(encoding="utf-8")
+        text = cached_text(ize, meson)
         new, notes = ensure_meson_localedir(text)
         new2, notes2 = ensure_meson_bas_dep(new, lang=ize.lang)
         notes = notes + notes2

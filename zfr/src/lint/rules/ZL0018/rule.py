@@ -19,12 +19,30 @@ DETAIL = None
 
 
 def matches(pathname: str, session: Any = None) -> bool:
+    del pathname, session
     return True
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+    from lint.meson_ast import project_call, try_meson_doc
+
+    doc = try_meson_doc(session)
+    if doc is None:
+        return []
+    rel = "meson.build"
+    if project_call(doc) is not None:
+        return [Finding("ok", CODE, _("project() present"), rel)]
+    return [
+        Finding(
+            "error",
+            CODE,
+            _("meson.build has no project() call"),
+            rel,
+            fix=_("project() must be the first Meson call. Copy the header from the language template."),
+        )
+    ]

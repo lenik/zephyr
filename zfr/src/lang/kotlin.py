@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from finding import Finding
 from i18n import _
 from ._puff_helpers import merge_puff, puff_paths
 from ._spec import LangSpec, WireSpec
@@ -16,12 +15,6 @@ NAME = "kotlin"
 def _puff(tmpl: Path, stem: str, pascal: str) -> list[Path]:
     return merge_puff(puff_paths(tmpl, stem, "src/Main.kt", "{stem}.bash", "man/{stem}.adoc"))
 
-
-def _lint(root: Path, role: str) -> list[Finding]:
-    if (root / "tests").is_dir():
-        return [Finding("ok", "lang.kotlin.tests", _("tests/ present"))]
-    return [Finding("warn", "lang.kotlin.tests", _("no tests/ (kotlin template uses kotlinc + meson test)"), "tests/",
-        fix=_("Add tests/Test*.kt and meson test() compiling with kotlinc."))]
 
 
 def _spec_files(puffs: list[str]) -> list[str]:
@@ -37,6 +30,5 @@ SPEC = LangSpec(
     meson_hints=((".kt", 8.0), ("find_program('kotlinc'", 16.0)),
     wire=WireSpec(kind="none", man=True),
     puff_fn=_puff,
-    lint_fn=_lint,
     spec_files_fn=_spec_files,
 )

@@ -23,8 +23,29 @@ def matches(pathname: str, session: Any = None) -> bool:
 
 
 def lint(files: list[Path], session: Any = None) -> list:
-    from lint._collect import filter_findings
-
+    del files
     if session is None:
         return []
-    return filter_findings(session, CODE)
+    from finding import Finding
+    from i18n import _
+    from lint.util import _control
+
+    _src, pkg, text = _control(session.root)
+    if not text:
+        return []
+    rel = "debian/control"
+    desc = pkg.get("Description", "")
+    if not desc:
+        return []
+    desc_lines = [ln for ln in desc.splitlines() if ln.strip()]
+    if len(desc_lines) >= 2:
+        return [Finding("ok", "debian.Description", _("extended Description present"), rel)]
+    return [
+        Finding(
+            "warn",
+            "debian.Description",
+            _("Description missing extended paragraph"),
+            rel,
+            fix=_("Add an indented continuation line after the synopsis (run `zfr ize`)."),
+        )
+    ]
