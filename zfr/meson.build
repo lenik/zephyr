@@ -93,7 +93,7 @@ install_data(
 )
 
 foreach _pkg : [
-    'i18n', 'ize', 'lang', 'lint', 'pkg', 'release', 'std', 'translate',
+    'browse_themes', 'i18n', 'ize', 'lang', 'lint', 'pkg', 'release', 'std', 'translate',
 ]
     install_subdir(
         'src' / _pkg,
