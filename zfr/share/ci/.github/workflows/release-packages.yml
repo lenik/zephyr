@@ -28,6 +28,7 @@ concurrency:
   group: release-packages-${{ github.event.release.tag_name || github.ref }}
   cancel-in-progress: false
 
+
 jobs:
   matrix:
     runs-on: ubuntu-latest
@@ -39,8 +40,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Package the release tag (or dispatch input); fall back to workflow ref.
           ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
       - name: Overlay CI scripts from workflow commit
+        # Tag trees may predate script fixes; always refresh scripts/ci from the
+        # commit that carries this workflow YAML (github.sha).
         if: ${{ github.event.release.tag_name || inputs.tag }}
         uses: actions/checkout@v4
         with:
@@ -89,8 +93,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Package the release tag (or dispatch input); fall back to workflow ref.
           ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
       - name: Overlay CI scripts from workflow commit
+        # Tag trees may predate script fixes; always refresh scripts/ci from the
+        # commit that carries this workflow YAML (github.sha).
         if: ${{ github.event.release.tag_name || inputs.tag }}
         uses: actions/checkout@v4
         with:
@@ -176,8 +183,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Package the release tag (or dispatch input); fall back to workflow ref.
           ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
       - name: Overlay CI scripts from workflow commit
+        # Tag trees may predate script fixes; always refresh scripts/ci from the
+        # commit that carries this workflow YAML (github.sha).
         if: ${{ github.event.release.tag_name || inputs.tag }}
         uses: actions/checkout@v4
         with:
@@ -258,8 +268,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Package the release tag (or dispatch input); fall back to workflow ref.
           ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
       - name: Overlay CI scripts from workflow commit
+        # Tag trees may predate script fixes; always refresh scripts/ci from the
+        # commit that carries this workflow YAML (github.sha).
         if: ${{ github.event.release.tag_name || inputs.tag }}
         uses: actions/checkout@v4
         with:
@@ -335,8 +348,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Package the release tag (or dispatch input); fall back to workflow ref.
           ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
       - name: Overlay CI scripts from workflow commit
+        # Tag trees may predate script fixes; always refresh scripts/ci from the
+        # commit that carries this workflow YAML (github.sha).
         if: ${{ github.event.release.tag_name || inputs.tag }}
         uses: actions/checkout@v4
         with:
@@ -396,8 +412,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Package the release tag (or dispatch input); fall back to workflow ref.
           ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
       - name: Overlay CI scripts from workflow commit
+        # Tag trees may predate script fixes; always refresh scripts/ci from the
+        # commit that carries this workflow YAML (github.sha).
         if: ${{ github.event.release.tag_name || inputs.tag }}
         uses: actions/checkout@v4
         with:
@@ -430,6 +449,16 @@ jobs:
           mkdir -p dist
           gh release download "$TAG" -D dist -p '*.zip' || true
           gh release download "$TAG" -D dist -p '*.nupkg' || true
+      - name: Verify matrix packages on release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci/verify-release-assets.sh
+          TAG="${{ github.event.release.tag_name || inputs.tag }}"
+          if [ -z "$TAG" ]; then
+            TAG=$(gh release list -L 1 --json tagName -q '.[0].tagName')
+          fi
+          ./scripts/ci/verify-release-assets.sh "$TAG"
       - name: Publish to private repos
         env:
           S1_HOST: ${{ secrets.S1_HOST }}

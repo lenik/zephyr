@@ -32,6 +32,7 @@ defaults:
   run:
     working-directory: zfr
 
+
 jobs:
   matrix:
     runs-on: ubuntu-latest
@@ -322,7 +323,7 @@ jobs:
             tar
       - name: Build mingw + nuget (.gnu)
         run: |
-          chmod +x scripts/ci/*.sh scripts/ci/pack-nuget.py || true
+          chmod +x zfr/scripts/ci/*.sh zfr/scripts/ci/pack-nuget.py || true
           ./scripts/ci/build-mingw.sh "dist/mingw-${{ matrix.arch }}"
       - name: Upload to GitHub Release
         shell: bash
@@ -389,7 +390,7 @@ jobs:
       - name: Build ucrt + nuget
         shell: bash
         run: |
-          chmod +x scripts/ci/*.sh scripts/ci/pack-nuget.py || true
+          chmod +x zfr/scripts/ci/*.sh zfr/scripts/ci/pack-nuget.py || true
           ./scripts/ci/build-ucrt.sh "${{ matrix.arch }}" "dist/ucrt-${{ matrix.arch }}"
       - name: Upload to GitHub Release
         shell: bash
@@ -453,6 +454,16 @@ jobs:
           mkdir -p dist
           gh release download "$TAG" -D dist -p '*.zip' || true
           gh release download "$TAG" -D dist -p '*.nupkg' || true
+      - name: Verify matrix packages on release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci/verify-release-assets.sh
+          TAG="${{ github.event.release.tag_name || inputs.tag }}"
+          if [ -z "$TAG" ]; then
+            TAG=$(gh release list -L 1 --json tagName -q '.[0].tagName')
+          fi
+          ./scripts/ci/verify-release-assets.sh "$TAG"
       - name: Publish to private repos
         env:
           S1_HOST: ${{ secrets.S1_HOST }}
