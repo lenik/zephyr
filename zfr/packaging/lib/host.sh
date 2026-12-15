@@ -215,10 +215,14 @@ can_local() {
             if _is_windows_host; then
                 return 0
             fi
+            # Real WiX heat (``heat dir -?``). OpenStack heat is not WiX.
+            command -v heat >/dev/null 2>&1 || return 1
+            heat dir -? >/dev/null 2>&1 || return 1
             command -v wix >/dev/null 2>&1 \
                 || command -v candle >/dev/null 2>&1 \
                 || command -v wixl >/dev/null 2>&1
             ;;
+
         macos)
             [[ $sys == Darwin ]]
             ;;

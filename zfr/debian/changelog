@@ -5,7 +5,13 @@ zephyr (2.10.0) testing; urgency=medium
     `package -u` uploads to private repowhl (devpi via upload_pypi;
     HTTP must use the host IP, not the s1 hostname); `zfr publish`
     uploads to public PyPI (twine + ~/.identity/pypi.id).
+  * win32/wix: move heat-fallback WXS generator out of the Makefile
+    heredoc (Make treated the Python body as recipe lines); ignore
+    OpenStack ``heat`` on PATH; skip local WiX on Linux unless real
+    WiX heat is available (wixl alone is insufficient).
 
+  * po: unwrap gettext catalogs (ZL0082) so debian meson tests expect
+    warnings=0.
   * CI: retry apt installs against snapshot.debian.org 503s.
   * CI: fix Build-Depends filter blank line; MinGW bash overlay;
     RPM Python 3.9 type-alias patch; cli.py Optional[int] alias.

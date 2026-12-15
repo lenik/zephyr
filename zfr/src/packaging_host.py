@@ -278,9 +278,23 @@ def can_build_local(kind: str) -> bool:
     if kind == "wix":
         if windows:
             return True
-        return bool(
-            shutil.which("wix") or shutil.which("candle") or shutil.which("wixl")
-        )
+        # Real WiX ``heat`` (``heat dir -?``). OpenStack ``heat`` on PATH is not WiX;
+        # wixl alone is not enough for a reliable Linux MSI (Directory attr mismatch).
+        heat = shutil.which("heat")
+        if heat is None:
+            return False
+        try:
+            probe = subprocess.run(
+                [heat, "dir", "-?"],
+                capture_output=True,
+                check=False,
+            )
+        except OSError:
+            return False
+        if probe.returncode != 0:
+            return False
+        return bool(shutil.which("wix") or shutil.which("candle") or shutil.which("wixl"))
+
     if kind == "macos":
         return system == "darwin"
     if kind == "freebsd":

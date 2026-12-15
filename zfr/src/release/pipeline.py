@@ -33,8 +33,10 @@ def run_release(opts: Options) -> int:
 
 def run_publish(opts: Options) -> int:
     """Full ``run_release`` plus marketplace publish (npm / VSIX / PyPI)."""
-    log1(f"Starting zfr publish (LOGLEVEL={get_log_level()})")    ctx = ctx_init(opts)
+    log1(f"Starting zfr publish (LOGLEVEL={get_log_level()})")
+    ctx = ctx_init(opts)
     step_detect(ctx)
+
     step_prereqs(ctx)
     step_git_tag_prepare(ctx)
     step_git_tag_push(ctx)
