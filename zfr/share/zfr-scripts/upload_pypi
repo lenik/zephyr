@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# upload_pypi — upload wheels/sdists to private repowhl (devpi) on release.
+#
+# Public PyPI is ``zfr publish`` (marketplace / ~/.identity/pypi.id).
+# This hook is what ``zfr package -u`` / ``zfr release`` call.
+#
+# HTTP to the host must use the IP (``http://s1:1713`` fails); e.g.
+#   http://115.230.127.131:1713/user/dev/+simple/
+# Default upload path: SSH → s1 → ``docker exec repowhl_devpi`` → :3141.
+#
+# Env (or ~/.config/zfr/repowhl.env):
+#   REPOWHL_SSH       default s1; set empty to run docker/devpi on this host
+#   REPOWHL_CONTAINER default repowhl_devpi
+#   REPOWHL_URL       default http://127.0.0.1:3141/user/dev  (inside container)
+#   REPOWHL_USER      default user
+#   REPOWHL_PASS      default matches repowhl_devpi Makefile PASS_USER
+#   REPOWHL_DEVPI     default /opt/devpi/bin/devpi (inside container)
+#
+# Checkout on s1: /home/instance/repowhl_devpi
+set -euo pipefail
+[[ $# -ge 1 ]] || { echo "usage: upload_pypi <file.whl|file.tar.gz>..." >&2; exit 2; }
+
+_env=${XDG_CONFIG_HOME:-$HOME/.config}/zfr/repowhl.env
+# shellcheck disable=SC1090
+[[ -f $_env ]] && . "$_env"
+
+SSH_HOST=${REPOWHL_SSH-s1}
+CONTAINER=${REPOWHL_CONTAINER:-repowhl_devpi}
+URL=${REPOWHL_URL:-http://127.0.0.1:3141/user/dev}
+URL=${URL%/}
+USER=${REPOWHL_USER:-user}
+PASS=${REPOWHL_PASS:-MxxC0inMgmbg}
+DEVPI_BIN=${REPOWHL_DEVPI:-/opt/devpi/bin/devpi}
+
+_files=()
+for f in "$@"; do
+  case "$f" in
+    *.whl|*.tar.gz) _files+=("$f") ;;
+    *) echo "upload_pypi: skip $(basename "$f")" ;;
+  esac
+done
+[[ ${#_files[@]} -ge 1 ]] || {
+  echo "upload_pypi: no .whl / .tar.gz artifacts" >&2
+  exit 1
+}
+
+_auth_url() {
+  printf '%s' "$URL" | sed "s#://#://${USER}:${PASS}@#"
+}
+
+_docker_upload() {
+  # Args: host files already under $1 (host path). Upload via container.
+  local host_dir=$1
+  local cdir=/tmp/zfr-repowhl-upload
+  docker exec "$CONTAINER" rm -rf "$cdir"
+  docker exec "$CONTAINER" mkdir -p "$cdir"
+  # docker cp dir contents
+  docker cp "${host_dir}/." "${CONTAINER}:${cdir}/"
+  docker exec -e DEVPI_USER="$USER" -e DEVPI_PASS="$PASS" \
+    -e DEVPI_URL="$(_auth_url)" -e DEVPI_BIN="$DEVPI_BIN" -e CDIR="$cdir" \
+    "$CONTAINER" bash -lc '
+      set -euo pipefail
+      "$DEVPI_BIN" use "$DEVPI_URL"
+      "$DEVPI_BIN" login "$DEVPI_USER" --password="$DEVPI_PASS"
+      "$DEVPI_BIN" upload "$CDIR"/*
+      rm -rf "$CDIR"
+    '
+}
+
+if [[ -n $SSH_HOST ]]; then
+  remote_dir=/tmp/zfr-repowhl-$$
+  ssh "$SSH_HOST" "mkdir -p $(printf %q "$remote_dir")"
+  scp -q "${_files[@]}" "${SSH_HOST}:${remote_dir}/"
+  ssh "$SSH_HOST" \
+    "set -euo pipefail
+     CONTAINER=$(printf %q "$CONTAINER")
+     DEVPI_BIN=$(printf %q "$DEVPI_BIN")
+     USER=$(printf %q "$USER")
+     PASS=$(printf %q "$PASS")
+     URL=$(printf %q "$URL")
+     DIR=$(printf %q "$remote_dir")
+     auth=\$(printf '%s' \"\$URL\" | sed \"s#://#://\${USER}:\${PASS}@#\")
+     cdir=/tmp/zfr-repowhl-upload
+     docker exec \"\$CONTAINER\" rm -rf \"\$cdir\"
+     docker exec \"\$CONTAINER\" mkdir -p \"\$cdir\"
+     docker cp \"\$DIR\"/. \"\$CONTAINER:\$cdir/\"
+     docker exec -e DEVPI_USER=\"\$USER\" -e DEVPI_PASS=\"\$PASS\" \
+       -e DEVPI_URL=\"\$auth\" -e DEVPI_BIN=\"\$DEVPI_BIN\" -e CDIR=\"\$cdir\" \
+       \"\$CONTAINER\" bash -lc '
+         set -euo pipefail
+         \"\$DEVPI_BIN\" use \"\$DEVPI_URL\"
+         \"\$DEVPI_BIN\" login \"\$DEVPI_USER\" --password=\"\$DEVPI_PASS\"
+         \"\$DEVPI_BIN\" upload \"\$CDIR\"/*
+         rm -rf \"\$CDIR\"
+       '
+     rm -rf \"\$DIR\"
+    "
+else
+  host_dir=$(mktemp -d /tmp/zfr-repowhl-XXXXXX)
+  trap 'rm -rf "$host_dir"' EXIT
+  cp -a "${_files[@]}" "$host_dir/"
+  _docker_upload "$host_dir"
+fi
+
+echo "upload_pypi: uploaded ${#_files[@]} artifact(s) → ${SSH_HOST:-local}/${CONTAINER} ${URL}"

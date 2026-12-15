@@ -11,6 +11,7 @@ from i18n import _
 from lang import LANGS
 from lib import _is_zfr_meta_repo, find_project_dir
 from lint.util import _role
+from progress import Progress, want_progress
 
 
 def _run_one(spec, files, session, *, dry_run: bool):
@@ -117,57 +118,67 @@ def plan_ize(
     gated: list,
     *,
     dry_run: bool = True,
+    progress: Progress | None = None,
 ) -> list[tuple[Any, Any]]:
     """Run gated rules (dry-run by default); return ``[(spec, EditList), ...]``.
 
     When *dry_run* is False, each EditList is applied immediately (chained).
     """
-    from lint.editlist import EditList
-    from lint.scanner import scan_project, select_scheduled
+    from lint.scanner import scan_project, select_scheduled, sort_rules
 
+    prog = progress or Progress(enabled=False)
     root = session.root
     session.dry_run = dry_run
     results: list[tuple[Any, Any]] = []
+    step = 0
+
+    def _tick(spec) -> None:
+        nonlocal step
+        step += 1
+        prog.update(step, max(step, total_hint), f"{spec.id} {spec.code}")
 
     mz = [r for r in gated if r.code == "ize.mesonize"]
     rest = [r for r in gated if r.code != "ize.mesonize"]
+    total_hint = len(gated) or 1
+
     if mz:
+        prog.update(step, total_hint, "scanning mesonize…")
         _ftor, rule_to_files = scan_project(root, mz, session)
-        # always-forced rules with empty files still run
         scheduled_mz = select_scheduled(mz, rule_to_files, require_files=True)
+        total_hint = max(total_hint, step + len(scheduled_mz) + len(rest))
         for spec, files in scheduled_mz:
+            _tick(spec)
             ed = _run_one(spec, files, session, dry_run=dry_run)
             results.append((spec, ed))
 
+    prog.update(step, total_hint, "scanning…")
     _ftor, rule_to_files = scan_project(root, rest, session)
     scheduled = select_scheduled(rest, rule_to_files, require_files=True)
-    # Include forced rules that had no file match
-    from std.registry import parse_uncheck
-
     have = {s.id for s, _ in scheduled}
     for r in rest:
         if r.id in have:
             continue
-        # forced via session? not tracked — skip empty unless GLOBS=['/']
         if r.globs == ["/"] or (len(r.globs) == 1 and r.globs[0] in ("/", "/**/*")):
             scheduled.append((r, [root]))
-    # re-sort
-    from lint.scanner import sort_rules
-
     specs_only = [s for s, _ in scheduled]
     files_map = {s.id: f for s, f in scheduled}
     scheduled = [(s, files_map.get(s.id, [root])) for s in sort_rules(specs_only)]
+    total_hint = max(total_hint, step + len(scheduled))
 
-    for spec, files in scheduled:
-        ed = _run_one(spec, files, session, dry_run=dry_run)
-        results.append((spec, ed))
+    try:
+        for spec, files in scheduled:
+            _tick(spec)
+            ed = _run_one(spec, files, session, dry_run=dry_run)
+            results.append((spec, ed))
 
-    meson_edits = session.flush_meson()
-    if meson_edits.edits:
-        if not dry_run:
-            meson_edits.apply(root, dry_run=False)
-        # attach to a synthetic last bucket — callers merge by path
-        results.append((None, meson_edits))
+        prog.update(step, total_hint, "flush meson…")
+        meson_edits = session.flush_meson()
+        if meson_edits.edits:
+            if not dry_run:
+                meson_edits.apply(root, dry_run=False)
+            results.append((None, meson_edits))
+    finally:
+        prog.finish()
     return results
 
 
@@ -181,6 +192,7 @@ def cmd_ize(
     commit: bool = False,
     author: str | None = None,
     verbose: bool = False,
+    quiet: bool = False,
     color: str = "auto",
     uncheck: list[str] | None = None,
     always: list[str] | None = None,
@@ -223,7 +235,11 @@ def cmd_ize(
         only=only,
         workdir=workdir,
     )
-    results = plan_ize(session, gated, dry_run=dry_run)
+    prog = Progress(
+        enabled=want_progress(quiet=quiet),
+        prefix="zfr ize",
+    )
+    results = plan_ize(session, gated, dry_run=dry_run, progress=prog)
     merged = EditList()
     for _spec, ed in results:
         if ed is not None:
@@ -234,7 +250,8 @@ def cmd_ize(
         eng.dry_run = dry_run
         eng.report()
     elif not merged.edits:
-        print(_("No changes."))
+        if not quiet:
+            print(_("No changes."))
     else:
         csr = Csr(color)
         for ed in merged.edits:

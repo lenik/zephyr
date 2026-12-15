@@ -14,6 +14,7 @@ from .detect import has_rpm_makefile, resolve_rpm_dir
 
 
 _PACKAGING_OUT_DIRS = (
+    "packaging/pypi/out",
     "packaging/win32/mingw/out",
     "packaging/win32/innosetup/out",
     "packaging/win32/wix/out",

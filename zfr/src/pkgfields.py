@@ -200,6 +200,9 @@ def meson_project_fields(root: Path) -> dict[str, str]:
     if not meson.is_file():
         return out
     try:
+        from deps_path import ensure_mesondoc_on_path
+
+        ensure_mesondoc_on_path()
         from mesondoc import parse
         from mesondoc.ast import StringLiteral
         from mesondoc.edit import get_kwarg

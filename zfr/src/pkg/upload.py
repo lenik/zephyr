@@ -7,6 +7,8 @@ Hooks (executable scripts; missing → warn, do not fail the build):
   upload_rpm / publish_rpm
   upload_npm / publish_npm
   upload_vsix / publish_vsix
+  upload_pypi / publish_pypi
+    (private repowhl/devpi on release; public PyPI is ``zfr publish``)
 
 ``upload_*`` receives artifact path(s) as argv. ``publish_*`` is called with
 no arguments after a successful upload for that kind (e.g. aptly process /
@@ -23,6 +25,7 @@ from pathlib import Path
 from cmd_run import run_cmd
 from fdm import log_line
 from .kinds import PackagingKind
+from .pypi import find_pypi_artifacts
 
 
 def _config_scripts_dir() -> Path:
@@ -199,6 +202,14 @@ def upload_artifacts(
         _upload_then_publish(
             kind="vsix",
             artifacts=vsix[-1:] if vsix else [],
+            root=root,
+            dry_run=dry_run,
+        )
+
+    if "pypi" in names:
+        _upload_then_publish(
+            kind="pypi",
+            artifacts=find_pypi_artifacts(root),
             root=root,
             dry_run=dry_run,
         )

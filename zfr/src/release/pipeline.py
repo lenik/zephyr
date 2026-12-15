@@ -17,7 +17,7 @@ from .prereqs import step_prereqs
 def run_release(opts: Options) -> int:
     """Tag, build/package, install, private-cloud upload, GitHub release.
 
-    Does **not** publish to npm / VSIX marketplaces — use ``run_publish``.
+    Does **not** publish to npm / VSIX / PyPI marketplaces — use ``run_publish``.
     """
     log1(f"Starting zfr release (LOGLEVEL={get_log_level()})")
     ctx = ctx_init(opts)
@@ -32,9 +32,8 @@ def run_release(opts: Options) -> int:
 
 
 def run_publish(opts: Options) -> int:
-    """Full ``run_release`` plus marketplace publish (npm / VSIX)."""
-    log1(f"Starting zfr publish (LOGLEVEL={get_log_level()})")
-    ctx = ctx_init(opts)
+    """Full ``run_release`` plus marketplace publish (npm / VSIX / PyPI)."""
+    log1(f"Starting zfr publish (LOGLEVEL={get_log_level()})")    ctx = ctx_init(opts)
     step_detect(ctx)
     step_prereqs(ctx)
     step_git_tag_prepare(ctx)

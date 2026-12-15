@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Marketplace / registry publish (npm and VSIX).
+"""Marketplace / registry publish (npm, VSIX, and PyPI).
 
 Called by ``zfr publish`` after a successful release pipeline. Not part of
 ``zfr release`` (which stops at private-cloud package upload).
@@ -11,6 +11,8 @@ import os
 import shutil
 import subprocess
 from pathlib import Path
+
+from pkg.pypi import find_pypi_artifacts, has_pypi_packaging
 
 from .context import Context
 from .logutil import log1, quit
@@ -146,20 +148,106 @@ def publish_npm_registry(projectdir: Path | str) -> None:
         quit("npm publish failed.")
 
 
+def publish_pypi_registry(projectdir: Path | str) -> None:
+    """Upload wheels/sdists to *public* PyPI (``zfr publish`` only).
+
+    Private repowhl/devpi uploads happen earlier via the ``upload_pypi``
+    hook during ``zfr package -u`` / ``zfr release``.
+    """
+    projectdir = Path(projectdir)
+    artifacts = find_pypi_artifacts(projectdir)
+    if not artifacts:
+        # Build once if release packaging did not produce them yet.
+        makefile = projectdir / "packaging" / "pypi" / "Makefile"
+        if makefile.is_file():
+            log1("Building PyPI artifacts via packaging/pypi...")
+            r = subprocess.run(
+                ["make", "-C", str(makefile.parent), "local"],
+                cwd=str(projectdir),
+                check=False,
+            )
+            if r.returncode != 0:
+                quit("packaging/pypi build failed.")
+        elif (projectdir / "pyproject.toml").is_file():
+            out = projectdir / "packaging" / "pypi" / "out"
+            out.mkdir(parents=True, exist_ok=True)
+            py = (
+                "/usr/bin/python3"
+                if Path("/usr/bin/python3").is_file()
+                else (shutil.which("python3") or "python3")
+            )
+            log1("Building PyPI artifacts via python -m build...")
+            env = {
+                k: v
+                for k, v in os.environ.items()
+                if k.upper() not in {"PYTHONPATH", "PYTHONHOME"}
+            }
+            r = subprocess.run(
+                [
+                    py,
+                    "-m",
+                    "build",
+                    "--outdir",
+                    str(out),
+                    "--no-isolation",
+                    str(projectdir),
+                ],
+                cwd=str(projectdir),
+                env=env,
+                check=False,
+            )
+            if r.returncode != 0:
+                quit("python -m build failed.")
+        artifacts = find_pypi_artifacts(projectdir)
+    if not artifacts:
+        quit("No PyPI artifacts (*.whl / *.tar.gz) found under packaging/pypi/out or dist/.")
+
+    token_path = Path.home() / ".identity" / "pypi.id"
+    token = read_identity_token(token_path)
+    if not token:
+        log1(f"  Skip PyPI (no token in {token_path})")
+        return
+
+    twine = shutil.which("twine")
+    if not twine:
+        quit("twine not found (required for PyPI upload).")
+
+    log1(f"Publishing to PyPI via twine ({len(artifacts)} artifact(s))...")
+    env = {
+        **os.environ,
+        "TWINE_USERNAME": "__token__",
+        "TWINE_PASSWORD": token,
+    }
+    r = subprocess.run(
+        [twine, "upload", "--non-interactive", *[str(p) for p in artifacts]],
+        cwd=str(projectdir),
+        env=env,
+        check=False,
+    )
+    if r.returncode != 0:
+        quit("twine upload failed.")
+
+
 def step_marketplace_publish(ctx: Context) -> None:
-    """Publish to public marketplaces when defined for this project type."""
+    """Publish to public marketplaces when defined for this project."""
     if ctx.opts.local:
         log1("Skipping marketplace publish (local)")
         return
 
+    published = False
     if ctx.project_type == "vsix":
         publish_vsix_marketplaces(ctx.projectdir, ctx.pkgname, ctx.version)
-        return
-    if ctx.project_type == "nodejs":
+        published = True
+    elif ctx.project_type == "nodejs":
         publish_npm_registry(ctx.projectdir)
-        return
+        published = True
 
-    log1(
-        f"No marketplace publish defined for project type "
-        f"{ctx.project_type!r} (currently: npm, vsix)"
-    )
+    if has_pypi_packaging(ctx.projectdir):
+        publish_pypi_registry(ctx.projectdir)
+        published = True
+
+    if not published:
+        log1(
+            f"No marketplace publish defined for project type "
+            f"{ctx.project_type!r} (currently: npm, vsix, pypi)"
+        )

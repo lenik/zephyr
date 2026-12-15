@@ -10,6 +10,7 @@ from pathlib import Path
 # (kind, rel_dir, make_goals, out_rels for remote fetch)
 MAKE_TARGETS: tuple[tuple[str, str, tuple[str, ...], tuple[str, ...]], ...] = (
     ("rpm", "packaging/rpm", ("rpm", "srpm"), ()),
+    ("pypi", "packaging/pypi", ("local",), ("packaging/pypi/out",)),
     ("mingw", "packaging/win32/mingw", ("local",), ("packaging/win32/mingw/out",)),
     ("innosetup", "packaging/win32/innosetup", ("local",), ("packaging/win32/innosetup/out",)),
     ("wix", "packaging/win32/wix", ("local",), ("packaging/win32/wix/out",)),
@@ -22,7 +23,7 @@ MAKE_TARGETS: tuple[tuple[str, str, tuple[str, ...], tuple[str, ...]], ...] = (
 @dataclass(frozen=True)
 class PackagingKind:
     name: str
-    """deb, rpm, npm, vsix, mingw, innosetup, wix, macos, arch, freebsd."""
+    """deb, rpm, pypi, npm, vsix, mingw, innosetup, wix, macos, arch, freebsd."""
     path: str = ""
 
 
@@ -59,6 +60,7 @@ def detect_packaging_kinds(root: Path) -> list[PackagingKind]:
             found.append(PackagingKind("vsix", "package.json"))
         else:
             found.append(PackagingKind("npm", "package.json"))
+    pypi_seen = False
     for kind, rel, _goals, _outs in MAKE_TARGETS:
         if kind == "rpm":
             d = resolve_rpm_dir(root)
@@ -68,4 +70,9 @@ def detect_packaging_kinds(root: Path) -> list[PackagingKind]:
         d = root / rel
         if (d / "Makefile").is_file():
             found.append(PackagingKind(kind, rel))
+            if kind == "pypi":
+                pypi_seen = True
+    # pyproject.toml alone still counts as pypi (built by PypiPackager).
+    if not pypi_seen and (root / "pyproject.toml").is_file():
+        found.append(PackagingKind("pypi", "pyproject.toml"))
     return found

@@ -294,6 +294,23 @@ def can_build_local(kind: str) -> bool:
         return Path("/etc/arch-release").is_file() and shutil.which("makepkg") is not None
     if kind == "rpm":
         return shutil.which("rpmbuild") is not None
+    if kind == "pypi":
+        py = "/usr/bin/python3" if Path("/usr/bin/python3").is_file() else shutil.which(
+            "python3"
+        )
+        if not py:
+            return False
+        try:
+            return (
+                subprocess.run(
+                    [py, "-c", "import build"],
+                    capture_output=True,
+                    check=False,
+                ).returncode
+                == 0
+            )
+        except OSError:
+            return False
     if kind == "win32":
         return can_build_local("mingw") or can_build_local("innosetup") or can_build_local("wix")
     return False

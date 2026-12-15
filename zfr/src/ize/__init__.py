@@ -69,6 +69,12 @@ def add_arguments(p: argparse.ArgumentParser) -> None:
     )
     p.add_argument("-v", "--verbose", action="store_true", help=_("also print skipped files"))
     p.add_argument(
+        "-q",
+        "--quiet",
+        action="store_true",
+        help=_("suppress the progress bar and 'No changes' tip"),
+    )
+    p.add_argument(
         "-m",
         "--mesonize",
         action=argparse.BooleanOptionalAction,
@@ -152,6 +158,7 @@ def run(args: argparse.Namespace) -> int:
         commit=args.commit,
         author=args.author,
         verbose=args.verbose,
+        quiet=bool(getattr(args, "quiet", False)),
         color=args.color,
         uncheck=args.uncheck,
         always=getattr(args, "always", None),

@@ -8,6 +8,7 @@ from .kinds import PackagingKind
 from .make_target import MakeTargetPackager
 from .npm import NpmPackager
 from .provider import Packager
+from .pypi import PypiPackager
 
 
 def packager_for(kind: PackagingKind) -> Packager:
@@ -16,4 +17,6 @@ def packager_for(kind: PackagingKind) -> Packager:
         return DebPackager()
     if kind.name in {"npm", "vsix"}:
         return NpmPackager(kind.name)
+    if kind.name == "pypi":
+        return PypiPackager()
     return MakeTargetPackager(kind.name, kind.path)

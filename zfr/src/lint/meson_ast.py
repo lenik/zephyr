@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from mesondoc.query import (  # noqa: F401
+from deps_path import ensure_mesondoc_on_path
+
+ensure_mesondoc_on_path()
+
+from mesondoc.query import (  # noqa: E402, F401
     assignment_names,
     command_refs_path,
     command_strings,
@@ -31,7 +35,7 @@ from mesondoc.query import (  # noqa: F401
     string_literals,
     subdir_names,
 )
-from mesondoc.ast import Call  # noqa: F401
+from mesondoc.ast import Call  # noqa: E402, F401
 
 
 def try_meson_doc(session: Any, rel: str = "meson.build") -> Any | None:

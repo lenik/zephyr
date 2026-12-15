@@ -38,6 +38,9 @@ def _parse_toml(text: str, filename: str) -> dict[str, Any]:
 
 def _parse_meson(text: str, filename: str) -> Any:
     try:
+        from deps_path import ensure_mesondoc_on_path
+
+        ensure_mesondoc_on_path()
         from mesondoc import parse
     except ImportError as exc:
         raise RuntimeError(
@@ -201,6 +204,9 @@ class Session:
         edits = EditList()
         if not self.dirty_meson:
             return edits
+        from deps_path import ensure_mesondoc_on_path
+
+        ensure_mesondoc_on_path()
         try:
             from mesondoc.print import format_preserve as _fmt
         except ImportError:

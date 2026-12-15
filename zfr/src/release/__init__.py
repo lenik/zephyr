@@ -4,7 +4,7 @@
 Pipeline: detect → tag/push → build/package → local deb install → deb/rpm
 upload (dput / private cloud) → optional ``gh release create``.
 
-Marketplace publish (npm / VSIX) is **not** included — use ``zfr publish``.
+Marketplace publish (npm / VSIX / PyPI) is **not** included — use ``zfr publish``.
 """
 
 from __future__ import annotations

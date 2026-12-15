@@ -148,7 +148,8 @@ def scan_project(
             continue
         file_to_rules[pathname] = matched
         for rule in matched:
-            key = str(path.resolve()) if path.exists() else pathname
+            # paths from the walk are already absolute
+            key = str(path)
             if key in seen[rule.id]:
                 continue
             seen[rule.id].add(key)

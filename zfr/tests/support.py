@@ -14,17 +14,14 @@ TOOLS = ROOT / "src"
 ZEPHYR = TOOLS / "zfr"
 BUILD = ROOT / "build"
 
+if str(TOOLS) not in sys.path:
+    sys.path.insert(0, str(TOOLS))
+from deps_path import ensure_mesondoc_on_path, mesondoc_path_candidates  # noqa: E402
+
 
 def _env() -> dict[str, str]:
     env = os.environ.copy()
-    parts = [str(TOOLS)]
-    for cand in (REPO.parent / "mesondoc" / "src", Path("/home/cursor/mesondoc/src")):
-        if cand.is_dir():
-            parts.insert(0, str(cand))
-            break
-    dist = Path("/usr/lib/python3/dist-packages")
-    if dist.is_dir():
-        parts.append(str(dist))
+    parts = [str(TOOLS), *(str(p) for p in mesondoc_path_candidates(TOOLS))]
     extra = os.pathsep.join(parts)
     prev = env.get("PYTHONPATH", "")
     env["PYTHONPATH"] = extra if not prev else extra + os.pathsep + prev
@@ -81,16 +78,6 @@ def run_wrapper(
 
 
 def add_src_to_path() -> None:
-    sys.path.insert(0, str(TOOLS))
-    # Prefer in-tree mesondoc checkout when developing alongside zephyr.
-    for cand in (
-        REPO.parent / "mesondoc" / "src",
-        Path("/home/cursor/mesondoc/src"),
-        Path("/usr/lib/python3/dist-packages"),
-    ):
-        if cand.is_dir() and str(cand) not in sys.path:
-            # mesondoc src first; dist-packages last as fallback
-            if cand.name == "src":
-                sys.path.insert(0, str(cand))
-            else:
-                sys.path.append(str(cand))
+    if str(TOOLS) not in sys.path:
+        sys.path.insert(0, str(TOOLS))
+    ensure_mesondoc_on_path(TOOLS)

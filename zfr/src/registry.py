@@ -86,7 +86,7 @@ COMMAND_SPECS: tuple[CommandSpec, ...] = (
     ),
     CommandSpec(
         "publish",
-        "release then publish to marketplaces (npm / VSIX)",
+        "release then publish to marketplaces (npm / VSIX / PyPI)",
         "publish",
     ),
     CommandSpec("ize", "refactor this project to current zephyr style", "ize"),

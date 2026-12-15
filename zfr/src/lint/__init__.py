@@ -38,7 +38,12 @@ def add_arguments(p: argparse.ArgumentParser) -> None:
     from lint.severity import parse_severity_level
 
     p.add_argument("-v", "--verbose", action="store_true", help=_("show passing checks too"))
-    p.add_argument("-q", "--quiet", action="store_true", help=_("only print errors"))
+    p.add_argument(
+        "-q",
+        "--quiet",
+        action="store_true",
+        help=_("only print errors; suppress the progress bar"),
+    )
     p.add_argument(
         "-b",
         "--browse",

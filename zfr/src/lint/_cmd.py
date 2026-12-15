@@ -13,6 +13,7 @@ from lint.filtering import filter_findings
 from lint.report import format_report
 from lint.severity import remap_severities
 from lint.util import _control, _role
+from progress import Progress, want_progress
 
 
 def _resolve_lint_root(root: Path) -> Path:
@@ -25,13 +26,17 @@ def _resolve_lint_root(root: Path) -> Path:
 
 
 def collect_findings(
-    root: Path, *, l10n_level: str = "L1"
+    root: Path,
+    *,
+    l10n_level: str = "L1",
+    progress: Progress | None = None,
 ) -> tuple[str, str, str, list[Finding]]:
     """Scan project, schedule rules, call each rule.lint(files, session)."""
     from std.lint_rules import all_lint_specs
     from lint.scanner import scan_project, select_scheduled
     from lint.session import Session
 
+    prog = progress or Progress(enabled=False)
     root = _resolve_lint_root(root).resolve()
     role = _role(root)
     if role == "meta":
@@ -55,6 +60,7 @@ def collect_findings(
         name=name,
     )
     rules = all_lint_specs()
+    prog.update(0, 0, "scanning…")
     _file_to_rules, rule_to_files = scan_project(root, rules, session)
     scheduled = select_scheduled(rules, rule_to_files, require_files=True)
 
@@ -63,8 +69,10 @@ def collect_findings(
     findings: list[Finding] = []
     seen: set[tuple[str, str | None, int | None, str]] = set()
     token = bind_session(session)
+    total = len(scheduled)
     try:
-        for spec, files in scheduled:
+        for i, (spec, files) in enumerate(scheduled, 1):
+            prog.update(i, total, f"{spec.id} {spec.code}")
             for f in spec.lint(files, session):
                 key = (f.code, f.file, f.line, f.message)
                 if key in seen:
@@ -73,6 +81,7 @@ def collect_findings(
                 findings.append(f)
     finally:
         reset_session(token)
+        prog.finish()
     return name, lang, role, findings
 
 
@@ -105,7 +114,13 @@ def cmd_lint(
             warning_level=warning_level,
             error_level=error_level,
         )
-    name, lang, role, findings = collect_findings(root, l10n_level=l10n_level)
+    prog = Progress(
+        enabled=want_progress(quiet=quiet),
+        prefix="zfr lint",
+    )
+    name, lang, role, findings = collect_findings(
+        root, l10n_level=l10n_level, progress=prog
+    )
     findings = filter_findings(findings, uncheck, always)
     remap_severities(findings, as_warning=warning_level, as_error=error_level)
     ai = resolve_for_ai_purpose(for_ai_purpose)

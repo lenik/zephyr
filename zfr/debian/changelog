@@ -1,5 +1,11 @@
 zephyr (2.10.0) testing; urgency=medium
 
+  * package/publish: detect packaging/pypi (or pyproject.toml), build
+    wheels/sdists, attach them to GitHub releases. `zfr release` /
+    `package -u` uploads to private repowhl (devpi via upload_pypi;
+    HTTP must use the host IP, not the s1 hostname); `zfr publish`
+    uploads to public PyPI (twine + ~/.identity/pypi.id).
+
   * CI: retry apt installs against snapshot.debian.org 503s.
   * CI: fix Build-Depends filter blank line; MinGW bash overlay;
     RPM Python 3.9 type-alias patch; cli.py Optional[int] alias.
@@ -37,6 +43,10 @@ zephyr (2.10.0) testing; urgency=medium
     check_*/family_findings wrappers); shared helpers stay data-only.
   * lint: meson.* rules analyse meson.build via mesondoc AST
     (session.meson_doc / mesondoc.query), not string scans.
+  * zfr: under venv/conda, locate mesondoc via sibling checkout or
+    dpkg -L python3-mesondoc (no hardcoded paths).
+  * lint/ize: interactive stderr progress bar (current rule); -q hides it.
+    Lazier mesondoc path setup; faster project scan keys.
   * ize: sink step logic into each ZI* rule (engine_for +
     capture_edits); drop run_step wrappers; extract convert/scaffold/
     debian_pkg helpers.
