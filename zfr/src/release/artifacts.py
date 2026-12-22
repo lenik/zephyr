@@ -154,14 +154,32 @@ def find_changes_file(
 ) -> str:
     project_dir = Path(project_dir)
     output_dir = Path(output_dir)
-    for pkg in _control_packages(project_dir / "debian" / "control", "Source"):
-        matches = sorted(
-            str(f)
-            for f in output_dir.glob(f"{pkg}_{version}_*.changes")
-            if f.is_file()
-        )
-        if matches:
-            return matches[0]
+    control = project_dir / "debian" / "control"
+    sources = _control_packages(control, "Source")
+    packages = [
+        p for p in _control_packages(control, "Package") if p not in sources
+    ]
+    for group in (sources, packages):
+        found: list[Path] = []
+        for pkg in group:
+            patterns = [
+                f"{pkg}_{version}_*.changes",
+                f"{pkg}_{version}.changes",
+            ]
+            if "-" not in version:
+                patterns.extend(
+                    [
+                        f"{pkg}_{version}-*_*.changes",
+                        f"{pkg}_{version}-*.changes",
+                    ]
+                )
+            for pat in patterns:
+                for f in output_dir.glob(pat):
+                    if f.is_file() and f not in found:
+                        found.append(f)
+        if found:
+            newest = max(found, key=lambda p: (p.stat().st_mtime, p.name))
+            return str(newest)
     return ""
 
 

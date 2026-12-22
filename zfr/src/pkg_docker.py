@@ -214,17 +214,29 @@ build4 -t "$dst" -w /workspace -- {shlex.quote(build_cmd)}
         )
         raise SystemExit(f"zfr package: remote build4 failed on {server}")
 
+    from pkg.upload import _debian_names
+
+    sources, packages = _debian_names(root)
+    deb_names = list(dict.fromkeys([*sources, *packages, name]))
+    rsync_includes: list[str] = []
+    for pkg in deb_names:
+        rsync_includes.extend(
+            [
+                f"--include={pkg}_*.deb",
+                f"--include={pkg}-*_*.deb",
+                f"--include={pkg}_*.dsc",
+                f"--include={pkg}_*.changes",
+                f"--include={pkg}_*.buildinfo",
+                f"--include={pkg}_*.tar.*",
+                f"--include={pkg}_*.orig.tar.*",
+                f"--include={pkg}_*.debian.tar.*",
+            ]
+        )
+
     rsync_pull = [
         "rsync",
         "-a",
-        f"--include={name}_*.deb",
-        f"--include={name}-*_*.deb",
-        f"--include={name}_*.dsc",
-        f"--include={name}_*.changes",
-        f"--include={name}_*.buildinfo",
-        f"--include={name}_*.tar.*",
-        f"--include={name}_*.orig.tar.*",
-        f"--include={name}_*.debian.tar.*",
+        *rsync_includes,
         "--exclude=*",
         f"{server}:{remote_parent}/",
         f"{parent}/",
