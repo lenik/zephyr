@@ -93,6 +93,47 @@ HTTPS_PROXY_D=$(_proxy_for_docker "${https_proxy:-${HTTPS_PROXY:-}}")
 DNS_ARGS=()
 if [ "$ARCH" = "i386" ] || [ "$PLATFORM" = "linux/386" ]; then
   DNS_ARGS+=(--dns 8.8.8.8 --dns 1.1.1.1)
+  # Resolve on the host: emulated i386 containers may be unable to query any
+  # DNS server, including public resolvers. /etc/hosts bypasses that failure.
+  _dns_hosts=(
+    deb.debian.org security.debian.org ftp.debian.org
+    snapshot.debian.org archive.debian.org
+    pypi.org files.pythonhosted.org
+  )
+  for _url in "${REPODEB_URL:-}" "$HTTP_PROXY_D" "$HTTPS_PROXY_D"; do
+    case "$_url" in
+      http://*|https://*)
+        _host=${_url#*://}
+        _host=${_host%%/*}
+        _host=${_host##*@}
+        _host=${_host%%:*}
+        case "$_host" in
+          ''|localhost|host.docker.internal|*[!a-zA-Z0-9.-]*) ;;
+          *) _dns_hosts+=("$_host") ;;
+        esac
+        ;;
+    esac
+  done
+  if command -v getent >/dev/null 2>&1; then
+    _seen_hosts=" "
+    for _host in "${_dns_hosts[@]}"; do
+      case "$_seen_hosts" in
+        *" $_host "*) continue ;;
+      esac
+      _seen_hosts="$_seen_hosts$_host "
+      _ip=""
+      for _attempt in 1 2 3; do
+        _ip=$(timeout 10 getent ahostsv4 "$_host" 2>/dev/null | awk 'NR == 1 {print $1}' || true)
+        [ -n "$_ip" ] && break
+        [ "$_attempt" = 3 ] || sleep 1
+      done
+      if [ -n "$_ip" ]; then
+        DNS_ARGS+=(--add-host "${_host}:${_ip}")
+      else
+        echo "build-deb: host could not resolve ${_host}" >&2
+      fi
+    done
+  fi
 fi
 
 docker run --rm --platform "$PLATFORM" \
