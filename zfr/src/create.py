@@ -267,6 +267,11 @@ def cmd_create(
     for path in install_std_files(dest, project=package):
         print(f"std ← {path.relative_to(dest)}")
 
+    from manifest_versions import sync_manifests
+
+    for rel in sync_manifests(dest):
+        print(f"version ← {rel}")
+
     print(f"git init + commit + tag v{init_version.lstrip('v')}")
     print("git config core.hooksPath .githooks")
     try:

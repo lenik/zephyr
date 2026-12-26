@@ -88,3 +88,14 @@ def ensure_changelog_version(ize: "Ize") -> None:
     version_path = ize.root / "VERSION"
     if ver and (not version_path.is_file() or version_file_version(ize.root) != ver):
         ize.write_text(version_path, ver + "\n", "snapshot of debian/changelog")
+    if ver:
+        from manifest_versions import changelog_manifest_version, manifest_changes
+
+        manifest_ver = changelog_manifest_version(ize.root)
+        for item in manifest_changes(ize.root):
+            if item["text"] != item["updated"]:
+                ize.write_text(
+                    ize.root / item["path"],
+                    item["updated"],
+                    f"package version from debian/changelog ({manifest_ver})",
+                )
