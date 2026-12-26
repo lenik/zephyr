@@ -159,6 +159,58 @@ Az aktuális könyvtárból induló parancsok először a *packagedir*-t határo
   útvonal és konkrét javítás tartozik. Interaktív terminálok CSR (console SGR)
   színeket használnak, hacsak nincs beállítva *NO_COLOR*.
 
+*issues*::
+  Lekérdezi az aktuális projekt issue-jait (cwd-től a szülők felé lép).
+  Alapértelmezés a tároló gyökerében lévő SQLite
+  *.config/zfr/issues.sqlite*. A GitHub issue-k nem kerülnek összevonásra,
+  amíg nem futtatja az *issues pull* (GitHub → SQLite) vagy
+  *issues push* (SQLite → GitHub) parancsot. A *-r* / *--repo* másik
+  projekt GitHub issue-jait választja (*zephyr* vagy *owner/name*).
+  Alapértelmezés: *open*
+  issue-k listázása. Numerikus argumentum (opcionális *#*) egy issue-t
+  mutat törzzsel és megjegyzésekkel. A többi szó címekben és törzsekben
+  keres. Az első szó lehet *list* / *query* / *search* / *view* /
+  *show*. Az *issues report* helyi issue-t rögzít.
+  A *zfr report* az *issues --repo zephyr report*.
+  Az *issues close N* az *N* issue-t feldolgozottnak jelöli (opcionális
+  megjegyzésszavak). Az *issues comment N* megjegyzést ad hozzá.
+  Az *issues pending* a nyitott issue-kat listázza, és *1*-gyel lép ki,
+  amíg marad. A release helyi issue-k feldolgozását kéri; a publish a
+  GitHub issue-kat is. A *--state* *open*, *closed* vagy *all* (alap *open*).
+  A *-L* / *--limit* korlátozza a listát (alap *30*).
+  A *-l* / *--label* szűr (ismételhető). A *--json* strukturált
+  rekordokat ír szkripteknek és MI-eszközöknek. Ha a stdout nem TTY, a
+  lista tabulátorral tagolt (*number*, *state*, *title*, *labels*).
+  A *-q* / *--quiet* elhagyja az MI-útmutatót. Szintén *zfr-issues*.
+
+*report*::
+  Issue-t rögzít a zephyr projekten.
+  A *zfr issues --repo zephyr report* rövidítése. Cím a *-t* / *--title* kapcsolóból
+  vagy a többi argumentumból. Törzs a *-b* / *--body*,
+  *--body-file* (*-* a stdinhez) vagy stdin, ha a stdin nem TTY
+  (hogy az MI-ügynökök törzset csövezhessenek).
+  Használja zephyrhez kapcsolódó jelentésekhez (CI szkriptek, lint/ize
+  szabályjavaslatok).
+  A *-l* / *--label* címkéket ad (ismételhető). A *-n* / *--dry-run*
+  létrehozás nélkül kiírja az issue-t. A *--json* a létrehozott rekordot
+  írja. Szintén *zfr-report*.
+
+*ci*::
+  GitHub Actions workflow-futásokat, feladatmetaadatokat és hibanaplókat
+  ment a tároló gyökerében lévő *.config/zfr/ci/* alá. Alapértelmezés:
+  lekérés (*--no-fetch* vagy *ZFR_CI_NO_FETCH* kivételével) és állapot
+  kiírása. A *fetch* a legutóbbi futásokat tölti le. A *status* a tárat
+  mutatja. Az *errors* a mentett kivonatokat írja. A *check* osztályozza
+  a hibákat: közös CI-szkript/workflow hibák (a sablonból másolt Actions
+  YAML és *scripts/ci*) tiszta helyi *zfr build* mellett *zfr report*
+  útján a zephyrhez kerülnek. A *pending* *1*-gyel lép ki, amíg
+  kezeletlen CI-hiba marad. A *close RUN* a projekthelyi hibát
+  kezeltnek jelöli. A következő kiadás előtt kezelje a korábbi CI-
+  hibákat (lásd *.cursor/rules/ci-errors.mdc*).
+  A *-L* / *--limit* korlátozza a lekért futásokat (alap *8*).
+  A *--json* strukturált rekordokat ír. A *-q* / *--quiet* elhagyja
+  az MI-tippet. Szintén *zfr-ci*.
+
 *shape*::
   0–100 *zephyr shape* pontszámot ír ki az aktuális *packagedir*-hez (mennyire
   illeszkedik teljesen a fa a zephyr csomagolási stílushoz). Monorepóban a
@@ -387,7 +439,7 @@ A forrásfa (nem a telepített csomag) *tests/* könyvtárat tartalmaz Python *u
 CLI lefedettséggel. A *meson test* (build könyvtár
 */build*) felfedi a *tests/test_*.py* fájlokat. A tesztek ideiglenes mintaprojekteket
 hoznak létre, és minden alpárbancsot kipróbálnak (*create*, *add*, *remove*,
-*rename*, *about*, *version*, *lint*, *shape*, *dist*, *ize*, *release*,
+*rename*, *about*, *version*, *lint*, *issues*, *report*, *shape*, *dist*, *ize*, *release*,
 *detect*, *help*), a *zfr-** burkolókat, nyelvi biztonsági pontszámot,
 gettext katalógusokat és a *man/<lang>/zfr.adoc* kézikönyveket locale-onként.
 Meson nélkül állítsa a *ZFR_PKGDATADIR*-t a zephyr checkout gyökerére

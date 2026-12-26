@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 _zfr_langs='antlr as bash bison c clib cobol cpp cpplib csharp d elixir erlang fortran gcc go haskell java kotlin lua nim ocaml pascal perl python ruby rust smalltalk swift typescript zig'
-_zfr_cmds='create rename add remove about version lint lintsel izesel comments shape dist build package lasterror ize i18n translate release publish detect help'
+_zfr_cmds='create rename add remove about version lint lintsel izesel comments issues report ci shape dist build package lasterror ize i18n translate release publish detect help'
 
 
 _zfr()
@@ -14,7 +14,7 @@ _zfr()
 	local i
 	for ((i = 1; i < cword; i++)); do
 		case "${words[i]}" in
-			create|rename|add|remove|about|version|lint|lintsel|izesel|comments|shape|dist|build|package|lasterror|ize|i18n|translate|release|publish|detect|help)
+			create|rename|add|remove|about|version|lint|lintsel|izesel|comments|issues|report|ci|shape|dist|build|package|lasterror|ize|i18n|translate|release|publish|detect|help)
 				cmd="${words[i]}"
 				break
 				;;
@@ -110,6 +110,55 @@ _zfr()
 			if [[ $cur == -* ]]; then
 				COMPREPLY=($(compgen -W '-C --directory -u --user -p --project -d --delete -q --quiet --help' -- "$cur"))
 			fi
+			;;
+		issues)
+			case $prev in
+				-C|--directory)
+					_filedir -d
+					return
+					;;
+				-r|--repo|--state|--limit|-L|--label|-l|--search|-s|--body-file)
+					COMPREPLY=()
+					return
+					;;
+			esac
+			if [[ $cur == -* ]]; then
+				COMPREPLY=($(compgen -W '-C --directory -r --repo --state -L --limit -l --label -s --search -t --title -b --body --body-file -n --dry-run --json -q --quiet --no-sync --chat --no-chat --help' -- "$cur"))
+				return
+			fi
+			COMPREPLY=($(compgen -W 'list query search view show report close comment pending push pull' -- "$cur"))
+			;;
+		report)
+			case $prev in
+				-C|--directory)
+					_filedir -d
+					return
+					;;
+				-r|--repo|-t|--title|-b|--body|--body-file|-l|--label)
+					COMPREPLY=()
+					return
+					;;
+			esac
+			if [[ $cur == -* ]]; then
+				COMPREPLY=($(compgen -W '-C --directory -r --repo -t --title -b --body --body-file -l --label -n --dry-run --json -q --quiet --no-sync --chat --no-chat --help' -- "$cur"))
+			fi
+			;;
+		ci)
+			case $prev in
+				-C|--directory)
+					_filedir -d
+					return
+					;;
+				-L|--limit)
+					COMPREPLY=()
+					return
+					;;
+			esac
+			if [[ $cur == -* ]]; then
+				COMPREPLY=($(compgen -W '-C --directory -L --limit --json -q --quiet --no-fetch --no-report --chat --no-chat --help' -- "$cur"))
+				return
+			fi
+			COMPREPLY=($(compgen -W 'fetch status errors check pending close' -- "$cur"))
 			;;
 		shape)
 			if [[ $cur == -* ]]; then
@@ -361,6 +410,9 @@ complete -F _zfr_lint zfr-lint
 complete -F _zfr_lintsel zfr-lintsel
 complete -F _zfr_izesel zfr-izesel
 complete -F _zfr_comments zfr-comments
+complete -F _zfr_issues zfr-issues
+complete -F _zfr_report zfr-report
+complete -F _zfr_ci zfr-ci
 complete -F _zfr_dist zfr-dist
 
 _zfr_lintsel()
@@ -391,6 +443,67 @@ _zfr_comments()
 	if [[ $cur == -* ]]; then
 		COMPREPLY=($(compgen -W '-C --directory -u --user -p --project -d --delete -q --quiet --help' -- "$cur"))
 	fi
+}
+
+_zfr_issues()
+{
+	local cur prev words cword
+	_init_completion || return
+	case $prev in
+		-C|--directory)
+			_filedir -d
+			return
+			;;
+		--state|--limit|-L|--label|-l|--search|-s|--body-file)
+			COMPREPLY=()
+			return
+			;;
+	esac
+	if [[ $cur == -* ]]; then
+		COMPREPLY=($(compgen -W '-C --directory --state -L --limit -l --label -s --search -t --title -b --body --body-file -n --dry-run --json -q --quiet --no-sync --chat --no-chat --help' -- "$cur"))
+		return
+	fi
+	COMPREPLY=($(compgen -W 'list query search view show report close comment pending' -- "$cur"))
+}
+
+_zfr_report()
+{
+	local cur prev words cword
+	_init_completion || return
+	case $prev in
+		-C|--directory)
+			_filedir -d
+			return
+			;;
+		-t|--title|-b|--body|--body-file|-l|--label)
+			COMPREPLY=()
+			return
+			;;
+	esac
+	if [[ $cur == -* ]]; then
+		COMPREPLY=($(compgen -W '-C --directory -t --title -b --body --body-file -l --label -n --dry-run --json -q --quiet --no-sync --chat --no-chat --help' -- "$cur"))
+	fi
+}
+
+_zfr_ci()
+{
+	local cur prev words cword
+	_init_completion || return
+	case $prev in
+		-C|--directory)
+			_filedir -d
+			return
+			;;
+		-L|--limit)
+			COMPREPLY=()
+			return
+			;;
+	esac
+	if [[ $cur == -* ]]; then
+		COMPREPLY=($(compgen -W '-C --directory -L --limit --json -q --quiet --no-fetch --no-report --help' -- "$cur"))
+		return
+	fi
+	COMPREPLY=($(compgen -W 'fetch status errors check pending close' -- "$cur"))
 }
 
 _zfr_shape()

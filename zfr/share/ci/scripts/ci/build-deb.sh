@@ -47,7 +47,7 @@ mkdir -p "$STAGE/.cursor/rules"
 if [ -d "$ROOT/../.cursor/rules" ]; then
   cp -a "$ROOT/../.cursor/rules/." "$STAGE/.cursor/rules/" || true
 fi
-for rule in version.mdc author.mdc translations.mdc proxy.mdc; do
+for rule in version.mdc author.mdc translations.mdc proxy.mdc ci-errors.mdc; do
   [ -f "$STAGE/.cursor/rules/$rule" ] || printf '# stub for CI packaging\n' >"$STAGE/.cursor/rules/$rule"
 done
 # Monorepo root READMEs installed via meson from ../README*.md
@@ -89,7 +89,14 @@ _proxy_for_docker() {
 HTTP_PROXY_D=$(_proxy_for_docker "${http_proxy:-${HTTP_PROXY:-}}")
 HTTPS_PROXY_D=$(_proxy_for_docker "${https_proxy:-${HTTPS_PROXY:-}}")
 
+# qemu-user i386 containers often cannot use Docker embedded DNS (127.0.0.11).
+DNS_ARGS=()
+if [ "$ARCH" = "i386" ] || [ "$PLATFORM" = "linux/386" ]; then
+  DNS_ARGS+=(--dns 8.8.8.8 --dns 1.1.1.1)
+fi
+
 docker run --rm --platform "$PLATFORM" \
+  "${DNS_ARGS[@]}" \
   -v "$STAGE:/work" \
   -w "/work/zfr" \
   --add-host=host.docker.internal:host-gateway \
@@ -110,6 +117,36 @@ docker run --rm --platform "$PLATFORM" \
 set -euo pipefail
 # CI packaging: skip dh_auto_test (needs private python3-mesondoc / full tree).
 export DEB_BUILD_OPTIONS="${DEB_BUILD_OPTIONS:+$DEB_BUILD_OPTIONS }nocheck"
+# Fail apt-get update when any index download fails (DNS, 404, …).
+printf "%s\n" "APT::Update::Error-Mode \"any\";" \
+  > /etc/apt/apt.conf.d/99ci-error-mode
+_dns_host() {
+  case "${BUILD_SUITE:-}" in
+    bullseye) printf "%s" snapshot.debian.org ;;
+    buster|stretch|jessie) printf "%s" archive.debian.org ;;
+    *) printf "%s" deb.debian.org ;;
+  esac
+}
+_ensure_dns() {
+  host=$(_dns_host)
+  n=0
+  while [ "$n" -lt 6 ]; do
+    if getent hosts "$host" >/dev/null 2>&1; then
+      return 0
+    fi
+    n=$((n + 1))
+    sleep "$n"
+  done
+  echo "build-deb: DNS lookup failed for ${host}; writing public nameservers" >&2
+  cat /etc/resolv.conf >&2 || true
+  printf "%s\n" "nameserver 8.8.8.8" "nameserver 1.1.1.1" "nameserver 9.9.9.9" \
+    > /etc/resolv.conf
+  sleep 2
+  getent hosts "$host" >/dev/null 2>&1 || true
+}
+_apt_indexes_ok() {
+  apt-cache show build-essential >/dev/null 2>&1
+}
 suite=${BUILD_SUITE:-}
 # EOL / stale suite apt sources (official mirrors drop or desync Release/pool).
 case "$suite" in
@@ -155,21 +192,23 @@ if [ "${BUILD_ARCH:-}" = "loong64" ] || [ "$arch_now" = "loong64" ] || \
   rm -rf /var/lib/apt/lists/*
 fi
 # Retry apt update+bootstrap; CDN edges sometimes serve stale Indexes → 404.
+# qemu i386 also hits transient DNS failures resolving the Debian mirrors.
 _apt_extra=()
 [ "${BUILD_SUITE:-}" = "bullseye" ] && _apt_extra+=(--allow-downgrades)
 _apt_ok=0
-for _try in 1 2 3 4 5; do
+for _try in 1 2 3 4 5 6 7 8; do
+  _ensure_dns
   apt-get clean
   rm -rf /var/lib/apt/lists/*
   if apt-get update -qq || apt-get update; then
-    if apt-get install -y -qq --no-install-recommends --fix-missing \
+    if _apt_indexes_ok && apt-get install -y -qq --no-install-recommends --fix-missing \
       "${_apt_extra[@]}" \
       build-essential debhelper devscripts dpkg-dev fakeroot equivs ca-certificates python3; then
       _apt_ok=1
       break
     fi
   fi
-  sleep $((_try * 3))
+  sleep $((_try * 4))
 done
 [ "$_apt_ok" = 1 ]
 # Prefer private apt (repodeb_aptly) for peer Build-Depends — never nested-build.

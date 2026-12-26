@@ -140,6 +140,48 @@ zfr add myapp another_app
   输出面向人类与 AI 编码者：每项发现含代码、路径与具体修复。
   交互式终端使用 CSR 着色，除非设置了 *NO_COLOR*。
 
+*issues*::
+  查询当前项目的 issue（从当前目录向父目录遍历）。默认使用仓库根目录的
+  SQLite 库 *.config/zfr/issues.sqlite*。除非执行 *issues pull*（GitHub
+  写入 SQLite）或 *issues push*（SQLite 推到 GitHub），否则不会合并
+  GitHub issue。*-r* / *--repo* 指定其他项目的 GitHub issue
+  （*zephyr* 或 *owner/name*）。默认列出 *open* issue。数字参数
+  （可选 *#*）显示一条 issue 及其正文和评论。其余词语搜索标题和正文。
+  第一个词可以是 *list* / *query* / *search* / *view* / *show*。
+  *issues report* 提交本地 issue。*zfr report* 等同于
+  *issues --repo zephyr report*。*issues close N*
+  将 issue *N* 标为已处理（可附评论词）。*issues comment N* 添加评论。
+  *issues pending* 列出未关闭 issue，只要还有剩余就以 *1* 退出。
+  release 须处理完本地 issue；publish 还须处理完 GitHub issue。
+  *--state* 为 *open*、*closed* 或 *all*（默认 *open*）。
+  *-L* / *--limit* 限制列表条数（默认 *30*）。
+  *-l* / *--label* 按标签过滤（可重复）。
+  *--json* 输出结构化记录，供脚本和 AI 工具使用。
+  stdout 不是 TTY 时，列表以制表符分隔（*number*、*state*、*title*、*labels*）。
+  *-q* / *--quiet* 省略 AI 提示尾注。也可使用 *zfr-issues*。
+
+*report*::
+  向 zephyr 项目提交 issue。是 *zfr issues --repo zephyr report* 的快捷方式。
+  标题来自 *-t* / *--title* 或其余参数。正文来自 *-b* / *--body*、
+  *--body-file*（*-* 表示 stdin），或 stdin 不是 TTY 时的标准输入
+  （便于 AI 代理通过管道传入正文）。CI 脚本、lint/ize 规则建议等
+  zephyr 相关问题用本命令报到 zephyr。*-l* / *--label* 添加标签（可重复）。
+  *-n* / *--dry-run* 只打印将要提交的 issue，不创建。*--json* 输出创建后的记录。
+  也可使用 *zfr-report*。
+
+*ci*::
+  把 GitHub Actions 的 workflow 运行、作业元数据和失败日志存到仓库根目录的
+  *.config/zfr/ci/*。默认会抓取（除非 *--no-fetch* 或 *ZFR_CI_NO_FETCH*）并打印状态。
+  *fetch* 下载最近的运行。*status* 显示存储。*errors* 打印已存摘录。
+  *check* 给失败分类：若错误来自公共 CI 脚本/workflow（随模板复制的
+  Actions YAML 与 *scripts/ci*），且本地 *zfr build* 无错误，则用
+  *zfr report* 报到 zephyr。*pending* 在仍有未处理 CI 失败时以 *1* 退出。
+  *close RUN* 把项目本地失败标为已处理。下次发布前须处理上次 CI 错误
+  （见 *.cursor/rules/ci-errors.mdc*）。
+  *-L* / *--limit* 限制抓取条数（默认 *8*）。
+  *--json* 输出结构化记录。*-q* / *--quiet* 省略 AI 提示。
+  也可使用 *zfr-ci*。
+
 *shape*::
   为当前 *packagedir* 输出 0–100 的 *zephyr shape* 得分（树与 zephyr 打包风格的匹配程度）。在 monorepo 中
   *packagedir* 可能与 *repodir*（git / meta 根）不同；工具用 shape 优先选择包目录而非仓库根。
@@ -361,7 +403,7 @@ zfr add myapp another_app
 
 源码树（非已安装包）包含 *tests/*，以 Python *unittest* 覆盖 CLI。*meson test*（构建目录
 */build*）发现 *tests/test_*.py*。测试创建临时示例项目并演练各子命令（*create*、*add*、*remove*、
-*rename*、*about*、*version*、*lint*、*shape*、*dist*、*ize*、*release*、
+*rename*、*about*、*version*、*lint*、*issues*、*report*、*shape*、*dist*、*ize*、*release*、
 *detect*、*help*）、*zfr-** 封装、语言置信度评分、
 gettext 目录，以及各 locale 手册 *man/<lang>/zfr.adoc*。
 不使用 Meson 时，将 *ZFR_PKGDATADIR* 设为 zephyr 检出根（*zfr/* 的父目录），*PYTHONPATH* 设为 *src/*。

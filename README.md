@@ -31,8 +31,8 @@ Build and install from the source tree with the usual `dpkg-buildpackage` /
 | Path | Purpose |
 |------|---------|
 | `/usr/share/zephyr/<lang>/` | Language template tree |
-| `/usr/bin/zfr` | Main CLI (`create`, `rename`, `add`, `remove`, `about`, `version`, `lint`, `shape`, `dist`, `ize`, `release`, `detect`) |
-| `/usr/bin/zfr-{create,rename,add,remove,about,version,lint,shape,dist,ize,release}` | Thin wrappers |
+| `/usr/bin/zfr` | Main CLI (`create`, `rename`, `add`, `remove`, `about`, `version`, `lint`, `issues`, `report`, `shape`, `dist`, `ize`, `release`, `detect`) |
+| `/usr/bin/zfr-{create,rename,add,remove,about,version,lint,issues,report,shape,dist,ize,release}` | Thin wrappers |
 | `man 1 zfr` | Manual page (localized pages under `share/man/<locale>/man1/`) |
 
 Supported languages include: **bash**, **c**, **clib**, **cpp**, **cpplib**, **csharp**, **erlang**,
@@ -69,6 +69,22 @@ root, otherwise this project only) and is what `packaging/rpm/Makefile` and
 `ninja srcdist` use. `zfr ize` upgrades an existing tree to current
 zephyr style (missing debian/packaging files, meson targets, AsciiDoc man
 pages, Meson version substitutions).
+`zfr issues` queries the current project's SQLite issue store
+(`.config/zfr/issues.sqlite`; `--json` for AI tools). `-r` / `--repo`
+selects another project's GitHub issues (`zephyr` or `owner/name`).
+GitHub issues are not merged unless you run `zfr issues pull` or
+`zfr issues push`. `zfr issues report` files a local issue.
+`zfr report` is `zfr issues --repo zephyr report` (CI scripts, lint/ize
+rule suggestions, and other zephyr-related reports). Title from `-t` or
+arguments; body from `-b`, `--body-file`, or stdin. `zfr issues close N`
+marks an issue processed; `zfr issues pending` exits 1 while any local
+open issue remains. Release requires local issues processed; publish
+also requires GitHub issues processed.
+`zfr ci` fetches GitHub Actions runs, job metadata, and failed logs into
+`.config/zfr/ci/`. `zfr ci check` handles previous CI errors: common
+workflow / `scripts/ci` failures with a clean local `zfr build` are filed
+with `zfr report` against zephyr. `zfr ci pending` exits 1 while
+unhandled CI failures remain; handle them before the next release.
 
 When a project has `po/` or `man/*.adoc`, `zfr lint -l/--l10n-level`
 checks coverage. Default is **L1** (10 locales). **L0** requires nothing;
@@ -90,7 +106,7 @@ meson test -C /build
 
 Meson runs `python3 -m unittest discover` on `tests/test_*.py`. The suite
 creates temporary example projects and exercises the CLI (`create`, `add`,
-`remove`, `rename`, `about`, `version`, `lint`, `dist`, `ize`, `release`, `detect`).
+`remove`, `rename`, `about`, `version`, `lint`, `issues`, `report`, `dist`, `ize`, `release`, `detect`).
 Set `ZFR_PKGDATADIR` to the zephyr checkout root (parent of `zfr/`) and
 `PYTHONPATH` to `src/` when running the tests without Meson.
 

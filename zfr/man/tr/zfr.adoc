@@ -157,6 +157,54 @@ Geçerli dizinden yürüyen komutlar önce *packagedir*'i çözümler.
   kod, yol ve somut düzeltme içerir. Etkileşimli terminaller *NO_COLOR*
   ayarlı değilse CSR renkleri kullanır.
 
+*issues*::
+  Geçerli projenin issue kayıtlarını sorgular (cwd'den üstlere çıkar).
+  Varsayılan, depo kökündeki SQLite *.config/zfr/issues.sqlite* deposudur.
+  *issues pull* (GitHub'dan SQLite'a) veya *issues push* (SQLite'tan
+  GitHub'a) çalıştırılmadıkça GitHub issue'ları birleştirilmez.
+  *-r* / *--repo* başka bir projenin GitHub issue'larını seçer
+  (*zephyr* veya *owner/name*). Varsayılan: *open* issue'ları listeler. Sayısal argüman
+  (isteğe bağlı *#*) gövde ve yorumlarla bir issue gösterir. Kalan
+  sözcükler başlık ve gövdelerde arar. İlk sözcük *list* / *query* /
+  *search* / *view* / *show* olabilir. *issues report* yerel issue açar.
+  *zfr report*, *issues --repo zephyr report* komutudur. *issues close N*, issue *N*'yi işlenmiş
+  işaretler (isteğe bağlı yorum sözcükleri). *issues comment N* yorum
+  ekler. *issues pending* açık issue'ları listeler ve kaldığı sürece
+  *1* ile çıkar. Release yerel issue'ların işlenmesini ister; publish
+  GitHub issue'larını da ister. *--state* *open*, *closed* veya *all* (varsayılan
+  *open*). *-L* / *--limit* listeyi sınırlar (varsayılan *30*).
+  *-l* / *--label* süzer (yinelenebilir). *--json* betikler ve YZ
+  araçları için yapılandırılmış kayıtlar basar. stdout TTY değilse liste
+  sekmeyle ayrılır (*number*, *state*, *title*, *labels*).
+  *-q* / *--quiet* YZ ipucunu atlar. Ayrıca *zfr-issues*.
+
+*report*::
+  zephyr projesine issue kaydeder.
+  *zfr issues --repo zephyr report* kısayolu. Başlık *-t* / *--title* veya kalan
+  argümanlardan. Gövde *-b* / *--body*, *--body-file* (stdin için *-*)
+  veya stdin TTY değilken standart girdiden (YZ ajanları gövdeyi
+  borulayabilsin). CI betikleri ve lint/ize kural önerileri gibi
+  zephyr ile ilgili bildirimler için kullanın.
+  *-l* / *--label* etiket ekler (yinelenebilir).
+  *-n* / *--dry-run* oluşturmadan issue'yu basar. *--json* oluşturulan
+  kaydı basar. Ayrıca *zfr-report*.
+
+*ci*::
+  GitHub Actions iş akışı çalıştırmalarını, iş meta verilerini ve hata
+  günlüklerini depo kökündeki *.config/zfr/ci/* altına alır. Varsayılan:
+  getir (*--no-fetch* veya *ZFR_CI_NO_FETCH* hariç) ve durumu yazdır.
+  *fetch* son çalıştırmaları indirir. *status* depoyu gösterir.
+  *errors* kayıtlı alıntıları basar. *check* hataları sınıflandırır:
+  ortak CI betik/iş akışı hataları (şablondan kopyalanan Actions YAML
+  ve *scripts/ci*) ve temiz yerel *zfr build* varsa *zfr report* ile
+  zephyr'e bildirilir. *pending* işlenmemiş CI hataları kaldıkça *1*
+  ile çıkar. *close RUN* proje yerel hatayı işlenmiş işaretler.
+  Sonraki yayından önce önceki CI hatalarını işleyin
+  (bkz. *.cursor/rules/ci-errors.mdc*).
+  *-L* / *--limit* getirilen çalıştırma sayısını sınırlar (varsayılan *8*).
+  *--json* yapılandırılmış kayıtları basar. *-q* / *--quiet* YZ ipucunu
+  atlar. Ayrıca *zfr-ci*.
+
 *shape*::
   Geçerli *packagedir* için 0–100 *zephyr shape* puanı yazdırır (ağacın
   zephyr paketleme stiline ne kadar uyduğu). Monorepo'da *packagedir*
@@ -382,7 +430,7 @@ Kaynak ağacı (kurulu paket değil) CLI'nin Python *unittest* kapsamını
 içeren *tests/* içerir. *meson test* (derleme dizini */build*)
 *tests/test_*.py*'yi keşfeder. Testler geçici örnek projeler oluşturur ve
 her alt komutu (*create*, *add*, *remove*, *rename*, *about*, *version*,
-*lint*, *shape*, *dist*, *ize*, *release*, *detect*, *help*), *zfr-**
+*lint*, *issues*, *report*, *shape*, *dist*, *ize*, *release*, *detect*, *help*), *zfr-**
 sarmalayıcılarını, dil güven puanlamasını, gettext kataloglarını ve
 yerel başına *man/<lang>/zfr.adoc* kılavuzlarını çalıştırır. Meson
 olmadan *ZFR_PKGDATADIR*'i zephyr checkout köküne (*zfr/*'nin üstü) ve

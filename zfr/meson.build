@@ -164,6 +164,9 @@ wrapper_names = [
     'zfr-lintsel',
     'zfr-izesel',
     'zfr-comments',
+    'zfr-issues',
+    'zfr-report',
+    'zfr-ci',
     'zfr-dist',
     'zfr-ize',
     'zfr-i18n',
@@ -253,7 +256,7 @@ foreach lang : man_i18n_langs
 endforeach
 
 # Bash completion (same script under several command names)
-foreach completion_name : ['zfr', 'zfr-create', 'zfr-rename', 'zfr-add', 'zfr-remove', 'zfr-about', 'zfr-version', 'zfr-lint', 'zfr-lintsel', 'zfr-izesel', 'zfr-comments', 'zfr-dist', 'zfr-ize', 'zfr-i18n', 'zfr-translate', 'zfr-shape', 'zfr-build', 'zfr-package', 'zfr-lasterror', 'zfr-release', 'zfr-publish']
+foreach completion_name : ['zfr', 'zfr-create', 'zfr-rename', 'zfr-add', 'zfr-remove', 'zfr-about', 'zfr-version', 'zfr-lint', 'zfr-lintsel', 'zfr-izesel', 'zfr-comments', 'zfr-issues', 'zfr-report', 'zfr-ci', 'zfr-dist', 'zfr-ize', 'zfr-i18n', 'zfr-translate', 'zfr-shape', 'zfr-build', 'zfr-package', 'zfr-lasterror', 'zfr-release', 'zfr-publish']
     install_data(
         'zfr.bash',
         install_dir: datadir / 'bash-completion' / 'completions',
@@ -268,7 +271,7 @@ install_data(
 )
 
 # Shared with the monorepo agent rules (../.cursor/rules); not duplicated under zfr/.
-foreach rule : ['version.mdc', 'author.mdc', 'translations.mdc', 'proxy.mdc']
+foreach rule : ['version.mdc', 'author.mdc', 'translations.mdc', 'proxy.mdc', 'ci-errors.mdc']
     meson.add_install_script(
         'sh',
         '-c',

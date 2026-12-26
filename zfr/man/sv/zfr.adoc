@@ -157,6 +157,54 @@ Kommandon som går från aktuell katalog löser *packagedir* först.
   sökväg och en konkret fix. Interaktiva terminaler använder CSR-färger om
   *NO_COLOR* inte är satt.
 
+*issues*::
+  Frågar efter issues i det aktuella projektet (går från cwd mot
+  föräldrar). Standard är SQLite-lagret *.config/zfr/issues.sqlite* i
+  förrådets rot. GitHub-issues slås inte ihop om du inte kör
+  *issues pull* (GitHub till SQLite) eller *issues push* (SQLite till GitHub).
+  *-r* / *--repo* väljer GitHub-issues för ett annat projekt
+  (*zephyr* eller *owner/name*). Standard: lista *open*-issues. Ett numeriskt argument
+  (valfritt *#*) visar en issue med brödtext och kommentarer. Övriga ord
+  söker i titlar och brödtexter. Första ordet kan vara *list* / *query* /
+  *search* / *view* / *show*. *issues report* lämnar in en lokal issue.
+  *zfr report* är *issues --repo zephyr report*. *issues close N* markerar issue *N* som
+  behandlad (valfria kommentarsord). *issues comment N* lägger till en
+  kommentar. *issues pending* listar öppna issues och avslutas med *1*
+  så länge några återstår. Release kräver behandlade lokala issues;
+  publish kräver även GitHub-issues. *--state* är *open*, *closed* eller *all*
+  (standard *open*). *-L* / *--limit* begränsar listan (standard *30*).
+  *-l* / *--label* filtrerar (upprepningsbar). *--json* skriver
+  strukturerade poster för skript och AI-verktyg. Om stdout inte är en
+  TTY är listan tabbseparerad (*number*, *state*, *title*, *labels*).
+  *-q* / *--quiet* utelämnar AI-tipset. Även *zfr-issues*.
+
+*report*::
+  Lämnar in en issue på zephyr-projektet. Genväg för
+  *zfr issues --repo zephyr report*. Titel från *-t* / *--title* eller övriga argument.
+  Brödtext från *-b* / *--body*, *--body-file* (*-* för stdin) eller
+  stdin när stdin inte är en TTY (så att AI-agenter kan pipa en text).
+  Använd detta för zephyr-relaterade rapporter som CI-skript och
+  lint/ize-regelförslag.
+  *-l* / *--label* lägger till etiketter (upprepningsbar).
+  *-n* / *--dry-run* skriver ut issuen utan att skapa den.
+  *--json* skriver den skapade posten. Även *zfr-report*.
+
+*ci*::
+  Hämtar GitHub Actions-körningar, jobbmetadata och felloggar till
+  *.config/zfr/ci/* i förrådets rot. Standard: hämta (utom
+  *--no-fetch* eller *ZFR_CI_NO_FETCH*) och skriv ut status.
+  *fetch* laddar ned senaste körningar. *status* visar lagret.
+  *errors* skriver ut sparade utdrag. *check* klassificerar fel:
+  gemensamma CI-skript/workflow-fel (Actions-YAML och *scripts/ci*
+  kopierade från mallen) med en ren lokal *zfr build* lämnas in med
+  *zfr report* mot zephyr. *pending* avslutas med *1* så länge
+  ohanterade CI-fel finns kvar. *close RUN* markerar ett projektlokalt
+  fel som hanterat. Hantera tidigare CI-fel före nästa utgåva
+  (se *.cursor/rules/ci-errors.mdc*).
+  *-L* / *--limit* begränsar hämtade körningar (standard *8*).
+  *--json* skriver strukturerade poster. *-q* / *--quiet* utelämnar
+  AI-tipset. Även *zfr-ci*.
+
 *shape*::
   Skriver ut en *zephyr shape*-poäng 0–100 för aktuellt *packagedir* (hur
   fullständigt trädet matchar zephyr-paketeringsstil). I ett monorepo kan
@@ -382,7 +430,7 @@ Källträdet (inte det installerade paketet) inkluderar *tests/* med
 Python *unittest*-täckning av CLI. *meson test* (byggkatalog
 */build*) hittar *tests/test_*.py*. Tester skapar temporära exempel-
 projekt och testar varje delkommando (*create*, *add*, *remove*,
-*rename*, *about*, *version*, *lint*, *shape*, *dist*, *ize*, *release*,
+*rename*, *about*, *version*, *lint*, *issues*, *report*, *shape*, *dist*, *ize*, *release*,
 *detect*, *help*), *zfr-*-omslagen, språkkonfidenspoäng,
 gettext-kataloger och de lokala handböckerna *man/<lang>/zfr.adoc*
 per locale.

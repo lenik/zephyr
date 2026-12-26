@@ -163,6 +163,27 @@ def install_ci_scaffold(dest: Path) -> list[Path]:
     return installed
 
 
+_GITIGNORE_CI_LINES = (
+    ".config/zfr/ci/",
+    ".config/zfr/issues.sqlite",
+    ".config/zfr/issues.sqlite-*",
+)
+
+
+def ensure_zfr_gitignore(dest: Path) -> Path | None:
+    """Keep fetched CI logs and the issues DB out of git."""
+    path = dest / ".gitignore"
+    existing = path.read_text(encoding="utf-8") if path.is_file() else ""
+    missing = [line for line in _GITIGNORE_CI_LINES if line not in existing.splitlines()]
+    if not missing:
+        return path if path.is_file() else None
+    prefix = existing
+    if prefix and not prefix.endswith("\n"):
+        prefix += "\n"
+    path.write_text(prefix + "\n".join(missing) + "\n", encoding="utf-8")
+    return path
+
+
 def install_std_files(dest: Path, *, project: str | None = None) -> list[Path]:
     """Install/overwrite LICENSE, .githooks/pre-commit, cursor rules, and CI scaffold."""
     installed: list[Path] = []
@@ -174,6 +195,9 @@ def install_std_files(dest: Path, *, project: str | None = None) -> list[Path]:
         if path is not None:
             installed.append(path)
     installed.extend(install_ci_scaffold(dest))
+    gi = ensure_zfr_gitignore(dest)
+    if gi is not None:
+        installed.append(gi)
     return installed
 
 

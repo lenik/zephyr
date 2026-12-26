@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zephyr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 01:03+0800\n"
+"POT-Creation-Date: 2026-12-26 12:51+0800\n"
 "PO-Revision-Date: 2026-08-25 18:13+0800\n"
 "Last-Translator: Cursor Agent\n"
 "Language-Team: Russian\n"
@@ -96,6 +96,69 @@ msgstr "просмотр файлов, которые meson установит (
 msgid "with --look, limit tree depth to N levels (implies --look; default is unlimited)"
 msgstr "с --look ограничить глубину дерева до N уровней (подразумевает --look; по умолчанию без лимита)"
 
+#: src/ci.py:28
+msgid "fetch GitHub Actions build outputs and errors into the project"
+msgstr "загрузить выводы и ошибки сборок GitHub Actions в проект"
+
+#: src/ci.py:30
+msgid "Fetch GitHub Actions workflow runs, job metadata, and failed logs into .config/zfr/ci/ at the repository root. Default: fetch (unless --no-fetch) and print status. ``zfr ci errors`` prints stored error excerpts. ``zfr ci check`` classifies failures: common CI script/workflow errors with a clean local build are filed with zfr report against zephyr. ``zfr ci pending`` exits 1 while unhandled CI failures remain. ``zfr ci close RUN`` marks a project-local failure handled. Use --json for structured records."
+msgstr "Сохраняет запуски workflow GitHub Actions, метаданные заданий и журналы ошибок в .config/zfr/ci/ в корне репозитория. По умолчанию загружает (кроме --no-fetch) и печатает состояние. ``zfr ci errors`` печатает сохранённые выдержки ошибок. ``zfr ci check`` классифицирует сбои: ошибки общих CI-скриптов/workflow при чистой локальной сборке оформляются через zfr report в zephyr. ``zfr ci pending`` завершается с 1, пока остаются необработанные сбои CI. ``zfr ci close RUN`` помечает локальный сбой проекта обработанным. Для структурированных записей используйте --json."
+
+#: src/ci.py:45
+msgid "AI hint: `zfr ci fetch` stores Actions logs under .config/zfr/ci/; `zfr ci check` reports common CI script failures to zephyr when the local build is clean; `zfr ci pending` exits 1 until previous CI errors are handled; `zfr ci close RUN` marks a project-local failure."
+msgstr "Подсказка для ИИ: ``zfr ci fetch`` сохраняет журналы Actions в .config/zfr/ci/; ``zfr ci check`` сообщает zephyr об общих сбоях CI-скриптов, если локальная сборка чистая; ``zfr ci pending`` завершается с 1, пока не обработаны прошлые ошибки CI; ``zfr ci close RUN`` помечает локальный сбой проекта."
+
+#: src/ci.py:52
+msgid "AI hint: handle previous CI errors before the next release. Fix project-local failures then `zfr ci close RUN`. Common CI script failures with a clean local build are reported by `zfr ci check`."
+msgstr "Подсказка для ИИ: перед следующим выпуском обработайте прошлые ошибки CI. Исправьте локальные сбои проекта, затем ``zfr ci close RUN``. Общие сбои CI-скриптов при чистой локальной сборке сообщает ``zfr ci check``."
+
+#: src/ci.py:64 src/comments_cmd.py:42 src/issues.py:181 src/issues.py:240
+#: src/izesel.py:309 src/lintsel.py:311
+msgid "project directory (default: walk from cwd)"
+msgstr "каталог проекта (по умолчанию: обход вверх от cwd)"
+
+#: src/ci.py:71
+msgid "maximum workflow runs to fetch (default: 8)"
+msgstr "максимум запусков workflow для загрузки (по умолчанию: 8)"
+
+#: src/ci.py:76 src/issues.py:218 src/issues.py:282
+msgid "print JSON (for scripts and AI tools)"
+msgstr "вывести JSON (для скриптов и ИИ-инструментов)"
+
+#: src/ci.py:82 src/comments_cmd.py:67 src/issues.py:224 src/issues.py:288
+msgid "omit the AI hint trailer"
+msgstr "не добавлять завершающую подсказку ИИ"
+
+#: src/ci.py:87
+msgid "use the stored CI results; do not contact GitHub"
+msgstr "использовать сохранённые результаты CI; не обращаться к GitHub"
+
+#: src/ci.py:92
+msgid "with check: classify only; do not file common CI issues"
+msgstr "с check: только классифицировать; не создавать общие CI-задачи"
+
+#: src/ci.py:98
+msgid "fetch|status|errors|check|pending|close RUN"
+msgstr "загрузить|состояние|ошибки|проверить|ожидает|закрыть RUN: fetch|status|errors|check|pending|close RUN"
+
+#: src/ci.py:170
+msgid "no stored CI errors\n"
+msgstr "нет сохранённых ошибок CI\n"
+
+#: src/ci.py:214
+msgid "CI run id required"
+msgstr "требуется идентификатор запуска CI"
+
+#: src/ci.py:221
+#, python-format
+msgid "handled CI run %(run)s"
+msgstr "запуск CI %(run)s отмечен обработанным"
+
+#: src/ci.py:288
+#, python-format
+msgid "unknown ci action %s"
+msgstr "неизвестное действие ci %s"
+
 #: src/comments_cmd.py:20
 msgid "print or delete project/user lint.comments with an AI work hint"
 msgstr "показать или удалить lint.comments проекта/пользователя с подсказкой работы для ИИ"
@@ -108,10 +171,6 @@ msgstr "Показывает комментарии с предложениям�
 msgid "only these rule ids (default: all)"
 msgstr "порог bool 0-100 (по умолчанию: %s)"
 
-#: src/comments_cmd.py:42 src/lintsel.py:284
-msgid "project directory (default: walk from cwd)"
-msgstr "каталог проекта (по умолчанию: обход вверх от cwd)"
-
 #: src/comments_cmd.py:49
 msgid "user comments only (~/.config/zfr/lint.comments)"
 msgstr "только комментарии пользователя (~/.config/zfr/lint.comments)"
@@ -123,10 +182,6 @@ msgstr "только комментарии проекта (.config/zfr/lint.com
 #: src/comments_cmd.py:61
 msgid "delete matching comments (files or selected sections)"
 msgstr "удалить совпадающие комментарии (файлы или выбранные разделы)"
-
-#: src/comments_cmd.py:67
-msgid "omit the AI hint trailer"
-msgstr "не добавлять завершающую подсказку ИИ"
 
 #: src/comments_cmd.py:93
 msgid "No matching lint.comments to delete."
@@ -191,6 +246,7 @@ msgid "Print the detected language of the current project and layout details on 
 msgstr "Вывести обнаруженный язык текущего проекта и сведения о структуре в stderr."
 
 #: src/dist.py:61
+#, fuzzy, python-format
 msgid "write the archive into DIR (default: meson-dist, or %%_topdir/SOURCES with --rpm; usually $HOME/rpmbuild)"
 msgstr "записать архив в DIR (по умолчанию: meson-dist или %_topdir/SOURCES ($HOME/rpmbuild) с --rpm)"
 
@@ -203,6 +259,7 @@ msgid "archive format (default: xz)"
 msgstr "формат архива (по умолчанию: xz)"
 
 #: src/dist.py:87
+#, fuzzy, python-format
 msgid "name the archive NAME-VERSION.tar.xz and write it to %%_topdir/SOURCES ($HOME/rpmbuild by default; ~/.rpmmacros) unless -o is given"
 msgstr "назвать архив NAME-VERSION.tar.xz и записать в %_topdir/SOURCES ($HOME/rpmbuild), если не указан -o"
 
@@ -338,312 +395,372 @@ msgstr "zu prüfende Locale"
 msgid "--install-derived requires --po-dir and --domain"
 msgstr "--install-derived требует --po-dir и --domain"
 
-#: src/ize/__init__.py:76
+#: src/issues.py:36
+msgid "query local project issues; -r/--repo talks to GitHub"
+msgstr "запросить локальные issues проекта; -r/--repo обращается к GitHub"
+
+#: src/issues.py:38
+msgid "Query issues for the current project (walks parents from cwd). By default this is the SQLite file .config/zfr/issues.sqlite at the repository root. GitHub issues are not merged unless you run ``zfr issues pull`` (GitHub → SQLite) or ``zfr issues push`` (SQLite → GitHub). -r / --repo selects another project's GitHub issues (``zephyr`` or ``owner/name``). Default: list open issues. A numeric argument shows one issue. Remaining words search titles and bodies. ``zfr issues report`` files a local issue. ``zfr report`` is ``zfr issues --repo zephyr report``. ``zfr issues close N`` marks an issue processed. ``zfr issues pending`` exits 1 while any open issue remains. Output is tab-separated when stdout is not a TTY so AI tools can parse it. Use --json for structured records."
+msgstr "Запрашивает issues текущего проекта (поднимается от cwd к родителям). По умолчанию это файл SQLite .config/zfr/issues.sqlite в корне репозитория. GitHub issues не сливаются, пока вы не выполните ``zfr issues pull`` (GitHub в SQLite) или ``zfr issues push`` (SQLite в GitHub). -r / --repo выбирает GitHub issues другого проекта (``zephyr`` или ``owner/name``). По умолчанию: список открытых issues. Числовой аргумент показывает одну issue. Остальные слова ищут в заголовках и текстах. ``zfr issues report`` создаёт локальную issue. ``zfr report`` — это ``zfr issues --repo zephyr report``. ``zfr issues close N`` помечает issue как обработанную. ``zfr issues pending`` завершается с 1, пока остаётся открытая. Вывод разделяется табуляцией, если stdout не TTY, чтобы ИИ-инструменты могли его разобрать. Используйте --json для структурированных записей."
+
+#: src/issues.py:55
+msgid "report an issue to zephyr (issues --repo zephyr report)"
+msgstr "сообщить issue в zephyr (issues --repo zephyr report)"
+
+#: src/issues.py:57
+msgid "File an issue on the zephyr project. Same as ``zfr issues --repo zephyr report``. Title from -t or remaining arguments. Body from -b, --body-file, or stdin when stdin is not a TTY (AI-friendly). Zephyr-related reports (CI scripts, lint/ize rule suggestions) use this command. ``zfr issues report`` without --repo files on the current project's SQLite store."
+msgstr "Создаёт issue в проекте zephyr. То же, что ``zfr issues --repo zephyr report``. Заголовок из -t или оставшихся аргументов. Текст из -b, --body-file или stdin, если stdin не TTY (удобно для ИИ). Сообщения, связанные с zephyr (скрипты CI, предложения правил lint/ize), используют эту команду. ``zfr issues report`` без --repo создаёт в хранилище SQLite текущего проекта."
+
+#: src/issues.py:137
+msgid "AI hint: `zfr issues` lists local open issues; `-r/--repo zephyr` queries GitHub. `zfr issues pull` / `push` sync with GitHub when you ask. `zfr issues report` files a local issue; `zfr report` files on zephyr. `zfr issues close N` marks it processed. Pass --json for structured output."
+msgstr "Подсказка для ИИ: ``zfr issues`` выводит локальные открытые issues; ``-r/--repo zephyr`` запрашивает GitHub. ``zfr issues pull`` / ``push`` синхронизирует с GitHub по вашей команде. ``zfr issues report`` создаёт локальную issue; ``zfr report`` создаёт в zephyr. ``zfr issues close N`` помечает её обработанной. Передайте --json для структурированного вывода."
+
+#: src/issues.py:144
+msgid "AI hint: process every open local issue, then `zfr issues close N`. Do not release while `zfr issues pending` still fails. Publish also requires GitHub issues processed (`zfr issues -r REPO pending`)."
+msgstr "Подсказка для ИИ: обработайте каждую открытую локальную issue, затем ``zfr issues close N``. Не выпускайте, пока ``zfr issues pending`` ещё завершается ошибкой. Publish также требует обработанных GitHub issues (``zfr issues -r REPO pending``)."
+
+#: src/issues.py:187
+msgid "GitHub repo: zephyr or owner/name (default: local SQLite)"
+msgstr "репозиторий GitHub: zephyr или owner/name (по умолчанию: локальный SQLite)"
+
+#: src/issues.py:193
+msgid "issue state filter (default: open)"
+msgstr "фильтр состояния issue (по умолчанию: open)"
+
+#: src/issues.py:200
+msgid "maximum issues to list (default: 30)"
+msgstr "максимум issues в списке (по умолчанию: 30)"
+
+#: src/issues.py:207
+msgid "filter by label (repeatable)"
+msgstr "фильтр по метке (можно повторять)"
+
+#: src/issues.py:213
+msgid "search query (also: remaining arguments)"
+msgstr "поисковый запрос (также: остальные аргументы)"
+
+#: src/issues.py:229 src/issues.py:293
+msgid "ignored; GitHub sync is explicit via push/pull"
+msgstr "игнорируется; синхронизация с GitHub выполняется явно через push/pull"
+
+#: src/issues.py:246
+msgid "GitHub repo: zephyr or owner/name (zfr report defaults to zephyr)"
+msgstr "репозиторий GitHub: zephyr или owner/name (zfr report по умолчанию zephyr)"
+
+#: src/issues.py:252
+msgid "issue title (default: remaining arguments)"
+msgstr "заголовок issue (по умолчанию: остальные аргументы)"
+
+#: src/issues.py:258
+msgid "issue body (default: stdin when not a TTY)"
+msgstr "текст issue (по умолчанию: stdin, если не TTY)"
+
+#: src/issues.py:264
+msgid "read issue body from FILE (- for stdin)"
+msgstr "читать текст issue из FILE (- означает stdin)"
+
+#: src/issues.py:271
+msgid "add label (repeatable)"
+msgstr "добавить метку (можно повторять)"
+
+#: src/issues.py:277
+msgid "print the issue that would be filed, do not create it"
+msgstr "вывести issue, которая была бы создана, не создавая её"
+
+#: src/issues.py:296
+msgid "issue title words"
+msgstr "слова заголовка issue"
+
+#: src/issues.py:305
+msgid "with report: issue title (default: remaining arguments)"
+msgstr "с report: заголовок issue (по умолчанию: остальные аргументы)"
+
+#: src/issues.py:311
+msgid "with report: issue body (default: stdin when not a TTY)"
+msgstr "с report: текст issue (по умолчанию: stdin, если не TTY)"
+
+#: src/issues.py:317
+msgid "with report: read issue body from FILE (- for stdin)"
+msgstr "с report: читать текст issue из FILE (- означает stdin)"
+
+#: src/issues.py:323
+msgid "with report: print the issue, do not create it"
+msgstr "с report: вывести issue, не создавая её"
+
+#: src/issues.py:328
+msgid "issue number, search words, or: report|close|comment|pending|push|pull …"
+msgstr "номер issue, слова поиска или: report|close|comment|pending|push|pull …"
+
+#: src/issues.py:346
+#, python-format
+msgid "invalid issue number %r"
+msgstr "недопустимый номер issue %r"
+
+#: src/issues.py:365
+#, python-format
+msgid "pulled %(n)s GitHub issue(s)"
+msgstr "получено %(n)s GitHub issue"
+
+#: src/issues.py:373
+#, python-format
+msgid "pushed GitHub issues (created %(created)s, closed %(closed)s)"
+msgstr "отправлены GitHub issues (создано %(created)s, закрыто %(closed)s)"
+
+#: src/issues.py:391 src/issues.py:399 src/issues.py:412
+#: src/issues_report.py:103 src/issues_report.py:111 src/issues_report.py:126
+msgid "issue number required"
+msgstr "нужен номер issue"
+
+#: src/issues.py:408 src/issues_report.py:122
+#, python-format
+msgid "closed #%(num)s"
+msgstr "закрыта #%(num)s"
+
+#: src/issues.py:452
+#, python-format
+msgid "issue %s not found"
+msgstr "issue %s не найдена"
+
+#: src/issues.py:454 src/issues_report.py:133
+msgid "comment body required"
+msgstr "нужен текст комментария"
+
+#: src/issues_fmt.py:41
+msgid "(no matching issues)"
+msgstr "(нет подходящих issues)"
+
+#: src/issues_fmt.py:84 src/issues_report.py:236 src/issues_report.py:256
+msgid "(no description)"
+msgstr "(нет описания)"
+
+#: src/issues_fmt.py:88
+msgid "comments:"
+msgstr "комментарии:"
+
+#: src/issues_fmt.py:113
+#, python-format
+msgid "cannot read body file %(path)s: %(err)s"
+msgstr "не удалось прочитать файл текста %(path)s: %(err)s"
+
+#: src/issues_report.py:36
+#, python-format
+msgid "created %(url)s"
+msgstr "создано %(url)s"
+
+#: src/issues_report.py:38
+#, python-format
+msgid "created #%(num)s"
+msgstr "создана #%(num)s"
+
+#: src/issues_report.py:71
+msgid "cannot resolve the zephyr GitHub repository"
+msgstr "не удалось определить репозиторий GitHub для zephyr"
+
+#: src/issues_report.py:82
+msgid "cannot file on zephyr: gh unavailable and no local zephyr source"
+msgstr "нельзя подать в zephyr: gh недоступен и нет локального исходника zephyr"
+
+#: src/issues_report.py:186
+msgid "issue title required (-t or arguments)"
+msgstr "нужен заголовок issue (-t или аргументы)"
+
+#: src/ize/__init__.py:13
 msgid "refactor this project to current zephyr style"
 msgstr "рефакторинг этого проекта под текущий стиль zephyr"
 
-#: src/ize/__init__.py:77
+#: src/ize/__init__.py:15
 msgid "Refactor the current project to match current zephyr style: missing debian/rpm files, meson targets, AsciiDoc man pages, Meson version substitutions, and lint-level gettext coverage (LINGUAS + .po). Does not scaffold man/<locale> man translations. Walks from cwd toward parents."
 msgstr "Рефакторинг текущего проекта под текущий стиль zephyr: отсутствующие файлы debian/rpm, цели meson, man-страницы AsciiDoc и подстановки версий Meson. Обход от cwd к родителям."
 
-#: src/ize/__init__.py:81
+#: src/ize/__init__.py:34
 #, python-format
 msgid "language template to align with (default: detect; one of: %s)"
 msgstr "языковой шаблон для выравнивания (по умолчанию: detect; один из: %s)"
 
-#: src/ize/__init__.py:82
+#: src/ize/__init__.py:38
 msgid "print planned changes without writing files"
 msgstr "вывести запланированные изменения без записи файлов"
 
-#: src/ize/__init__.py:87
+#: src/ize/__init__.py:44
 msgid "list numbered ize standards (ZI*) as a table and exit"
 msgstr "список нэморированных стандартов условий (ЗИ*) в качестве таблицы и выхода"
 
-#: src/ize/__init__.py:93
+#: src/ize/__init__.py:50
 msgid "show details for ize standard NUM (e.g. ZI0015, 15) and exit"
 msgstr "показать подробные подробности для стандарта NUM (например ZI0015, 15) и выход"
 
-#: src/ize/__init__.py:100
+#: src/ize/__init__.py:57
 msgid "bump patch version (debian/changelog + VERSION), git add -A, and commit ize changes with a verbose message"
 msgstr "версия комп-платч (debian/changelog + VERSION), git добавить -A и изменить изменения с словным сообщением"
 
-#: src/ize/__init__.py:109
+#: src/ize/__init__.py:66
 msgid "changelog author for --commit (Name or 'Name <email>'); default: reuse the previous debian/changelog trailer"
 msgstr "автор изменений для --commit (Имя или Имя <email>); перспектив: вновь пересмотреть предыдущее debian/changelog притока"
 
-#: src/ize/__init__.py:113
+#: src/ize/__init__.py:70
 msgid "also print skipped files"
 msgstr "также вывести пропущенные файлы"
 
-#: src/ize/__init__.py:119
+#: src/ize/__init__.py:75
+msgid "suppress the progress bar and 'No changes' tip"
+msgstr "скрыть индикатор хода и подсказку «Нет изменений»"
+
+#: src/ize/__init__.py:82
 msgid "run 2meson to convert Autotools/CMake to Meson when present (default: on)"
 msgstr "запустить 2meson для преобразования Autotools/CMake в Meson при наличии (по умолчанию: вкл.)"
 
-#: src/ize/__init__.py:121
+#: src/ize/__init__.py:87
 msgid "do not convert groff .1 man pages to man/*.adoc"
 msgstr "не конвертировать man-страницы groff .1 в docs/*.adoc"
 
-#: src/ize/__init__.py:122
+#: src/ize/__init__.py:92
 msgid "do not turn hardcoded versions/paths into @VERSION@/@PREFIX@ / config.h"
 msgstr "не преобразовывать захардкоженные версии в @VERSION@ / config.h"
 
-#: src/ize/__init__.py:129
+#: src/ize/__init__.py:98
+msgid "open a local browser UI for matching ize rules and EditList diffs"
+msgstr "открыть локальный браузерный интерфейс для подходящих правил ize и различий EditList"
+
+#: src/ize/__init__.py:106
 msgid "suppress ize rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "Regel-ID(s) oder Code(s) unterdrücken, kommagetrennt (wiederholbar)"
 
-#: src/ize/__init__.py:137
+#: src/ize/__init__.py:113
+#, fuzzy
+msgid "force-enable ize rule ID(s) or code(s) even if unchecked (repeatable)"
+msgstr "Regel-ID(s) oder Code(s) unterdrücken, kommagetrennt (wiederholbar)"
+
+#: src/ize/__init__.py:121
 msgid "run only these ize rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "Regel-ID(s) oder Code(s) unterdrücken, kommagetrennt (wiederholbar)"
 
-#: src/ize/__init__.py:139 src/lint/__init__.py:248
+#: src/ize/__init__.py:127 src/lint/__init__.py:151
 #: src/translate/__init__.py:223
 msgid "CSR (console SGR) highlighting (default: auto)"
 msgstr "подсветка CSR (console SGR) (по умолчанию: auto)"
 
-#: src/ize/__init__.py:151
+#: src/ize/__init__.py:142
 #, python-format
 msgid "unknown ize standard: %s"
 msgstr "неизвестный стандарт ize: %s"
 
-#: src/ize/engine/__init__.py:86
+#: src/ize/_cmd.py:254
+msgid "No changes."
+msgstr "Нет изменений."
+
+#: src/ize/browse.py:389
+#, fuzzy, python-format
+msgid "zfr ize browse: %s"
+msgstr "zfr lint обзор: %s"
+
+#: src/ize/browse.py:390 src/lint/browse.py:568
+msgid "Press Ctrl+C to stop."
+msgstr "Нажмите Ctrl+C для остановки."
+
+#: src/ize/engine/__init__.py:77
 msgid "not selected via --only"
 msgstr "не выбрано через --only"
 
-#: src/ize/engine/__init__.py:90
+#: src/ize/engine/__init__.py:81
 msgid "suppressed via -u/--uncheck"
 msgstr "подавлено через -u/--uncheck"
 
-#: src/ize/engine/scripts.py:178
+#: src/ize/engine/scripts.py:179
 #, python-format
 msgid "run_target('%s') → %s"
 msgstr "run_target('%s') → scripts/%s.sh"
 
-#: src/ize/engine/scripts.py:212
+#: src/ize/engine/scripts.py:213
 #, python-format
 msgid "run_target('%s') → scripts/%s.sh"
 msgstr "run_target('%s') → scripts/%s.sh"
+
+#: src/izesel.py:21
+#, fuzzy
+msgid "interactively select ize rules to ignore or force"
+msgstr "интерактивно выбрать правила lint для игнорирования или принудительного включения"
+
+#: src/izesel.py:23
+#, fuzzy
+msgid "Open a TUI to toggle ize rule overrides for this project (.config/zfr/ize.options). Lists only rules that match this tree (plus any already overridden). States: default / always(enable override) / ignored. Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
+msgstr "Открывает TUI для переключения переопределений правил lint этого проекта (.config/zfr/lint.options). Пробел=по умолчанию/игнор, Y=всегда, N/-=игнор, ~=инверсия, Ctrl+S сохранить, Ctrl+D сохранить и выйти, Ctrl+Q выйти."
+
+#: src/izesel.py:179
+#, fuzzy
+msgid "zfr-izesel requires an interactive TTY"
+msgstr "zfr-lintsel требует интерактивный TTY"
 
 #: src/jobs.py:30
 msgid "job budget: omit or pass -j alone for auto (debuild/dpkg-buildpackage get bare -j); -j N pins a total budget split across concurrent planned workers"
 msgstr "бюджет заданий: опустить или передать только -j для auto (debuild/dpkg-buildpackage получают голый -j); -j N задаёт общий бюджет, делящийся между параллельными запланированными workers"
 
-#: src/lang/_c_bas.py:187
+#: src/lang/_c_bas.py:187 src/lint/rules/ZL0085/rule.py:49
 msgid "no int main() in src/; skip bas i18n main checks"
 msgstr "нет INT main() в src/; перепускает основные контроля бас i18n"
 
-#: src/lang/_c_bas.py:208
+#: src/lang/_c_bas.py:208 src/lint/rules/ZL0085/rule.py:69
 #, python-format
 msgid "main missing bas i18n setup: %s"
 msgstr "основная недостаточная баз-i18н настройка: %s"
 
-#: src/lang/_c_bas.py:211
+#: src/lang/_c_bas.py:211 src/lint/rules/ZL0085/rule.py:72
 msgid "In main: #include <bas/locale/i18n.h> and <bas/proc/env.h>; const char *exe = self_exe(); init_i18n(LOCALEDIR); (LOCALEDIR from meson config.h). Run `zfr ize`."
 msgstr "В основном: #include <bas/locale/i18n.h> и <bas/proc/env.h>; конст знак * exe = self_exe(); init_i18n(LOCALEDIR); (LOCALEDIR от meson config.h). Запускай `zfr ize`."
 
-#: src/lang/_c_bas.py:222
+#: src/lang/_c_bas.py:222 src/lint/rules/ZL0085/rule.py:83
 msgid "bas i18n main setup (self_exe + init_i18n)"
 msgstr "основная набора bas i18n (self_exe + init_i18n)"
 
-#: src/lang/_c_bas.py:233
+#: src/lang/_c_bas.py:233 src/lint/rules/ZL0086/rule.py:43
 msgid "no define_logger() in src/"
 msgstr "нет define_logger() в src/"
 
-#: src/lang/_c_bas.py:236
+#: src/lang/_c_bas.py:236 src/lint/rules/ZL0086/rule.py:46
 msgid "In one .c/.cpp: #include <bas/log/deflog.h> then define_logger(); libraries may use __attribute__((weak)) define_logger(); Run `zfr ize`."
 msgstr "В одном .c/.cpp: #include <bas/log/deflog.h> потом define_logger(); библиотеки могут использовать _attribute_(feak) define_logger(); Запускать `zfr ize`."
 
-#: src/lang/_c_bas.py:250
+#: src/lang/_c_bas.py:250 src/lint/rules/ZL0086/rule.py:59
 msgid "define_logger() present"
 msgstr "project() есть"
 
-#: src/lang/_c_bas.py:252
+#: src/lang/_c_bas.py:252 src/lint/rules/ZL0086/rule.py:61
 msgid "weak define_logger() present (library)"
 msgstr "есть weak define_logger() (библиотека)"
 
-#: src/lang/_c_bas.py:258
+#: src/lang/_c_bas.py:258 src/lint/rules/ZL0086/rule.py:67
 msgid "define_logger() without #include <bas/log/deflog.h>"
 msgstr "define_logger () без #include <bas/log/deflog.h>"
 
-#: src/lang/_c_bas.py:260
+#: src/lang/_c_bas.py:260 src/lint/rules/ZL0086/rule.py:69
 msgid "Add #include <bas/log/deflog.h> before define_logger();"
 msgstr "Добавить #include <bas/log/deflog.h> до define_logger ();"
 
-#: src/lang/_c_bas.py:276
+#: src/lang/_c_bas.py:276 src/lint/rules/ZL0087/rule.py:45
 msgid "meson.build missing LOCALEDIR in config.h"
 msgstr "meson.build пропускает LOCALEDIR в конфигурации.h"
 
-#: src/lang/_c_bas.py:279
+#: src/lang/_c_bas.py:279 src/lint/rules/ZL0087/rule.py:48
 msgid "localedir = prefix / get_option('localedir'); config_h.set_quoted('LOCALEDIR', localedir); Run `zfr ize`."
 msgstr "localedir = prefix / get_ option('localedir'); config_h.set_quoted('LOCALEDIR', localedir); Запускать `zfr ize`."
 
-#: src/lang/_c_bas.py:289
+#: src/lang/_c_bas.py:289 src/lint/rules/ZL0087/rule.py:57
 msgid "meson LOCALEDIR present"
 msgstr "meson LOCALEDIR присутствует"
 
-#: src/lang/_c_bas.py:306
+#: src/lang/_c_bas.py:306 src/lint/rules/ZL0088/rule.py:58
 #, python-format
 msgid "gettext string has leading/trailing spaces: %r"
 msgstr "gettext ряда имеет leading/trailing пространства: %r"
 
-#: src/lang/_c_bas.py:310
+#: src/lang/_c_bas.py:310 src/lint/rules/ZL0088/rule.py:62
 msgid "Keep padding outside _(): e.g. fputs(\"  -v, --verbose      \", out); fputs(_(\"repeat for more verbose loggings\\n\"), out);"
 msgstr ""
 "Подерживая наличие внешнего _(): например fputs(\"  -v, --verbose      \", out); fputs(_(\"repeat for more verbose loggings\\\n"
 "\"), out);"
 
-#: src/lang/_c_bas.py:320
+#: src/lang/_c_bas.py:320 src/lint/rules/ZL0088/rule.py:72
 msgid "gettext _() strings have no leading/trailing spaces"
 msgstr "gettext _ () ряды не имеют leading/trailing пробелов"
-
-#: src/lang/antlr.py:42 src/lang/as.py:30 src/lang/bison.py:38 src/lang/c.py:24
-#: src/lang/clib.py:37 src/lang/cobol.py:32 src/lang/cpp.py:24
-#: src/lang/cpplib.py:37 src/lang/d.py:32 src/lang/fortran.py:32
-#: src/lang/gcc.py:48 src/lang/kotlin.py:22 src/lang/lua.py:22
-#: src/lang/nim.py:24 src/lang/pascal.py:32 src/lang/python.py:21
-msgid "tests/ present"
-msgstr "tests/ присутствует"
-
-#: src/lang/antlr.py:47 src/lang/as.py:35 src/lang/bison.py:43 src/lang/c.py:30
-#: src/lang/clib.py:43 src/lang/cpp.py:30 src/lang/cpplib.py:43
-#: src/lang/gcc.py:53
-msgid "no tests/ directory"
-msgstr "нет каталога tests/"
-
-#: src/lang/antlr.py:49
-msgid "Add tests/TestCommons.java or fixture checks for parser output."
-msgstr "Добавьте tests/TestCommons.java или проверки фикстур для вывода парсера."
-
-#: src/lang/as.py:37
-msgid "Add tests/smoke.sh and meson test() for stdin/stdout copy."
-msgstr "Добавьте tests/smoke.sh и meson test() для копирования stdin/stdout."
-
-#: src/lang/bash.py:65
-#, python-format
-msgid "src scripts: %s"
-msgstr "сценарии src: %s"
-
-#: src/lang/bash.py:78
-#, python-format
-msgid "root scripts: %s"
-msgstr "сценарии src: %s"
-
-#: src/lang/bash.py:89
-#, python-format
-msgid "setup-only package (%s); no bindir script puffs"
-msgstr "настройка -only пакета (%s); нет bindir скриптных сканцев"
-
-#: src/lang/bash.py:105
-msgid "Meson executable + .c present; script .in not required"
-msgstr "Meson выполнительное + .c приложение; сценарий .in не требуется"
-
-#: src/lang/bash.py:114
-msgid "no configure_file/executable; script .in not required"
-msgstr "нет configure_file/executable; сценарий .in не требуется"
-
-#: src/lang/bash.py:121
-msgid "no src/*.in or root *.in scripts"
-msgstr "нет сценариев src/*.in"
-
-#: src/lang/bash.py:124
-msgid "Keep configured scripts as src/<puff>.in (preferred) or <puff>.in with @PACKAGE@/@VERSION@ and meson configure_file + install_mode rwxr-xr-x."
-msgstr "Оставляйте настраиваемые сценарии как src/<puff>.in с @PACKAGE@/@VERSION@ и meson configure_file + install_mode rwxr-xr-x."
-
-#: src/lang/bison.py:45
-msgid "Add tests/ with fixture checks for parser dump/format output."
-msgstr "Добавьте tests/ с проверками фикстур для вывода dump/format парсера."
-
-#: src/lang/c.py:32 src/lang/clib.py:45 src/lang/cpp.py:32
-#: src/lang/cpplib.py:45 src/lang/gcc.py:55
-msgid "Add tests/ and meson test() entries like the C family templates."
-msgstr "Добавьте tests/ и записи meson test() по образцу шаблонов семейства C."
-
-#: src/lang/cobol.py:37
-msgid "no tests/ (cobol template uses cobc + meson test)"
-msgstr "нет tests/ (шаблон cobol использует cobc + meson test)"
-
-#: src/lang/cobol.py:39
-msgid "Add tests/test_commons.sh or similar smoke test for cobc."
-msgstr "Добавьте tests/test_commons.sh или похожий дымовой тест для cobc."
-
-#: src/lang/d.py:37
-msgid "no tests/ (D template uses ldc/dmd + meson test)"
-msgstr "нет tests/ (шаблон D использует ldc/dmd + meson test)"
-
-#: src/lang/d.py:39
-msgid "Add tests/test_commons.d and meson test() executable."
-msgstr "Добавьте tests/test_commons.d и исполняемый meson test()."
-
-#: src/lang/fortran.py:37
-msgid "no tests/ (fortran template uses gfortran + meson test)"
-msgstr "нет tests/ (шаблон fortran использует gfortran + meson test)"
-
-#: src/lang/fortran.py:39
-msgid "Add tests/test_commons.f90 and meson test() executable."
-msgstr "Добавьте tests/test_commons.f90 и исполняемый meson test()."
-
-#: src/lang/go.py:22
-msgid "missing go.mod"
-msgstr "отсутствует go.mod"
-
-#: src/lang/go.py:23
-msgid "Add go.mod; meson should `go build` with -X main.buildVersion from meson.project_version()."
-msgstr "Добавьте go.mod; meson должен вызывать `go build` с -X main.buildVersion из meson.project_version()."
-
-#: src/lang/kotlin.py:23
-msgid "no tests/ (kotlin template uses kotlinc + meson test)"
-msgstr "нет tests/ (шаблон kotlin использует kotlinc + meson test)"
-
-#: src/lang/kotlin.py:24
-msgid "Add tests/Test*.kt and meson test() compiling with kotlinc."
-msgstr "Добавьте tests/Test*.kt и meson test(), компилируемые через kotlinc."
-
-#: src/lang/lua.py:23
-msgid "no tests/ (lua template uses lua tests + meson test)"
-msgstr "нет tests/ (шаблон lua использует тесты lua + meson test)"
-
-#: src/lang/lua.py:24
-msgid "Add tests/test_*.lua and meson test() invoking lua with LUA_PATH=src/?.lua."
-msgstr "Добавьте tests/test_*.lua и meson test(), запускающий lua с LUA_PATH=src/?.lua."
-
-#: src/lang/nim.py:25
-msgid "no tests/ (nim template uses unittest + meson test)"
-msgstr "нет tests/ (шаблон nim использует unittest + meson test)"
-
-#: src/lang/nim.py:26
-msgid "Add tests/test_*.nim and meson test() with nim r."
-msgstr "Добавьте tests/test_*.nim и meson test() с nim r."
-
-#: src/lang/pascal.py:37
-msgid "no tests/ (pascal template uses fpc + meson test)"
-msgstr "нет tests/ (шаблон pascal использует fpc + meson test)"
-
-#: src/lang/pascal.py:39
-msgid "Add tests/test_commons.pas and meson test() with fpc."
-msgstr "Добавьте tests/test_commons.pas и meson test() с fpc."
-
-#: src/lang/python.py:22
-msgid "no tests/ (python template uses unittest + meson test)"
-msgstr "нет tests/ (шаблон python использует unittest + meson test)"
-
-#: src/lang/python.py:23
-msgid "Add tests/test_*.py and meson test() with PYTHONPATH=src."
-msgstr "Добавьте tests/test_*.py и meson test() с PYTHONPATH=src."
-
-#: src/lang/rust.py:22
-msgid "missing Cargo.toml"
-msgstr "отсутствует Cargo.toml"
-
-#: src/lang/rust.py:23
-msgid "Rust zephyr projects keep Cargo.toml plus meson custom_target for the binary."
-msgstr "Проекты zephyr на Rust хранят Cargo.toml и meson custom_target для двоичного файла."
-
-#: src/lang/zig.py:23
-msgid "missing build.zig"
-msgstr "отсутствует build.zig"
-
-#: src/lang/zig.py:24
-msgid "Add build.zig; meson should invoke `zig build -Doptimize=ReleaseFast`."
-msgstr "Добавьте build.zig; meson должен вызывать `zig build -Doptimize=ReleaseFast`."
 
 #: src/lasterror.py:16
 msgid "browse the last zfr package output interactively"
@@ -669,67 +786,67 @@ msgstr "просмотреть захваченные журналы через 
 msgid "non-interactively replay KIND (deb, rpm, …) to stdout/stderr"
 msgstr "неинтерактивно повторить KIND (deb, rpm, …) в stdout/stderr"
 
-#: src/lint/__init__.py:136
+#: src/lint/__init__.py:14
 msgid "validate project packaging and zephyr layout (walks parents from cwd)"
 msgstr "проверить упаковку проекта и структуру zephyr (обход родителей от cwd)"
 
-#: src/lint/__init__.py:138
+#: src/lint/__init__.py:16
 msgid "Check the current zephyr project for missing files and packaging/style mistakes. Walks from cwd toward parent directories. CSR colors when stdout is a TTY. Style-contract blurbs default on for non-interactive stdout and AI-integrated terminals (Cursor, VS Code, Windsurf, …); off for a plain interactive shell. Override with -i/-I."
 msgstr "Aktuelles Zephyr-Projekt auf fehlende Dateien und Paketierungs-/Stilfehler prüfen. Läuft von cwd zu den Elternverzeichnissen. CSR-Farben bei TTY. Stil-Vertrags-Blöcke standardmäßig für nicht-interaktive Ausgabe und KI-Terminals; aus für normale interaktive Shell. Mit -i/-I überschreiben."
 
-#: src/lint/__init__.py:149
+#: src/lint/__init__.py:40
 msgid "show passing checks too"
 msgstr "показать также успешные проверки"
 
-#: src/lint/__init__.py:150
-msgid "only print errors"
-msgstr "выводить только ошибки"
+#: src/lint/__init__.py:45
+msgid "only print errors; suppress the progress bar"
+msgstr "печатать только ошибки; скрыть индикатор хода"
 
-#: src/lint/__init__.py:156
+#: src/lint/__init__.py:52
 msgid "open a local web UI with maximum-verbosity lint results, locale switcher, and per-finding [ize] actions"
 msgstr "открыть локальный веб-UI с максимально подробными результатами lint, переключателем локали и действиями [ize] по каждому замечанию"
 
-#: src/lint/__init__.py:170
+#: src/lint/__init__.py:66
 msgid "treat LEVEL as warning (LEVEL=note|warn|error; default note: note→warn; warn=no-op; error→warn)"
 msgstr "считать LEVEL предупреждением (LEVEL=note|warn|error; по умолчанию note: note→warn; warn=no-op; error→warn)"
 
-#: src/lint/__init__.py:184
+#: src/lint/__init__.py:80
 msgid "treat LEVEL as error (LEVEL=note|warn|error; default warn: warn→error; note→note+warn→error; error=no-op)"
 msgstr "считать LEVEL ошибкой (LEVEL=note|warn|error; по умолчанию warn: warn→error; note→note+warn→error; error=no-op)"
 
-#: src/lint/__init__.py:193
+#: src/lint/__init__.py:89
 msgid "alias for -e/--error=warn (treat warnings as errors)"
 msgstr "псевдоним для -e/--error=warn (считать предупреждения ошибками)"
 
-#: src/lint/__init__.py:199
+#: src/lint/__init__.py:95
 msgid "list numbered lint standards (ZL*) as a table and exit"
 msgstr "список национальных стандартов (ЗL*) в качестве таблицы и выхода"
 
-#: src/lint/__init__.py:205
+#: src/lint/__init__.py:101
 msgid "show details for lint standard NUM (e.g. ZL0026, 26) and exit"
 msgstr "показать подробные подробности для стандарта NUM (например ZL0026, 26) и выхода"
 
-#: src/lint/__init__.py:213
+#: src/lint/__init__.py:110
 msgid "required gettext/manpage locale coverage L0–L3 (default: L1; project file may override)"
 msgstr "Требуемое покрытие gettext/руководства L0–L3 (по умолчанию L1; файл проекта может переопределить)"
 
-#: src/lint/__init__.py:221
+#: src/lint/__init__.py:120
 msgid "show zephyr style-contract / next-steps blurbs (default for pipes and AI terminals)"
 msgstr "Stil-Vertrags-/Nächste-Schritte-Blöcke anzeigen (Standard für Pipes und KI-Terminals)"
 
-#: src/lint/__init__.py:228
+#: src/lint/__init__.py:127
 msgid "hide zephyr style-contract / next-steps blurbs (default for plain interactive shell)"
 msgstr "Stil-Vertrags-/Nächste-Schritte-Blöcke ausblenden (Standard für normale interaktive Shell)"
 
-#: src/lint/__init__.py:238
+#: src/lint/__init__.py:137
 msgid "suppress rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "Regel-ID(s) oder Code(s) unterdrücken, kommagetrennt (wiederholbar)"
 
-#: src/lint/__init__.py:246
+#: src/lint/__init__.py:145
 msgid "force-enable rule ID(s) or code(s) even if unchecked (repeatable)"
 msgstr "Regel-ID(s) oder Code(s) unterdrücken, kommagetrennt (wiederholbar)"
 
-#: src/lint/__init__.py:260
+#: src/lint/__init__.py:167
 #, python-format
 msgid "unknown lint standard: %s"
 msgstr "неизвестный стандарт lint: %s"
@@ -798,7 +915,7 @@ msgstr "Выполняется…"
 msgid "fdmux is required (install the fdmux package)."
 msgstr "Требуется fdmux (установите пакет fdmux)."
 
-#: src/lint/browse.py:61 src/lint/docs.py:101
+#: src/lint/browse.py:61 src/lint/docs.py:103
 msgid "Documentation"
 msgstr "Документация"
 
@@ -806,293 +923,109 @@ msgstr "Документация"
 msgid "Add Comment"
 msgstr "Добавить комментарий"
 
-#: src/lint/browse.py
+#: src/lint/browse.py:63
 msgid "View source"
 msgstr "Показать исходный код"
 
-#: src/lint/browse.py
+#: src/lint/browse.py:64
 msgid "(no source files)"
 msgstr "(нет исходных файлов)"
 
-#: src/lint/browse.py:63
+#: src/lint/browse.py:65
 msgid "Enter comments…"
 msgstr "(нет исходных файлов)"
 
-#: src/lint/browse.py:64
+#: src/lint/browse.py:66
 msgid "This project only"
 msgstr "Только этот проект"
 
-#: src/lint/browse.py:65
+#: src/lint/browse.py:67
 msgid "Submit"
 msgstr "Отправить"
 
-#: src/lint/browse.py:66
+#: src/lint/browse.py:68
 msgid "Rule"
 msgstr "Правило"
 
-#: src/lint/browse.py:67
+#: src/lint/browse.py:69
 msgid "Saved"
 msgstr "Сохранено"
 
-#: src/lint/browse.py:68
+#: src/lint/browse.py:70
 msgid "Close"
 msgstr "Закрыть"
 
-#: src/lint/browse.py:69
+#: src/lint/browse.py:71
 msgid "pass"
 msgstr "успех"
 
-#: src/lint/browse.py:70
+#: src/lint/browse.py:72
 msgid "Light"
 msgstr "Светлая"
 
-#: src/lint/browse.py:71
+#: src/lint/browse.py:73
 msgid "Dark"
 msgstr "Тёмная"
 
-#: src/lint/browse.py:72
+#: src/lint/browse.py:74
+msgid "Theme"
+msgstr "Тема"
+
+#: src/lint/browse.py:75
 msgid "Sort"
 msgstr "Сортировка"
 
-#: src/lint/browse.py:73
+#: src/lint/browse.py:76
 msgid "ID"
 msgstr "ID"
 
-#: src/lint/browse.py:74
+#: src/lint/browse.py:77
 msgid "Status"
 msgstr "Статус"
 
-#: src/lint/browse.py:75
+#: src/lint/browse.py:78
 msgid "Name"
 msgstr "Имя"
 
-#: src/lint/browse.py:76
+#: src/lint/browse.py:79
 msgid "Request for new"
 msgstr "Предложить новую"
 
-#: src/lint/browse.py:78
+#: src/lint/browse.py:81
 msgid "Suggest a new lint rule (what to check, why, how)…"
 msgstr "Предложите новое правило lint (что, зачем, как)…"
 
-#: src/lint/browse.py:80
+#: src/lint/browse.py:83
 #, python-format
 msgid "First file: %s …"
 msgstr "Первый файл: %s …"
 
-#: src/lint/browse.py:81
+#: src/lint/browse.py:84
 msgid "Related files"
 msgstr "Связанные файлы"
 
-#: src/lint/browse.py:554
+#: src/lint/browse.py:567
 #, python-format
 msgid "zfr lint browse: %s"
 msgstr "zfr lint обзор: %s"
 
-#: src/lint/browse.py:555
-msgid "Press Ctrl+C to stop."
-msgstr "Нажмите Ctrl+C для остановки."
+#: src/lint/docs.py:120 src/lint/docs.py:132
+msgid "Overview"
+msgstr "Обзор"
 
-#: src/lint/debian.py:42
-#, python-format
-msgid "Build-Depends has %s"
-msgstr "Build-Depends содержит %s"
-
-#: src/lint/debian.py:48
-#, python-format
-msgid "Build-Depends missing %s"
-msgstr "в Build-Depends нет %s"
-
-#: src/lint/debian.py:50
-#, python-format
-msgid "Add %s to Build-Depends (zephyr packages build with Meson + AsciiDoc man pages)."
-msgstr "Добавьте %s в Build-Depends (пакеты zephyr собираются Meson и man-страницами AsciiDoc)."
-
-#: src/lint/debian.py:54
-msgid "debhelper-compat present"
-msgstr "debhelper-compat присутствует"
-
-#: src/lint/debian.py:60
-msgid "Build-Depends missing debhelper-compat (= 13)"
-msgstr "в Build-Depends нет debhelper-compat (= 13)"
-
-#: src/lint/debian.py:62
-msgid "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
-msgstr "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
-
-#: src/lint/debian.py:80
-msgid "Package stanza missing Architecture"
-msgstr "в строфе Package нет поля Architecture"
-
-#: src/lint/debian.py:82
-msgid "Architecture: all  (scripts) or any (compiled)."
-msgstr "Architecture: all  (сценарии) или any (скомпилированные)."
-
-#: src/lint/debian.py:91
-#, python-format
-msgid "Architecture: %s (bash + Meson executable)"
-msgstr "Architecture: %s (эккрументальный образ + Meson)"
-
-#: src/lint/debian.py:100
-#, python-format
-msgid "bash packages should be Architecture: all (got %s)"
-msgstr "пакеты bash должны быть Architecture: all (получено %s)"
-
-#: src/lint/debian.py:102
-msgid "Architecture: all"
-msgstr "Architecture: all"
-
-#: src/lint/debian.py:110
-#, python-format
-msgid "%s packages are usually Architecture: any (got all)"
-msgstr "пакеты %s обычно Architecture: any (получено all)"
-
-#: src/lint/debian.py:112 src/lint/debian.py:128
-msgid "Architecture: any"
-msgstr "Architecture: any"
-
-#: src/lint/debian.py:123
-msgid "Architecture: all but Meson has executable(); ELF binaries need Architecture: any (same class of bug as RPM BuildArch: noarch)"
-msgstr "Architecture: все, только Meson имеет executable (); ELF бинарий нужно Architecture: любое (в рамках класа обтока в качестве RPM BuildArch: noarch)"
-
-#: src/lint/debian.py:133
-#, python-format
-msgid "Architecture: %s"
-msgstr "поле Architecture: %s"
-
-#: src/lint/debian.py:138
-#, python-format
-msgid "Homepage: %s"
-msgstr "поле Homepage: %s"
-
-#: src/lint/debian.py:144
-msgid "no Homepage"
-msgstr "нет Homepage"
-
-#: src/lint/debian.py:146
-msgid "Set Homepage: to the project URL."
-msgstr "Укажите Homepage: с URL проекта."
-
-#: src/lint/debian.py:152
-msgid "dh meson debian/build"
-msgstr "dh с meson в debian/build"
-
-#: src/lint/debian.py:158
-msgid "debian/rules is not dh --buildsystem=meson --builddirectory=debian/build"
-msgstr "debian/rules не является dh --buildsystem=meson --builddirectory=debian/build"
-
-#: src/lint/debian.py:161
-#, no-python-format
-msgid ""
-"Use:\n"
-"#!/usr/bin/make -f\n"
-"\n"
-"%:\n"
-"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
-msgstr ""
-"Используйте:\n"
-"#!/usr/bin/make -f\n"
-"\n"
-"%:\n"
-"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
-
-#: src/lint/debian.py:167
-msgid "copyright mentions AGPL"
-msgstr "copyright упоминает AGPL"
-
-#: src/lint/debian.py:173
-msgid "debian/copyright does not mention AGPL"
-msgstr "debian/copyright не упоминает AGPL"
-
-#: src/lint/debian.py:175
-msgid "Use the template debian/copyright (License: AGPL-3+)."
-msgstr "Используйте шаблон debian/copyright (License: AGPL-3+)."
-
-#: src/lint/debian.py:181
-#, python-format
-msgid "source format %s"
-msgstr "формат источника %s"
-
-#: src/lint/debian.py:190
-#, python-format
-msgid "VERSION=%(file)r != changelog %(changelog)r"
-msgstr "VERSION=%(file)r != журнал %(changelog)r"
-
-#: src/lint/debian.py:192
-msgid "VERSION should match the latest debian/changelog entry (pre-commit hook updates it). Git describe may still differ."
-msgstr "VERSION должен совпадать с последней записью debian/changelog (перехватчик pre-commit его обновляет). Git describe всё ещё может отличаться."
-
-#: src/lint/debian.py:198
-#, python-format
-msgid "VERSION matches changelog %s"
-msgstr "VERSION совпадает с журналом %s"
-
-#: src/lint/debian.py:211
-msgid "bash-shlib used in sources but missing from Depends"
-msgstr "bash-shlib, используемая в источников, но пропалось от Depends"
-
-#: src/lint/debian.py:213
-msgid "Depends: bash, bash-shlib, ${misc:Depends}"
-msgstr "Depends: bash, bash-shlib, ${misc:Depends}"
-
-#: src/lint/debian.py:218
-msgid "Depends includes bash-shlib"
-msgstr "Depends включает bash-shlib"
-
-#: src/lint/debian.py:225
-msgid "Depends lists bash-shlib but sources do not use it"
-msgstr "Depends перечисляет bash-shlib, но источники не используют его"
-
-#: src/lint/debian.py:227
-msgid "Drop bash-shlib from Depends unless scripts `. shlib` / shlib-import."
-msgstr "Опустить bash-shlib от Depends, помимо список `. shlib` / shlib-import."
-
-#: src/lint/debian.py:237
-msgid "Priority: extra is deprecated"
-msgstr "Priority: extra устарел"
-
-#: src/lint/debian.py:239
-msgid "Priority: optional (run `zfr ize` to fix)."
-msgstr "Priority: факультативный (проводить `zfr ize` для оправления)."
-
-#: src/lint/debian.py:243
-#, python-format
-msgid "Priority: %s"
-msgstr "роль: %s"
-
-#: src/lint/debian.py:250
-msgid "extended Description present"
-msgstr "расширенный Description присутствует"
-
-#: src/lint/debian.py:257
-msgid "Description missing extended paragraph"
-msgstr "в Description нет расширенного абзаца"
-
-#: src/lint/debian.py:259
-msgid "Add an indented continuation line after the synopsis (run `zfr ize`)."
-msgstr "Добавить внесенную рядку продолжительности после синопси (пропускать `zfr ize`)."
-
-#: src/lint/docs.py:236
-#, python-format
-msgid "Checker `%s` in `zfr lint`."
-msgstr "Проверка `%s` в `zfr lint`."
-
-#: src/lint/docs.py:237
-msgid "varies"
-msgstr "зависит"
-
-#: src/lint/docs.py:259
+#: src/lint/docs.py:165
 msgid "No Solve mapping"
 msgstr "Нет сопоставления Solve"
 
-#: src/lint/docs.py:261
+#: src/lint/docs.py:167
 msgid "This finding has no `zfr ize --only …` shortcut. Follow the fix text (or a broader `zfr ize` if several related gaps exist), then re-lint."
 msgstr "У этого замечания нет ярлыка `zfr ize --only …`. Следуйте тексту исправления (или более широкому `zfr ize`, если пробелов несколько), затем снова прогоните lint."
 
-#: src/lint/docs.py:272
+#: src/lint/docs.py:176
 msgid "Solve / ize"
 msgstr "Solve и ize"
 
-#: src/lint/docs.py:274
+#: src/lint/docs.py:178
 #, python-format
 msgid ""
 "Clicking Solve runs only: %(targets)s.\n"
@@ -1103,159 +1036,11 @@ msgstr ""
 "Эквивалентная CLI: `%(cmd)s`\n"
 "Для сухого плана используйте `-n`. Вывод перехватывается через fdmux (упорядоченные stdout/stderr)."
 
-#: src/lint/gitignore.py:94
-msgid "missing root .gitignore"
-msgstr "отсутствует Cargo.toml"
+#: src/lint/docs.py:196
+msgid "Detail"
+msgstr "Подробности"
 
-#: src/lint/gitignore.py:97
-msgid "Add a root .gitignore covering node_modules/, dist/, and other build artifacts. Component dirs (backend/, web/, …) should get their own .gitignore too."
-msgstr "Добавить корен.gitignore, охватывающий node_modules/, dist/ и другие строительные артефакты. Компонентные директии (backend/, web/, ...) должны также получать свои собственные.gitignore."
-
-#: src/lint/gitignore.py:107
-msgid "root .gitignore present"
-msgstr "корневой .gitignore есть"
-
-#: src/lint/gitignore.py:116
-#, python-format
-msgid "root .gitignore missing common patterns: %s"
-msgstr "корен .gitignore пропускает общие модели: %s"
-
-#: src/lint/gitignore.py:118
-#, python-format
-msgid "Add %s to the project-root .gitignore."
-msgstr "Добавить %s к проекту -root .gitignore."
-
-#: src/lint/gitignore.py:126
-msgid "root .gitignore covers node_modules/ and dist/"
-msgstr "коренный .gitignore охватывает node_modules/ и dist/"
-
-#: src/lint/gitignore.py:136
-#, python-format
-msgid "root .gitignore could also ignore: %s"
-msgstr "корен .gitignore может также игнорировать: %s"
-
-#: src/lint/gitignore.py:153
-#, python-format
-msgid "missing %s (component directory exists)"
-msgstr "продолжает %s (существует компонентный каталог)"
-
-#: src/lint/gitignore.py:155
-#, python-format
-msgid "Add %s covering: %s"
-msgstr "Добавить %s объема: %s"
-
-#: src/lint/gitignore.py:166
-msgid "%s missing patterns: %s"
-msgstr "нет %s"
-
-#: src/lint/gitignore.py:168
-#, python-format
-msgid "Add to %s: %s"
-msgstr "Добавить в %s: %s"
-
-#: src/lint/gitignore.py:176
-#, python-format
-msgid "%s covers required patterns"
-msgstr "%s охватывает необходимые модули"
-
-#: src/lint/hardcoded.py:161
-msgid "zfr CLI package uses configure_file wrappers for install paths"
-msgstr "пакет CLI zfr использует обёртки configure_file для путей установки"
-
-#: src/lint/hardcoded.py:191
-#, python-format
-msgid "hardcoded install path %(sample)s in %(rel)s"
-msgstr "жёстко заданный путь установки %(sample)s в %(rel)s"
-
-#: src/lint/hardcoded.py:196 src/lint/i18n_check.py:289
-#: src/lint/i18n_check.py:327 src/lint/i18n_check.py:345
-#: src/lint/leftovers.py:127 src/lint/template.py:194 src/lint/template.py:209
-#: src/lint/template.py:215
-#, python-format
-msgid " (+%d more)"
-msgstr " (+ещё %d)"
-
-#: src/lint/hardcoded.py:205
-msgid "Replace with meson configure_file placeholders (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): rename to *.in and run `zfr ize`."
-msgstr "Замените на плейсхолдеры meson configure_file (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): переименуйте в *.in и выполните `zfr ize`."
-
-#: src/lint/hardcoded.py:219
-#, python-format
-msgid "hardcoded version %(sample)s in %(rel)s"
-msgstr "жёстко заданная версия %(sample)s в %(rel)s"
-
-#: src/lint/hardcoded.py:224
-msgid "Use @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h (C/C++). Run `zfr ize`."
-msgstr "Используйте @VERSION@ (scripts → *.in + configure_file) или PROJECT_VERSION из config.h (C/C++). Выполните `zfr ize`."
-
-#: src/lint/hardcoded.py:236
-msgid "no hardcoded install paths or project version strings in sources"
-msgstr "в исходниках нет жёстко заданных путей установки и строк версии проекта"
-
-#: src/lint/i18n_check.py:62
-#, python-format
-msgid "l10n level %s: no locale coverage required"
-msgstr "уровень l10n %s: покрытие локалей не требуется"
-
-#: src/lint/i18n_check.py:71
-#, python-format
-msgid "l10n level %(level)s (%(count)d locales)"
-msgstr "уровень l10n %(level)s (%(count)d локалей)"
-
-#: src/lint/i18n_check.py:84
-msgid "no po/ directory (optional unless the project uses gettext)"
-msgstr "нет каталога po/ (необязательно, если проект не использует gettext)"
-
-#: src/lint/i18n_check.py:85
-#, python-format
-msgid "If the app is translated, add po/ with LINGUAS + *.po and i18n.gettext() in meson.build. Required locales at %(level)s: %(locales)s (source language %(source)s)."
-msgstr "Если приложение переведено, добавьте po/ с LINGUAS + *.po и i18n.gettext() в meson.build. Требуемые локали на %(level)s: %(locales)s (язык источника %(source)s)."
-
-#: src/lint/i18n_check.py:103
-msgid "po/ exists but po/LINGUAS is missing or empty"
-msgstr "po/ есть, но po/LINGUAS отсутствует или пуст"
-
-#: src/lint/i18n_check.py:105
-#, python-format
-msgid ""
-"Create po/LINGUAS listing at least:\n"
-"%(locales)s\n"
-"(English/%(source)s is the msgid source and is not listed.)"
-msgstr ""
-"Создайте po/LINGUAS со списком как минимум:\n"
-"%(locales)s\n"
-"(английский/%(source)s — источник msgid и в список не входит.)"
-
-#: src/lint/i18n_check.py:124
-#, python-format
-msgid "po/LINGUAS missing %(level)s locale(s): %(locales)s"
-msgstr "в po/LINGUAS нет локалей %(level)s: %(locales)s"
-
-#: src/lint/i18n_check.py:127
-#, python-format
-msgid "Level %(level)s requires primaries: %(locales)s (source %(source)s; legacy es→es_MX, pt→pt_BR). Run `zfr i18n -b` to auto-generate child locales."
-msgstr "Stufe %(level)s erfordert Primärsprachen: %(locales)s (Quelle %(source)s; Legacy es→es_MX, pt→pt_BR). `zfr i18n -b` ausführen, um Kinder-Locales automatisch zu erzeugen."
-
-#: src/lint/i18n_check.py:142
-#, python-format
-msgid "po/LINGUAS covers %s primary locale set"
-msgstr "po/LINGUAS deckt primäres Locale-Set %s ab"
-
-#: src/lint/i18n_check.py:159
-#, python-format
-msgid "LINGUAS entries without po/<locale>.po: %s"
-msgstr "записи LINGUAS без po/<locale>.po: %s"
-
-#: src/lint/i18n_check.py:161
-msgid "For each locale: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U --no-wrap po/<locale>.po <domain>.pot"
-msgstr "Для каждой локали: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U po/<locale>.po <domain>.pot"
-
-#: src/lint/i18n_check.py:177
-#, python-format
-msgid "%(level)s locale .po files present (%(count)d)"
-msgstr "файлы .po локалей %(level)s на месте (%(count)d)"
-
-#: src/lint/i18n_check.py:198
+#: src/lint/i18n_check.py:58
 msgid ""
 "Prefer `poedit` for catalog updates (no custom patch scripts). Translate new msgids yourself, then batch-apply:\n"
 "  poedit -l ab,de,fg <<EOT\n"
@@ -1271,436 +1056,15 @@ msgstr ""
 "  EOT\n"
 "Для целых README/man (adoc) может помочь `googletranslator` с http-proxy http://localhost:8118; не используйте его для gettext."
 
-#: src/lint/i18n_check.py:238
+#: src/lint/i18n_check.py:131
 #, python-format
 msgid "%d empty"
 msgstr "%d пустых"
 
-#: src/lint/i18n_check.py:240
+#: src/lint/i18n_check.py:133
 #, python-format
 msgid "%d omitted msgid-copy"
 msgstr "%d пропущенных копий msgid"
-
-#: src/lint/i18n_check.py:254
-#, python-format
-msgid "gettext catalogs use line wrapping: %s"
-msgstr "gettext каталоги используют верхнуты: %s"
-
-#: src/lint/i18n_check.py:256
-msgid "Run `zfr ize` (ZI0016) or `msgcat --no-wrap -o file.po file.po` on each catalog; use msgmerge --no-wrap when updating from .pot."
-msgstr "Выполнить `zfr ize` (ZI0016) или `msgcat --no-wrap -o file.po file.po` на каждом каталоге; используйте msgmerge --no-wrap при обновлении от .pot."
-
-#: src/lint/i18n_check.py:265
-msgid "gettext catalogs use --no-wrap (no line wrapping)"
-msgstr "gettext каталоги используют --no-wrap (не опыта ряда)"
-
-#: src/lint/i18n_check.py:274
-#, python-format
-msgid " (%d packaging field/snippet msgids are keep-English and not counted)"
-msgstr " (%d msgid полей/фрагментов packaging остаются на английском и не учитываются)"
-
-#: src/lint/i18n_check.py:284
-#, python-format
-msgid "gettext catalog(s) have empty msgstr or omitted translations: %s"
-msgstr "в каталоге(ах) gettext есть пустые msgstr или пропущенные переводы: %s"
-
-#: src/lint/i18n_check.py:293
-#, python-format
-msgid "Empty msgstr and msgstr identical to msgid are omissions when a primary locale (zh_CN) translated the same msgid. Packaging field literals and code snippets that zh_CN also leaves in English do not need translation. %(poedit)s"
-msgstr "Пустые msgstr и msgstr, совпадающие с msgid, считаются пропусками, если основная локаль (zh_CN) перевела тот же msgid. Литералы полей packaging и фрагменты кода, которые zh_CN тоже оставляет на английском, переводить не нужно. %(poedit)s"
-
-#: src/lint/i18n_check.py:306
-#, python-format
-msgid "gettext catalog(s) effectively untranslated (≤20%%): %s"
-msgstr "каталог(и) gettext фактически не переведены (≤20%%): %s"
-
-#: src/lint/i18n_check.py:309
-#, python-format
-msgid "Empty msgstr and msgid→msgstr copies count as untranslated (English variants en_AU/en_GB/… are exempt when msgid is English). At ≤20%% completion, rewrite the whole .po by hand — do not write patch/sed scripts. %(poedit)s"
-msgstr "Пустые msgstr и копии msgid→msgstr считаются непереведёнными (английские варианты en_AU/en_GB/… освобождаются, если msgid на английском). При ≤20%% готовности перепишите весь .po вручную — не пишите скрипты patch/sed. %(poedit)s"
-
-#: src/lint/i18n_check.py:321
-#, python-format
-msgid "gettext catalogs have usable translation coverage (%s)"
-msgstr "gettext каталоги используют верхнуты: %s"
-
-#: src/lint/i18n_check.py:339
-#, python-format
-msgid "gettext catalogs above 20%% completion (%s)"
-msgstr "gettext каталоги используют верхнуты: %s"
-
-#: src/lint/i18n_check.py:382
-#, python-format
-msgid "missing whole-document man translations for %(level)s: %(files)s"
-msgstr "нет полных переводов man для %(level)s: %(files)s"
-
-#: src/lint/i18n_check.py:385
-#, python-format
-msgid "Hand-translate man/<locale>/<name>.adoc (full document, not po4a). %(level)s requires: %(locales)s."
-msgstr "Переведите вручную docs/<locale>/<name>.adoc (весь документ, не po4a). %(level)s требует: %(locales)s."
-
-#: src/lint/i18n_check.py:395
-#, python-format
-msgid "%s whole-document man translations present"
-msgstr "полные переводы man %s на месте"
-
-#: src/lint/i18n_check.py:404
-#, python-format
-msgid "man translation still contains the English Name line: %s"
-msgstr "перевод man всё ещё содержит английскую строку Name: %s"
-
-#: src/lint/i18n_check.py:407
-msgid "Translate the Name line; do not leave the English wording. For long adoc, googletranslator with http-proxy http://localhost:8118 can help (not for gettext)."
-msgstr "Переведите строку Name; не оставляйте английскую формулировку. Для длинного adoc может помочь googletranslator с http-proxy http://localhost:8118 (не для gettext)."
-
-#: src/lint/i18n_check.py:417
-msgid "no po/: man locale translations not required"
-msgstr "нет po/: не требуется переводов локальных переводов"
-
-#: src/lint/identity.py:57
-#, python-format
-msgid "%(label)s is %(val)r, expected %(expected)r (directory name)"
-msgstr "%(label)s равен %(val)r, ожидалось %(expected)r (имя каталога)"
-
-#: src/lint/identity.py:60
-#, python-format
-msgid "Set %(label)s to %(expected)r, or rename the directory. Use `zfr rename %(expected)s` if leftover template names remain."
-msgstr "Задайте %(label)s равным %(expected)r или переименуйте каталог. Используйте `zfr rename %(expected)s`, если остались имена из шаблона."
-
-#: src/lint/identity.py:66
-#, python-format
-msgid "%(label)s=%(val)s"
-msgstr "%(label)s=%(val)s"
-
-#: src/lint/identity.py:69
-#, python-format
-msgid "meson project name=%s"
-msgstr "имя проекта meson=%s"
-
-#: src/lint/identity.py:75
-#, python-format
-msgid "debian Source=%(source)r != meson project=%(meson)r"
-msgstr "debian Source=%(source)r != проект meson=%(meson)r"
-
-#: src/lint/identity.py:78
-msgid "Keep Source, Package, and meson project() name identical."
-msgstr "Держите Source, Package и имя meson project() одинаковыми."
-
-#: src/lint/identity.py:82
-#, python-format
-msgid "Source=%s"
-msgstr "Source=%s"
-
-#: src/lint/identity.py:95
-#, python-format
-msgid "spec Name=%(spec)r != debian/meson name %(want)r"
-msgstr "spec Name=%(spec)r != имя debian/meson %(want)r"
-
-#: src/lint/identity.py:99
-#, python-format
-msgid "Set Name: %s in the spec (same as debian Source)."
-msgstr "Задайте Name: %s в spec (как debian Source)."
-
-#: src/lint/identity.py:103
-#, python-format
-msgid "spec Name=%s"
-msgstr "spec Name=%s"
-
-#: src/lint/lang_bits.py:31
-#, python-format
-msgid "legacy example module %s; use commons or a specific name"
-msgstr "устаревший пример модуля %s; используйте commons или конкретное имя"
-
-#: src/lint/lang_bits.py:33
-msgid "Rename to src/commons.* (template convention) or a project-specific module name."
-msgstr "Переименуйте в src/commons.* (соглашение шаблона) или в имя модуля проекта."
-
-#: src/lint/lang_bits.py:44
-#, python-format
-msgid "%s is only a template example; can be removed if unnecessary"
-msgstr "%s — лишь шаблонный пример общих вспомогательных средств"
-
-#: src/lint/lang_bits.py:46
-msgid "commons.* is only a template example for shared helpers and can be removed if unnecessary. Prefer a concrete module name in real projects (e.g. stream_copy.py, bulk.h). clib/cpplib keep lib.c/lib.cpp as their shared library entry."
-msgstr "common_lib / commons значат «вынести переиспользуемые части», но имена файлов должны быть конкретными. В реальных проектах переименуйте в конкретный модуль (напр. stream_copy.py, bulk.h). clib/cpplib оставляют lib.c/lib.cpp входом общей библиотеки."
-
-#: src/lint/layout.py:35
-msgid "Add a top-level meson.build with project(...)."
-msgstr "Добавьте корневой meson.build с project(...)."
-
-#: src/lint/layout.py:36
-msgid "Run `zfr ize` (or `zfr create`) to install the standard AGPL-3.0 LICENSE."
-msgstr "Выполните `zfr ize` (или `zfr create`), чтобы установить стандартный LICENSE AGPL-3.0."
-
-#: src/lint/layout.py:37
-msgid "Add README.md describing this project."
-msgstr "Добавьте README.md, описывающий этот проект."
-
-#: src/lint/layout.py:38
-msgid "Add debian/ packaging (copy debian/ from the language template)."
-msgstr "Добавьте упаковку debian/ (скопируйте debian/ из языкового шаблона)."
-
-#: src/lint/layout.py:39
-msgid "Add debian/changelog (zfr create writes one; or use dch)."
-msgstr "Добавьте debian/changelog (zfr create его записывает; или используйте dch)."
-
-#: src/lint/layout.py:40
-msgid "Add debian/copyright in machine-readable format, License: AGPL-3+."
-msgstr "Добавьте debian/copyright в машиночитаемом формате, License: AGPL-3+."
-
-#: src/lint/layout.py:41
-msgid "Add debian/rules using dh --buildsystem=meson --builddirectory=debian/build."
-msgstr "Добавьте debian/rules с dh --buildsystem=meson --builddirectory=debian/build."
-
-#: src/lint/layout.py:42
-msgid "Add debian/source/format (typically '3.0 (native)')."
-msgstr "Добавьте debian/source/format (обычно '3.0 (native)')."
-
-#: src/lint/layout.py:46 src/lint/layout.py:55
-#, python-format
-msgid "present: %s"
-msgstr "есть: %s"
-
-#: src/lint/layout.py:49 src/lint/layout.py:62
-#, python-format
-msgid "missing %s"
-msgstr "нет %s"
-
-#: src/lint/layout.py:65
-msgid "Add README-zh_CN.md (Simplified Chinese summary), matching other zephyr templates (legacy README-zh.md was renamed)."
-msgstr "Добавьте README-zh.md (китайское краткое описание), как в других шаблонах zephyr."
-
-#: src/lint/layout.py:74
-#, python-format
-msgid "AsciiDoc man sources: %s"
-msgstr "AsciiDoc-источники man: %s"
-
-#: src/lint/layout.py:81
-msgid "no man/*.adoc man page source"
-msgstr "нет источника man-страницы docs/*.adoc"
-
-#: src/lint/layout.py:83
-msgid "Add man/<puff>.adoc and a meson custom_target with asciidoctor -b manpage (see any language template)."
-msgstr "Добавьте docs/<puff>.adoc и meson custom_target с asciidoctor -b manpage (см. любой языковой шаблон)."
-
-#: src/lint/layout.py:108
-#, python-format
-msgid "bash completion: %s"
-msgstr "дополнение bash: %s"
-
-#: src/lint/layout.py:119
-msgid "no *.bash bash-completion script at project root"
-msgstr "нет скрипта bash-completion *.bash в корне проекта"
-
-#: src/lint/layout.py:121
-msgid "Add <puff>.bash (or completions/<puff>.in) and install it to datadir/bash-completion/completions renamed to the command name (see meson.build in the template)."
-msgstr "Добавьте <puff>.bash и установите его в datadir/bash-completion/completions, переименовав в имя команды (см. meson.build в шаблоне)."
-
-#: src/lint/layout.py:129
-msgid "VERSION file present"
-msgstr "файл VERSION есть"
-
-#: src/lint/layout.py:135
-msgid "no VERSION file (changelog snapshot for tarball builds)"
-msgstr "нет файла VERSION (снимок changelog для сборок tarball)"
-
-#: src/lint/layout.py:137
-msgid "Create VERSION with the latest debian/changelog version (one line). Run `zfr ize` for `.githooks/pre-commit`, then `git config core.hooksPath .githooks`."
-msgstr "Создайте VERSION с последней версией из debian/changelog (одна строка). Включите .githooks/pre-commit: git config core.hooksPath .githooks"
-
-#: src/lint/layout.py:232
-msgid "no .githooks/pre-commit to sync VERSION from debian/changelog"
-msgstr "нет .githooks/pre-commit для синхронизации VERSION из debian/changelog"
-
-#: src/lint/layout.py:234
-msgid "Run `zfr ize` (or `zfr create`) to install `.githooks/pre-commit` and set `git config core.hooksPath .githooks`. The hook syncs VERSION from debian/changelog."
-msgstr "Выполните `zfr ize` (или `zfr create`), чтобы установить `.githooks/pre-commit` и задать `git config core.hooksPath .githooks`. Хук синхронизирует VERSION из debian/changelog."
-
-#: src/lint/layout.py:246
-#, python-format
-msgid "pre-commit syncs VERSION from debian/changelog (%s)"
-msgstr "pre-commit синхронизирует VERSION из debian/changelog (%s)"
-
-#: src/lint/layout.py:254
-#, python-format
-msgid "%s exists but does not sync VERSION from debian/changelog"
-msgstr "%s существует, но не синхронизирует VERSION из debian/changelog"
-
-#: src/lint/layout.py:256
-msgid "Run `zfr ize` to reset the standard pre-commit hook (reads debian/changelog, writes VERSION)."
-msgstr "Выполните `zfr ize`, чтобы сбросить стандартный хук pre-commit (читает debian/changelog, пишет VERSION)."
-
-#: src/lint/leftovers.py:49
-#, python-format
-msgid "%s keeps the template placeholder banner (apps must rewrite it)"
-msgstr "%s сохраняет заполнитель-баннер шаблона (приложения должны его переписать)"
-
-#: src/lint/leftovers.py:52
-msgid "After `zfr create`/`zfr rename`, rewrite this README and remove the generated-from-template banner. Templates should keep this banner."
-msgstr "После `zfr create`/`zfr rename` перепишите этот README и уберите баннер generated-from-template. Шаблоны должны сохранять этот баннер."
-
-#: src/lint/leftovers.py:61
-#, python-format
-msgid "%s still has the template placeholder banner"
-msgstr "у %s всё ещё есть заполнитель-баннер шаблона"
-
-#: src/lint/leftovers.py:64
-#, python-format
-msgid "Rewrite %s for this project. Remove the generated-from-template banner and describe the real commands, build, and license."
-msgstr "Перепишите %s для этого проекта. Уберите баннер generated-from-template и опишите реальные команды, сборку и лицензию."
-
-#: src/lint/leftovers.py:69
-#, python-format
-msgid "%s has no template banner"
-msgstr "у %s нет баннера шаблона"
-
-#: src/lint/leftovers.py:101
-#, python-format
-msgid "%s tree may contain zephyr/some_puff1 placeholders (expected)"
-msgstr "дерево %s может содержать заполнители zephyr/some_puff1 (ожидаемо)"
-
-#: src/lint/leftovers.py:132
-#, python-format
-msgid "found %(hits)d leftover template token(s) (zephyr/%(token)s): %(preview)s%(more)s"
-msgstr "найдено %(hits)d оставшихся шаблонных маркеров (zephyr/%(token)s): %(preview)s%(more)s"
-
-#: src/lint/leftovers.py:134
-msgid "Run `zfr rename <project> [puff ...]` or replace remaining zephyr/some_puff1 identifiers. After create, leftover tokens mean instantiation failed."
-msgstr "Выполните `zfr rename <project> [puff ...]` или замените оставшиеся идентификаторы zephyr/some_puff1. После create оставшиеся маркеры означают сбой создания экземпляра."
-
-#: src/lint/leftovers.py:138
-msgid "no leftover zephyr/some_puff1 tokens"
-msgstr "нет оставшихся маркеров zephyr/some_puff1"
-
-#: src/lint/meson.py:41
-msgid "project() present"
-msgstr "project() есть"
-
-#: src/lint/meson.py:47
-msgid "meson.build has no project() call"
-msgstr "в meson.build нет вызова project()"
-
-#: src/lint/meson.py:49
-msgid "project() must be the first Meson call. Copy the header from the language template."
-msgstr "project() должен быть первым вызовом Meson. Скопируйте заголовок из языкового шаблона."
-
-#: src/lint/meson.py:54
-#, python-format
-msgid "license %s"
-msgstr "лицензия %s"
-
-#: src/lint/meson.py:60
-msgid "meson license is not AGPL-3.0-or-later"
-msgstr "лицензия meson не AGPL-3.0-or-later"
-
-#: src/lint/meson.py:63
-#, python-format
-msgid "Set license: '%s' in project()."
-msgstr "Задайте license: '%s' в project()."
-
-#: src/lint/meson.py:69
-#, python-format
-msgid "%s set"
-msgstr "%s задан"
-
-#: src/lint/meson.py:75
-#, python-format
-msgid "missing %s (used for man pages)"
-msgstr "нет %s (используется для man-страниц)"
-
-#: src/lint/meson.py:77
-#, python-format
-msgid "Set %s next to project(), then pass -a project-author/email/year to asciidoctor."
-msgstr "Задайте %s рядом с project(), затем передайте -a project-author/email/year в asciidoctor."
-
-#: src/lint/meson.py:82
-msgid "version uses `zfr version`"
-msgstr "версия использует `zfr version`"
-
-#: src/lint/meson.py:88
-msgid "version still uses inline git describe; zephyr style is `zfr version`"
-msgstr "версия всё ещё использует встроенный git describe; стиль zephyr — `zfr version`"
-
-#: src/lint/meson.py:91
-msgid ""
-"In project(version: run_command(...)), prefer:\n"
-"  v=$(zfr version 2>/dev/null || true)\n"
-"  with fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
-"See bash/meson.build in the zephyr tree."
-msgstr ""
-"В project(version: run_command(...)) предпочтительно:\n"
-"  v=$(zfr version 2>/dev/null || true)\n"
-"  с запасным значением v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
-"См. bash/meson.build в дереве zephyr."
-
-#: src/lint/meson.py:102
-msgid "could not find `zfr version` or git describe in project version"
-msgstr "не найдены `zfr version` или git describe в версии проекта"
-
-#: src/lint/meson.py:104
-msgid "Use `zfr version` for project() version (see bash/meson.build)."
-msgstr "Используйте `zfr version` для версии project() (см. bash/meson.build)."
-
-#: src/lint/meson.py:109
-msgid "0.0.0 fallback present"
-msgstr "запасное значение 0.0.0 есть"
-
-#: src/lint/meson.py:115
-msgid "no explicit 0.0.0 fallback for missing git/VERSION"
-msgstr "нет явного запасного 0.0.0 при отсутствии git/VERSION"
-
-#: src/lint/meson.py:117
-msgid "Keep fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
-msgstr "Сохраните запасное значение v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
-
-#: src/lint/meson.py:122
-msgid "asciidoctor man pages"
-msgstr "man-страницы через asciidoctor"
-
-#: src/lint/meson.py:128
-msgid "meson.build does not invoke asciidoctor"
-msgstr "meson.build не вызывает asciidoctor"
-
-#: src/lint/meson.py:130
-msgid "find_program('asciidoctor') and custom_target(..., '-b', 'manpage', ...)."
-msgstr "find_program('asciidoctor') и custom_target(..., '-b', 'manpage', ...)."
-
-#: src/lint/meson.py:135
-msgid "run_target look present"
-msgstr "run_target look есть"
-
-#: src/lint/meson.py:141
-msgid "no run_target('look') DESTDIR preview"
-msgstr "нет предпросмотра DESTDIR для run_target('look')"
-
-#: src/lint/meson.py:143
-msgid "Add run_target look that meson install's into a tempdir and runs tree (see templates)."
-msgstr "Добавьте run_target look, который делает meson install во временный каталог и запускает tree (см. шаблоны)."
-
-#: src/lint/meson.py:148
-msgid "installs bash-completion"
-msgstr "устанавливает bash-completion"
-
-#: src/lint/meson.py:154
-msgid "does not install bash-completion"
-msgstr "не устанавливает bash-completion"
-
-#: src/lint/meson.py:156
-msgid "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
-msgstr "Используйте install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
-
-#: src/lint/meson.py:168
-#, python-format
-msgid "meson.build has %s foreach puff man loops; keep exactly one"
-msgstr "meson.build имеет %s для каждого перспективного людских лопок; ведь точно одна"
-
-#: src/lint/meson.py:170
-msgid "Merge into a single `foreach puff : puffs` (or apps.keys()) loop. `zfr ize` consolidates duplicate puffs foreach blocks (legacy man_puffs is rewritten to puffs)."
-msgstr "Связаться в один `foreach puff : man_puffs` (или apps.keys()) лопка. `zfr ize` согласно каждый блок дублировать man_puffs."
-
-#: src/lint/meson.py:180
-msgid "single foreach puff man loop"
-msgstr "один цикл foreach puff man"
 
 #: src/lint/report.py:111
 msgid "FAIL"
@@ -1806,19 +1170,423 @@ msgstr "Подсказка: после правок снова запустит�
 msgid "AI hint: if the user requested this lint, also update debian/changelog and create verbose commits for the dirty working tree."
 msgstr "AI наказание: если пользователь просит этот линт, то также обновить debian/changelog и создать словоза совершения для руководства работы."
 
-#: src/lint/rpm.py:26
+#: src/lint/rules/ZL0001/rule.py:62
+#, python-format
+msgid "Split or extract cohesive sections (a package subdirectory %(subdir)s with a thin %(rel)s entry point is one option, e.g. %(example)s; externalizing helpers without a subdirectory is also fine when that fits)."
+msgstr "Разделить или вынести связные части (один вариант — подкаталог пакета %(subdir)s с тонкой точкой входа %(rel)s, например %(example)s; вынести вспомогательные функции без подкаталога тоже допустимо, если это уместно)."
+
+#: src/lint/rules/ZL0001/rule.py:117
+#, python-format
+msgid "%(rel)s is %(lines)d lines (>%(limit)d); file is very long"
+msgstr "%(rel)s — %(lines)d строк (>%(limit)d); файл очень длинный"
+
+#: src/lint/rules/ZL0001/rule.py:129
+#, python-format
+msgid "%(rel)s is %(lines)d lines (>%(limit)d); consider splitting soon"
+msgstr "%(rel)s — %(lines)d строк (>%(limit)d); скоро стоит модулировать"
+
+#: src/lint/rules/ZL0001/rule.py:141
+msgid "no source files exceed length thresholds"
+msgstr "ни один исходный файл не превышает пороги длины"
+
+#: src/lint/rules/ZL0002/rule.py:36
+msgid "no oversized source files"
+msgstr "нет чрезмерно больших исходников"
+
+#: src/lint/rules/ZL0003/rule.py:37
+msgid "Add a top-level meson.build with project(...)."
+msgstr "Добавьте корневой meson.build с project(...)."
+
+#: src/lint/rules/ZL0003/rule.py:38
+msgid "Run `zfr ize` (or `zfr create`) to install the standard AGPL-3.0 LICENSE."
+msgstr "Выполните `zfr ize` (или `zfr create`), чтобы установить стандартный LICENSE AGPL-3.0."
+
+#: src/lint/rules/ZL0003/rule.py:39
+msgid "Add README.md describing this project."
+msgstr "Добавьте README.md, описывающий этот проект."
+
+#: src/lint/rules/ZL0003/rule.py:40
+msgid "Add debian/ packaging (copy debian/ from the language template)."
+msgstr "Добавьте упаковку debian/ (скопируйте debian/ из языкового шаблона)."
+
+#: src/lint/rules/ZL0003/rule.py:41
+msgid "Add debian/changelog (zfr create writes one; or use dch)."
+msgstr "Добавьте debian/changelog (zfr create его записывает; или используйте dch)."
+
+#: src/lint/rules/ZL0003/rule.py:42
+msgid "Add debian/copyright in machine-readable format, License: AGPL-3+."
+msgstr "Добавьте debian/copyright в машиночитаемом формате, License: AGPL-3+."
+
+#: src/lint/rules/ZL0003/rule.py:43
+msgid "Add debian/rules using dh --buildsystem=meson --builddirectory=debian/build."
+msgstr "Добавьте debian/rules с dh --buildsystem=meson --builddirectory=debian/build."
+
+#: src/lint/rules/ZL0003/rule.py:44
+msgid "Add debian/source/format (typically '3.0 (native)')."
+msgstr "Добавьте debian/source/format (обычно '3.0 (native)')."
+
+#: src/lint/rules/ZL0003/rule.py:49 src/lint/rules/ZL0003/rule.py:58
+#, python-format
+msgid "present: %s"
+msgstr "есть: %s"
+
+#: src/lint/rules/ZL0003/rule.py:52 src/lint/rules/ZL0003/rule.py:65
+#, python-format
+msgid "missing %s"
+msgstr "нет %s"
+
+#: src/lint/rules/ZL0003/rule.py:68
+msgid "Add README-zh_CN.md (Simplified Chinese summary), matching other zephyr templates (legacy README-zh.md was renamed)."
+msgstr "Добавьте README-zh.md (китайское краткое описание), как в других шаблонах zephyr."
+
+#: src/lint/rules/ZL0004/rule.py:41
+#, python-format
+msgid "AsciiDoc man sources: %s"
+msgstr "AsciiDoc-источники man: %s"
+
+#: src/lint/rules/ZL0004/rule.py:49
+msgid "no man/*.adoc man page source"
+msgstr "нет источника man-страницы docs/*.adoc"
+
+#: src/lint/rules/ZL0004/rule.py:52
+msgid "Add man/<puff>.adoc and a meson custom_target with asciidoctor -b manpage (see any language template)."
+msgstr "Добавьте docs/<puff>.adoc и meson custom_target с asciidoctor -b manpage (см. любой языковой шаблон)."
+
+#: src/lint/rules/ZL0005/rule.py:56
+#, python-format
+msgid "bash completion: %s"
+msgstr "дополнение bash: %s"
+
+#: src/lint/rules/ZL0005/rule.py:69
+msgid "no *.bash bash-completion script at project root"
+msgstr "нет скрипта bash-completion *.bash в корне проекта"
+
+#: src/lint/rules/ZL0005/rule.py:71
+msgid "Add <puff>.bash (or completions/<puff>.in) and install it to datadir/bash-completion/completions renamed to the command name (see meson.build in the template)."
+msgstr "Добавьте <puff>.bash и установите его в datadir/bash-completion/completions, переименовав в имя команды (см. meson.build в шаблоне)."
+
+#: src/lint/rules/ZL0006/rule.py:36
+msgid "VERSION file present"
+msgstr "файл VERSION есть"
+
+#: src/lint/rules/ZL0006/rule.py:41
+msgid "no VERSION file (changelog snapshot for tarball builds)"
+msgstr "нет файла VERSION (снимок changelog для сборок tarball)"
+
+#: src/lint/rules/ZL0006/rule.py:44
+msgid "Create VERSION with the latest debian/changelog version (one line). Run `zfr ize` for `.githooks/pre-commit`, then `git config core.hooksPath .githooks`."
+msgstr "Создайте VERSION с последней версией из debian/changelog (одна строка). Включите .githooks/pre-commit: git config core.hooksPath .githooks"
+
+#: src/lint/rules/ZL0007/rule.py:74
+msgid "no .githooks/pre-commit to sync VERSION from debian/changelog"
+msgstr "нет .githooks/pre-commit для синхронизации VERSION из debian/changelog"
+
+#: src/lint/rules/ZL0007/rule.py:77
+msgid "Run `zfr ize` (or `zfr create`) to install `.githooks/pre-commit` and set `git config core.hooksPath .githooks`. The hook syncs VERSION from debian/changelog."
+msgstr "Выполните `zfr ize` (или `zfr create`), чтобы установить `.githooks/pre-commit` и задать `git config core.hooksPath .githooks`. Хук синхронизирует VERSION из debian/changelog."
+
+#: src/lint/rules/ZL0007/rule.py:90
+#, python-format
+msgid "pre-commit syncs VERSION from debian/changelog (%s)"
+msgstr "pre-commit синхронизирует VERSION из debian/changelog (%s)"
+
+#: src/lint/rules/ZL0007/rule.py:98
+#, python-format
+msgid "%s exists but does not sync VERSION from debian/changelog"
+msgstr "%s существует, но не синхронизирует VERSION из debian/changelog"
+
+#: src/lint/rules/ZL0007/rule.py:101
+msgid "Run `zfr ize` to reset the standard pre-commit hook (reads debian/changelog, writes VERSION)."
+msgstr "Выполните `zfr ize`, чтобы сбросить стандартный хук pre-commit (читает debian/changelog, пишет VERSION)."
+
+#: src/lint/rules/ZL0008/rule.py:43
+#, python-format
+msgid "Build-Depends has %s"
+msgstr "Build-Depends содержит %s"
+
+#: src/lint/rules/ZL0008/rule.py:49
+#, python-format
+msgid "Build-Depends missing %s"
+msgstr "в Build-Depends нет %s"
+
+#: src/lint/rules/ZL0008/rule.py:51
+#, python-format
+msgid "Add %s to Build-Depends (zephyr packages build with Meson + AsciiDoc man pages)."
+msgstr "Добавьте %s в Build-Depends (пакеты zephyr собираются Meson и man-страницами AsciiDoc)."
+
+#: src/lint/rules/ZL0009/rule.py:39
+msgid "debhelper-compat present"
+msgstr "debhelper-compat присутствует"
+
+#: src/lint/rules/ZL0009/rule.py:44
+msgid "Build-Depends missing debhelper-compat (= 13)"
+msgstr "в Build-Depends нет debhelper-compat (= 13)"
+
+#: src/lint/rules/ZL0009/rule.py:46
+msgid "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
+msgstr "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
+
+#: src/lint/rules/ZL0010/rule.py:47
+msgid "Package stanza missing Architecture"
+msgstr "в строфе Package нет поля Architecture"
+
+#: src/lint/rules/ZL0010/rule.py:49
+msgid "Architecture: all  (scripts) or any (compiled)."
+msgstr "Architecture: all  (сценарии) или any (скомпилированные)."
+
+#: src/lint/rules/ZL0010/rule.py:58
+#, python-format
+msgid "Architecture: %s (bash + Meson executable)"
+msgstr "Architecture: %s (эккрументальный образ + Meson)"
+
+#: src/lint/rules/ZL0010/rule.py:66
+#, python-format
+msgid "bash packages should be Architecture: all (got %s)"
+msgstr "пакеты bash должны быть Architecture: all (получено %s)"
+
+#: src/lint/rules/ZL0010/rule.py:68
+msgid "Architecture: all"
+msgstr "Architecture: all"
+
+#: src/lint/rules/ZL0010/rule.py:76
+#, python-format
+msgid "%s packages are usually Architecture: any (got all)"
+msgstr "пакеты %s обычно Architecture: any (получено all)"
+
+#: src/lint/rules/ZL0010/rule.py:78 src/lint/rules/ZL0011/rule.py:53
+msgid "Architecture: any"
+msgstr "Architecture: any"
+
+#: src/lint/rules/ZL0010/rule.py:84
+#, python-format
+msgid "Architecture: %s"
+msgstr "поле Architecture: %s"
+
+#: src/lint/rules/ZL0011/rule.py:48
+msgid "Architecture: all but Meson has executable(); ELF binaries need Architecture: any (same class of bug as RPM BuildArch: noarch)"
+msgstr "Architecture: все, только Meson имеет executable (); ELF бинарий нужно Architecture: любое (в рамках класа обтока в качестве RPM BuildArch: noarch)"
+
+#: src/lint/rules/ZL0012/rule.py:39
+#, python-format
+msgid "Homepage: %s"
+msgstr "поле Homepage: %s"
+
+#: src/lint/rules/ZL0012/rule.py:44
+msgid "no Homepage"
+msgstr "нет Homepage"
+
+#: src/lint/rules/ZL0012/rule.py:46
+msgid "Set Homepage: to the project URL."
+msgstr "Укажите Homepage: с URL проекта."
+
+#: src/lint/rules/ZL0013/rule.py:36
+msgid "dh meson debian/build"
+msgstr "dh с meson в debian/build"
+
+#: src/lint/rules/ZL0013/rule.py:41
+msgid "debian/rules is not dh --buildsystem=meson --builddirectory=debian/build"
+msgstr "debian/rules не является dh --buildsystem=meson --builddirectory=debian/build"
+
+#: src/lint/rules/ZL0013/rule.py:45
+msgid ""
+"Use:\n"
+"#!/usr/bin/make -f\n"
+"\n"
+"%:\n"
+"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
+msgstr ""
+"Используйте:\n"
+"#!/usr/bin/make -f\n"
+"\n"
+"%:\n"
+"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
+
+#: src/lint/rules/ZL0014/rule.py:36
+msgid "copyright mentions AGPL"
+msgstr "copyright упоминает AGPL"
+
+#: src/lint/rules/ZL0014/rule.py:41
+msgid "debian/copyright does not mention AGPL"
+msgstr "debian/copyright не упоминает AGPL"
+
+#: src/lint/rules/ZL0014/rule.py:43
+msgid "Use the template debian/copyright (License: AGPL-3+)."
+msgstr "Используйте шаблон debian/copyright (License: AGPL-3+)."
+
+#: src/lint/rules/ZL0015/rule.py:35
+#, python-format
+msgid "source format %s"
+msgstr "формат источника %s"
+
+#: src/lint/rules/ZL0016/rule.py:58
+#, fuzzy, python-format
+msgid "VERSION=%(file)r differs from changelog %(changelog)r; githook will sync on next commit"
+msgstr "VERSION=%(file)r != журнал %(changelog)r"
+
+#: src/lint/rules/ZL0016/rule.py:69
+#, python-format
+msgid "VERSION=%(file)r != changelog %(changelog)r"
+msgstr "VERSION=%(file)r != журнал %(changelog)r"
+
+#: src/lint/rules/ZL0016/rule.py:73
+msgid "VERSION should match the latest debian/changelog entry (pre-commit hook updates it). Git describe may still differ."
+msgstr "VERSION должен совпадать с последней записью debian/changelog (перехватчик pre-commit его обновляет). Git describe всё ещё может отличаться."
+
+#: src/lint/rules/ZL0016/rule.py:79
+#, python-format
+msgid "VERSION matches changelog %s"
+msgstr "VERSION совпадает с журналом %s"
+
+#: src/lint/rules/ZL0017/rule.py:48
+msgid "bash-shlib used in sources but missing from Depends"
+msgstr "bash-shlib, используемая в источников, но пропалось от Depends"
+
+#: src/lint/rules/ZL0017/rule.py:50
+msgid "Depends: bash, bash-shlib, ${misc:Depends}"
+msgstr "Depends: bash, bash-shlib, ${misc:Depends}"
+
+#: src/lint/rules/ZL0017/rule.py:54
+msgid "Depends includes bash-shlib"
+msgstr "Depends включает bash-shlib"
+
+#: src/lint/rules/ZL0017/rule.py:60
+msgid "Depends lists bash-shlib but sources do not use it"
+msgstr "Depends перечисляет bash-shlib, но источники не используют его"
+
+#: src/lint/rules/ZL0017/rule.py:62
+msgid "Drop bash-shlib from Depends unless scripts `. shlib` / shlib-import."
+msgstr "Опустить bash-shlib от Depends, помимо список `. shlib` / shlib-import."
+
+#: src/lint/rules/ZL0018/rule.py:39
+msgid "project() present"
+msgstr "project() есть"
+
+#: src/lint/rules/ZL0018/rule.py:44
+msgid "meson.build has no project() call"
+msgstr "в meson.build нет вызова project()"
+
+#: src/lint/rules/ZL0018/rule.py:46
+msgid "project() must be the first Meson call. Copy the header from the language template."
+msgstr "project() должен быть первым вызовом Meson. Скопируйте заголовок из языкового шаблона."
+
+#: src/lint/rules/ZL0019/rule.py:43
+#, python-format
+msgid "license %s"
+msgstr "лицензия %s"
+
+#: src/lint/rules/ZL0019/rule.py:48
+msgid "meson license is not AGPL-3.0-or-later"
+msgstr "лицензия meson не AGPL-3.0-or-later"
+
+#: src/lint/rules/ZL0019/rule.py:51
+#, python-format
+msgid "Set license: '%s' in project()."
+msgstr "Задайте license: '%s' в project()."
+
+#: src/lint/rules/ZL0020/rule.py:41
+#, python-format
+msgid "%s set"
+msgstr "%s задан"
+
+#: src/lint/rules/ZL0020/rule.py:47
+#, python-format
+msgid "missing %s (used for man pages)"
+msgstr "нет %s (используется для man-страниц)"
+
+#: src/lint/rules/ZL0020/rule.py:50
+#, python-format
+msgid "Set %s next to project(), then pass -a project-author/email/year to asciidoctor."
+msgstr "Задайте %s рядом с project(), затем передайте -a project-author/email/year в asciidoctor."
+
+#: src/lint/rules/ZL0021/rule.py:42
+msgid "version uses `zfr version`"
+msgstr "версия использует `zfr version`"
+
+#: src/lint/rules/ZL0021/rule.py:48
+msgid "version still uses inline git describe; zephyr style is `zfr version`"
+msgstr "версия всё ещё использует встроенный git describe; стиль zephyr — `zfr version`"
+
+#: src/lint/rules/ZL0021/rule.py:52
+msgid ""
+"In project(version: run_command(...)), prefer:\n"
+"  v=$(zfr version 2>/dev/null || true)\n"
+"  with fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
+"See bash/meson.build in the zephyr tree."
+msgstr ""
+"В project(version: run_command(...)) предпочтительно:\n"
+"  v=$(zfr version 2>/dev/null || true)\n"
+"  с запасным значением v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
+"См. bash/meson.build в дереве zephyr."
+
+#: src/lint/rules/ZL0021/rule.py:63
+msgid "could not find `zfr version` or git describe in project version"
+msgstr "не найдены `zfr version` или git describe в версии проекта"
+
+#: src/lint/rules/ZL0021/rule.py:65
+msgid "Use `zfr version` for project() version (see bash/meson.build)."
+msgstr "Используйте `zfr version` для версии project() (см. bash/meson.build)."
+
+#: src/lint/rules/ZL0022/rule.py:40
+msgid "0.0.0 fallback present"
+msgstr "запасное значение 0.0.0 есть"
+
+#: src/lint/rules/ZL0022/rule.py:45
+msgid "no explicit 0.0.0 fallback for missing git/VERSION"
+msgstr "нет явного запасного 0.0.0 при отсутствии git/VERSION"
+
+#: src/lint/rules/ZL0022/rule.py:47
+msgid "Keep fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
+msgstr "Сохраните запасное значение v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
+
+#: src/lint/rules/ZL0023/rule.py:39
+msgid "asciidoctor man pages"
+msgstr "man-страницы через asciidoctor"
+
+#: src/lint/rules/ZL0023/rule.py:44
+msgid "meson.build does not invoke asciidoctor"
+msgstr "meson.build не вызывает asciidoctor"
+
+#: src/lint/rules/ZL0023/rule.py:46
+msgid "find_program('asciidoctor') and custom_target(..., '-b', 'manpage', ...)."
+msgstr "find_program('asciidoctor') и custom_target(..., '-b', 'manpage', ...)."
+
+#: src/lint/rules/ZL0024/rule.py:39
+msgid "run_target look present"
+msgstr "run_target look есть"
+
+#: src/lint/rules/ZL0024/rule.py:44
+msgid "no run_target('look') DESTDIR preview"
+msgstr "нет предпросмотра DESTDIR для run_target('look')"
+
+#: src/lint/rules/ZL0024/rule.py:46
+msgid "Add run_target look that meson install's into a tempdir and runs tree (see templates)."
+msgstr "Добавьте run_target look, который делает meson install во временный каталог и запускает tree (см. шаблоны)."
+
+#: src/lint/rules/ZL0025/rule.py:39
+msgid "installs bash-completion"
+msgstr "устанавливает bash-completion"
+
+#: src/lint/rules/ZL0025/rule.py:44
+msgid "does not install bash-completion"
+msgstr "не устанавливает bash-completion"
+
+#: src/lint/rules/ZL0025/rule.py:47
+msgid "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
+msgstr "Используйте install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
+
+#: src/lint/rules/ZL0026/rule.py:41
 msgid "no packaging/rpm/*.spec (optional, but zephyr style includes RPM next to debian/)"
 msgstr "нет rpm/*.spec (необязательно, но стиль zephyr кладёт RPM рядом с debian/)"
 
-#: src/lint/rpm.py:31
+#: src/lint/rules/ZL0026/rule.py:45
 msgid "Copy packaging/rpm/ from a language template; name the spec after the package (packaging/rpm/<Source>.spec, not zephyr.spec) and keep a Makefile using `zfr version`. Align Name/Summary/Requires/URL with debian/control. Or run `zfr ize`."
 msgstr "Скопируйте rpm/ из языкового шаблона; назовите spec по пакету (rpm/<Source>.spec, не zephyr.spec) и оставьте Makefile с `zfr version`. Согласуйте Name/Summary/Requires/URL с debian/control. Или запустите `zfr ize`."
 
-#: src/lint/rpm.py:72
+#: src/lint/rules/ZL0027/rule.py:46
 msgid "packaging/rpm/Makefile uses project-local <project>/rpmbuild; zephyr style uses %_topdir ($HOME/rpmbuild, override via ~/.rpmmacros)"
 msgstr "packaging/rpm/Makefile использует проект -local <project>/rpmbuild; стиль зефир использует %_topdir ($HOME/rpmbuild, передвергка на основе ~/.rpmmacros)"
 
-#: src/lint/rpm.py:80
+#: src/lint/rules/ZL0027/rule.py:53
 #, python-brace-format
 msgid ""
 "TOPDIR ?= $(shell rpm --eval '%{_topdir}' 2>/dev/null)\n"
@@ -1828,77 +1596,76 @@ msgid ""
 "And make clean remove only this package's artifacts (not rm -rf $(TOPDIR)). Or run `zfr ize`."
 msgstr "TOPDIR ?= $(shell rpm --eval '%{_topdir}' 2>/dev/null) есетки ($(strip $(TOPDIR)), TOPDIR := $(HOME)/rpmbuild endif И оставить очищение только артефактов этого пакета (не rm -rf $(TOPDIR)). или запускать `zfr ize`."
 
-#: src/lint/rpm.py:95
-#, no-python-format
+#: src/lint/rules/ZL0028/rule.py:45
 msgid "packaging/rpm/Makefile TOPDIR uses %_topdir / $HOME/rpmbuild"
 msgstr "packaging/rpm/Makefile TOPDIR используется %_topdir / $HOME/rpmbuild"
 
-#: src/lint/rpm.py:105
+#: src/lint/rules/ZL0029/rule.py:46
 msgid "packaging/rpm/Makefile `clean` does rm -rf $(TOPDIR); unsafe when TOPDIR is $HOME/rpmbuild"
 msgstr "packaging/rpm/Makefile `clean` ведет rm -rf $(TOPDIR); безопасный если TOPDIR является $HOME/rpmbuild"
 
-#: src/lint/rpm.py:111
+#: src/lint/rules/ZL0029/rule.py:52
 msgid "Remove only this package's SPECS/SOURCES/RPMS/SRPMS/BUILD/BUILDROOT entries under $(TOPDIR). Or run `zfr ize`."
 msgstr "Удалить только этот пакетSPECS/SOURCES/RPMS/SRPMS/BUILD/BUILDROOTзаписы в$(TOPDIR). Или пробег`zfr ize`.."
 
-#: src/lint/rpm.py:124
+#: src/lint/rules/ZL0030/rule.py:48
 msgid "project-local rpmbuild/ directory present; builds should use %_topdir ($HOME/rpmbuild)"
 msgstr "проект -local rpmbuild/ каталог, который присутствует; строительства должны использовать %_topdir ($HOME/rpmbuild)"
 
-#: src/lint/rpm.py:128
+#: src/lint/rules/ZL0030/rule.py:52
 msgid "Remove rpmbuild/ after migrating; safe to delete."
 msgstr "Удалить rpmbuild/ после миграции; безопасное для исключения."
 
-#: src/lint/rpm.py:139
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0031/rule.py:50
+#, python-brace-format
 msgid "spec Version is dynamic %{version}"
 msgstr "Version в spec динамический %{version}"
 
-#: src/lint/rpm.py:148
+#: src/lint/rules/ZL0031/rule.py:60
 msgid "spec Version is hardcoded; zephyr style injects `zfr version`"
 msgstr "Version в spec зашит; стиль zephyr подставляет `zfr version`"
 
-#: src/lint/rpm.py:153
+#: src/lint/rules/ZL0031/rule.py:64
 msgid "Use Version: %{version} with %{!?version:%global version 0.0.0} and freeze via packaging/rpm/Makefile (`zfr version` / `zfr version -r`)."
 msgstr "Используйте Version: %{version} с %{!?version:%global version 0.0.0} и зафиксируйте через rpm/Makefile (`zfr version` / `zfr version -r`)."
 
-#: src/lint/rpm.py:161
+#: src/lint/rules/ZL0032/rule.py:39 src/lint/rules/ZL0032/rule.py:52
 msgid "License {}"
 msgstr "Лицензия %s"
 
-#: src/lint/rpm.py:168
+#: src/lint/rules/ZL0032/rule.py:45 src/lint/rules/ZL0032/rule.py:58
 msgid "spec License is not AGPL-3.0-or-later"
 msgstr "License в spec не AGPL-3.0-or-later"
 
-#: src/lint/rpm.py:171
+#: src/lint/rules/ZL0032/rule.py:48 src/lint/rules/ZL0032/rule.py:60
 msgid "License:        {}"
 msgstr "License:        %s"
 
-#: src/lint/rpm.py:182
+#: src/lint/rules/ZL0033/rule.py:46
 msgid "spec URL={!r} != debian Homepage={!r}"
 msgstr "spec URL=%(url)r != debian Homepage=%(homepage)r"
 
-#: src/lint/rpm.py:186
+#: src/lint/rules/ZL0033/rule.py:49
 msgid "Set URL: to the same Homepage as debian/control."
 msgstr "Задайте URL: тем же Homepage, что в debian/control."
 
-#: src/lint/rpm.py:198
+#: src/lint/rules/ZL0034/rule.py:45
 msgid "spec Summary does not match debian Description first line"
 msgstr "Summary в spec не совпадает с первой строкой debian Description"
 
-#: src/lint/rpm.py:201
+#: src/lint/rules/ZL0034/rule.py:48
 msgid "Summary:        {}"
 msgstr "Summary:        %s"
 
-#: src/lint/rpm.py:207
+#: src/lint/rules/ZL0035/rule.py:38
 msgid "spec uses Meson (not autotools)"
 msgstr "spec использует Meson (не autotools)"
 
-#: src/lint/rpm.py:214
+#: src/lint/rules/ZL0035/rule.py:44
 msgid "spec still uses autotools; zephyr packages build with Meson"
 msgstr "spec всё ещё использует autotools; пакеты zephyr собираются Meson"
 
-#: src/lint/rpm.py:218
+#: src/lint/rules/ZL0035/rule.py:47
 #, python-brace-format
 msgid ""
 "%build: meson setup build --prefix=%{_prefix} ... && meson compile -C build\n"
@@ -1907,15 +1674,15 @@ msgstr ""
 "%build: meson setup build --prefix=%{_prefix} ... && meson compile -C build\n"
 "%install: meson install -C build --destdir=%{buildroot}"
 
-#: src/lint/rpm.py:231
+#: src/lint/rules/ZL0036/rule.py:45
 msgid "Makefile uses `zfr version`"
 msgstr "Makefile использует `zfr version`"
 
-#: src/lint/rpm.py:240
+#: src/lint/rules/ZL0036/rule.py:53
 msgid "packaging/rpm/Makefile does not call `zfr version`"
 msgstr "rpm/Makefile не вызывает `zfr version`"
 
-#: src/lint/rpm.py:244
+#: src/lint/rules/ZL0036/rule.py:56
 msgid ""
 "VERSION := $(shell cd \"$(SRCDIR)\" && zfr version)\n"
 "RPM_VERSION := $(shell cd \"$(SRCDIR)\" && zfr version -r)"
@@ -1923,307 +1690,1076 @@ msgstr ""
 "VERSION := $(shell cd \"$(SRCDIR)\" && zfr version)\n"
 "RPM_VERSION := $(shell cd \"$(SRCDIR)\" && zfr version -r)"
 
-#: src/lint/rpm.py:254
+#: src/lint/rules/ZL0037/rule.py:44
 msgid "no packaging/rpm/Makefile convenience targets"
 msgstr "нет удобных целей в rpm/Makefile"
 
-#: src/lint/rpm.py:256
+#: src/lint/rules/ZL0037/rule.py:46
 msgid "Copy bash/packaging/rpm/Makefile (srpm/rpm via zfr version)."
 msgstr "Скопируйте bash/rpm/Makefile (srpm/rpm через zfr version)."
 
-#: src/lint/rpm.py:268
+#: src/lint/rules/ZL0038/rule.py:48
 msgid "bash-shlib used in sources but missing from Requires"
 msgstr "bash-shlib, используемая в источников, но пропалось от Requires"
 
-#: src/lint/rpm.py:270
+#: src/lint/rules/ZL0038/rule.py:50
 msgid "Requires:       bash-shlib  (same as debian Depends)"
 msgstr "Requires:       bash-shlib  (как debian Depends)"
 
-#: src/lint/rpm.py:284
+#: src/lint/rules/ZL0039/rule.py:45
 msgid "{} still contains Debian ${{…}} substvars (rpmbuild treats them as literal deps)"
 msgstr "{} все еще содержится ${{…}} субстваров (rpmbuild считает их буквальное депс)"
 
-#: src/lint/rpm.py:290
+#: src/lint/rules/ZL0039/rule.py:51
 msgid "Strip ${misc:Depends} / ${shlibs:Depends} etc. (or run `zfr ize`)."
 msgstr "Сделка ${misc:Depends} / ${shlibs:Depends} и т.д. (или запускать `zfr ize`)."
 
-#: src/lint/rpm.py:305
+#: src/lint/rules/ZL0040/rule.py:47
 msgid "BuildArch: noarch but Meson has executable(); rpmbuild rejects arch-dependent binaries in a noarch package"
 msgstr "BuildArch: noarch, но Meson имеет executable(); rpmbuild открывает арх -dependent бинарий в пакете noarch"
 
-#: src/lint/rpm.py:312
+#: src/lint/rules/ZL0040/rule.py:53
 #, python-brace-format
 msgid "Remove BuildArch: noarch (and %global debug_package %{nil} if present). Or run `zfr ize`."
 msgstr "УдалитьBuildArch:noarch(с. и%global debug_package %{nil}если были настоящее.`zfr ize`.."
 
-#: src/lint/rpm.py:326
+#: src/lint/rules/ZL0041/rule.py:57
 #, python-brace-format
 msgid "%global debug_package %{nil} on a package with Meson executable() — debuginfo would be useful"
 msgstr "%global debug_package %{nil} на пакете с Meson executable() — debuginfo будет полезным"
 
-#: src/lint/rpm.py:331
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0041/rule.py:62
+#, python-brace-format
 msgid "Drop %global debug_package %{nil} for ELF packages."
 msgstr "Опусти %global debug_package %{nil} для ELF пакетов."
 
-#: src/lint/rpm.py:344
+#: src/lint/rules/ZL0042/rule.py:52
 #, python-format
 msgid "script-only package lacks BuildArch: noarch; rpmbuild then builds an empty debuginfo and fails (Empty %files file debugfiles.list)"
 msgstr "Скрипт -only нет BuildArch: noarch; rpmbuild, затем создает пустую debuginfo и недостаточно (Простое %files файлы debugfiles.list)"
 
-#: src/lint/rpm.py:352
+#: src/lint/rules/ZL0042/rule.py:59
 #, python-brace-format
 msgid "Add `BuildArch: noarch` and `%global debug_package %{nil}` (or run `zfr ize`)."
 msgstr "Добавить `BuildArch: noarch` и `%global debug_package %{nil}` (или выполнять `zfr ize`)."
 
-#: src/lint/rpm.py:364
+#: src/lint/rules/ZL0043/rule.py:44
 #, python-format
 msgid "RPM %files still lists template puff {}"
 msgstr "RPM %files все еще перечисляет шаблоны зарп {}"
 
-#: src/lint/rpm.py:370
+#: src/lint/rules/ZL0043/rule.py:48
 msgid "Replace {} with real command names (or run `zfr ize`)."
 msgstr "Заменить {} наименованиями на команде (или запускать `zfr ize`)."
 
-#: src/lint/rpm.py:383
-#, no-python-format
+#: src/lint/rules/ZL0044/rule.py:46
+#, python-format
 msgid "%files covers gettext .mo catalogs Meson installs"
 msgstr "%files охватывает gettext .mo каталоги Meson инсталируют"
 
-#: src/lint/rpm.py:394
+#: src/lint/rules/ZL0044/rule.py:57
 #, python-format
 msgid "%files omits gettext .mo; rpmbuild will reject unpackaged locale/*/LC_MESSAGES/*.mo after meson install"
 msgstr "%files не оставит gettext .mo; rpmbuild отказать locale/*/LC_MESSAGES/*.mo после инсталирации meson"
 
-#: src/lint/rpm.py:401
+#: src/lint/rules/ZL0044/rule.py:63
 #, python-brace-format
 msgid "%{_datadir}/locale/*/LC_MESSAGES/<domain>.mo  (i18n.gettext domain, not always the project name). Or run `zfr ize`."
 msgstr "%{_datadir}/locale/*/LC_MESSAGES/<domain>.mo (i18n.gettext домен, не всегда название проекта). Или запускать `zfr ize`."
 
-#: src/lint/rpm.py:417
-#, no-python-format
+#: src/lint/rules/ZL0045/rule.py:47
+#, python-format
 msgid "%files covers locale man pages Meson installs"
 msgstr "%files охватывает локальные страницы MAN Meson инсталируют"
 
-#: src/lint/rpm.py:428
+#: src/lint/rules/ZL0045/rule.py:58
 #, python-format
 msgid "%files omits locale mans; rpmbuild will reject unpackaged $mandir/<locale>/manN pages after meson install"
 msgstr "%files не оставит локальных персонала; rpmbuild отказывает очень разбаккуированные долл. Стр. mandir/<locale>/manN после инсталирации meson"
 
-#: src/lint/rpm.py:435
+#: src/lint/rules/ZL0045/rule.py:64
 #, python-brace-format
 msgid "%{_mandir}/*/man1/<cmd>.1*  (man/<lang>/*.adoc). Or run `zfr ize`."
 msgstr "%{_mandir}/*/man1/<cmd>.1* (docs/<lang>/*.adoc). Или запустить `zfr ize`."
 
-#: src/lint/rpm.py:457
-#, no-python-format
+#: src/lint/rules/ZL0046/rule.py:53
+#, python-format
 msgid "%files covers datadir/setup scripts Meson installs"
 msgstr "%files охватывает datadir/setup сценарий Meson инсталируют"
 
-#: src/lint/rpm.py:468
+#: src/lint/rules/ZL0046/rule.py:64
 #, python-format
 msgid "%files omits datadir/setup/*; rpmbuild will reject unpackaged postinst/prerm after meson install"
 msgstr "%files не оставит datadir/setup/*; rpmbuild отказать postinst/prerm после инсталирации meson"
 
-#: src/lint/rpm.py:474
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0046/rule.py:69
+#, python-brace-format
 msgid "%{_datadir}/setup/%{name}/  (or run `zfr ize`)."
 msgstr "%{_datadir}/setup/%{name}/ (или запускать `zfr ize`)."
 
-#: src/lint/rpm.py:509
+#: src/lint/rules/ZL0047/rule.py:71
 #, python-format, python-brace-format
 msgid "%files is missing paths Meson installs: {preview}{more} (rpmbuild will fail with unpackaged or File not found)"
 msgstr "%files пропускает путей Meson инсталирует: {preview}{more} (rpmbuild не будет удалось с разбаккадированным или ненайти файлом)"
 
-#: src/lint/rpm.py:516
+#: src/lint/rules/ZL0047/rule.py:77
 #, python-format
 msgid "Rewrite %files from Meson install rules (bindir, completions, manN, pkgdata, perl5, includedir, sysconfdir, shlib.d, setup/). Or run `zfr ize`."
 msgstr "Респирирует %files от Meson инсталировки правил (bindir, завершение, manN, pkgdata, perl5, includedir, sysconfdir, shlib.d, setup/). Или запускать `zfr ize`."
 
-#: src/lint/rpm.py:530
+#: src/lint/rules/ZL0047/rule.py:89
 #, python-format
 msgid "%files covers Meson install set ({} entries)"
 msgstr "%files охватывает набор инсталировки Meson ({} записы)"
 
-#: src/lint/rpm.py:548
+#: src/lint/rules/ZL0048/rule.py:59
 #, python-brace-format
 msgid "%files lists %{_datadir}/%{name}/ but Meson does not install package data there (Directory not found)"
 msgstr "%files перечисляет %{_datadir}/%{name}/, но Meson не инсталирует там данных по пакету (директория не найдела)"
 
-#: src/lint/rpm.py:554
+#: src/lint/rules/ZL0048/rule.py:65
 msgid "Remove the empty pkgdata line (Java template leftover). Or run `zfr ize`."
 msgstr "Удалить порожную pkgdata ряду (задерживая шаблона Java). Или запустить `zfr ize`."
 
-#: src/lint/rpm.py:580
+#: src/lint/rules/ZL0049/rule.py:68
 #, python-format
 msgid "%files lists completion {listed!r} but Meson installs {want!r} (File not found)"
 msgstr "%files перечисляет завершение {listed!r}, но Meson инсталирует {want!r} (документ не нашел)"
 
-#: src/lint/rpm.py:586
+#: src/lint/rules/ZL0049/rule.py:74
 msgid "Use the installed basename ({}). Or run `zfr ize`."
 msgstr "Используйте встаночный базовый имен ({}). Или запустить `zfr ize`."
 
-#: src/lint/scripts_check.py:171
+#: src/lint/rules/ZL0050/rule.py:42
+#, python-format
+msgid "l10n level %s: no locale coverage required"
+msgstr "уровень l10n %s: покрытие локалей не требуется"
+
+#: src/lint/rules/ZL0050/rule.py:49
+#, python-format
+msgid "l10n level %(level)s (%(count)d locales)"
+msgstr "уровень l10n %(level)s (%(count)d локалей)"
+
+#: src/lint/rules/ZL0051/rule.py:48
+msgid "no po/ directory (optional unless the project uses gettext)"
+msgstr "нет каталога po/ (необязательно, если проект не использует gettext)"
+
+#: src/lint/rules/ZL0051/rule.py:50
+#, python-format
+msgid "If the app is translated, add po/ with LINGUAS + *.po and i18n.gettext() in meson.build. Required locales at %(level)s: %(locales)s (source language %(source)s)."
+msgstr "Если приложение переведено, добавьте po/ с LINGUAS + *.po и i18n.gettext() в meson.build. Требуемые локали на %(level)s: %(locales)s (язык источника %(source)s)."
+
+#: src/lint/rules/ZL0052/rule.py:49
+msgid "po/ exists but po/LINGUAS is missing or empty"
+msgstr "po/ есть, но po/LINGUAS отсутствует или пуст"
+
+#: src/lint/rules/ZL0052/rule.py:52
+#, python-format
+msgid ""
+"Create po/LINGUAS listing at least:\n"
+"%(locales)s\n"
+"(English/%(source)s is the msgid source and is not listed.)"
+msgstr ""
+"Создайте po/LINGUAS со списком как минимум:\n"
+"%(locales)s\n"
+"(английский/%(source)s — источник msgid и в список не входит.)"
+
+#: src/lint/rules/ZL0053/rule.py:54
+#, python-format
+msgid "po/LINGUAS missing %(level)s locale(s): %(locales)s"
+msgstr "в po/LINGUAS нет локалей %(level)s: %(locales)s"
+
+#: src/lint/rules/ZL0053/rule.py:58
+#, python-format
+msgid "Level %(level)s requires primaries: %(locales)s (source %(source)s; legacy es→es_MX, pt→pt_BR). Run `zfr i18n -b` to auto-generate child locales."
+msgstr "Stufe %(level)s erfordert Primärsprachen: %(locales)s (Quelle %(source)s; Legacy es→es_MX, pt→pt_BR). `zfr i18n -b` ausführen, um Kinder-Locales automatisch zu erzeugen."
+
+#: src/lint/rules/ZL0053/rule.py:73
+#, python-format
+msgid "po/LINGUAS covers %s primary locale set"
+msgstr "po/LINGUAS deckt primäres Locale-Set %s ab"
+
+#: src/lint/rules/ZL0054/rule.py:59
+#, python-format
+msgid "LINGUAS entries without po/<locale>.po: %s"
+msgstr "записи LINGUAS без po/<locale>.po: %s"
+
+#: src/lint/rules/ZL0054/rule.py:62
+msgid "For each locale: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U --no-wrap po/<locale>.po <domain>.pot"
+msgstr "Для каждой локали: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U po/<locale>.po <domain>.pot"
+
+#: src/lint/rules/ZL0054/rule.py:79
+#, python-format
+msgid "%(level)s locale .po files present (%(count)d)"
+msgstr "файлы .po локалей %(level)s на месте (%(count)d)"
+
+#: src/lint/rules/ZL0055/rule.py:60
+msgid "no po/: man locale translations not required"
+msgstr "нет po/: не требуется переводов локальных переводов"
+
+#: src/lint/rules/ZL0055/rule.py:80
+#, python-format
+msgid "missing whole-document man translations for %(level)s: %(files)s"
+msgstr "нет полных переводов man для %(level)s: %(files)s"
+
+#: src/lint/rules/ZL0055/rule.py:84
+#, python-format
+msgid "Hand-translate man/<locale>/<name>.adoc (full document, not po4a). %(level)s requires: %(locales)s."
+msgstr "Переведите вручную docs/<locale>/<name>.adoc (весь документ, не po4a). %(level)s требует: %(locales)s."
+
+#: src/lint/rules/ZL0055/rule.py:94
+#, python-format
+msgid "%s whole-document man translations present"
+msgstr "полные переводы man %s на месте"
+
+#: src/lint/rules/ZL0056/rule.py:73
+#, python-format
+msgid "man translation still contains the English Name line: %s"
+msgstr "перевод man всё ещё содержит английскую строку Name: %s"
+
+#: src/lint/rules/ZL0056/rule.py:77
+msgid "Translate the Name line; do not leave the English wording. For long adoc, googletranslator with http-proxy http://localhost:8118 can help (not for gettext)."
+msgstr "Переведите строку Name; не оставляйте английскую формулировку. Для длинного adoc может помочь googletranslator с http-proxy http://localhost:8118 (не для gettext)."
+
+#: src/lint/rules/ZL0057/rule.py:68 src/lint/rules/ZL0058/rule.py:46
+#: src/lint/rules/ZL0060/rule.py:49
+#, python-format
+msgid "%(label)s is %(val)r, expected %(expected)r (directory name)"
+msgstr "%(label)s равен %(val)r, ожидалось %(expected)r (имя каталога)"
+
+#: src/lint/rules/ZL0057/rule.py:72 src/lint/rules/ZL0058/rule.py:54
+#: src/lint/rules/ZL0060/rule.py:57
+#, python-format
+msgid "Set %(label)s to %(expected)r, or rename the directory. Use `zfr rename %(expected)s` if leftover template names remain."
+msgstr "Задайте %(label)s равным %(expected)r или переименуйте каталог. Используйте `zfr rename %(expected)s`, если остались имена из шаблона."
+
+#: src/lint/rules/ZL0057/rule.py:80 src/lint/rules/ZL0058/rule.py:64
+#: src/lint/rules/ZL0060/rule.py:67
+#, python-format
+msgid "%(label)s=%(val)s"
+msgstr "%(label)s=%(val)s"
+
+#: src/lint/rules/ZL0058/rule.py:72
+#, python-format
+msgid "meson project name=%s"
+msgstr "имя проекта meson=%s"
+
+#: src/lint/rules/ZL0059/rule.py:46
+#, python-format
+msgid "debian Source=%(source)r != meson project=%(meson)r"
+msgstr "debian Source=%(source)r != проект meson=%(meson)r"
+
+#: src/lint/rules/ZL0059/rule.py:49
+msgid "Keep Source, Package, and meson project() name identical."
+msgstr "Держите Source, Package и имя meson project() одинаковыми."
+
+#: src/lint/rules/ZL0060/rule.py:72
+#, python-format
+msgid "Source=%s"
+msgstr "Source=%s"
+
+#: src/lint/rules/ZL0061/rule.py:51
+#, python-format
+msgid "spec Name=%(spec)r != debian/meson name %(want)r"
+msgstr "spec Name=%(spec)r != имя debian/meson %(want)r"
+
+#: src/lint/rules/ZL0061/rule.py:55
+#, python-format
+msgid "Set Name: %s in the spec (same as debian Source)."
+msgstr "Задайте Name: %s в spec (как debian Source)."
+
+#: src/lint/rules/ZL0061/rule.py:63
+#, python-format
+msgid "spec Name=%s"
+msgstr "spec Name=%s"
+
+#: src/lint/rules/ZL0062/rule.py:43
+#, python-format
+msgid "legacy example module %s; use commons or a specific name"
+msgstr "устаревший пример модуля %s; используйте commons или конкретное имя"
+
+#: src/lint/rules/ZL0062/rule.py:46
+msgid "Rename to src/commons.* (template convention) or a project-specific module name."
+msgstr "Переименуйте в src/commons.* (соглашение шаблона) или в имя модуля проекта."
+
+#: src/lint/rules/ZL0063/rule.py:50
+#, python-format
+msgid "%s is only a template example; can be removed if unnecessary"
+msgstr "%s — лишь шаблонный пример общих вспомогательных средств"
+
+#: src/lint/rules/ZL0063/rule.py:53
+msgid "commons.* is only a template example for shared helpers and can be removed if unnecessary. Prefer a concrete module name in real projects (e.g. stream_copy.py, bulk.h). clib/cpplib keep lib.c/lib.cpp as their shared library entry."
+msgstr "common_lib / commons значат «вынести переиспользуемые части», но имена файлов должны быть конкретными. В реальных проектах переименуйте в конкретный модуль (напр. stream_copy.py, bulk.h). clib/cpplib оставляют lib.c/lib.cpp входом общей библиотеки."
+
+#: src/lint/rules/ZL0064/rule.py:41
+#, python-format
+msgid "src scripts: %s"
+msgstr "сценарии src: %s"
+
+#: src/lint/rules/ZL0064/rule.py:53
+#, python-format
+msgid "root scripts: %s"
+msgstr "сценарии src: %s"
+
+#: src/lint/rules/ZL0064/rule.py:64
+#, python-format
+msgid "setup-only package (%s); no bindir script puffs"
+msgstr "настройка -only пакета (%s); нет bindir скриптных сканцев"
+
+#: src/lint/rules/ZL0064/rule.py:76
+msgid "Meson executable + .c present; script .in not required"
+msgstr "Meson выполнительное + .c приложение; сценарий .in не требуется"
+
+#: src/lint/rules/ZL0064/rule.py:84
+msgid "no configure_file/executable; script .in not required"
+msgstr "нет configure_file/executable; сценарий .in не требуется"
+
+#: src/lint/rules/ZL0064/rule.py:91
+msgid "no src/*.in or root *.in scripts"
+msgstr "нет сценариев src/*.in"
+
+#: src/lint/rules/ZL0064/rule.py:94
+msgid "Keep configured scripts as src/<puff>.in (preferred) or <puff>.in with @PACKAGE@/@VERSION@ and meson configure_file + install_mode rwxr-xr-x."
+msgstr "Оставляйте настраиваемые сценарии как src/<puff>.in с @PACKAGE@/@VERSION@ и meson configure_file + install_mode rwxr-xr-x."
+
+#: src/lint/rules/ZL0065/rule.py:33 src/lint/rules/ZL0066/rule.py:34
+#: src/lint/rules/ZL0067/rule.py:34 src/lint/rules/ZL0068/rule.py:34
+#: src/lint/rules/ZL0069/rule.py:34 src/lint/rules/ZL0070/rule.py:34
+#: src/lint/rules/ZL0071/rule.py:34 src/lint/rules/ZL0072/rule.py:34
+#: src/lint/rules/ZL0073/rule.py:34
+msgid "tests/ present"
+msgstr "tests/ присутствует"
+
+#: src/lint/rules/ZL0065/rule.py:38
+msgid "no tests/ directory"
+msgstr "нет каталога tests/"
+
+#: src/lint/rules/ZL0065/rule.py:40
+msgid "Add tests/ and meson test() entries like the C family templates."
+msgstr "Добавьте tests/ и записи meson test() по образцу шаблонов семейства C."
+
+#: src/lint/rules/ZL0066/rule.py:39
+msgid "no tests/ (cobol template uses cobc + meson test)"
+msgstr "нет tests/ (шаблон cobol использует cobc + meson test)"
+
+#: src/lint/rules/ZL0066/rule.py:41
+msgid "Add tests/test_commons.sh or similar smoke test for cobc."
+msgstr "Добавьте tests/test_commons.sh или похожий дымовой тест для cobc."
+
+#: src/lint/rules/ZL0067/rule.py:39
+msgid "no tests/ (fortran template uses gfortran + meson test)"
+msgstr "нет tests/ (шаблон fortran использует gfortran + meson test)"
+
+#: src/lint/rules/ZL0067/rule.py:41
+msgid "Add tests/test_commons.f90 and meson test() executable."
+msgstr "Добавьте tests/test_commons.f90 и исполняемый meson test()."
+
+#: src/lint/rules/ZL0068/rule.py:39
+msgid "no tests/ (pascal template uses fpc + meson test)"
+msgstr "нет tests/ (шаблон pascal использует fpc + meson test)"
+
+#: src/lint/rules/ZL0068/rule.py:41
+msgid "Add tests/test_commons.pas and meson test() with fpc."
+msgstr "Добавьте tests/test_commons.pas и meson test() с fpc."
+
+#: src/lint/rules/ZL0069/rule.py:39
+msgid "no tests/ (D template uses ldc/dmd + meson test)"
+msgstr "нет tests/ (шаблон D использует ldc/dmd + meson test)"
+
+#: src/lint/rules/ZL0069/rule.py:41
+msgid "Add tests/test_commons.d and meson test() executable."
+msgstr "Добавьте tests/test_commons.d и исполняемый meson test()."
+
+#: src/lint/rules/ZL0070/rule.py:39
+msgid "no tests/ (kotlin template uses kotlinc + meson test)"
+msgstr "нет tests/ (шаблон kotlin использует kotlinc + meson test)"
+
+#: src/lint/rules/ZL0070/rule.py:41
+msgid "Add tests/Test*.kt and meson test() compiling with kotlinc."
+msgstr "Добавьте tests/Test*.kt и meson test(), компилируемые через kotlinc."
+
+#: src/lint/rules/ZL0071/rule.py:39
+msgid "no tests/ (nim template uses unittest + meson test)"
+msgstr "нет tests/ (шаблон nim использует unittest + meson test)"
+
+#: src/lint/rules/ZL0071/rule.py:41
+msgid "Add tests/test_*.nim and meson test() with nim r."
+msgstr "Добавьте tests/test_*.nim и meson test() с nim r."
+
+#: src/lint/rules/ZL0072/rule.py:39
+msgid "no tests/ (lua template uses lua tests + meson test)"
+msgstr "нет tests/ (шаблон lua использует тесты lua + meson test)"
+
+#: src/lint/rules/ZL0072/rule.py:41
+msgid "Add tests/test_*.lua and meson test() invoking lua with LUA_PATH=src/?.lua."
+msgstr "Добавьте tests/test_*.lua и meson test(), запускающий lua с LUA_PATH=src/?.lua."
+
+#: src/lint/rules/ZL0073/rule.py:39
+msgid "no tests/ (python template uses unittest + meson test)"
+msgstr "нет tests/ (шаблон python использует unittest + meson test)"
+
+#: src/lint/rules/ZL0073/rule.py:41
+msgid "Add tests/test_*.py and meson test() with PYTHONPATH=src."
+msgstr "Добавьте tests/test_*.py и meson test() с PYTHONPATH=src."
+
+#: src/lint/rules/ZL0074/rule.py:38
+msgid "missing build.zig"
+msgstr "отсутствует build.zig"
+
+#: src/lint/rules/ZL0074/rule.py:40
+msgid "Add build.zig; meson should invoke `zig build -Doptimize=ReleaseFast`."
+msgstr "Добавьте build.zig; meson должен вызывать `zig build -Doptimize=ReleaseFast`."
+
+#: src/lint/rules/ZL0075/rule.py:38
+msgid "missing Cargo.toml"
+msgstr "отсутствует Cargo.toml"
+
+#: src/lint/rules/ZL0075/rule.py:40
+msgid "Rust zephyr projects keep Cargo.toml plus meson custom_target for the binary."
+msgstr "Проекты zephyr на Rust хранят Cargo.toml и meson custom_target для двоичного файла."
+
+#: src/lint/rules/ZL0076/rule.py:38
+msgid "missing go.mod"
+msgstr "отсутствует go.mod"
+
+#: src/lint/rules/ZL0076/rule.py:40
+msgid "Add go.mod; meson should `go build` with -X main.buildVersion from meson.project_version()."
+msgstr "Добавьте go.mod; meson должен вызывать `go build` с -X main.buildVersion из meson.project_version()."
+
+#: src/lint/rules/ZL0077/rule.py:40
+#, python-format
+msgid "%s tree may contain zephyr/some_puff1 placeholders (expected)"
+msgstr "дерево %s может содержать заполнители zephyr/some_puff1 (ожидаемо)"
+
+#: src/lint/rules/ZL0078/rule.py:67 src/lint/rules/ZL0079/rule.py:114
+#: src/lint/rules/ZL0079/rule.py:130 src/lint/rules/ZL0079/rule.py:136
+#: src/lint/rules/ZL0089/rule.py:76 src/lint/rules/ZL0089/rule.py:93
+#: src/lint/rules/ZL0090/rule.py:71 src/lint/rules/ZL0093/rule.py:68
+#, python-format
+msgid " (+%d more)"
+msgstr " (+ещё %d)"
+
+#: src/lint/rules/ZL0078/rule.py:72
+#, python-format
+msgid "found %(hits)d leftover template token(s) (zephyr/%(token)s): %(preview)s%(more)s"
+msgstr "найдено %(hits)d оставшихся шаблонных маркеров (zephyr/%(token)s): %(preview)s%(more)s"
+
+#: src/lint/rules/ZL0078/rule.py:75
+msgid "Run `zfr rename <project> [puff ...]` or replace remaining zephyr/some_puff1 identifiers. After create, leftover tokens mean instantiation failed."
+msgstr "Выполните `zfr rename <project> [puff ...]` или замените оставшиеся идентификаторы zephyr/some_puff1. После create оставшиеся маркеры означают сбой создания экземпляра."
+
+#: src/lint/rules/ZL0078/rule.py:80
+msgid "no leftover zephyr/some_puff1 tokens"
+msgstr "нет оставшихся маркеров zephyr/some_puff1"
+
+#: src/lint/rules/ZL0079/rule.py:53
+msgid "zfr CLI package is not a language template"
+msgstr "пакет zfr CLI — не языковой шаблон"
+
+#: src/lint/rules/ZL0079/rule.py:110
+msgid "structural files from the language template are present"
+msgstr "структурные файлы языкового шаблона на месте"
+
+#: src/lint/rules/ZL0079/rule.py:119
+#, python-format
+msgid "language template %(lang)s optional scaffolding not in this tree: %(preview)s%(more)s"
+msgstr "языковой шаблон %(lang)s содержит каркас, которого нет в этом дереве: %(preview)s%(more)s"
+
+#: src/lint/rules/ZL0079/rule.py:122
+msgid "Optional only (safe to omit): non-rpm packaging/*, src/Makefile, and language helpers such as clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Do not copy build/ or debian leftover stamp files."
+msgstr "Только необязательно (можно опустить): packaging/* кроме rpm, src/Makefile и языковые помощники вроде clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Не копируйте build/ и оставшиеся stamp-файлы debian."
+
+#: src/lint/rules/ZL0079/rule.py:134
+#, python-format
+msgid " Also absent (optional, not required): %(opts)s."
+msgstr " Также отсутствуют (необязательно, не требуется): %(opts)s."
+
+#: src/lint/rules/ZL0079/rule.py:142
+#, python-format
+msgid "language template %(lang)s has extra scaffolding not in this tree: %(preview)s%(more)s"
+msgstr "языковой шаблон %(lang)s содержит каркас, которого нет в этом дереве: %(preview)s%(more)s"
+
+#: src/lint/rules/ZL0079/rule.py:146
+#, python-format
+msgid "Compare with the %(lang)s template under pkgdatadir. Copy missing [required] debian/man/docs/src/tests/packaging/rpm files (packaging/rpm/ uses %(name)s.spec, not zephyr.spec; debian/%(name)s.substvars not zephyr.substvars), or `zfr add` puffs. [optional] items (non-rpm packaging/*, src/Makefile, clib/cpplib bulk/pch/lib helpers, …) may be omitted. Do not copy build/ or debian leftover stamp files. Example commons modules are optional."
+msgstr "Сравните с шаблоном %(lang)s в pkgdatadir. Скопируйте недостающие файлы debian/docs/src/rpm (rpm/ использует %(name)s.spec, не zephyr.spec) или `zfr add` puff. Не копируйте build/ и остаточные stamp-файлы debian. Примерные модули commons необязательны."
+
+#: src/lint/rules/ZL0080/rule.py:62
+#, python-format
+msgid "%s keeps the template placeholder banner (apps must rewrite it)"
+msgstr "%s сохраняет заполнитель-баннер шаблона (приложения должны его переписать)"
+
+#: src/lint/rules/ZL0080/rule.py:66
+msgid "After `zfr create`/`zfr rename`, rewrite this README and remove the generated-from-template banner. Templates should keep this banner."
+msgstr "После `zfr create`/`zfr rename` перепишите этот README и уберите баннер generated-from-template. Шаблоны должны сохранять этот баннер."
+
+#: src/lint/rules/ZL0080/rule.py:76
+#, python-format
+msgid "%s still has the template placeholder banner"
+msgstr "у %s всё ещё есть заполнитель-баннер шаблона"
+
+#: src/lint/rules/ZL0080/rule.py:80
+#, python-format
+msgid "Rewrite %s for this project. Remove the generated-from-template banner and describe the real commands, build, and license."
+msgstr "Перепишите %s для этого проекта. Уберите баннер generated-from-template и опишите реальные команды, сборку и лицензию."
+
+#: src/lint/rules/ZL0081/rule.py:56
+#, python-format
+msgid "%s has no template banner"
+msgstr "у %s нет баннера шаблона"
+
+#: src/lint/rules/ZL0082/rule.py:47
+#, python-format
+msgid "gettext catalogs use line wrapping: %s"
+msgstr "gettext каталоги используют верхнуты: %s"
+
+#: src/lint/rules/ZL0082/rule.py:50
+msgid "Run `zfr ize` (ZI0016) or `msgcat --no-wrap -o file.po file.po` on each catalog; use msgmerge --no-wrap when updating from .pot."
+msgstr "Выполнить `zfr ize` (ZI0016) или `msgcat --no-wrap -o file.po file.po` на каждом каталоге; используйте msgmerge --no-wrap при обновлении от .pot."
+
+#: src/lint/rules/ZL0082/rule.py:60
+msgid "gettext catalogs use --no-wrap (no line wrapping)"
+msgstr "gettext каталоги используют --no-wrap (не опыта ряда)"
+
+#: src/lint/rules/ZL0083/rule.py:56
+msgid "missing root .gitignore"
+msgstr "отсутствует Cargo.toml"
+
+#: src/lint/rules/ZL0083/rule.py:59
+msgid "Add a root .gitignore covering node_modules/, dist/, and other build artifacts. Component dirs (backend/, web/, …) should get their own .gitignore too."
+msgstr "Добавить корен.gitignore, охватывающий node_modules/, dist/ и другие строительные артефакты. Компонентные директии (backend/, web/, ...) должны также получать свои собственные.gitignore."
+
+#: src/lint/rules/ZL0083/rule.py:68
+msgid "root .gitignore present"
+msgstr "корневой .gitignore есть"
+
+#: src/lint/rules/ZL0083/rule.py:77
+#, python-format
+msgid "root .gitignore missing common patterns: %s"
+msgstr "корен .gitignore пропускает общие модели: %s"
+
+#: src/lint/rules/ZL0083/rule.py:79
+#, python-format
+msgid "Add %s to the project-root .gitignore."
+msgstr "Добавить %s к проекту -root .gitignore."
+
+#: src/lint/rules/ZL0083/rule.py:87
+msgid "root .gitignore covers node_modules/ and dist/"
+msgstr "коренный .gitignore охватывает node_modules/ и dist/"
+
+#: src/lint/rules/ZL0083/rule.py:97
+#, python-format
+msgid "root .gitignore could also ignore: %s"
+msgstr "корен .gitignore может также игнорировать: %s"
+
+#: src/lint/rules/ZL0083/rule.py:114
+#, python-format
+msgid "missing %s (component directory exists)"
+msgstr "продолжает %s (существует компонентный каталог)"
+
+#: src/lint/rules/ZL0083/rule.py:116
+#, python-format
+msgid "Add %s covering: %s"
+msgstr "Добавить %s объема: %s"
+
+#: src/lint/rules/ZL0083/rule.py:127
+#, fuzzy, python-format
+msgid "%s missing patterns: %s"
+msgstr "нет %s"
+
+#: src/lint/rules/ZL0083/rule.py:129
+#, python-format
+msgid "Add to %s: %s"
+msgstr "Добавить в %s: %s"
+
+#: src/lint/rules/ZL0083/rule.py:137
+#, python-format
+msgid "%s covers required patterns"
+msgstr "%s охватывает необходимые модули"
+
+#: src/lint/rules/ZL0084/rule.py:44
+#, python-format
+msgid "meson.build has %s foreach puff man loops; keep exactly one"
+msgstr "meson.build имеет %s для каждого перспективного людских лопок; ведь точно одна"
+
+#: src/lint/rules/ZL0084/rule.py:47
+msgid "Merge into a single `foreach puff : puffs` (or apps.keys()) loop. `zfr ize` consolidates duplicate puffs foreach blocks (legacy man_puffs is rewritten to puffs)."
+msgstr "Связаться в один `foreach puff : man_puffs` (или apps.keys()) лопка. `zfr ize` согласно каждый блок дублировать man_puffs."
+
+#: src/lint/rules/ZL0084/rule.py:58
+msgid "single foreach puff man loop"
+msgstr "один цикл foreach puff man"
+
+#: src/lint/rules/ZL0089/rule.py:53
+#, python-format
+msgid "gettext catalog(s) effectively untranslated (≤20%%): %s"
+msgstr "каталог(и) gettext фактически не переведены (≤20%%): %s"
+
+#: src/lint/rules/ZL0089/rule.py:57
+#, python-format
+msgid "Empty msgstr and msgid→msgstr copies count as untranslated (English variants en_AU/en_GB/… are exempt when msgid is English). At ≤20%% completion, rewrite the whole .po by hand — do not write patch/sed scripts. %(poedit)s"
+msgstr "Пустые msgstr и копии msgid→msgstr считаются непереведёнными (английские варианты en_AU/en_GB/… освобождаются, если msgid на английском). При ≤20%% готовности перепишите весь .po вручную — не пишите скрипты patch/sed. %(poedit)s"
+
+#: src/lint/rules/ZL0089/rule.py:70
+#, python-format
+msgid "gettext catalogs have usable translation coverage (%s)"
+msgstr "gettext каталоги используют верхнуты: %s"
+
+#: src/lint/rules/ZL0089/rule.py:87
+#, python-format
+msgid "gettext catalogs above 20%% completion (%s)"
+msgstr "gettext каталоги используют верхнуты: %s"
+
+#: src/lint/rules/ZL0090/rule.py:66
+#, python-format
+msgid "hardcoded install path %(sample)s in %(rel)s"
+msgstr "жёстко заданный путь установки %(sample)s в %(rel)s"
+
+#: src/lint/rules/ZL0090/rule.py:80
+msgid "Replace with meson configure_file placeholders (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): rename to *.in and run `zfr ize`."
+msgstr "Замените на плейсхолдеры meson configure_file (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): переименуйте в *.in и выполните `zfr ize`."
+
+#: src/lint/rules/ZL0091/rule.py:61
+#, python-format
+msgid "hardcoded version %(sample)s in %(rel)s"
+msgstr "жёстко заданная версия %(sample)s в %(rel)s"
+
+#: src/lint/rules/ZL0091/rule.py:66
+msgid "Use @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h (C/C++). Run `zfr ize`."
+msgstr "Используйте @VERSION@ (scripts → *.in + configure_file) или PROJECT_VERSION из config.h (C/C++). Выполните `zfr ize`."
+
+#: src/lint/rules/ZL0092/rule.py:51
+msgid "zfr CLI package uses configure_file wrappers for install paths"
+msgstr "пакет CLI zfr использует обёртки configure_file для путей установки"
+
+#: src/lint/rules/ZL0092/rule.py:88
+msgid "no hardcoded install paths or project version strings in sources"
+msgstr "в исходниках нет жёстко заданных путей установки и строк версии проекта"
+
+#: src/lint/rules/ZL0093/rule.py:53
+#, python-format
+msgid " (%d packaging field/snippet msgids are keep-English and not counted)"
+msgstr " (%d msgid полей/фрагментов packaging остаются на английском и не учитываются)"
+
+#: src/lint/rules/ZL0093/rule.py:63
+#, python-format
+msgid "gettext catalog(s) have empty msgstr or omitted translations: %s"
+msgstr "в каталоге(ах) gettext есть пустые msgstr или пропущенные переводы: %s"
+
+#: src/lint/rules/ZL0093/rule.py:73
+#, python-format
+msgid "Empty msgstr and msgstr identical to msgid are omissions when a primary locale (zh_CN) translated the same msgid. Packaging field literals and code snippets that zh_CN also leaves in English do not need translation. %(poedit)s"
+msgstr "Пустые msgstr и msgstr, совпадающие с msgid, считаются пропусками, если основная локаль (zh_CN) перевела тот же msgid. Литералы полей packaging и фрагменты кода, которые zh_CN тоже оставляет на английском, переводить не нужно. %(poedit)s"
+
+#: src/lint/rules/ZL0094/rule.py:51
 #, python-format
 msgid "VERSION/PROJECT_VERSION substituted and used in %s"
 msgstr "VERSION/PROJECT_VERSION подставлены и используются в %s"
 
-#: src/lint/scripts_check.py:180
+#: src/lint/rules/ZL0094/rule.py:60
 msgid "meson configures VERSION/PROJECT_VERSION but no source uses it"
 msgstr "meson настраивает VERSION/PROJECT_VERSION, но ни один исходник их не использует"
 
-#: src/lint/scripts_check.py:183
+#: src/lint/rules/ZL0094/rule.py:63
 msgid "Reference @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h in at least one source. Or run `zfr ize`."
 msgstr "Ссылайтесь на @VERSION@ (scripts → *.in + configure_file) или PROJECT_VERSION из config.h хотя бы в одном исходнике. Или выполните `zfr ize`."
 
-#: src/lint/scripts_check.py:194
+#: src/lint/rules/ZL0094/rule.py:74
 msgid "sources use @VERSION@/PROJECT_VERSION but meson does not substitute it"
 msgstr "исходники используют @VERSION@/PROJECT_VERSION, но meson их не подставляет"
 
-#: src/lint/scripts_check.py:197
+#: src/lint/rules/ZL0094/rule.py:77
 msgid "Add configuration_data set('VERSION', …) / set_quoted('PROJECT_VERSION', …) and configure_file. Or run `zfr ize`."
 msgstr "Добавьте configuration_data set('VERSION', …) / set_quoted('PROJECT_VERSION', …) и configure_file. Или выполните `zfr ize`."
 
-#: src/lint/scripts_check.py:208
+#: src/lint/rules/ZL0094/rule.py:87
 msgid "no Meson VERSION/PROJECT_VERSION substitution found"
 msgstr "подстановка Meson VERSION/PROJECT_VERSION не найдена"
 
-#: src/lint/scripts_check.py:211
+#: src/lint/rules/ZL0094/rule.py:90
 msgid "Wire meson configuration_data for VERSION and use it in a source. Or run `zfr ize`."
 msgstr "Подключите meson configuration_data для VERSION и используйте её в исходнике. Или выполните `zfr ize`."
 
-#: src/lint/scripts_check.py:243
+#: src/lint/rules/ZL0095/rule.py:56
 msgid "po/ present but no run_target('posync')"
 msgstr "po/ есть, но нет run_target('posync')"
 
-#: src/lint/scripts_check.py:246
+#: src/lint/rules/ZL0095/rule.py:59
 msgid "Add run_target posync calling `zfr translate --sync` (or scripts/posync.sh). Or run `zfr ize`."
 msgstr "Добавьте run_target posync, вызывающий scripts/posync.sh. Или выполните `zfr ize`."
 
-#: src/lint/scripts_check.py:257
+#: src/lint/rules/ZL0095/rule.py:71
 msgid "posync uses zfr translate --sync"
 msgstr "posync использует zfr translate --sync"
 
-#: src/lint/scripts_check.py:267
+#: src/lint/rules/ZL0095/rule.py:81
 msgid "posync externalized as scripts/posync.sh"
 msgstr "posync вынесен в scripts/posync.sh"
 
-#: src/lint/scripts_check.py:276
+#: src/lint/rules/ZL0095/rule.py:90
 msgid "scripts/posync.sh exists but meson posync does not call it"
 msgstr "scripts/posync.sh существует, но meson posync его не вызывает"
 
-#: src/lint/scripts_check.py:279
+#: src/lint/rules/ZL0095/rule.py:93
 msgid "Point run_target('posync') at `zfr translate --sync` or scripts/posync.sh. Or run `zfr ize`."
 msgstr "Направьте run_target('posync') на scripts/posync.sh. Или выполните `zfr ize`."
 
-#: src/lint/scripts_check.py:288
+#: src/lint/rules/ZL0095/rule.py:102
 msgid "posync is inline in meson.build; use zfr translate --sync"
 msgstr "posync встроен в meson.build; вынесите в scripts/posync.sh"
 
-#: src/lint/scripts_check.py:291
+#: src/lint/rules/ZL0095/rule.py:105
 msgid "Replace the inline posync body with `zfr translate --sync` (Python import inside zfr). Or run `zfr ize`."
 msgstr "Замените встроенное тело posync на `zfr translate --sync` (импорт Python внутри zfr). Или выполните `zfr ize`."
 
-#: src/lint/scripts_check.py:318
+#: src/lint/rules/ZL0096/rule.py:66
 #, python-format
 msgid "maintenance script %s should live under scripts/"
 msgstr "скрипт обслуживания %s должен лежать в scripts/"
 
-#: src/lint/scripts_check.py:320
+#: src/lint/rules/ZL0096/rule.py:68
+#, fuzzy, python-format
 msgid "Move to scripts/%s and update callers. Or run `zfr ize`."
 msgstr "Удалить порожную pkgdata ряду (задерживая шаблона Java). Или запустить `zfr ize`."
 
-#: src/lint/scripts_check.py:347
+#: src/lint/rules/ZL0096/rule.py:93
 msgid "run_target('look') should use zfr build --look"
 msgstr "run_target('look') должен использовать zfr build --look"
 
-#: src/lint/scripts_check.py:350
+#: src/lint/rules/ZL0096/rule.py:96
 msgid "Replace the inline look body with `zfr build --look`. Or run `zfr ize`."
 msgstr "Замените встроенное тело look на `zfr build --look`. Или выполните `zfr ize`."
 
-#: src/lint/scripts_check.py:360
+#: src/lint/rules/ZL0096/rule.py:106
 #, python-format
 msgid "run_target('%s') should call scripts/%s.sh"
 msgstr "run_target('%s') должен вызывать scripts/%s.sh"
 
-#: src/lint/scripts_check.py:363
+#: src/lint/rules/ZL0096/rule.py:109
 #, python-format
 msgid "Extract the inline script to scripts/%s.sh and reference it from meson. Or run `zfr ize`."
 msgstr "Вынесите встроенный скрипт в scripts/%s.sh и ссылайтесь на него из meson. Или выполните `zfr ize`."
 
-#: src/lint/scripts_check.py:377
+#: src/lint/rules/ZL0096/rule.py:123
 msgid "build/deploy/maintenance scripts under scripts/ (or none)"
 msgstr "скрипты build/deploy/обслуживания в scripts/ (или отсутствуют)"
+
+#: src/lint/rules/ZL0097/rule.py:42
+msgid "extended Description present"
+msgstr "расширенный Description присутствует"
+
+#: src/lint/rules/ZL0097/rule.py:47
+msgid "Description missing extended paragraph"
+msgstr "в Description нет расширенного абзаца"
+
+#: src/lint/rules/ZL0097/rule.py:49
+msgid "Add an indented continuation line after the synopsis (run `zfr ize`)."
+msgstr "Добавить внесенную рядку продолжительности после синопси (пропускать `zfr ize`)."
+
+#: src/lint/rules/ZL0098/rule.py:43
+msgid "Priority: extra is deprecated"
+msgstr "Priority: extra устарел"
+
+#: src/lint/rules/ZL0098/rule.py:45
+msgid "Priority: optional (run `zfr ize` to fix)."
+msgstr "Priority: факультативный (проводить `zfr ize` для оправления)."
+
+#: src/lint/rules/ZL0098/rule.py:49
+#, python-format
+msgid "Priority: %s"
+msgstr "роль: %s"
+
+#: src/lint/rules/ZL0099/rule.py:38
+msgid "release workflow verifies matrix packages on the GitHub Release"
+msgstr "процесс выпуска проверяет матричные пакеты на GitHub Release"
+
+#: src/lint/rules/ZL0099/rule.py:46
+msgid "release workflow does not run verify-release-assets.sh"
+msgstr "процесс выпуска не запускает verify-release-assets.sh"
+
+#: src/lint/rules/ZL0099/rule.py:48
+msgid "After downloading release assets (before private publish), run `./scripts/ci/verify-release-assets.sh \"$TAG\"` so a green matrix job that failed to upload still fails the release."
+msgstr "После загрузки файлов выпуска (до частной публикации) выполните `./scripts/ci/verify-release-assets.sh \"$TAG\"`, чтобы зелёное матричное задание с неудачной выгрузкой всё равно провалило выпуск."
+
+#: src/lint/rules/ZL0099/rule.py:62
+msgid "release workflow overlays scripts/ci from the workflow commit"
+msgstr "процесс выпуска накладывает scripts/ci из коммита процесса"
+
+#: src/lint/rules/ZL0099/rule.py:70
+msgid "release workflow does not overlay scripts/ci onto the release tag"
+msgstr "процесс выпуска не накладывает scripts/ci на тег выпуска"
+
+#: src/lint/rules/ZL0099/rule.py:72
+msgid "When packaging `github.event.release.tag_name` / `inputs.tag`, sparse-checkout scripts/ci from github.sha and copy onto the tag tree so older tags still get current build-script fixes."
+msgstr "При сборке `github.event.release.tag_name` / `inputs.tag` выполните sparse-checkout scripts/ci из github.sha и скопируйте их в дерево тега, чтобы старые теги тоже получали текущие исправления сценариев сборки."
+
+#: src/lint/rules/ZL0099/rule.py:84
+msgid "release upload steps skip empty artifact dirs (nullglob)"
+msgstr "шаги выгрузки выпуска пропускают пустые каталоги артефактов (nullglob)"
+
+#: src/lint/rules/ZL0099/rule.py:92
+msgid "release upload should use nullglob and skip when no zips exist"
+msgstr "выгрузка выпуска должна использовать nullglob и пропускать шаг, если zip нет"
+
+#: src/lint/rules/ZL0099/rule.py:94
+msgid "Use `shopt -s nullglob` and exit 0 when the dist/* glob is empty so skipped arches do not fail `gh release upload`."
+msgstr "Используйте `shopt -s nullglob` и завершайтесь с кодом 0, если glob dist/* пуст, чтобы пропущенные архитектуры не проваливали `gh release upload`."
+
+#: src/lint/rules/ZL0099/rule.py:120
+#, python-format
+msgid "missing %(path)s (multi-distro release package builds)"
+msgstr "нет %(path)s (сборка выпускных пакетов для нескольких дистрибутивов)"
+
+#: src/lint/rules/ZL0099/rule.py:123
+msgid "Run `zfr ize` or `zfr create` to install the shared CI scaffold from zfr share/ci (ubuntu-latest + Docker; no build4/zfr in YAML). In a monorepo the workflow is installed at the git root with working-directory set to the package."
+msgstr "Выполните `zfr ize` или `zfr create`, чтобы установить общий каркас CI из zfr share/ci (ubuntu-latest + Docker; в YAML нет build4/zfr). В монорепозитории процесс ставится в корень git, а working-directory указывает на пакет."
+
+#: src/lint/rules/ZL0099/rule.py:138
+#, python-format
+msgid "%(path)s should trigger on release published"
+msgstr "%(path)s должен срабатывать при release published"
+
+#: src/lint/rules/ZL0099/rule.py:140
+msgid "Keep `on: release: types: [published]` in the workflow."
+msgstr "Оставьте в процессе `on: release: types: [published]`."
+
+#: src/lint/rules/ZL0099/rule.py:150
+#, python-format
+msgid "%(path)s should not reference %(token)s"
+msgstr "%(path)s не должен ссылаться на %(token)s"
+
+#: src/lint/rules/ZL0099/rule.py:152
+msgid "Build with stock Docker images and dpkg-buildpackage/rpmbuild only."
+msgstr "Собирайте только стандартными образами Docker и dpkg-buildpackage/rpmbuild."
+
+#: src/lint/rules/ZL0099/rule.py:161
+msgid "release workflow still uses apt component contrib"
+msgstr "процесс выпуска всё ещё использует компонент apt contrib"
+
+#: src/lint/rules/ZL0099/rule.py:162
+msgid "Use REPODEB_COMPONENT: main (repodeb_aptly default component)."
+msgstr "Используйте REPODEB_COMPONENT: main (компонент по умолчанию у repodeb_aptly)."
+
+#: src/lint/rules/ZL0099/rule.py:170
+msgid "release workflow uses apt component main"
+msgstr "процесс выпуска использует компонент apt main"
+
+#: src/lint/rules/ZL0099/rule.py:181
+msgid "release-packages GitHub Actions workflow is present"
+msgstr "процесс GitHub Actions release-packages присутствует"
+
+#: src/lint/rules/ZL0100/rule.py:44
+msgid "verify-release-assets.sh resolves package name from debian/control"
+msgstr "verify-release-assets.sh определяет имя пакета из debian/control"
+
+#: src/lint/rules/ZL0100/rule.py:52
+msgid "verify-release-assets.sh should use debian Source name, not dirname"
+msgstr "verify-release-assets.sh должен использовать имя Source из debian, а не имя каталога"
+
+#: src/lint/rules/ZL0100/rule.py:54
+msgid "Match build-deb.sh: read `Source:` from debian/control so monorepo dirs (e.g. zfr/) still expect zephyr-debian-*.zip assets."
+msgstr "Как в build-deb.sh: читайте `Source:` из debian/control, чтобы каталоги монорепозитория (например zfr/) по-прежнему ожидали файлы zephyr-debian-*.zip."
+
+#: src/lint/rules/ZL0100/rule.py:85
+#, python-format
+msgid "build-deb.sh missing CI hardenings: %(items)s"
+msgstr "в build-deb.sh не хватает усилений CI: %(items)s"
+
+#: src/lint/rules/ZL0100/rule.py:88
+msgid "Sync from zfr share/ci: bullseye uses snapshot + allow-downgrades + apt retry; loong64 remaps sources to deb.debian.org sid."
+msgstr "Синхронизируйте из zfr share/ci: bullseye использует snapshot + allow-downgrades + повтор apt; loong64 переназначает источники на deb.debian.org sid."
+
+#: src/lint/rules/ZL0100/rule.py:99
+msgid "build-deb.sh has bullseye snapshot/retry and loong64 official mirrors"
+msgstr "в build-deb.sh есть snapshot/повтор для bullseye и официальные зеркала loong64"
+
+#: src/lint/rules/ZL0100/rule.py:109
+msgid "build-deb.sh may embed apostrophes inside bash -lc '…'"
+msgstr "build-deb.sh может вставлять апострофы внутрь bash -lc '…'"
+
+#: src/lint/rules/ZL0100/rule.py:111
+msgid "Avoid `'` inside the docker `bash -lc '…'` block (use double quotes or rephrase); a truncated remote script fails obscurely."
+msgstr "Избегайте `'` внутри блока docker `bash -lc '…'` (используйте двойные кавычки или перефразируйте); обрезанный удалённый сценарий падает неясно."
+
+#: src/lint/rules/ZL0100/rule.py:134
+msgid "build-rpm.sh falls back to gem asciidoctor when needed"
+msgstr "при необходимости build-rpm.sh переходит на asciidoctor из gem"
+
+#: src/lint/rules/ZL0100/rule.py:142
+msgid "build-rpm.sh should gem-install asciidoctor when the RPM lacks it"
+msgstr "build-rpm.sh должен ставить asciidoctor через gem, если в RPM его нет"
+
+#: src/lint/rules/ZL0100/rule.py:144
+msgid "On el9/arm64 and similar, `dnf install asciidoctor` may be absent — `gem install --no-document asciidoctor || true`."
+msgstr "На el9/arm64 и подобных `dnf install asciidoctor` может отсутствовать — `gem install --no-document asciidoctor || true`."
+
+#: src/lint/rules/ZL0100/rule.py:166
+msgid "build-mingw.sh sets PYTHONUTF8 for Windows console encoding"
+msgstr "build-mingw.sh задаёт PYTHONUTF8 для кодировки консоли Windows"
+
+#: src/lint/rules/ZL0100/rule.py:174
+msgid "build-mingw.sh should export PYTHONUTF8=1"
+msgstr "build-mingw.sh должен экспортировать PYTHONUTF8=1"
+
+#: src/lint/rules/ZL0100/rule.py:176
+msgid "MinGW/MSYS Python defaults to a legacy code page; set PYTHONUTF8=1 (and prefer UTF-8 locale) before meson/ninja."
+msgstr "Python в MinGW/MSYS по умолчанию использует устаревшую кодовую страницу; задайте PYTHONUTF8=1 (и предпочтите локаль UTF-8) до meson/ninja."
+
+#: src/lint/rules/ZL0100/rule.py:205
+#, python-format
+msgid "missing CI helper scripts: %(paths)s"
+msgstr "нет вспомогательных сценариев CI: %(paths)s"
+
+#: src/lint/rules/ZL0100/rule.py:207
+msgid "Install scripts/ci/* from zfr share/ci via `zfr ize`."
+msgstr "Установите scripts/ci/* из zfr share/ci через `zfr ize`."
+
+#: src/lint/rules/ZL0100/rule.py:216
+msgid "release CI helper scripts under scripts/ci/ are present"
+msgstr "вспомогательные сценарии CI выпуска в scripts/ci/ присутствуют"
+
+#: src/lint/rules/ZL0101/rule.py:54
+#, python-format
+msgid "scripts/ci/matrix.json is not valid JSON: %(err)s"
+msgstr "scripts/ci/matrix.json не является корректным JSON: %(err)s"
+
+#: src/lint/rules/ZL0101/rule.py:55
+msgid "Fix JSON syntax in scripts/ci/matrix.json."
+msgstr "Исправьте синтаксис JSON в scripts/ci/matrix.json."
+
+#: src/lint/rules/ZL0101/rule.py:80
+#, python-format
+msgid "raspi cell %(label)s should use platform linux/arm/v6 (ARMv6+VFPv2)"
+msgstr "ячейка raspi %(label)s должна использовать платформу linux/arm/v6 (ARMv6+VFPv2)"
+
+#: src/lint/rules/ZL0101/rule.py:85
+msgid "Set platform to linux/arm/v6 for raspi_* (not linux/arm/v7 Debian armhf)."
+msgstr "Задайте platform linux/arm/v6 для raspi_* (не linux/arm/v7 у Debian armhf)."
+
+#: src/lint/rules/ZL0101/rule.py:97
+#, python-format
+msgid "debian armhf cell %(label)s should use linux/arm/v7"
+msgstr "ячейка debian armhf %(label)s должна использовать linux/arm/v7"
+
+#: src/lint/rules/ZL0101/rule.py:101
+msgid "Set platform to linux/arm/v7 for Debian armhf."
+msgstr "Задайте platform linux/arm/v7 для Debian armhf."
+
+#: src/lint/rules/ZL0101/rule.py:124
+#, python-format
+msgid "armhf is debian or raspi only; unexpected cells: %(cells)s"
+msgstr "armhf только для debian или raspi; неожиданные ячейки: %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:127
+msgid "Debian armhf uses linux/arm/v7; raspi_bookworm uses linux/arm/v6. Do not add armhf to ubuntu/uos/kylin."
+msgstr "Debian armhf использует linux/arm/v7; raspi_bookworm использует linux/arm/v6. Не добавляйте armhf к ubuntu/uos/kylin."
+
+#: src/lint/rules/ZL0101/rule.py:137
+#, python-format
+msgid "loong64 is uos/kylin-only; unexpected cells: %(cells)s"
+msgstr "loong64 только для uos/kylin; неожиданные ячейки: %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:140
+msgid "Keep loong64 only for uos_* / kylin_* (and those families should be loong64-only)."
+msgstr "Оставьте loong64 только для uos_* / kylin_* (и эти семейства должны быть только loong64)."
+
+#: src/lint/rules/ZL0101/rule.py:150
+#, python-format
+msgid "EL8 cells are unsupported (Python 3.6): %(cells)s"
+msgstr "ячейки EL8 не поддерживаются (Python 3.6): %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:153
+msgid "Drop el8 from matrix.json; use el9+ (and install asciidoctor via gem when the distro package is missing)."
+msgstr "Уберите el8 из matrix.json; используйте el9+ (и ставьте asciidoctor через gem, если пакета дистрибутива нет)."
+
+#: src/lint/rules/ZL0101/rule.py:163
+#, python-format
+msgid "Ubuntu i386 cells have no Docker images: %(cells)s"
+msgstr "у ячеек Ubuntu i386 нет образов Docker: %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:165
+msgid "Drop Ubuntu i386 from matrix.json (use Debian i386 instead)."
+msgstr "Уберите Ubuntu i386 из matrix.json (вместо этого используйте Debian i386)."
+
+#: src/lint/rules/ZL0101/rule.py:174
+msgid "matrix.json arch policy: debian armhf/v7, raspi armhf/v6, uos/kylin=loong64; no el8 / Ubuntu i386"
+msgstr "политика архитектур matrix.json: debian armhf/v7, raspi armhf/v6, uos/kylin=loong64; без el8 / Ubuntu i386"
+
+#: src/lint/rules/ZL0102/rule.py:64
+#, python-format
+msgid "build-rpm.sh mutates bash-builtins.pc; use packaging/rpm/*.patch + %%patch / %%autosetup instead"
+msgstr "build-rpm.sh изменяет bash-builtins.pc; вместо этого используйте packaging/rpm/*.patch + %%patch / %%autosetup"
+
+#: src/lint/rules/ZL0102/rule.py:68
+msgid "Ship an RPM-only patch under packaging/rpm/ (PatchN + %autosetup -p1). Copy *.patch into SOURCES; do not sed/cp system .pc files in the container."
+msgstr "Поставьте патч только для RPM в packaging/rpm/ (PatchN + %autosetup -p1). Скопируйте *.patch в SOURCES; не делайте sed/cp системных .pc в контейнере."
+
+#: src/lint/rules/ZL0102/rule.py:80
+#, python-format
+msgid "build-rpm.sh maps bash-builtins→bash and copies packaging/rpm/*.patch for %%patch"
+msgstr "build-rpm.sh сопоставляет bash-builtins→bash и копирует packaging/rpm/*.patch для %%patch"
+
+#: src/lint/rules/ZL0102/rule.py:90
+msgid "build-rpm.sh maps bash-builtins→bash but does not copy *.patch"
+msgstr "build-rpm.sh сопоставляет bash-builtins→bash, но не копирует *.patch"
+
+#: src/lint/rules/ZL0102/rule.py:92
+msgid "Copy packaging/rpm/*.patch into rpmbuild SOURCES so the spec can apply them with %autosetup / %patch."
+msgstr "Скопируйте packaging/rpm/*.patch в SOURCES rpmbuild, чтобы spec мог применить их через %autosetup / %patch."
+
+#: src/lint/rules/ZL0102/rule.py:103
+#, python-format
+msgid "build-rpm.sh should map Debian bash-builtins → bash and apply RPM-only patches via %%patch"
+msgstr "build-rpm.sh должен сопоставлять Debian bash-builtins → bash и применять патчи только для RPM через %%patch"
+
+#: src/lint/rules/ZL0102/rule.py:107
+msgid "Map bash-builtins to the bash package; put Meson/pkg-config tweaks in packaging/rpm/*.patch and %autosetup -p1. See zfr share/ci/scripts/ci/build-rpm.sh."
+msgstr "Сопоставьте bash-builtins с пакетом bash; правки Meson/pkg-config положите в packaging/rpm/*.patch и %autosetup -p1. См. zfr share/ci/scripts/ci/build-rpm.sh."
+
+#: src/lint/rules/ZL0103/rule.py:44
+#, fuzzy
+msgid "no packaging/rpm/*.patch (optional RPM-only diffs)"
+msgstr "нет rpm/*.spec (необязательно, но стиль zephyr кладёт RPM рядом с debian/)"
+
+#: src/lint/rules/ZL0103/rule.py:69
+#, python-format
+msgid "RPM-only patches %(names)s need PatchN: + %%autosetup/%%patch in %(spec)s"
+msgstr "патчам только для RPM %(names)s нужны PatchN: + %%autosetup/%%patch в %(spec)s"
+
+#: src/lint/rules/ZL0103/rule.py:75
+#, python-brace-format
+msgid "List each packaging/rpm/*.patch as PatchN: after Source0, and use `%autosetup -n %{name}-%{srcversion} -p1` in %prep (or `%patch -PN -p1`). Run `zfr ize`."
+msgstr "Перечислите каждый packaging/rpm/*.patch как PatchN: после Source0 и используйте `%autosetup -n %{name}-%{srcversion} -p1` в %prep (или `%patch -PN -p1`). Запустите `zfr ize`."
+
+#: src/lint/rules/ZL0103/rule.py:87
+#, fuzzy, python-format
+msgid "packaging/rpm/Makefile should copy *.patch into %%_topdir/SOURCES for rpmbuild"
+msgstr "packaging/rpm/Makefile TOPDIR используется %_topdir / $HOME/rpmbuild"
+
+#: src/lint/rules/ZL0103/rule.py:92
+msgid "In the dist target, `cp -a *.patch $(TOPDIR)/SOURCES/` so PatchN: files are present beside the tarball."
+msgstr "В цели dist выполните `cp -a *.patch $(TOPDIR)/SOURCES/`, чтобы файлы PatchN: лежали рядом с архивом."
+
+#: src/lint/rules/ZL0103/rule.py:103
+#, python-format
+msgid "RPM-only patches wired via PatchN + %%autosetup (%(n)d)"
+msgstr "патчи только для RPM подключены через PatchN + %%autosetup (%(n)d)"
 
 #: src/lint/severity.py:27
 #, python-format
 msgid "invalid severity level %r (want note, warn, or error)"
 msgstr "недопустимый уровень серьёзности %r (нужны note, warn или error)"
 
-#: src/lint/source_size.py:85
-#, python-format
-msgid "Extract cohesive sections into package subdirectory %(subdir)s (e.g. %(example)s) and keep a thin %(rel)s entry point."
-msgstr "Извлечь кохезивные разделы в поддипроект %(subdir)s (например %(example)s) и сохранить тонкий точок вводной точки %(rel)s."
-
-#: src/lint/source_size.py:105
-#, python-format
-msgid "%(rel)s is %(lines)d lines (>%(limit)d); file is very long"
-msgstr "%(rel)s — %(lines)d строк (>%(limit)d); файл очень длинный"
-
-#: src/lint/source_size.py:117
-#, python-format
-msgid "%(rel)s is %(lines)d lines (>%(limit)d); consider splitting soon"
-msgstr "%(rel)s — %(lines)d строк (>%(limit)d); скоро стоит модулировать"
-
-#: src/lint/source_size.py:129
-msgid "no source files exceed length thresholds"
-msgstr "ни один исходный файл не превышает пороги длины"
-
-#: src/lint/source_size.py:133
-msgid "no oversized source files"
-msgstr "нет чрезмерно больших исходников"
-
-#: src/lint/template.py:129
-msgid "zfr CLI package is not a language template"
-msgstr "пакет zfr CLI — не языковой шаблон"
-
-#: src/lint/template.py:189
-msgid "structural files from the language template are present"
-msgstr "структурные файлы языкового шаблона на месте"
-
-#: src/lint/template.py:199
-#, python-format
-msgid "language template %(lang)s optional scaffolding not in this tree: %(preview)s%(more)s"
-msgstr "языковой шаблон %(lang)s содержит каркас, которого нет в этом дереве: %(preview)s%(more)s"
-
-#: src/lint/template.py:201
-msgid "Optional only (safe to omit): non-rpm packaging/*, src/Makefile, and language helpers such as clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Do not copy build/ or debian leftover stamp files."
-msgstr "Только необязательно (можно опустить): packaging/* кроме rpm, src/Makefile и языковые помощники вроде clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Не копируйте build/ и оставшиеся stamp-файлы debian."
-
-#: src/lint/template.py:213
-#, python-format
-msgid " Also absent (optional, not required): %(opts)s."
-msgstr " Также отсутствуют (необязательно, не требуется): %(opts)s."
-
-#: src/lint/template.py:221
-#, python-format
-msgid "language template %(lang)s has extra scaffolding not in this tree: %(preview)s%(more)s"
-msgstr "языковой шаблон %(lang)s содержит каркас, которого нет в этом дереве: %(preview)s%(more)s"
-
-#: src/lint/template.py:224
-#, python-format
-msgid "Compare with the %(lang)s template under pkgdatadir. Copy missing [required] debian/man/docs/src/tests/packaging/rpm files (packaging/rpm/ uses %(name)s.spec, not zephyr.spec; debian/%(name)s.substvars not zephyr.substvars), or `zfr add` puffs. [optional] items (non-rpm packaging/*, src/Makefile, clib/cpplib bulk/pch/lib helpers, …) may be omitted. Do not copy build/ or debian leftover stamp files. Example commons modules are optional."
-msgstr "Сравните с шаблоном %(lang)s в pkgdatadir. Скопируйте недостающие файлы debian/docs/src/rpm (rpm/ использует %(name)s.spec, не zephyr.spec) или `zfr add` puff. Не копируйте build/ и остаточные stamp-файлы debian. Примерные модули commons необязательны."
-
 #: src/lintsel.py:22
 msgid "interactively select lint rules to ignore or force"
 msgstr "интерактивно выбрать правила lint для игнорирования или принудительного включения"
 
 #: src/lintsel.py:24
-msgid "Open a TUI to toggle lint rule overrides for this project (.config/zfr/lint.options). Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
+#, fuzzy
+msgid "Open a TUI to toggle lint rule overrides for this project (.config/zfr/lint.options). Lists only rules that match this tree (plus any already overridden). Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
 msgstr "Открывает TUI для переключения переопределений правил lint этого проекта (.config/zfr/lint.options). Пробел=по умолчанию/игнор, Y=всегда, N/-=игнор, ~=инверсия, Ctrl+S сохранить, Ctrl+D сохранить и выйти, Ctrl+Q выйти."
 
-#: src/lintsel.py:153
+#: src/lintsel.py:180
 msgid "zfr-lintsel requires an interactive TTY"
 msgstr "zfr-lintsel требует интерактивный TTY"
 
@@ -2247,9 +2783,9 @@ msgstr "загрузить пакеты после сборки (по умолч
 msgid "do not upload (skip dput / registry publish)"
 msgstr "не загружать (пропустить dput / публикацию в registry)"
 
-#: src/package.py:59 src/release/__init__.py:72
-msgid "dput upload host for .changes (debian)"
-msgstr "хост загрузки dput для .changes (debian)"
+#: src/package.py:59
+msgid "deprecated: configure ~/.config/zfr/scripts/upload_deb instead"
+msgstr "устарело: вместо этого настройте ~/.config/zfr/scripts/upload_deb"
 
 #: src/package.py:65
 msgid "skip Debian debuild"
@@ -2293,11 +2829,13 @@ msgid "print detected packaging kinds and exit"
 msgstr "вывести обнаруженные виды packaging и выйти"
 
 #: src/publish.py:23
-msgid "release then publish to marketplaces (npm / VSIX)"
+#, fuzzy
+msgid "release then publish to marketplaces (npm / VSIX / PyPI)"
 msgstr "сделать release, затем опубликовать на marketplaces (npm / VSIX)"
 
 #: src/publish.py:25
-msgid "Run the full zfr release pipeline, then publish to public marketplaces when defined for this project (currently npm and VSIX). Also available as the zfr-publish wrapper."
+#, fuzzy
+msgid "Run the full zfr release pipeline, then publish to public marketplaces when defined for this project (currently npm, VSIX, and PyPI). Also available as the zfr-publish wrapper."
 msgstr "Запускает полный pipeline release zfr, затем публикует на публичных marketplaces, если они заданы для проекта (сейчас npm и VSIX). Также доступно как обёртка zfr-publish."
 
 #: src/release/__init__.py:25
@@ -2323,6 +2861,10 @@ msgstr "повторно использовать существующие ар�
 #: src/release/__init__.py:65
 msgid "Build unsigned packages"
 msgstr "собрать неподписанные пакеты"
+
+#: src/release/__init__.py:72
+msgid "dput upload host for .changes (debian)"
+msgstr "хост загрузки dput для .changes (debian)"
 
 #: src/release/__init__.py:78
 msgid "Build debian package with build4 (Docker)"
@@ -2424,497 +2966,6 @@ msgstr "вывести packagedir/repodir/role в stderr"
 #, python-format
 msgid "bool threshold 0-100 (default: %s)"
 msgstr "порог bool 0-100 (по умолчанию: %s)"
-
-#: src/std/ize_rules.py:11
-msgid "Convert Autotools/CMake with 2meson"
-msgstr "Преобразовать Autotools/CMake с помощью 2meson"
-
-#: src/std/ize_rules.py:12
-msgid "Add missing language-template scaffold files"
-msgstr "Добавить недостающие каркасные файлы языкового шаблона"
-
-#: src/std/ize_rules.py:13
-msgid "Patch debian/control for zephyr style"
-msgstr "Исправить debian/control в стиле zephyr"
-
-#: src/std/ize_rules.py:14
-msgid "Align debian/rules with Meson dh helper"
-msgstr "Согласовать debian/rules с помощником Meson dh"
-
-#: src/std/ize_rules.py:15
-msgid "Sync debian/docs with installed mans"
-msgstr "Синхронизировать debian/docs с установленными man-страницами"
-
-#: src/std/ize_rules.py:16
-msgid "Ensure debian/changelog and VERSION file"
-msgstr "Обеспечить debian/changelog и файл VERSION"
-
-#: src/std/ize_rules.py:17
-msgid "Refresh LICENSE, .githooks, .cursor/rules from shipped zfr copies"
-msgstr "Обновить LICENSE, .githooks, .cursor/rules из поставляемых копий zfr"
-
-#: src/std/ize_rules.py:18
-msgid "Patch meson.build (version, license, docs, completion)"
-msgstr "Исправить meson.build (версия, лицензия, документация, дополнение)"
-
-#: src/std/ize_rules.py:19
-msgid "Convert groff man pages to man/*.adoc"
-msgstr "не конвертировать man-страницы groff .1 в docs/*.adoc"
-
-#: src/std/ize_rules.py:20
-msgid "Create AsciiDoc man page stubs"
-msgstr "man-страницы через asciidoctor"
-
-#: src/std/ize_rules.py:21
-msgid "Add Meson asciidoctor man page targets"
-msgstr "man-страницы через asciidoctor"
-
-#: src/std/ize_rules.py:22
-msgid "Add bash-completion stubs for command puffs"
-msgstr "Добавить заготовки bash-completion для командных puff"
-
-#: src/std/ize_rules.py:23
-msgid "Align packaging/rpm/Makefile and RPM spec with debian/Meson"
-msgstr "нет удобных целей в rpm/Makefile"
-
-#: src/std/ize_rules.py:24
-msgid "Replace hardcoded versions/paths with @VERSION@/@PREFIX@ / config.h"
-msgstr "не преобразовывать захардкоженные версии в @VERSION@ / config.h"
-
-#: src/std/ize_rules.py:25
-msgid "Meson build+install derived locale catalogs"
-msgstr "würde %d abgeleitete Locale-Datei(en) erzeugen"
-
-#: src/std/ize_rules.py:26
-msgid "Rewrite source .po catalogs without line wrapping"
-msgstr "gettext каталоги используют верхнуты: %s"
-
-#: src/std/ize_rules.py:27
-msgid "Bump patch version and git commit (--commit)"
-msgstr "Повысить версию исправления и выполнить git commit (--commit)"
-
-#: src/std/ize_rules.py:28
-msgid "Ensure LINGUAS + .po for lint l10n level"
-msgstr "Обеспечить LINGUAS и .po для уровня lint l10n"
-
-#: src/std/ize_rules.py:32
-msgid "Do not scaffold man/<locale>/*.adoc (missing man translations are lint-only)"
-msgstr "Не создавать man/<locale>/*.adoc (отсутствующие переводы man проверяет только lint)"
-
-#: src/std/ize_rules.py:34
-msgid "Remove project-local rpmbuild/ leftover tree"
-msgstr "Удалить оставшееся локальное дерево rpmbuild/"
-
-#: src/std/ize_rules.py:38
-msgid "C-family bas i18n/logger/LOCALEDIR and gettext spacing"
-msgstr "bas i18n/logger/LOCALEDIR семейства C и пробелы gettext"
-
-#: src/std/ize_rules.py:43
-msgid "Externalize posync run_target to scripts/posync.sh"
-msgstr "posync вынесен в scripts/posync.sh"
-
-#: src/std/ize_rules.py:48
-msgid "Move build/deploy/maintenance scripts under scripts/"
-msgstr "скрипты build/deploy/обслуживания в scripts/ (или отсутствуют)"
-
-#: src/std/lint_rules.py:12
-msgid "Source file length; extract to package subdirectory"
-msgstr "Длина исходного файла; вынести в подкаталог пакета"
-
-#: src/std/lint_rules.py:13
-msgid "No oversized source files"
-msgstr "нет чрезмерно больших исходников"
-
-#: src/std/lint_rules.py:14
-msgid "Required layout file present or missing"
-msgstr "Наличие обязательного файла структуры"
-
-#: src/std/lint_rules.py:15
-msgid "AsciiDoc man page sources under man/"
-msgstr "AsciiDoc-источники man: %s"
-
-#: src/std/lint_rules.py:16
-msgid "Bash completion script at project root"
-msgstr "нет скрипта bash-completion *.bash в корне проекта"
-
-#: src/std/lint_rules.py:17
-msgid "VERSION file synced with changelog"
-msgstr "VERSION совпадает с журналом %s"
-
-#: src/std/lint_rules.py:18
-msgid "Git pre-commit hook syncs VERSION"
-msgstr "Хук Git pre-commit синхронизирует VERSION"
-
-#: src/std/lint_rules.py:19
-msgid "debian/control Build-Depends entry"
-msgstr "Запись Build-Depends в debian/control"
-
-#: src/std/lint_rules.py:20
-msgid "debhelper-compat in Build-Depends"
-msgstr "debhelper-compat присутствует"
-
-#: src/std/lint_rules.py:21
-msgid "debian/control Architecture field"
-msgstr "Поле Architecture в debian/control"
-
-#: src/std/lint_rules.py:22
-msgid "ELF binary vs Architecture: all"
-msgstr "Architecture: all"
-
-#: src/std/lint_rules.py:23
-msgid "debian/control Homepage field"
-msgstr "Поле Homepage в debian/control"
-
-#: src/std/lint_rules.py:24
-msgid "debian/rules uses dh meson debian/build"
-msgstr "dh с meson в debian/build"
-
-#: src/std/lint_rules.py:25
-msgid "debian/copyright mentions AGPL"
-msgstr "copyright упоминает AGPL"
-
-#: src/std/lint_rules.py:26
-msgid "debian/source/format native 3.0"
-msgstr "Добавьте debian/source/format (обычно '3.0 (native)')."
-
-#: src/std/lint_rules.py:27
-msgid "VERSION matches debian/changelog"
-msgstr "VERSION совпадает с журналом %s"
-
-#: src/std/lint_rules.py:28
-msgid "bash package Depends includes bash-shlib"
-msgstr "Depends включает bash-shlib"
-
-#: src/std/lint_rules.py:29
-msgid "meson.build project() call"
-msgstr "в meson.build нет вызова project()"
-
-#: src/std/lint_rules.py:30
-msgid "meson license AGPL-3.0-or-later"
-msgstr "лицензия meson не AGPL-3.0-or-later"
-
-#: src/std/lint_rules.py:31
-msgid "meson project_author/email/year"
-msgstr "имя проекта meson=%s"
-
-#: src/std/lint_rules.py:32
-msgid "Meson version from zfr version"
-msgstr "версия использует `zfr version`"
-
-#: src/std/lint_rules.py:33
-msgid "Meson 0.0.0 version fallback"
-msgstr "Резервная версия Meson 0.0.0"
-
-#: src/std/lint_rules.py:34
-msgid "Meson invokes asciidoctor for man pages"
-msgstr "man-страницы через asciidoctor"
-
-#: src/std/lint_rules.py:35
-msgid "Meson run_target look DESTDIR preview"
-msgstr "нет предпросмотра DESTDIR для run_target('look')"
-
-#: src/std/lint_rules.py:36
-msgid "Meson installs bash-completion"
-msgstr "устанавливает bash-completion"
-
-#: src/std/lint_rules.py:37
-msgid "Optional packaging/rpm/*.spec next to debian/"
-msgstr "нет rpm/*.spec (необязательно, но стиль zephyr кладёт RPM рядом с debian/)"
-
-#: src/std/lint_rules.py:38
-msgid "packaging/rpm/Makefile uses project-local rpmbuild"
-msgstr "packaging/rpm/Makefile TOPDIR используется %_topdir / $HOME/rpmbuild"
-
-#: src/std/lint_rules.py:39
-msgid "packaging/rpm/Makefile TOPDIR uses %_topdir"
-msgstr "packaging/rpm/Makefile TOPDIR используется %_topdir / $HOME/rpmbuild"
-
-#: src/std/lint_rules.py:40
-msgid "packaging/rpm/Makefile clean removes entire TOPDIR"
-msgstr "нет удобных целей в rpm/Makefile"
-
-#: src/std/lint_rules.py:41
-msgid "Project-local rpmbuild/ directory"
-msgstr "Локальный каталог проекта rpmbuild/"
-
-#: src/std/lint_rules.py:42
-msgid "RPM spec Version from zfr version"
-msgstr "Version в spec динамический %{version}"
-
-#: src/std/lint_rules.py:43
-msgid "RPM spec License AGPL-3.0-or-later"
-msgstr "License в spec не AGPL-3.0-or-later"
-
-#: src/std/lint_rules.py:44
-msgid "RPM spec URL matches debian Homepage"
-msgstr "spec URL=%(url)r != debian Homepage=%(homepage)r"
-
-#: src/std/lint_rules.py:45
-msgid "RPM spec Summary matches debian Description"
-msgstr "Summary в spec не совпадает с первой строкой debian Description"
-
-#: src/std/lint_rules.py:46
-msgid "RPM spec builds with Meson not autotools"
-msgstr "spec использует Meson (не autotools)"
-
-#: src/std/lint_rules.py:47
-msgid "packaging/rpm/Makefile calls zfr version"
-msgstr "rpm/Makefile не вызывает `zfr version`"
-
-#: src/std/lint_rules.py:48
-msgid "packaging/rpm/Makefile convenience targets"
-msgstr "нет удобных целей в rpm/Makefile"
-
-#: src/std/lint_rules.py:49
-msgid "bash RPM spec Requires bash-shlib"
-msgstr "Requires в RPM spec для bash включает bash-shlib"
-
-#: src/std/lint_rules.py:50
-msgid "RPM Requires without Debian substvars"
-msgstr "RPM Requires без substvars Debian"
-
-#: src/std/lint_rules.py:51
-msgid "noarch RPM with Meson executable()"
-msgstr "Architecture: %s (эккрументальный образ + Meson)"
-
-#: src/std/lint_rules.py:52
-#, python-brace-format
-msgid "debug_package %{nil} on ELF package"
-msgstr "Опусти %global debug_package %{nil} для ELF пакетов."
-
-#: src/std/lint_rules.py:53
-msgid "Script-only RPM needs BuildArch: noarch"
-msgstr "RPM только со скриптами требует BuildArch: noarch"
-
-#: src/std/lint_rules.py:54
-#, python-format
-msgid "RPM %files lists template puff placeholder"
-msgstr "RPM %files все еще перечисляет шаблоны зарп {}"
-
-#: src/std/lint_rules.py:55
-#, python-format
-msgid "RPM %files covers gettext .mo catalogs"
-msgstr "%files охватывает gettext .mo каталоги Meson инсталируют"
-
-#: src/std/lint_rules.py:56
-#, python-format
-msgid "RPM %files covers locale man pages"
-msgstr "%files охватывает локальные страницы MAN Meson инсталируют"
-
-#: src/std/lint_rules.py:57
-#, python-format
-msgid "RPM %files covers datadir/setup scripts"
-msgstr "%files охватывает datadir/setup сценарий Meson инсталируют"
-
-#: src/std/lint_rules.py:58
-#, python-format
-msgid "RPM %files covers Meson install paths"
-msgstr "%files охватывает набор инсталировки Meson ({} записы)"
-
-#: src/std/lint_rules.py:59
-#, python-format
-msgid "RPM %files spurious package data path"
-msgstr "Лишний путь данных пакета в RPM %files"
-
-#: src/std/lint_rules.py:60
-msgid "RPM completion basename matches Meson"
-msgstr "Базовое имя дополнения RPM совпадает с Meson"
-
-#: src/std/lint_rules.py:61
-msgid "Configured l10n coverage level"
-msgstr "Настроенный уровень покрытия l10n"
-
-#: src/std/lint_rules.py:62
-msgid "Optional po/ gettext directory"
-msgstr "нет каталога tests/"
-
-#: src/std/lint_rules.py:63
-msgid "po/LINGUAS present when po/ exists"
-msgstr "Наличие po/LINGUAS при существующем po/"
-
-#: src/std/lint_rules.py:64
-msgid "LINGUAS covers required locales"
-msgstr "po/LINGUAS deckt primäres Locale-Set %s ab"
-
-#: src/std/lint_rules.py:65
-msgid "LINGUAS entries have matching .po files"
-msgstr "Записям LINGUAS соответствуют файлы .po"
-
-#: src/std/lint_rules.py:66
-msgid "Whole-document man translations for level"
-msgstr "полные переводы man %s на месте"
-
-#: src/std/lint_rules.py:67
-msgid "Translated man still has English Name line"
-msgstr "перевод man всё ещё содержит английскую строку Name: %s"
-
-#: src/std/lint_rules.py:68
-msgid "Directory name matches packaging identity"
-msgstr "Имя каталога соответствует идентификатору пакета"
-
-#: src/std/lint_rules.py:69
-msgid "meson project name"
-msgstr "имя проекта meson=%s"
-
-#: src/std/lint_rules.py:70
-msgid "debian Source matches meson project name"
-msgstr "debian Source=%(source)r != проект meson=%(meson)r"
-
-#: src/std/lint_rules.py:71
-msgid "debian Source field"
-msgstr "Поле Source Debian"
-
-#: src/std/lint_rules.py:72
-msgid "RPM spec Name matches package name"
-msgstr "Name в RPM spec совпадает с именем пакета"
-
-#: src/std/lint_rules.py:73
-msgid "Legacy example shared module name"
-msgstr "Устаревшее имя общего модуля примера"
-
-#: src/std/lint_rules.py:74
-msgid "Template-only shared example module"
-msgstr "Общий модуль примера только в шаблоне"
-
-#: src/std/lint_rules.py:75
-msgid "Bash src/*.in scripts"
-msgstr "нет сценариев src/*.in"
-
-#: src/std/lint_rules.py:76
-msgid "tests/ directory for C/C++ templates"
-msgstr "Каталог tests/ для шаблонов C/C++"
-
-#: src/std/lint_rules.py:77
-msgid "COBOL tests/ directory"
-msgstr "нет каталога tests/"
-
-#: src/std/lint_rules.py:78
-msgid "Fortran tests/ directory"
-msgstr "нет каталога tests/"
-
-#: src/std/lint_rules.py:79
-msgid "Pascal tests/ directory"
-msgstr "нет каталога tests/"
-
-#: src/std/lint_rules.py:80
-msgid "D tests/ directory"
-msgstr "нет каталога tests/"
-
-#: src/std/lint_rules.py:81
-msgid "Kotlin tests/ directory"
-msgstr "нет каталога tests/"
-
-#: src/std/lint_rules.py:82
-msgid "Nim tests/ directory"
-msgstr "нет каталога tests/"
-
-#: src/std/lint_rules.py:83
-msgid "Lua tests/ directory"
-msgstr "нет каталога tests/"
-
-#: src/std/lint_rules.py:84
-msgid "Python tests/ directory"
-msgstr "нет каталога tests/"
-
-#: src/std/lint_rules.py:85
-msgid "Zig build.zig present"
-msgstr "отсутствует build.zig"
-
-#: src/std/lint_rules.py:86
-msgid "Rust Cargo.toml present"
-msgstr "run_target look есть"
-
-#: src/std/lint_rules.py:87
-msgid "Go go.mod present"
-msgstr "корневой .gitignore есть"
-
-#: src/std/lint_rules.py:88
-msgid "Template puff tokens expected in meta/template"
-msgstr "Ожидаемые токены puff шаблона в meta/template"
-
-#: src/std/lint_rules.py:89
-msgid "No leftover zephyr/some_puff1 tokens in apps"
-msgstr "нет оставшихся маркеров zephyr/some_puff1"
-
-#: src/std/lint_rules.py:90
-msgid "Language template structural files present"
-msgstr "Ожидания языкового шаблона"
-
-#: src/std/lint_rules.py:91
-msgid "README still has template placeholder banner"
-msgstr "у %s всё ещё есть заполнитель-баннер шаблона"
-
-#: src/std/lint_rules.py:92
-msgid "README has no template banner"
-msgstr "у %s нет баннера шаблона"
-
-#: src/std/lint_rules.py:96
-msgid "gettext .po catalogs use --no-wrap (no line wrapping)"
-msgstr "gettext каталоги используют --no-wrap (не опыта ряда)"
-
-#: src/std/lint_rules.py:103
-msgid "Root and component .gitignore coverage (node_modules/, dist/, backend/src/generated/, …)"
-msgstr "коренный .gitignore охватывает node_modules/ и dist/"
-
-#: src/std/lint_rules.py:109
-msgid "At most one foreach puff man-page loop in meson.build"
-msgstr "один цикл foreach puff man"
-
-#: src/std/lint_rules.py:116
-msgid "C-family main uses bas i18n.h/env.h, self_exe, init_i18n(LOCALEDIR)"
-msgstr "main семейства C использует bas i18n.h/env.h, self_exe, init_i18n(LOCALEDIR)"
-
-#: src/std/lint_rules.py:123
-msgid "C-family sources define_logger() via bas/log/deflog.h"
-msgstr "define_logger () без #include <bas/log/deflog.h>"
-
-#: src/std/lint_rules.py:130
-msgid "meson config.h defines LOCALEDIR for init_i18n"
-msgstr "meson config.h определяет LOCALEDIR для init_i18n"
-
-#: src/std/lint_rules.py:137
-msgid "gettext _() strings must not have leading/trailing spaces"
-msgstr "gettext _ () ряды не имеют leading/trailing пробелов"
-
-#: src/std/lint_rules.py:144
-msgid "gettext .po completion (msgid-copy counts as untranslated; ≤20% ≈ missing)"
-msgstr "Полнота gettext .po (копия msgid не переведена; ≤20% означает отсутствие)"
-
-#: src/std/lint_rules.py:150
-msgid "Hardcoded FHS install paths in sources (use @DATADIR@ / configure_file)"
-msgstr "Жёстко заданные пути установки FHS в исходниках (используйте @DATADIR@ / configure_file)"
-
-#: src/std/lint_rules.py:157
-msgid "Hardcoded project version in sources (use @VERSION@ / PROJECT_VERSION)"
-msgstr "Жёстко заданная версия проекта в исходниках (используйте @VERSION@ / PROJECT_VERSION)"
-
-#: src/std/lint_rules.py:164
-msgid "No hardcoded install paths or project version strings"
-msgstr "в исходниках нет жёстко заданных путей установки и строк версии проекта"
-
-#: src/std/lint_rules.py:170
-msgid "gettext .po empty msgstr or omitted msgid-copy (keep-English field literals exempt)"
-msgstr "Пустой msgstr или пропущенная копия msgid в gettext .po (английские поля исключены)"
-
-#: src/std/lint_rules.py:176
-msgid "Project version substituted by Meson config and used in at least one source"
-msgstr "Версия проекта подставлена конфигурацией Meson и используется в исходнике"
-
-#: src/std/lint_rules.py:188
-msgid "posync run_target is externalized as scripts/posync.sh"
-msgstr "posync вынесен в scripts/posync.sh"
-
-#: src/std/lint_rules.py:199
-msgid "Build/deploy/maintenance scripts live under scripts/"
-msgstr "скрипты build/deploy/обслуживания в scripts/ (или отсутствуют)"
-
-#: src/std/lint_rules.py:211
-msgid "debian/control extended Description present"
-msgstr "расширенный Description присутствует"
-
-#: src/std/lint_rules.py:218
-msgid "debian/control Priority field"
-msgstr "Поле Priority в debian/control"
 
 #: src/terminal.py:75
 msgid "enable AI-oriented hints (default for AI terminals and non-interactive stdout)"

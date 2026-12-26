@@ -168,6 +168,55 @@ zfr add myapp another_app
   шлях і конкретне виправлення. Інтерактивні термінали використовують кольори CSR,
   якщо не задано *NO_COLOR*.
 
+*issues*::
+  Запитує issues поточного проєкту (піднімається від cwd до батьків).
+  Типово використовується сховище SQLite *.config/zfr/issues.sqlite* у корені
+  сховища. GitHub issues не зливаються, доки ви не виконаєте
+  *issues pull* (GitHub у SQLite) або *issues push* (SQLite у GitHub).
+  *-r* / *--repo* вибирає GitHub issues іншого проєкту
+  (*zephyr* або *owner/name*). Типово виводить issues зі станом *open*. Числовий аргумент
+  (необов'язковий *#*) показує одну issue з текстом і коментарями.
+  Решта слів шукає в заголовках і текстах. Перше слово може бути
+  *list* / *query* / *search* / *view* / *show*. *issues report* створює
+  локальну issue. *zfr report* — це *issues --repo zephyr report*.
+  *issues close N* позначає issue *N* як
+  опрацьовану (необов'язкові слова коментаря). *issues comment N* додає
+  коментар. *issues pending* виводить відкриті issues і завершується з
+  *1*, доки вони лишаються. Release вимагає опрацювати локальні issues;
+  publish — ще й GitHub issues. *--state* — *open*, *closed* або *all*
+  (типово *open*). *-L* / *--limit* обмежує список (типово *30*).
+  *-l* / *--label* фільтрує (можна повторювати). *--json* друкує
+  структуровані записи для скриптів та інструментів ШІ. Якщо stdout не
+  TTY, список розділено табуляцією (*number*, *state*, *title*,
+  *labels*). *-q* / *--quiet* пропускає підказку для ШІ. Також *zfr-issues*.
+
+*report*::
+  Створює issue у проєкті zephyr. Скорочення для
+  *zfr issues --repo zephyr report*. Заголовок із *-t* / *--title* або решти
+  аргументів. Текст із *-b* / *--body*, *--body-file* (*-* для stdin)
+  або stdin, якщо stdin не TTY (щоб агенти ШІ могли передати текст).
+  Використовуйте для повідомлень, пов'язаних із zephyr (скрипти CI,
+  пропозиції правил lint/ize).
+  *-l* / *--label* додає мітки (можна повторювати). *-n* / *--dry-run*
+  друкує issue, не створюючи її. *--json* друкує створений запис.
+  Також *zfr-report*.
+
+*ci*::
+  Зберігає запуски GitHub Actions, метадані завдань і журнали помилок у
+  *.config/zfr/ci/* у корені репозиторію. Типово завантажує
+  (крім *--no-fetch* або *ZFR_CI_NO_FETCH*) і друкує стан.
+  *fetch* завантажує нещодавні запуски. *status* показує сховище.
+  *errors* друкує збережені уривки. *check* класифікує збої:
+  помилки спільних CI-скриптів/workflow (YAML Actions і *scripts/ci* з
+  шаблону) за чистої локальної *zfr build* оформлюються через
+  *zfr report* до zephyr. *pending* завершується з *1*, доки лишаються
+  необроблені збої CI. *close RUN* позначає локальний збій проєкту
+  обробленим. Перед наступним випуском обробіть попередні помилки CI
+  (див. *.cursor/rules/ci-errors.mdc*).
+  *-L* / *--limit* обмежує кількість запусків (типово *8*).
+  *--json* друкує структуровані записи. *-q* / *--quiet* пропускає
+  підказку для ШІ. Також *zfr-ci*.
+
 *shape*::
   Виводить оцінку *zephyr shape* 0–100 для поточного *packagedir* (наскільки
   повністю дерево відповідає стилю пакування zephyr). У монорепозиторії
@@ -399,7 +448,7 @@ zfr add myapp another_app
 на Python *unittest*. *meson test* (каталог збірки */build*) знаходить
 *tests/test_*.py*. Тести створюють тимчасові приклади проєктів і перевіряють кожну
 підкоманду (*create*, *add*, *remove*, *rename*, *about*, *version*, *lint*,
-*shape*, *dist*, *ize*, *release*, *detect*, *help*), обгортки *zfr-**,
+*issues*, *report*, *shape*, *dist*, *ize*, *release*, *detect*, *help*), обгортки *zfr-**,
 оцінку впевненості мови, каталоги gettext і локалізовані довідники
 *man/<lang>/zfr.adoc* для кожної локалі.
 Під час запуску без Meson задайте *ZFR_PKGDATADIR* на корінь checkout zephyr

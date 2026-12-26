@@ -1,0 +1,35 @@
+---
+description: Zephyr self-release requires local issues, and publish also GitHub issues
+alwaysApply: true
+---
+
+# Zephyr self-release
+
+This rule applies when releasing **the zephyr tool itself** (this repository).
+Template projects follow **version.mdc** only.
+
+Issues live in SQLite at `.config/zfr/issues.sqlite` (repo root). `zfr issues`
+manages the current project by default. GitHub issues are **not** merged unless
+you run `zfr issues pull` or `zfr issues push`. `-r` / `--repo` selects another
+project (`zephyr` or `owner/name`). File local issues with `zfr issues report`;
+`zfr report` is `zfr issues --repo zephyr report`. Mark processed with
+`zfr issues close N`. `zfr issues pending` exits 1 while any local issue is open.
+
+## Before Release
+
+Do **not** start the **version.mdc** Release steps (`zfr lint -w`, `[release]`,
+`zfr publish -f`) until every local issue is processed:
+
+1. Run `zfr issues pending` (or `zfr issues --state open --json`).
+2. For each open local issue: do the work (or explicitly decide it will not
+   ship), then `zfr issues close N`.
+3. Repeat until `zfr issues pending` exits 0.
+4. **Publish** (`zfr publish`) also requires GitHub issues processed:
+   `zfr issues --repo zephyr pending` must exit 0. Pull first if you need them
+   in the local store.
+5. Only then follow **version.mdc** Release. Do not bump the version.
+
+Never publish zephyr while open local or GitHub issues remain.
+
+Previous GitHub Actions failures are gated the same way as in
+**ci-errors.mdc**: `zfr ci pending` must exit 0 before Release.

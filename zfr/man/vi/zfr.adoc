@@ -149,6 +149,51 @@ Các lệnh duyệt từ thư mục hiện tại sẽ xác định *packagedir* 
   Đầu ra dành cho người và lập trình viên AI: mỗi phát hiện có mã,
   đường dẫn và cách sửa cụ thể. Terminal tương tác dùng màu CSR trừ khi đặt *NO_COLOR*.
 
+*issues*::
+  Truy vấn issue của dự án hiện tại (đi từ cwd lên thư mục cha). Mặc định
+  dùng kho SQLite *.config/zfr/issues.sqlite* ở gốc kho.
+  Issue GitHub không được gộp trừ khi bạn chạy *issues pull* (GitHub sang
+  SQLite) hoặc *issues push* (SQLite sang GitHub).
+  *-r* / *--repo* chọn issue GitHub của dự án khác
+  (*zephyr* hoặc *owner/name*).
+  Mặc định liệt kê issue *open*. Đối số số (tuỳ chọn *#*) hiện một
+  issue kèm nội dung và bình luận. Các từ còn lại tìm trong tiêu đề và
+  nội dung. Từ đầu có thể là *list* / *query* / *search* / *view* /
+  *show*. *issues report* gửi issue cục bộ.
+  *zfr report* là *issues --repo zephyr report*.
+  *issues close N* đánh dấu issue *N* đã xử lý (từ bình luận tuỳ chọn).
+  *issues comment N* thêm bình luận. *issues pending* liệt kê issue còn
+  mở và thoát *1* khi vẫn còn. Release yêu cầu xử lý issue cục bộ;
+  publish còn yêu cầu issue GitHub. *--state* là *open*, *closed* hoặc *all*
+  (mặc định *open*). *-L* / *--limit* giới hạn danh sách (mặc định *30*).
+  *-l* / *--label* lọc (lặp lại được). *--json* in bản ghi có cấu trúc
+  cho script và công cụ AI. Khi stdout không phải TTY, danh sách phân
+  tách bằng tab (*number*, *state*, *title*, *labels*).
+  *-q* / *--quiet* bỏ gợi ý AI. Cũng dùng *zfr-issues*.
+
+*report*::
+  Gửi issue lên dự án zephyr. Lối tắt của
+  *zfr issues --repo zephyr report*. Tiêu đề từ *-t* / *--title* hoặc đối số còn lại.
+  Nội dung từ *-b* / *--body*, *--body-file* (*-* cho stdin), hoặc stdin
+  khi stdin không phải TTY (để tác nhân AI chuyển nội dung qua ống).
+  Dùng cho báo cáo liên quan zephyr (script CI, đề xuất quy tắc lint/ize).
+  *-l* / *--label* thêm nhãn (lặp lại được). *-n* / *--dry-run* in
+  issue mà không tạo. *--json* in bản ghi đã tạo. Cũng dùng *zfr-report*.
+
+*ci*::
+  Lấy lần chạy GitHub Actions, siêu dữ liệu job và nhật ký lỗi vào
+  *.config/zfr/ci/* tại gốc kho. Mặc định: lấy (trừ *--no-fetch* hoặc
+  *ZFR_CI_NO_FETCH*) rồi in trạng thái. *fetch* tải các lần chạy gần đây.
+  *status* hiện kho lưu. *errors* in đoạn đã lưu. *check* phân loại lỗi:
+  lỗi script/workflow CI chung (YAML Actions và *scripts/ci* chép từ
+  mẫu) khi *zfr build* cục bộ sạch được gửi bằng *zfr report* tới zephyr.
+  *pending* thoát với *1* khi còn lỗi CI chưa xử lý. *close RUN* đánh
+  dấu lỗi cục bộ của dự án là đã xử lý. Xử lý lỗi CI trước lần phát
+  hành kế (xem *.cursor/rules/ci-errors.mdc*).
+  *-L* / *--limit* giới hạn số lần chạy (mặc định *8*).
+  *--json* in bản ghi có cấu trúc. *-q* / *--quiet* bỏ gợi ý AI.
+  Cũng dùng *zfr-ci*.
+
 *shape*::
   In điểm *zephyr shape* 0–100 cho *packagedir* hiện tại (mức độ cây
   khớp phong cách đóng gói zephyr). Trong monorepo
@@ -367,7 +412,7 @@ Cây nguồn (không phải gói đã cài) gồm *tests/* với
 phủ *unittest* Python cho CLI. *meson test* (thư mục build
 */build*) tìm *tests/test_*.py*. Kiểm thử tạo dự án mẫu tạm thời
 và thử mọi lệnh con (*create*, *add*, *remove*,
-*rename*, *about*, *version*, *lint*, *shape*, *dist*, *ize*, *release*,
+*rename*, *about*, *version*, *lint*, *issues*, *report*, *shape*, *dist*, *ize*, *release*,
 *detect*, *help*), wrapper *zfr-**, chấm điểm tin cậy ngôn ngữ,
 catalog gettext, và sổ tay theo locale *man/<lang>/zfr.adoc*.
 Khi chạy không qua Meson, đặt *ZFR_PKGDATADIR* về gốc checkout zephyr

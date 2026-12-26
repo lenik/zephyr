@@ -55,6 +55,21 @@ COMMAND_SPECS: tuple[CommandSpec, ...] = (
         "comments_cmd",
     ),
     CommandSpec(
+        "issues",
+        "query local project issues; -r/--repo talks to GitHub",
+        "issues",
+    ),
+    CommandSpec(
+        "report",
+        "report an issue to zephyr (issues --repo zephyr report)",
+        "report",
+    ),
+    CommandSpec(
+        "ci",
+        "fetch GitHub Actions build outputs and errors into the project",
+        "ci",
+    ),
+    CommandSpec(
         "shape",
         "print zephyr package shape score 0-100 (packagedir vs repodir in monorepos)",
         "shape",

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zephyr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 01:03+0800\n"
+"POT-Creation-Date: 2026-12-26 12:51+0800\n"
 "PO-Revision-Date: 2026-08-25 18:13+0800\n"
 "Last-Translator: Cursor Agent\n"
 "Language-Team: Korean\n"
@@ -96,6 +96,69 @@ msgstr "meson이 설치할 파일을 미리 보기(DESTDIR 트리; scripts/look.
 msgid "with --look, limit tree depth to N levels (implies --look; default is unlimited)"
 msgstr "--look와 함께 트리 깊이를 N단계로 제한(--look 암시; 기본은 무제한)"
 
+#: src/ci.py:28
+msgid "fetch GitHub Actions build outputs and errors into the project"
+msgstr "GitHub Actions 빌드 출력과 오류를 프로젝트로 가져오기"
+
+#: src/ci.py:30
+msgid "Fetch GitHub Actions workflow runs, job metadata, and failed logs into .config/zfr/ci/ at the repository root. Default: fetch (unless --no-fetch) and print status. ``zfr ci errors`` prints stored error excerpts. ``zfr ci check`` classifies failures: common CI script/workflow errors with a clean local build are filed with zfr report against zephyr. ``zfr ci pending`` exits 1 while unhandled CI failures remain. ``zfr ci close RUN`` marks a project-local failure handled. Use --json for structured records."
+msgstr "GitHub Actions 워크플로 실행, 작업 메타데이터, 실패 로그를 저장소 루트의 .config/zfr/ci/에 저장한다. 기본은 가져오기(--no-fetch 제외) 후 상태를 출력한다. ``zfr ci errors``는 저장된 오류 발췌를 출력한다. ``zfr ci check``는 실패를 분류한다. 공통 CI 스크립트/워크플로 오류이고 로컬 빌드가 깨끗하면 zfr report로 zephyr에 보고한다. ``zfr ci pending``은 처리되지 않은 CI 실패가 남아 있는 동안 1로 종료한다. ``zfr ci close RUN``은 프로젝트 로컬 실패를 처리됨으로 표시한다. 구조화 레코드에는 --json을 사용한다."
+
+#: src/ci.py:45
+msgid "AI hint: `zfr ci fetch` stores Actions logs under .config/zfr/ci/; `zfr ci check` reports common CI script failures to zephyr when the local build is clean; `zfr ci pending` exits 1 until previous CI errors are handled; `zfr ci close RUN` marks a project-local failure."
+msgstr "AI 힌트: ``zfr ci fetch``는 Actions 로그를 .config/zfr/ci/에 저장한다. 로컬 빌드가 깨끗하면 ``zfr ci check``는 공통 CI 스크립트 실패를 zephyr에 보고한다. 이전 CI 오류가 처리될 때까지 ``zfr ci pending``은 1로 종료한다. ``zfr ci close RUN``은 프로젝트 로컬 실패를 표시한다."
+
+#: src/ci.py:52
+msgid "AI hint: handle previous CI errors before the next release. Fix project-local failures then `zfr ci close RUN`. Common CI script failures with a clean local build are reported by `zfr ci check`."
+msgstr "AI 힌트: 다음 배포 전에 이전 CI 오류를 처리한다. 프로젝트 로컬 실패를 고친 뒤 ``zfr ci close RUN``. 로컬 빌드가 깨끗한 공통 CI 스크립트 실패는 ``zfr ci check``가 보고한다."
+
+#: src/ci.py:64 src/comments_cmd.py:42 src/issues.py:181 src/issues.py:240
+#: src/izesel.py:309 src/lintsel.py:311
+msgid "project directory (default: walk from cwd)"
+msgstr "프로젝트 디렉터리(기본: cwd에서 상위로 탐색)"
+
+#: src/ci.py:71
+msgid "maximum workflow runs to fetch (default: 8)"
+msgstr "가져올 워크플로 실행 최대 수(기본값: 8)"
+
+#: src/ci.py:76 src/issues.py:218 src/issues.py:282
+msgid "print JSON (for scripts and AI tools)"
+msgstr "JSON 출력(스크립트 및 AI 도구용)"
+
+#: src/ci.py:82 src/comments_cmd.py:67 src/issues.py:224 src/issues.py:288
+msgid "omit the AI hint trailer"
+msgstr "끝의 AI 힌트를 생략합니다"
+
+#: src/ci.py:87
+msgid "use the stored CI results; do not contact GitHub"
+msgstr "저장된 CI 결과를 사용하고 GitHub에 접속하지 않음"
+
+#: src/ci.py:92
+msgid "with check: classify only; do not file common CI issues"
+msgstr "check와 함께: 분류만 하고 공통 CI 문제는 등록하지 않음"
+
+#: src/ci.py:98
+msgid "fetch|status|errors|check|pending|close RUN"
+msgstr "가져오기|상태|오류|검사|대기|닫기 RUN: fetch|status|errors|check|pending|close RUN"
+
+#: src/ci.py:170
+msgid "no stored CI errors\n"
+msgstr "저장된 CI 오류가 없습니다\n"
+
+#: src/ci.py:214
+msgid "CI run id required"
+msgstr "CI 실행 id가 필요합니다"
+
+#: src/ci.py:221
+#, python-format
+msgid "handled CI run %(run)s"
+msgstr "CI 실행 %(run)s을(를) 처리함"
+
+#: src/ci.py:288
+#, python-format
+msgid "unknown ci action %s"
+msgstr "알 수 없는 ci 동작 %s"
+
 #: src/comments_cmd.py:20
 msgid "print or delete project/user lint.comments with an AI work hint"
 msgstr "프로젝트/사용자 lint.comments를 출력하거나 삭제하고 AI 작업 힌트를 붙입니다"
@@ -108,10 +171,6 @@ msgstr ".config/zfr/lint.comments(프로젝트)와 ~/.config/zfr/lint.comments(�
 msgid "only these rule ids (default: all)"
 msgstr "bool 임계값 0-100(기본값: %s)"
 
-#: src/comments_cmd.py:42 src/lintsel.py:284
-msgid "project directory (default: walk from cwd)"
-msgstr "프로젝트 디렉터리(기본: cwd에서 상위로 탐색)"
-
 #: src/comments_cmd.py:49
 msgid "user comments only (~/.config/zfr/lint.comments)"
 msgstr "사용자 주석만(~/.config/zfr/lint.comments)"
@@ -123,10 +182,6 @@ msgstr "프로젝트 주석만(.config/zfr/lint.comments)"
 #: src/comments_cmd.py:61
 msgid "delete matching comments (files or selected sections)"
 msgstr "일치하는 주석을 삭제합니다(파일 또는 선택한 섹션)"
-
-#: src/comments_cmd.py:67
-msgid "omit the AI hint trailer"
-msgstr "끝의 AI 힌트를 생략합니다"
 
 #: src/comments_cmd.py:93
 msgid "No matching lint.comments to delete."
@@ -191,6 +246,7 @@ msgid "Print the detected language of the current project and layout details on 
 msgstr "현재 프로젝트의 감지된 언어 및 레이아웃 세부 정보를 stderr에 출력."
 
 #: src/dist.py:61
+#, fuzzy, python-format
 msgid "write the archive into DIR (default: meson-dist, or %%_topdir/SOURCES with --rpm; usually $HOME/rpmbuild)"
 msgstr "아카이브를 DIR에 기록(기본값: meson-dist 또는 --rpm 시 %_topdir/SOURCES ($HOME/rpmbuild))"
 
@@ -203,6 +259,7 @@ msgid "archive format (default: xz)"
 msgstr "아카이브 형식(기본값: xz)"
 
 #: src/dist.py:87
+#, fuzzy, python-format
 msgid "name the archive NAME-VERSION.tar.xz and write it to %%_topdir/SOURCES ($HOME/rpmbuild by default; ~/.rpmmacros) unless -o is given"
 msgstr "아카이브 이름을 NAME-VERSION.tar.xz로 하고 -o가 없으면 %_topdir/SOURCES ($HOME/rpmbuild)에 기록"
 
@@ -338,312 +395,372 @@ msgstr "要检查的语言环境"
 msgid "--install-derived requires --po-dir and --domain"
 msgstr "--install-derived 필요 --po-dir 및 --domain"
 
-#: src/ize/__init__.py:76
+#: src/issues.py:36
+msgid "query local project issues; -r/--repo talks to GitHub"
+msgstr "로컬 프로젝트 issue를 조회한다. -r/--repo는 GitHub와 통신한다"
+
+#: src/issues.py:38
+msgid "Query issues for the current project (walks parents from cwd). By default this is the SQLite file .config/zfr/issues.sqlite at the repository root. GitHub issues are not merged unless you run ``zfr issues pull`` (GitHub → SQLite) or ``zfr issues push`` (SQLite → GitHub). -r / --repo selects another project's GitHub issues (``zephyr`` or ``owner/name``). Default: list open issues. A numeric argument shows one issue. Remaining words search titles and bodies. ``zfr issues report`` files a local issue. ``zfr report`` is ``zfr issues --repo zephyr report``. ``zfr issues close N`` marks an issue processed. ``zfr issues pending`` exits 1 while any open issue remains. Output is tab-separated when stdout is not a TTY so AI tools can parse it. Use --json for structured records."
+msgstr "현재 프로젝트의 issue를 조회한다(cwd에서 부모를 찾는다). 기본값은 저장소 루트의 SQLite 파일 .config/zfr/issues.sqlite이다. ``zfr issues pull``(GitHub에서 SQLite) 또는 ``zfr issues push``(SQLite에서 GitHub)를 실행하지 않으면 GitHub issue는 병합되지 않는다. -r / --repo는 다른 프로젝트의 GitHub issue를 고른다(``zephyr`` 또는 ``owner/name``). 기본값: 열린 issue 목록. 숫자 인수는 issue 하나를 보여 준다. 나머지 단어는 제목과 본문을 검색한다. ``zfr issues report``는 로컬 issue를 등록한다. ``zfr report``는 ``zfr issues --repo zephyr report``이다. ``zfr issues close N``은 issue를 처리됨으로 표시한다. ``zfr issues pending``은 열린 항목이 남아 있는 동안 1로 종료한다. stdout이 TTY가 아니면 출력은 탭으로 구분되어 AI 도구가 해석할 수 있다. 구조화 레코드에는 --json을 사용한다."
+
+#: src/issues.py:55
+msgid "report an issue to zephyr (issues --repo zephyr report)"
+msgstr "zephyr에 issue를 보고한다(issues --repo zephyr report)"
+
+#: src/issues.py:57
+msgid "File an issue on the zephyr project. Same as ``zfr issues --repo zephyr report``. Title from -t or remaining arguments. Body from -b, --body-file, or stdin when stdin is not a TTY (AI-friendly). Zephyr-related reports (CI scripts, lint/ize rule suggestions) use this command. ``zfr issues report`` without --repo files on the current project's SQLite store."
+msgstr "zephyr 프로젝트에 issue를 등록한다. ``zfr issues --repo zephyr report``와 같다. 제목은 -t 또는 나머지 인수. 본문은 -b, --body-file, 또는 stdin이 TTY가 아닐 때의 표준 입력(AI 친화). CI 스크립트, lint/ize 규칙 제안 등 zephyr 관련 보고는 이 명령을 사용한다. --repo 없는 ``zfr issues report``는 현재 프로젝트의 SQLite 저장소에 등록한다."
+
+#: src/issues.py:137
+msgid "AI hint: `zfr issues` lists local open issues; `-r/--repo zephyr` queries GitHub. `zfr issues pull` / `push` sync with GitHub when you ask. `zfr issues report` files a local issue; `zfr report` files on zephyr. `zfr issues close N` marks it processed. Pass --json for structured output."
+msgstr "AI 힌트: ``zfr issues``는 로컬 열린 issue를 나열한다. ``-r/--repo zephyr``는 GitHub를 조회한다. ``zfr issues pull`` / ``push``는 요청할 때 GitHub와 동기화한다. ``zfr issues report``는 로컬 issue를 등록하고 ``zfr report``는 zephyr에 등록한다. ``zfr issues close N``은 처리됨으로 표시한다. 구조화 출력에는 --json을 넘긴다."
+
+#: src/issues.py:144
+msgid "AI hint: process every open local issue, then `zfr issues close N`. Do not release while `zfr issues pending` still fails. Publish also requires GitHub issues processed (`zfr issues -r REPO pending`)."
+msgstr "AI 힌트: 열린 로컬 issue를 모두 처리한 뒤 ``zfr issues close N``. ``zfr issues pending``이 아직 실패하는 동안 릴리스하지 않는다. publish는 GitHub issue 처리도 필요하다(``zfr issues -r REPO pending``)."
+
+#: src/issues.py:187
+msgid "GitHub repo: zephyr or owner/name (default: local SQLite)"
+msgstr "GitHub 저장소: zephyr 또는 owner/name(기본: 로컬 SQLite)"
+
+#: src/issues.py:193
+msgid "issue state filter (default: open)"
+msgstr "이슈 상태 필터(기본값: open)"
+
+#: src/issues.py:200
+msgid "maximum issues to list (default: 30)"
+msgstr "나열할 이슈 최대 개수(기본값: 30)"
+
+#: src/issues.py:207
+msgid "filter by label (repeatable)"
+msgstr "레이블로 필터(반복 가능)"
+
+#: src/issues.py:213
+msgid "search query (also: remaining arguments)"
+msgstr "검색어(나머지 인수도 가능)"
+
+#: src/issues.py:229 src/issues.py:293
+msgid "ignored; GitHub sync is explicit via push/pull"
+msgstr "무시됨. GitHub 동기화는 push/pull로 명시적으로 한다"
+
+#: src/issues.py:246
+msgid "GitHub repo: zephyr or owner/name (zfr report defaults to zephyr)"
+msgstr "GitHub 저장소: zephyr 또는 owner/name(zfr report 기본값은 zephyr)"
+
+#: src/issues.py:252
+msgid "issue title (default: remaining arguments)"
+msgstr "이슈 제목(기본값: 나머지 인수)"
+
+#: src/issues.py:258
+msgid "issue body (default: stdin when not a TTY)"
+msgstr "이슈 본문(기본값: TTY가 아닐 때 stdin)"
+
+#: src/issues.py:264
+msgid "read issue body from FILE (- for stdin)"
+msgstr "FILE에서 이슈 본문 읽기(-는 stdin)"
+
+#: src/issues.py:271
+msgid "add label (repeatable)"
+msgstr "레이블 추가(반복 가능)"
+
+#: src/issues.py:277
+msgid "print the issue that would be filed, do not create it"
+msgstr "등록될 이슈를 출력하고 만들지는 않음"
+
+#: src/issues.py:296
+msgid "issue title words"
+msgstr "이슈 제목 단어"
+
+#: src/issues.py:305
+msgid "with report: issue title (default: remaining arguments)"
+msgstr "report와 함께: 이슈 제목(기본값: 나머지 인수)"
+
+#: src/issues.py:311
+msgid "with report: issue body (default: stdin when not a TTY)"
+msgstr "report와 함께: 이슈 본문(기본값: TTY가 아닐 때 stdin)"
+
+#: src/issues.py:317
+msgid "with report: read issue body from FILE (- for stdin)"
+msgstr "report와 함께: FILE에서 이슈 본문 읽기(-는 stdin)"
+
+#: src/issues.py:323
+msgid "with report: print the issue, do not create it"
+msgstr "report와 함께: 이슈를 출력하고 만들지는 않음"
+
+#: src/issues.py:328
+msgid "issue number, search words, or: report|close|comment|pending|push|pull …"
+msgstr "issue 번호, 검색어, 또는: report|close|comment|pending|push|pull …"
+
+#: src/issues.py:346
+#, python-format
+msgid "invalid issue number %r"
+msgstr "잘못된 이슈 번호 %r"
+
+#: src/issues.py:365
+#, python-format
+msgid "pulled %(n)s GitHub issue(s)"
+msgstr "GitHub issue %(n)s건을 가져왔다"
+
+#: src/issues.py:373
+#, python-format
+msgid "pushed GitHub issues (created %(created)s, closed %(closed)s)"
+msgstr "GitHub issue를 푸시했다(생성 %(created)s, 닫힘 %(closed)s)"
+
+#: src/issues.py:391 src/issues.py:399 src/issues.py:412
+#: src/issues_report.py:103 src/issues_report.py:111 src/issues_report.py:126
+msgid "issue number required"
+msgstr "이슈 번호가 필요합니다"
+
+#: src/issues.py:408 src/issues_report.py:122
+#, python-format
+msgid "closed #%(num)s"
+msgstr "닫음 #%(num)s"
+
+#: src/issues.py:452
+#, python-format
+msgid "issue %s not found"
+msgstr "issue %s을(를) 찾을 수 없습니다"
+
+#: src/issues.py:454 src/issues_report.py:133
+msgid "comment body required"
+msgstr "댓글 본문이 필요합니다"
+
+#: src/issues_fmt.py:41
+msgid "(no matching issues)"
+msgstr "(일치하는 이슈 없음)"
+
+#: src/issues_fmt.py:84 src/issues_report.py:236 src/issues_report.py:256
+msgid "(no description)"
+msgstr "(설명 없음)"
+
+#: src/issues_fmt.py:88
+msgid "comments:"
+msgstr "댓글:"
+
+#: src/issues_fmt.py:113
+#, python-format
+msgid "cannot read body file %(path)s: %(err)s"
+msgstr "본문 파일 %(path)s을(를) 읽을 수 없습니다: %(err)s"
+
+#: src/issues_report.py:36
+#, python-format
+msgid "created %(url)s"
+msgstr "생성됨 %(url)s"
+
+#: src/issues_report.py:38
+#, python-format
+msgid "created #%(num)s"
+msgstr "생성됨 #%(num)s"
+
+#: src/issues_report.py:71
+msgid "cannot resolve the zephyr GitHub repository"
+msgstr "zephyr GitHub 저장소를 확인할 수 없음"
+
+#: src/issues_report.py:82
+msgid "cannot file on zephyr: gh unavailable and no local zephyr source"
+msgstr "zephyr에 등록할 수 없음: gh를 쓸 수 없고 로컬 zephyr 소스도 없음"
+
+#: src/issues_report.py:186
+msgid "issue title required (-t or arguments)"
+msgstr "이슈 제목이 필요합니다(-t 또는 인수)"
+
+#: src/ize/__init__.py:13
 msgid "refactor this project to current zephyr style"
 msgstr "이 프로젝트를 현재 zephyr 스타일로 리팩터링"
 
-#: src/ize/__init__.py:77
+#: src/ize/__init__.py:15
 msgid "Refactor the current project to match current zephyr style: missing debian/rpm files, meson targets, AsciiDoc man pages, Meson version substitutions, and lint-level gettext coverage (LINGUAS + .po). Does not scaffold man/<locale> man translations. Walks from cwd toward parents."
 msgstr "현재 프로젝트를 현재 zephyr 스타일에 맞게 리팩터링: 누락된 debian/rpm 파일, meson 타깃, AsciiDoc man 페이지, Meson 버전 치환. cwd에서 상위로 이동."
 
-#: src/ize/__init__.py:81
+#: src/ize/__init__.py:34
 #, python-format
 msgid "language template to align with (default: detect; one of: %s)"
 msgstr "맞출 언어 템플릿(기본값: detect; 다음 중 하나: %s)"
 
-#: src/ize/__init__.py:82
+#: src/ize/__init__.py:38
 msgid "print planned changes without writing files"
 msgstr "파일을 쓰지 않고 계획된 변경 사항 출력"
 
-#: src/ize/__init__.py:87
+#: src/ize/__init__.py:44
 msgid "list numbered ize standards (ZI*) as a table and exit"
 msgstr "목록 번호화된 아이즈 표준 (ZI*) 테이블 및 출력으로"
 
-#: src/ize/__init__.py:93
+#: src/ize/__init__.py:50
 msgid "show details for ize standard NUM (e.g. ZI0015, 15) and exit"
 msgstr "아이즈 표준 NUM (예 : ZI0015, 15) 및 출구에 대한 세부 사항을 표시합니다."
 
-#: src/ize/__init__.py:100
+#: src/ize/__init__.py:57
 msgid "bump patch version (debian/changelog + VERSION), git add -A, and commit ize changes with a verbose message"
 msgstr "bump patch 버전 (debian/changelog + VERSION), git 추가 -A, 그리고 verbose 메시지로 ize 변경을 수행"
 
-#: src/ize/__init__.py:109
+#: src/ize/__init__.py:66
 msgid "changelog author for --commit (Name or 'Name <email>'); default: reuse the previous debian/changelog trailer"
 msgstr "changelog 저자 --commit (이름 또는 '이름 <email>'); 기본: 이전 debian/changelog 트레일러를 다시 사용"
 
-#: src/ize/__init__.py:113
+#: src/ize/__init__.py:70
 msgid "also print skipped files"
 msgstr "건너뛴 파일도 출력"
 
-#: src/ize/__init__.py:119
+#: src/ize/__init__.py:75
+msgid "suppress the progress bar and 'No changes' tip"
+msgstr "진행 표시줄과 '변경 없음' 안내를 숨김"
+
+#: src/ize/__init__.py:82
 msgid "run 2meson to convert Autotools/CMake to Meson when present (default: on)"
 msgstr "Autotools/CMake가 있으면 2meson으로 Meson 변환 (기본: 켜짐)"
 
-#: src/ize/__init__.py:121
+#: src/ize/__init__.py:87
 msgid "do not convert groff .1 man pages to man/*.adoc"
 msgstr "groff .1 man 페이지를 docs/*.adoc로 변환하지 않음"
 
-#: src/ize/__init__.py:122
+#: src/ize/__init__.py:92
 msgid "do not turn hardcoded versions/paths into @VERSION@/@PREFIX@ / config.h"
 msgstr "하드코딩된 버전을 @VERSION@ / config.h로 변환하지 않음"
 
-#: src/ize/__init__.py:129
+#: src/ize/__init__.py:98
+msgid "open a local browser UI for matching ize rules and EditList diffs"
+msgstr "일치하는 ize 규칙과 EditList diff를 위한 로컬 브라우저 UI 열기"
+
+#: src/ize/__init__.py:106
 msgid "suppress ize rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "抑制规则 ID 或代码，逗号分隔（可重复）"
 
-#: src/ize/__init__.py:137
+#: src/ize/__init__.py:113
+#, fuzzy
+msgid "force-enable ize rule ID(s) or code(s) even if unchecked (repeatable)"
+msgstr "抑制规则 ID 或代码，逗号分隔（可重复）"
+
+#: src/ize/__init__.py:121
 msgid "run only these ize rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "抑制规则 ID 或代码，逗号分隔（可重复）"
 
-#: src/ize/__init__.py:139 src/lint/__init__.py:248
+#: src/ize/__init__.py:127 src/lint/__init__.py:151
 #: src/translate/__init__.py:223
 msgid "CSR (console SGR) highlighting (default: auto)"
 msgstr "CSR (console SGR) 강조(기본값: auto)"
 
-#: src/ize/__init__.py:151
+#: src/ize/__init__.py:142
 #, python-format
 msgid "unknown ize standard: %s"
 msgstr "알 수 없는 ize 표준: %s"
 
-#: src/ize/engine/__init__.py:86
+#: src/ize/_cmd.py:254
+msgid "No changes."
+msgstr "변경 사항이 없습니다."
+
+#: src/ize/browse.py:389
+#, fuzzy, python-format
+msgid "zfr ize browse: %s"
+msgstr "zfr lint 탐색: %s"
+
+#: src/ize/browse.py:390 src/lint/browse.py:568
+msgid "Press Ctrl+C to stop."
+msgstr "중지하려면 Ctrl+C를 누르세요."
+
+#: src/ize/engine/__init__.py:77
 msgid "not selected via --only"
 msgstr "--only로 선택되지 않음"
 
-#: src/ize/engine/__init__.py:90
+#: src/ize/engine/__init__.py:81
 msgid "suppressed via -u/--uncheck"
 msgstr "-u/--uncheck로 억제됨"
 
-#: src/ize/engine/scripts.py:178
+#: src/ize/engine/scripts.py:179
 #, python-format
 msgid "run_target('%s') → %s"
 msgstr "run_target('%s') → scripts/%s.sh"
 
-#: src/ize/engine/scripts.py:212
+#: src/ize/engine/scripts.py:213
 #, python-format
 msgid "run_target('%s') → scripts/%s.sh"
 msgstr "run_target('%s') → scripts/%s.sh"
+
+#: src/izesel.py:21
+#, fuzzy
+msgid "interactively select ize rules to ignore or force"
+msgstr "무시하거나 강제할 lint 규칙을 대화형으로 선택합니다"
+
+#: src/izesel.py:23
+#, fuzzy
+msgid "Open a TUI to toggle ize rule overrides for this project (.config/zfr/ize.options). Lists only rules that match this tree (plus any already overridden). States: default / always(enable override) / ignored. Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
+msgstr "이 프로젝트의 lint 규칙 재정의를 전환하는 TUI를 엽니다(.config/zfr/lint.options). Space=기본/무시, Y=항상, N/-=무시, ~=반전, Ctrl+S 저장, Ctrl+D 저장 후 종료, Ctrl+Q 종료."
+
+#: src/izesel.py:179
+#, fuzzy
+msgid "zfr-izesel requires an interactive TTY"
+msgstr "zfr-lintsel에는 대화형 TTY가 필요합니다"
 
 #: src/jobs.py:30
 msgid "job budget: omit or pass -j alone for auto (debuild/dpkg-buildpackage get bare -j); -j N pins a total budget split across concurrent planned workers"
 msgstr "작업 예산: 생략하거나 -j만 쓰면 자동(debuild/dpkg-buildpackage는 숫자 없는 -j); -j N은 총 예산을 고정해 계획된 동시 worker에 분배"
 
-#: src/lang/_c_bas.py:187
+#: src/lang/_c_bas.py:187 src/lint/rules/ZL0085/rule.py:49
 msgid "no int main() in src/; skip bas i18n main checks"
 msgstr "src/에서 int main() 없음; i18n 기본 체크를 걷다"
 
-#: src/lang/_c_bas.py:208
+#: src/lang/_c_bas.py:208 src/lint/rules/ZL0085/rule.py:69
 #, python-format
 msgid "main missing bas i18n setup: %s"
 msgstr "주요 실종 바스 i18n 설정: %s"
 
-#: src/lang/_c_bas.py:211
+#: src/lang/_c_bas.py:211 src/lint/rules/ZL0085/rule.py:72
 msgid "In main: #include <bas/locale/i18n.h> and <bas/proc/env.h>; const char *exe = self_exe(); init_i18n(LOCALEDIR); (LOCALEDIR from meson config.h). Run `zfr ize`."
 msgstr "주로 주로 :#include <bas/locale/i18n.h>그리고<bas/proc/env.h>self_exe( ) 는 는 는 는 는 는 는 는 는 는 는 는 는 는 는 는 는 는 는 는 는 는 는init_i18n(이제는LOCALEDIR) ) ) )LOCALEDIR에서meson`zfr ize`는"
 
-#: src/lang/_c_bas.py:222
+#: src/lang/_c_bas.py:222 src/lint/rules/ZL0085/rule.py:83
 msgid "bas i18n main setup (self_exe + init_i18n)"
 msgstr "bas i18n 주요 설정 (self_exe + init_i18n)"
 
-#: src/lang/_c_bas.py:233
+#: src/lang/_c_bas.py:233 src/lint/rules/ZL0086/rule.py:43
 msgid "no define_logger() in src/"
 msgstr "src/에 define_logger() 없음"
 
-#: src/lang/_c_bas.py:236
+#: src/lang/_c_bas.py:236 src/lint/rules/ZL0086/rule.py:46
 msgid "In one .c/.cpp: #include <bas/log/deflog.h> then define_logger(); libraries may use __attribute__((weak)) define_logger(); Run `zfr ize`."
 msgstr "하나 .c/.cpp: #include <bas/log/deflog.h> 다음 define_logger(); 도서관은 __attribute__((weak)) define_logger(); 실행 `zfr ize`을 사용할 수 있습니다."
 
-#: src/lang/_c_bas.py:250
+#: src/lang/_c_bas.py:250 src/lint/rules/ZL0086/rule.py:59
 msgid "define_logger() present"
 msgstr "project() 있음"
 
-#: src/lang/_c_bas.py:252
+#: src/lang/_c_bas.py:252 src/lint/rules/ZL0086/rule.py:61
 msgid "weak define_logger() present (library)"
 msgstr "weak define_logger() 있음(라이브러리)"
 
-#: src/lang/_c_bas.py:258
+#: src/lang/_c_bas.py:258 src/lint/rules/ZL0086/rule.py:67
 msgid "define_logger() without #include <bas/log/deflog.h>"
 msgstr "define_logger() 없음 #include <bas/log/deflog.h>"
 
-#: src/lang/_c_bas.py:260
+#: src/lang/_c_bas.py:260 src/lint/rules/ZL0086/rule.py:69
 msgid "Add #include <bas/log/deflog.h> before define_logger();"
 msgstr "#include <bas/log/deflog.h>을 추가하기 전에 define_logger();"
 
-#: src/lang/_c_bas.py:276
+#: src/lang/_c_bas.py:276 src/lint/rules/ZL0087/rule.py:45
 msgid "meson.build missing LOCALEDIR in config.h"
 msgstr "meson.build missing LOCALEDIR에서 config.h"
 
-#: src/lang/_c_bas.py:279
+#: src/lang/_c_bas.py:279 src/lint/rules/ZL0087/rule.py:48
 msgid "localedir = prefix / get_option('localedir'); config_h.set_quoted('LOCALEDIR', localedir); Run `zfr ize`."
 msgstr "localedir = prefix / get_option('localedir'); config_h.set_quoted('LOCALEDIR', localedir); 실행 `zfr ize`."
 
-#: src/lang/_c_bas.py:289
+#: src/lang/_c_bas.py:289 src/lint/rules/ZL0087/rule.py:57
 msgid "meson LOCALEDIR present"
 msgstr "meson LOCALEDIR 있음"
 
-#: src/lang/_c_bas.py:306
+#: src/lang/_c_bas.py:306 src/lint/rules/ZL0088/rule.py:58
 #, python-format
 msgid "gettext string has leading/trailing spaces: %r"
 msgstr "gettext 링은 leading/trailing 공간이 있습니다: %r"
 
-#: src/lang/_c_bas.py:310
+#: src/lang/_c_bas.py:310 src/lint/rules/ZL0088/rule.py:62
 msgid "Keep padding outside _(): e.g. fputs(\"  -v, --verbose      \", out); fputs(_(\"repeat for more verbose loggings\\n\"), out);"
 msgstr ""
 "밖에서 을 유지하십시오 _(): 예를 들어 fputs(\"  -v, --verbose      \", out); fputs(_(\"repeat for more verbose loggings\\\n"
 "\"), out);"
 
-#: src/lang/_c_bas.py:320
+#: src/lang/_c_bas.py:320 src/lint/rules/ZL0088/rule.py:72
 msgid "gettext _() strings have no leading/trailing spaces"
 msgstr "gettext _() 스트립은 leading/trailing 공간이 없습니다."
-
-#: src/lang/antlr.py:42 src/lang/as.py:30 src/lang/bison.py:38 src/lang/c.py:24
-#: src/lang/clib.py:37 src/lang/cobol.py:32 src/lang/cpp.py:24
-#: src/lang/cpplib.py:37 src/lang/d.py:32 src/lang/fortran.py:32
-#: src/lang/gcc.py:48 src/lang/kotlin.py:22 src/lang/lua.py:22
-#: src/lang/nim.py:24 src/lang/pascal.py:32 src/lang/python.py:21
-msgid "tests/ present"
-msgstr "tests/ 있음"
-
-#: src/lang/antlr.py:47 src/lang/as.py:35 src/lang/bison.py:43 src/lang/c.py:30
-#: src/lang/clib.py:43 src/lang/cpp.py:30 src/lang/cpplib.py:43
-#: src/lang/gcc.py:53
-msgid "no tests/ directory"
-msgstr "tests/ 디렉터리가 없습니다"
-
-#: src/lang/antlr.py:49
-msgid "Add tests/TestCommons.java or fixture checks for parser output."
-msgstr "tests/TestCommons.java를 추가하거나 파서 출력에 대한 픽스처 검사를 넣으세요."
-
-#: src/lang/as.py:37
-msgid "Add tests/smoke.sh and meson test() for stdin/stdout copy."
-msgstr "stdin/stdout 복사를 위해 tests/smoke.sh와 meson test()를 추가하세요."
-
-#: src/lang/bash.py:65
-#, python-format
-msgid "src scripts: %s"
-msgstr "src 스크립트: %s"
-
-#: src/lang/bash.py:78
-#, python-format
-msgid "root scripts: %s"
-msgstr "src 스크립트: %s"
-
-#: src/lang/bash.py:89
-#, python-format
-msgid "setup-only package (%s); no bindir script puffs"
-msgstr "설정-only 패키지 (%s); 아무 bindir 스크립트 푸프"
-
-#: src/lang/bash.py:105
-msgid "Meson executable + .c present; script .in not required"
-msgstr "Meson 실행 가능 + .c 현재; 스크립트 .in 필요하지 않습니다"
-
-#: src/lang/bash.py:114
-msgid "no configure_file/executable; script .in not required"
-msgstr "아니오configure_file/executable· 스크립트 .in 필요하지 않은"
-
-#: src/lang/bash.py:121
-msgid "no src/*.in or root *.in scripts"
-msgstr "src/*.in 스크립트가 없습니다"
-
-#: src/lang/bash.py:124
-msgid "Keep configured scripts as src/<puff>.in (preferred) or <puff>.in with @PACKAGE@/@VERSION@ and meson configure_file + install_mode rwxr-xr-x."
-msgstr "구성된 스크립트는 @PACKAGE@/@VERSION@가 들어 있는 src/<puff>.in으로 두고 meson configure_file + install_mode rwxr-xr-x를 사용하세요."
-
-#: src/lang/bison.py:45
-msgid "Add tests/ with fixture checks for parser dump/format output."
-msgstr "파서 dump/format 출력을 위한 픽스처 검사가 있는 tests/를 추가하세요."
-
-#: src/lang/c.py:32 src/lang/clib.py:45 src/lang/cpp.py:32
-#: src/lang/cpplib.py:45 src/lang/gcc.py:55
-msgid "Add tests/ and meson test() entries like the C family templates."
-msgstr "C 계열 템플릿처럼 tests/와 meson test() 항목을 추가하세요."
-
-#: src/lang/cobol.py:37
-msgid "no tests/ (cobol template uses cobc + meson test)"
-msgstr "tests/ 없음 (cobol 템플릿은 cobc + meson test를 사용)"
-
-#: src/lang/cobol.py:39
-msgid "Add tests/test_commons.sh or similar smoke test for cobc."
-msgstr "cobc용 tests/test_commons.sh 또는 비슷한 스모크 테스트를 추가하세요."
-
-#: src/lang/d.py:37
-msgid "no tests/ (D template uses ldc/dmd + meson test)"
-msgstr "tests/ 없음 (D 템플릿은 ldc/dmd + meson test를 사용)"
-
-#: src/lang/d.py:39
-msgid "Add tests/test_commons.d and meson test() executable."
-msgstr "tests/test_commons.d와 meson test() 실행 파일을 추가하세요."
-
-#: src/lang/fortran.py:37
-msgid "no tests/ (fortran template uses gfortran + meson test)"
-msgstr "tests/ 없음 (fortran 템플릿은 gfortran + meson test를 사용)"
-
-#: src/lang/fortran.py:39
-msgid "Add tests/test_commons.f90 and meson test() executable."
-msgstr "tests/test_commons.f90와 meson test() 실행 파일을 추가하세요."
-
-#: src/lang/go.py:22
-msgid "missing go.mod"
-msgstr "go.mod가 없습니다"
-
-#: src/lang/go.py:23
-msgid "Add go.mod; meson should `go build` with -X main.buildVersion from meson.project_version()."
-msgstr "go.mod를 추가하고, meson은 meson.project_version()의 -X main.buildVersion으로 `go build`를 실행해야 합니다."
-
-#: src/lang/kotlin.py:23
-msgid "no tests/ (kotlin template uses kotlinc + meson test)"
-msgstr "tests/ 없음 (kotlin 템플릿은 kotlinc + meson test를 사용)"
-
-#: src/lang/kotlin.py:24
-msgid "Add tests/Test*.kt and meson test() compiling with kotlinc."
-msgstr "kotlinc로 컴파일하는 tests/Test*.kt와 meson test()를 추가하세요."
-
-#: src/lang/lua.py:23
-msgid "no tests/ (lua template uses lua tests + meson test)"
-msgstr "tests/ 없음 (lua 템플릿은 lua 테스트 + meson test를 사용)"
-
-#: src/lang/lua.py:24
-msgid "Add tests/test_*.lua and meson test() invoking lua with LUA_PATH=src/?.lua."
-msgstr "LUA_PATH=src/?.lua로 lua를 실행하는 tests/test_*.lua와 meson test()를 추가하세요."
-
-#: src/lang/nim.py:25
-msgid "no tests/ (nim template uses unittest + meson test)"
-msgstr "tests/ 없음 (nim 템플릿은 unittest + meson test를 사용)"
-
-#: src/lang/nim.py:26
-msgid "Add tests/test_*.nim and meson test() with nim r."
-msgstr "nim r를 사용하는 tests/test_*.nim과 meson test()를 추가하세요."
-
-#: src/lang/pascal.py:37
-msgid "no tests/ (pascal template uses fpc + meson test)"
-msgstr "tests/ 없음 (pascal 템플릿은 fpc + meson test를 사용)"
-
-#: src/lang/pascal.py:39
-msgid "Add tests/test_commons.pas and meson test() with fpc."
-msgstr "fpc를 사용하는 tests/test_commons.pas와 meson test()를 추가하세요."
-
-#: src/lang/python.py:22
-msgid "no tests/ (python template uses unittest + meson test)"
-msgstr "tests/ 없음 (python 템플릿은 unittest + meson test를 사용)"
-
-#: src/lang/python.py:23
-msgid "Add tests/test_*.py and meson test() with PYTHONPATH=src."
-msgstr "PYTHONPATH=src로 tests/test_*.py와 meson test()를 추가하세요."
-
-#: src/lang/rust.py:22
-msgid "missing Cargo.toml"
-msgstr "Cargo.toml이 없습니다"
-
-#: src/lang/rust.py:23
-msgid "Rust zephyr projects keep Cargo.toml plus meson custom_target for the binary."
-msgstr "Rust zephyr 프로젝트는 바이너리용 Cargo.toml과 meson custom_target을 함께 둡니다."
-
-#: src/lang/zig.py:23
-msgid "missing build.zig"
-msgstr "build.zig이 없습니다"
-
-#: src/lang/zig.py:24
-msgid "Add build.zig; meson should invoke `zig build -Doptimize=ReleaseFast`."
-msgstr "build.zig을 추가하고, meson은 `zig build -Doptimize=ReleaseFast`를 호출해야 합니다."
 
 #: src/lasterror.py:16
 msgid "browse the last zfr package output interactively"
@@ -669,67 +786,67 @@ msgstr "캡처된 로그를 fdmpager로 봅니다(fdmux 필요)"
 msgid "non-interactively replay KIND (deb, rpm, …) to stdout/stderr"
 msgstr "KIND(deb, rpm, …)를 비대화형으로 stdout/stderr에 재생합니다"
 
-#: src/lint/__init__.py:136
+#: src/lint/__init__.py:14
 msgid "validate project packaging and zephyr layout (walks parents from cwd)"
 msgstr "프로젝트 패키징 및 zephyr 레이아웃 검증(cwd에서 상위 디렉터리 탐색)"
 
-#: src/lint/__init__.py:138
+#: src/lint/__init__.py:16
 msgid "Check the current zephyr project for missing files and packaging/style mistakes. Walks from cwd toward parent directories. CSR colors when stdout is a TTY. Style-contract blurbs default on for non-interactive stdout and AI-integrated terminals (Cursor, VS Code, Windsurf, …); off for a plain interactive shell. Override with -i/-I."
 msgstr "检查当前 zephyr 项目的缺失文件与打包/风格问题；从 cwd 向父目录遍历。stdout 为 TTY 时使用 CSR 颜色。风格约定说明块默认对非交互输出与 AI 终端（Cursor、VS Code、Windsurf 等）开启，普通交互式 shell 关闭。可用 -i/-I 覆盖。"
 
-#: src/lint/__init__.py:149
+#: src/lint/__init__.py:40
 msgid "show passing checks too"
 msgstr "통과한 검사도 표시"
 
-#: src/lint/__init__.py:150
-msgid "only print errors"
-msgstr "오류만 출력"
+#: src/lint/__init__.py:45
+msgid "only print errors; suppress the progress bar"
+msgstr "오류만 출력하고 진행 표시줄을 숨김"
 
-#: src/lint/__init__.py:156
+#: src/lint/__init__.py:52
 msgid "open a local web UI with maximum-verbosity lint results, locale switcher, and per-finding [ize] actions"
 msgstr "최대 상세도의 lint 결과, 로케일 전환기, 발견별 [ize] 작업이 있는 로컬 웹 UI를 엽니다"
 
-#: src/lint/__init__.py:170
+#: src/lint/__init__.py:66
 msgid "treat LEVEL as warning (LEVEL=note|warn|error; default note: note→warn; warn=no-op; error→warn)"
 msgstr "LEVEL을 경고로 취급(LEVEL=note|warn|error; 기본 note: note→warn; warn=no-op; error→warn)"
 
-#: src/lint/__init__.py:184
+#: src/lint/__init__.py:80
 msgid "treat LEVEL as error (LEVEL=note|warn|error; default warn: warn→error; note→note+warn→error; error=no-op)"
 msgstr "LEVEL을 오류로 취급(LEVEL=note|warn|error; 기본 warn: warn→error; note→note+warn→error; error=no-op)"
 
-#: src/lint/__init__.py:193
+#: src/lint/__init__.py:89
 msgid "alias for -e/--error=warn (treat warnings as errors)"
 msgstr "-e/--error=warn의 별칭(경고를 오류로 취급)"
 
-#: src/lint/__init__.py:199
+#: src/lint/__init__.py:95
 msgid "list numbered lint standards (ZL*) as a table and exit"
 msgstr "목록 번호 링 표준 (ZL*) 테이블 및 출력으로"
 
-#: src/lint/__init__.py:205
+#: src/lint/__init__.py:101
 msgid "show details for lint standard NUM (e.g. ZL0026, 26) and exit"
 msgstr "렌트 표준 NUM (예 : ZL0026, 26) 및 출력에 대한 세부 사항을 표시합니다."
 
-#: src/lint/__init__.py:213
+#: src/lint/__init__.py:110
 msgid "required gettext/manpage locale coverage L0–L3 (default: L1; project file may override)"
 msgstr "필요한 gettext/매뉴얼 locale 범위 L0–L3(기본 L1; 프로젝트 파일로 재정의 가능)"
 
-#: src/lint/__init__.py:221
+#: src/lint/__init__.py:120
 msgid "show zephyr style-contract / next-steps blurbs (default for pipes and AI terminals)"
 msgstr "显示 zephyr 风格约定/后续步骤说明（管道与 AI 终端默认开启）"
 
-#: src/lint/__init__.py:228
+#: src/lint/__init__.py:127
 msgid "hide zephyr style-contract / next-steps blurbs (default for plain interactive shell)"
 msgstr "隐藏 zephyr 风格约定/后续步骤说明（普通交互式 shell 默认关闭）"
 
-#: src/lint/__init__.py:238
+#: src/lint/__init__.py:137
 msgid "suppress rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "抑制规则 ID 或代码，逗号分隔（可重复）"
 
-#: src/lint/__init__.py:246
+#: src/lint/__init__.py:145
 msgid "force-enable rule ID(s) or code(s) even if unchecked (repeatable)"
 msgstr "抑制规则 ID 或代码，逗号分隔（可重复）"
 
-#: src/lint/__init__.py:260
+#: src/lint/__init__.py:167
 #, python-format
 msgid "unknown lint standard: %s"
 msgstr "알 수 없는 lint 표준: %s"
@@ -798,7 +915,7 @@ msgstr "실행 중…"
 msgid "fdmux is required (install the fdmux package)."
 msgstr "fdmux가 필요합니다(fdmux 패키지 설치)."
 
-#: src/lint/browse.py:61 src/lint/docs.py:101
+#: src/lint/browse.py:61 src/lint/docs.py:103
 msgid "Documentation"
 msgstr "문서"
 
@@ -806,293 +923,109 @@ msgstr "문서"
 msgid "Add Comment"
 msgstr "댓글 추가"
 
-#: src/lint/browse.py
+#: src/lint/browse.py:63
 msgid "View source"
 msgstr "소스 보기"
 
-#: src/lint/browse.py
+#: src/lint/browse.py:64
 msgid "(no source files)"
 msgstr "(소스 파일 없음)"
 
-#: src/lint/browse.py:63
+#: src/lint/browse.py:65
 msgid "Enter comments…"
 msgstr "(소스 파일 없음)"
 
-#: src/lint/browse.py:64
+#: src/lint/browse.py:66
 msgid "This project only"
 msgstr "이 프로젝트만"
 
-#: src/lint/browse.py:65
+#: src/lint/browse.py:67
 msgid "Submit"
 msgstr "제출"
 
-#: src/lint/browse.py:66
+#: src/lint/browse.py:68
 msgid "Rule"
 msgstr "규칙"
 
-#: src/lint/browse.py:67
+#: src/lint/browse.py:69
 msgid "Saved"
 msgstr "저장됨"
 
-#: src/lint/browse.py:68
+#: src/lint/browse.py:70
 msgid "Close"
 msgstr "닫기"
 
-#: src/lint/browse.py:69
+#: src/lint/browse.py:71
 msgid "pass"
 msgstr "통과"
 
-#: src/lint/browse.py:70
+#: src/lint/browse.py:72
 msgid "Light"
 msgstr "라이트"
 
-#: src/lint/browse.py:71
+#: src/lint/browse.py:73
 msgid "Dark"
 msgstr "다크"
 
-#: src/lint/browse.py:72
+#: src/lint/browse.py:74
+msgid "Theme"
+msgstr "테마"
+
+#: src/lint/browse.py:75
 msgid "Sort"
 msgstr "정렬"
 
-#: src/lint/browse.py:73
+#: src/lint/browse.py:76
 msgid "ID"
 msgstr "ID"
 
-#: src/lint/browse.py:74
+#: src/lint/browse.py:77
 msgid "Status"
 msgstr "상태"
 
-#: src/lint/browse.py:75
+#: src/lint/browse.py:78
 msgid "Name"
 msgstr "이름"
 
-#: src/lint/browse.py:76
+#: src/lint/browse.py:79
 msgid "Request for new"
 msgstr "새 규칙 요청"
 
-#: src/lint/browse.py:78
+#: src/lint/browse.py:81
 msgid "Suggest a new lint rule (what to check, why, how)…"
 msgstr "새 lint 규칙 제안(무엇을, 왜, 어떻게)…"
 
-#: src/lint/browse.py:80
+#: src/lint/browse.py:83
 #, python-format
 msgid "First file: %s …"
 msgstr "첫 파일: %s …"
 
-#: src/lint/browse.py:81
+#: src/lint/browse.py:84
 msgid "Related files"
 msgstr "관련 파일"
 
-#: src/lint/browse.py:554
+#: src/lint/browse.py:567
 #, python-format
 msgid "zfr lint browse: %s"
 msgstr "zfr lint 탐색: %s"
 
-#: src/lint/browse.py:555
-msgid "Press Ctrl+C to stop."
-msgstr "중지하려면 Ctrl+C를 누르세요."
+#: src/lint/docs.py:120 src/lint/docs.py:132
+msgid "Overview"
+msgstr "개요"
 
-#: src/lint/debian.py:42
-#, python-format
-msgid "Build-Depends has %s"
-msgstr "Build-Depends에 %s이(가) 있습니다"
-
-#: src/lint/debian.py:48
-#, python-format
-msgid "Build-Depends missing %s"
-msgstr "Build-Depends에 %s이(가) 없습니다"
-
-#: src/lint/debian.py:50
-#, python-format
-msgid "Add %s to Build-Depends (zephyr packages build with Meson + AsciiDoc man pages)."
-msgstr "Build-Depends에 %s을(를) 추가하세요(zephyr 패키지는 Meson과 AsciiDoc man 페이지로 빌드합니다)."
-
-#: src/lint/debian.py:54
-msgid "debhelper-compat present"
-msgstr "debhelper-compat 있음"
-
-#: src/lint/debian.py:60
-msgid "Build-Depends missing debhelper-compat (= 13)"
-msgstr "Build-Depends에 debhelper-compat (= 13)이 없습니다"
-
-#: src/lint/debian.py:62
-msgid "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
-msgstr "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
-
-#: src/lint/debian.py:80
-msgid "Package stanza missing Architecture"
-msgstr "Package 스탠자에 Architecture가 없습니다"
-
-#: src/lint/debian.py:82
-msgid "Architecture: all  (scripts) or any (compiled)."
-msgstr "Architecture: all  (스크립트) 또는 any (컴파일됨)."
-
-#: src/lint/debian.py:91
-#, python-format
-msgid "Architecture: %s (bash + Meson executable)"
-msgstr "Architecture: %s (바쉬 + Meson 실행 가능)"
-
-#: src/lint/debian.py:100
-#, python-format
-msgid "bash packages should be Architecture: all (got %s)"
-msgstr "bash 패키지는 Architecture: all이어야 합니다(실제: %s)"
-
-#: src/lint/debian.py:102
-msgid "Architecture: all"
-msgstr "Architecture: all"
-
-#: src/lint/debian.py:110
-#, python-format
-msgid "%s packages are usually Architecture: any (got all)"
-msgstr "%s 패키지는 보통 Architecture: any입니다(실제: all)"
-
-#: src/lint/debian.py:112 src/lint/debian.py:128
-msgid "Architecture: any"
-msgstr "Architecture: any"
-
-#: src/lint/debian.py:123
-msgid "Architecture: all but Meson has executable(); ELF binaries need Architecture: any (same class of bug as RPM BuildArch: noarch)"
-msgstr "Architecture: 모두 Meson 실행 가능(); ELF 바이너리 필요 Architecture: 모든 (RPM BuildArch과 같은 오류 클래스: noarch)"
-
-#: src/lint/debian.py:133
-#, python-format
-msgid "Architecture: %s"
-msgstr "필드 Architecture: %s"
-
-#: src/lint/debian.py:138
-#, python-format
-msgid "Homepage: %s"
-msgstr "필드 Homepage: %s"
-
-#: src/lint/debian.py:144
-msgid "no Homepage"
-msgstr "Homepage가 없습니다"
-
-#: src/lint/debian.py:146
-msgid "Set Homepage: to the project URL."
-msgstr "Homepage:를 프로젝트 URL로 설정하세요."
-
-#: src/lint/debian.py:152
-msgid "dh meson debian/build"
-msgstr "dh가 meson과 debian/build를 사용함"
-
-#: src/lint/debian.py:158
-msgid "debian/rules is not dh --buildsystem=meson --builddirectory=debian/build"
-msgstr "debian/rules가 dh --buildsystem=meson --builddirectory=debian/build가 아닙니다"
-
-#: src/lint/debian.py:161
-#, no-python-format
-msgid ""
-"Use:\n"
-"#!/usr/bin/make -f\n"
-"\n"
-"%:\n"
-"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
-msgstr ""
-"다음을 사용하세요:\n"
-"#!/usr/bin/make -f\n"
-"\n"
-"%:\n"
-"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
-
-#: src/lint/debian.py:167
-msgid "copyright mentions AGPL"
-msgstr "copyright에 AGPL이 언급됨"
-
-#: src/lint/debian.py:173
-msgid "debian/copyright does not mention AGPL"
-msgstr "debian/copyright에 AGPL이 언급되지 않음"
-
-#: src/lint/debian.py:175
-msgid "Use the template debian/copyright (License: AGPL-3+)."
-msgstr "템플릿 debian/copyright를 사용하세요 (License: AGPL-3+)."
-
-#: src/lint/debian.py:181
-#, python-format
-msgid "source format %s"
-msgstr "소스 형식 %s"
-
-#: src/lint/debian.py:190
-#, python-format
-msgid "VERSION=%(file)r != changelog %(changelog)r"
-msgstr "VERSION=%(file)r != 변경 기록 %(changelog)r"
-
-#: src/lint/debian.py:192
-msgid "VERSION should match the latest debian/changelog entry (pre-commit hook updates it). Git describe may still differ."
-msgstr "VERSION은 debian/changelog의 최신 항목과 일치해야 합니다(pre-commit 훅이 갱신합니다). Git describe는 여전히 다를 수 있습니다."
-
-#: src/lint/debian.py:198
-#, python-format
-msgid "VERSION matches changelog %s"
-msgstr "VERSION이 변경 기록 %s와 일치"
-
-#: src/lint/debian.py:211
-msgid "bash-shlib used in sources but missing from Depends"
-msgstr "bash-shlib사용된 샘플이지만, 사용된 샘플이 없어지는Depends"
-
-#: src/lint/debian.py:213
-msgid "Depends: bash, bash-shlib, ${misc:Depends}"
-msgstr "Depends: bash, bash-shlib, ${misc:Depends}"
-
-#: src/lint/debian.py:218
-msgid "Depends includes bash-shlib"
-msgstr "Depends에 bash-shlib 포함됨"
-
-#: src/lint/debian.py:225
-msgid "Depends lists bash-shlib but sources do not use it"
-msgstr "Depends 목록 bash-shlib 하지만 출처는 사용하지 않습니다"
-
-#: src/lint/debian.py:227
-msgid "Drop bash-shlib from Depends unless scripts `. shlib` / shlib-import."
-msgstr "bash-shlib을 Depends에서 끌어내지 않는 한 `. shlib` / shlib-import 스크립트가 없습니다."
-
-#: src/lint/debian.py:237
-msgid "Priority: extra is deprecated"
-msgstr "Priority: extra는 더 이상 사용되지 않습니다"
-
-#: src/lint/debian.py:239
-msgid "Priority: optional (run `zfr ize` to fix)."
-msgstr "Priority : 선택적 (수정하기 위해 `zfr ize`를 실행)."
-
-#: src/lint/debian.py:243
-#, python-format
-msgid "Priority: %s"
-msgstr "역할: %s"
-
-#: src/lint/debian.py:250
-msgid "extended Description present"
-msgstr "확장 Description 있음"
-
-#: src/lint/debian.py:257
-msgid "Description missing extended paragraph"
-msgstr "Description에 확장 단락이 없음"
-
-#: src/lint/debian.py:259
-msgid "Add an indented continuation line after the synopsis (run `zfr ize`)."
-msgstr "시노피스 후에 격렬한 연속 라인을 추가하십시오 (행동 `zfr ize`)."
-
-#: src/lint/docs.py:236
-#, python-format
-msgid "Checker `%s` in `zfr lint`."
-msgstr "`zfr lint`의 검사기 `%s`."
-
-#: src/lint/docs.py:237
-msgid "varies"
-msgstr "상황에 따라 다름"
-
-#: src/lint/docs.py:259
+#: src/lint/docs.py:165
 msgid "No Solve mapping"
 msgstr "Solve 매핑 없음"
 
-#: src/lint/docs.py:261
+#: src/lint/docs.py:167
 msgid "This finding has no `zfr ize --only …` shortcut. Follow the fix text (or a broader `zfr ize` if several related gaps exist), then re-lint."
 msgstr "이 발견에는 `zfr ize --only …` 단축이 없습니다. 수정 문구를 따르거나(관련 공백이 여러 개면 더 넓은 `zfr ize`), 그다음 다시 lint하세요."
 
-#: src/lint/docs.py:272
+#: src/lint/docs.py:176
 msgid "Solve / ize"
 msgstr "Solve 및 ize"
 
-#: src/lint/docs.py:274
+#: src/lint/docs.py:178
 #, python-format
 msgid ""
 "Clicking Solve runs only: %(targets)s.\n"
@@ -1103,159 +1036,11 @@ msgstr ""
 "동등한 CLI: `%(cmd)s`\n"
 "드라이 플랜에는 `-n`을 쓰세요. 출력은 fdmux(순서 있는 stdout/stderr)로 캡처됩니다."
 
-#: src/lint/gitignore.py:94
-msgid "missing root .gitignore"
-msgstr "Cargo.toml이 없습니다"
+#: src/lint/docs.py:196
+msgid "Detail"
+msgstr "세부"
 
-#: src/lint/gitignore.py:97
-msgid "Add a root .gitignore covering node_modules/, dist/, and other build artifacts. Component dirs (backend/, web/, …) should get their own .gitignore too."
-msgstr "gitignore 뿌리를 덮고 node_modules/, dist/, 그리고 다른 건축물을 추가합니다. 구성 요소 dirs (backend/, web/, ...) 자신의 .gitignore도 얻어야합니다."
-
-#: src/lint/gitignore.py:107
-msgid "root .gitignore present"
-msgstr "루트 .gitignore 있음"
-
-#: src/lint/gitignore.py:116
-#, python-format
-msgid "root .gitignore missing common patterns: %s"
-msgstr "뿌리 .gitignore 일반 패턴이 없어지는 것: %s"
-
-#: src/lint/gitignore.py:118
-#, python-format
-msgid "Add %s to the project-root .gitignore."
-msgstr "프로젝트에 %s을 추가합니다-root .gitignore."
-
-#: src/lint/gitignore.py:126
-msgid "root .gitignore covers node_modules/ and dist/"
-msgstr "뿌리 gitignore node_modules/ 및 dist/을 커버합니다."
-
-#: src/lint/gitignore.py:136
-#, python-format
-msgid "root .gitignore could also ignore: %s"
-msgstr "뿌리 .gitignore 또한 무시할 수 있습니다 : %s"
-
-#: src/lint/gitignore.py:153
-#, python-format
-msgid "missing %s (component directory exists)"
-msgstr "실종 %s (분자 디렉토리가 존재합니다)"
-
-#: src/lint/gitignore.py:155
-#, python-format
-msgid "Add %s covering: %s"
-msgstr "추가 %s 커버: %s"
-
-#: src/lint/gitignore.py:166
-msgid "%s missing patterns: %s"
-msgstr "%s 없음"
-
-#: src/lint/gitignore.py:168
-#, python-format
-msgid "Add to %s: %s"
-msgstr "%s에 추가 : %s"
-
-#: src/lint/gitignore.py:176
-#, python-format
-msgid "%s covers required patterns"
-msgstr "%s 필요한 패턴을 커버합니다."
-
-#: src/lint/hardcoded.py:161
-msgid "zfr CLI package uses configure_file wrappers for install paths"
-msgstr "zfr CLI 패키지는 설치 경로에 configure_file 래퍼를 사용합니다"
-
-#: src/lint/hardcoded.py:191
-#, python-format
-msgid "hardcoded install path %(sample)s in %(rel)s"
-msgstr "%(rel)s에 하드코딩된 설치 경로 %(sample)s"
-
-#: src/lint/hardcoded.py:196 src/lint/i18n_check.py:289
-#: src/lint/i18n_check.py:327 src/lint/i18n_check.py:345
-#: src/lint/leftovers.py:127 src/lint/template.py:194 src/lint/template.py:209
-#: src/lint/template.py:215
-#, python-format
-msgid " (+%d more)"
-msgstr " (+%d개 더)"
-
-#: src/lint/hardcoded.py:205
-msgid "Replace with meson configure_file placeholders (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): rename to *.in and run `zfr ize`."
-msgstr "meson configure_file 자리 표시자(@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@)로 바꾸세요: *.in으로 이름을 바꾸고 `zfr ize`를 실행합니다."
-
-#: src/lint/hardcoded.py:219
-#, python-format
-msgid "hardcoded version %(sample)s in %(rel)s"
-msgstr "%(rel)s에 하드코딩된 버전 %(sample)s"
-
-#: src/lint/hardcoded.py:224
-msgid "Use @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h (C/C++). Run `zfr ize`."
-msgstr "@VERSION@(스크립트 → *.in + configure_file) 또는 config.h의 PROJECT_VERSION(C/C++)을 사용하세요. `zfr ize`를 실행합니다."
-
-#: src/lint/hardcoded.py:236
-msgid "no hardcoded install paths or project version strings in sources"
-msgstr "소스에 하드코딩된 설치 경로나 프로젝트 버전 문자열이 없음"
-
-#: src/lint/i18n_check.py:62
-#, python-format
-msgid "l10n level %s: no locale coverage required"
-msgstr "l10n 수준 %s: 로캘 적용이 필요하지 않음"
-
-#: src/lint/i18n_check.py:71
-#, python-format
-msgid "l10n level %(level)s (%(count)d locales)"
-msgstr "l10n 수준 %(level)s (%(count)d개 로캘)"
-
-#: src/lint/i18n_check.py:84
-msgid "no po/ directory (optional unless the project uses gettext)"
-msgstr "po/ 디렉터리 없음 (프로젝트가 gettext를 쓰지 않으면 선택 사항)"
-
-#: src/lint/i18n_check.py:85
-#, python-format
-msgid "If the app is translated, add po/ with LINGUAS + *.po and i18n.gettext() in meson.build. Required locales at %(level)s: %(locales)s (source language %(source)s)."
-msgstr "앱이 번역되어 있다면 po/에 LINGUAS + *.po를 두고 meson.build에 i18n.gettext()를 넣으세요. %(level)s에서 필요한 로캘: %(locales)s (원본 언어 %(source)s)."
-
-#: src/lint/i18n_check.py:103
-msgid "po/ exists but po/LINGUAS is missing or empty"
-msgstr "po/는 있지만 po/LINGUAS가 없거나 비어 있음"
-
-#: src/lint/i18n_check.py:105
-#, python-format
-msgid ""
-"Create po/LINGUAS listing at least:\n"
-"%(locales)s\n"
-"(English/%(source)s is the msgid source and is not listed.)"
-msgstr ""
-"po/LINGUAS를 만들고 최소한 다음을 나열하세요:\n"
-"%(locales)s\n"
-"(영어/%(source)s는 msgid 원본이므로 목록에 넣지 않습니다.)"
-
-#: src/lint/i18n_check.py:124
-#, python-format
-msgid "po/LINGUAS missing %(level)s locale(s): %(locales)s"
-msgstr "po/LINGUAS에 %(level)s 로캘이 없음: %(locales)s"
-
-#: src/lint/i18n_check.py:127
-#, python-format
-msgid "Level %(level)s requires primaries: %(locales)s (source %(source)s; legacy es→es_MX, pt→pt_BR). Run `zfr i18n -b` to auto-generate child locales."
-msgstr "级别 %(level)s 需要主干语言：%(locales)s（源 %(source)s；旧名 es→es_MX，pt→pt_BR）。运行 `zfr i18n -b` 自动生成子语言环境。"
-
-#: src/lint/i18n_check.py:142
-#, python-format
-msgid "po/LINGUAS covers %s primary locale set"
-msgstr "po/LINGUAS 覆盖 %s 主干语言集"
-
-#: src/lint/i18n_check.py:159
-#, python-format
-msgid "LINGUAS entries without po/<locale>.po: %s"
-msgstr "po/<locale>.po가 없는 LINGUAS 항목: %s"
-
-#: src/lint/i18n_check.py:161
-msgid "For each locale: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U --no-wrap po/<locale>.po <domain>.pot"
-msgstr "각 로캘마다: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U po/<locale>.po <domain>.pot"
-
-#: src/lint/i18n_check.py:177
-#, python-format
-msgid "%(level)s locale .po files present (%(count)d)"
-msgstr "%(level)s 로캘 .po 파일 있음 (%(count)d)"
-
-#: src/lint/i18n_check.py:198
+#: src/lint/i18n_check.py:58
 msgid ""
 "Prefer `poedit` for catalog updates (no custom patch scripts). Translate new msgids yourself, then batch-apply:\n"
 "  poedit -l ab,de,fg <<EOT\n"
@@ -1271,436 +1056,15 @@ msgstr ""
 "  EOT\n"
 "전체 README/man(adoc)에는 http-proxy http://localhost:8118과 함께 `googletranslator`를 쓸 수 있습니다; gettext에는 쓰지 마세요."
 
-#: src/lint/i18n_check.py:238
+#: src/lint/i18n_check.py:131
 #, python-format
 msgid "%d empty"
 msgstr "%d개 비어 있음"
 
-#: src/lint/i18n_check.py:240
+#: src/lint/i18n_check.py:133
 #, python-format
 msgid "%d omitted msgid-copy"
 msgstr "%d개 생략된 msgid 복사"
-
-#: src/lint/i18n_check.py:254
-#, python-format
-msgid "gettext catalogs use line wrapping: %s"
-msgstr "gettext 카탈로그 사용 라인 포장: %s"
-
-#: src/lint/i18n_check.py:256
-msgid "Run `zfr ize` (ZI0016) or `msgcat --no-wrap -o file.po file.po` on each catalog; use msgmerge --no-wrap when updating from .pot."
-msgstr "각 카탈로그에서 `zfr ize` (ZI0016) 또는 `msgcat --no-wrap -o file.po file.po`을 실행하십시오; .pot에서 업데이트 할 때 msgmerge --no-wrap를 사용하십시오."
-
-#: src/lint/i18n_check.py:265
-msgid "gettext catalogs use --no-wrap (no line wrapping)"
-msgstr "gettext 카탈로그 사용 --no-wrap (선이 묶여 있지 않음)"
-
-#: src/lint/i18n_check.py:274
-#, python-format
-msgid " (%d packaging field/snippet msgids are keep-English and not counted)"
-msgstr " (%d개의 패키징 필드/스니펫 msgid는 영어 유지이며 집계하지 않음)"
-
-#: src/lint/i18n_check.py:284
-#, python-format
-msgid "gettext catalog(s) have empty msgstr or omitted translations: %s"
-msgstr "gettext 카탈로그에 빈 msgstr 또는 생략된 번역이 있습니다: %s"
-
-#: src/lint/i18n_check.py:293
-#, python-format
-msgid "Empty msgstr and msgstr identical to msgid are omissions when a primary locale (zh_CN) translated the same msgid. Packaging field literals and code snippets that zh_CN also leaves in English do not need translation. %(poedit)s"
-msgstr "기본 로케일(zh_CN)이 같은 msgid를 번역했다면, 빈 msgstr와 msgid와 동일한 msgstr는 생략으로 봅니다. zh_CN도 영어로 두는 패키징 필드 리터럴과 코드 스니펫은 번역할 필요가 없습니다. %(poedit)s"
-
-#: src/lint/i18n_check.py:306
-#, python-format
-msgid "gettext catalog(s) effectively untranslated (≤20%%): %s"
-msgstr "gettext 카탈로그가 사실상 미번역(≤20%%): %s"
-
-#: src/lint/i18n_check.py:309
-#, python-format
-msgid "Empty msgstr and msgid→msgstr copies count as untranslated (English variants en_AU/en_GB/… are exempt when msgid is English). At ≤20%% completion, rewrite the whole .po by hand — do not write patch/sed scripts. %(poedit)s"
-msgstr "빈 msgstr와 msgid→msgstr 복사는 미번역으로 집계합니다(msgid가 영어일 때 영어 변형 en_AU/en_GB/…는 예외). 완성도 ≤20%%이면 전체 .po를 손으로 다시 쓰세요 — 패치/sed 스크립트를 쓰지 마세요. %(poedit)s"
-
-#: src/lint/i18n_check.py:321
-#, python-format
-msgid "gettext catalogs have usable translation coverage (%s)"
-msgstr "gettext 카탈로그 사용 라인 포장: %s"
-
-#: src/lint/i18n_check.py:339
-#, python-format
-msgid "gettext catalogs above 20%% completion (%s)"
-msgstr "gettext 카탈로그 사용 라인 포장: %s"
-
-#: src/lint/i18n_check.py:382
-#, python-format
-msgid "missing whole-document man translations for %(level)s: %(files)s"
-msgstr "%(level)s용 전체 문서 man 번역 없음: %(files)s"
-
-#: src/lint/i18n_check.py:385
-#, python-format
-msgid "Hand-translate man/<locale>/<name>.adoc (full document, not po4a). %(level)s requires: %(locales)s."
-msgstr "docs/<locale>/<name>.adoc를 직접 번역하세요(전체 문서, po4a 아님). %(level)s에 필요: %(locales)s."
-
-#: src/lint/i18n_check.py:395
-#, python-format
-msgid "%s whole-document man translations present"
-msgstr "%s 전체 문서 man 번역 있음"
-
-#: src/lint/i18n_check.py:404
-#, python-format
-msgid "man translation still contains the English Name line: %s"
-msgstr "man 번역에 아직 영어 Name 줄이 있음: %s"
-
-#: src/lint/i18n_check.py:407
-msgid "Translate the Name line; do not leave the English wording. For long adoc, googletranslator with http-proxy http://localhost:8118 can help (not for gettext)."
-msgstr "Name 줄을 번역하세요; 영어 문구를 그대로 두지 마세요. 긴 adoc에는 http-proxy http://localhost:8118과 함께 googletranslator가 도움이 됩니다(gettext에는 해당 없음)."
-
-#: src/lint/i18n_check.py:417
-msgid "no po/: man locale translations not required"
-msgstr "po/: 남성 지역 번역이 필요하지 않습니다"
-
-#: src/lint/identity.py:57
-#, python-format
-msgid "%(label)s is %(val)r, expected %(expected)r (directory name)"
-msgstr "%(label)s은(는) %(val)r, 기대값은 %(expected)r (디렉터리 이름)"
-
-#: src/lint/identity.py:60
-#, python-format
-msgid "Set %(label)s to %(expected)r, or rename the directory. Use `zfr rename %(expected)s` if leftover template names remain."
-msgstr "%(label)s을(를) %(expected)r로 설정하거나 디렉터리 이름을 바꾸세요. 템플릿 이름이 남아 있으면 `zfr rename %(expected)s`를 사용하세요."
-
-#: src/lint/identity.py:66
-#, python-format
-msgid "%(label)s=%(val)s"
-msgstr "%(label)s=%(val)s"
-
-#: src/lint/identity.py:69
-#, python-format
-msgid "meson project name=%s"
-msgstr "meson 프로젝트 이름=%s"
-
-#: src/lint/identity.py:75
-#, python-format
-msgid "debian Source=%(source)r != meson project=%(meson)r"
-msgstr "debian Source=%(source)r != meson 프로젝트=%(meson)r"
-
-#: src/lint/identity.py:78
-msgid "Keep Source, Package, and meson project() name identical."
-msgstr "Source, Package, meson project() 이름을 동일하게 유지하세요."
-
-#: src/lint/identity.py:82
-#, python-format
-msgid "Source=%s"
-msgstr "Source=%s"
-
-#: src/lint/identity.py:95
-#, python-format
-msgid "spec Name=%(spec)r != debian/meson name %(want)r"
-msgstr "spec Name=%(spec)r != debian/meson 이름 %(want)r"
-
-#: src/lint/identity.py:99
-#, python-format
-msgid "Set Name: %s in the spec (same as debian Source)."
-msgstr "spec에 Name: %s를 설정하세요 (debian Source와 동일)."
-
-#: src/lint/identity.py:103
-#, python-format
-msgid "spec Name=%s"
-msgstr "spec Name=%s"
-
-#: src/lint/lang_bits.py:31
-#, python-format
-msgid "legacy example module %s; use commons or a specific name"
-msgstr "구식 예제 모듈 %s; commons 또는 구체적인 이름을 사용하세요"
-
-#: src/lint/lang_bits.py:33
-msgid "Rename to src/commons.* (template convention) or a project-specific module name."
-msgstr "src/commons.* (템플릿 관례) 또는 프로젝트 전용 모듈 이름으로 바꾸세요."
-
-#: src/lint/lang_bits.py:44
-#, python-format
-msgid "%s is only a template example; can be removed if unnecessary"
-msgstr "%s는 공유 헬퍼용 템플릿 예제일 뿐입니다"
-
-#: src/lint/lang_bits.py:46
-msgid "commons.* is only a template example for shared helpers and can be removed if unnecessary. Prefer a concrete module name in real projects (e.g. stream_copy.py, bulk.h). clib/cpplib keep lib.c/lib.cpp as their shared library entry."
-msgstr "common_lib / commons는 “재사용할 조각을 추출한다”는 뜻이지만 파일 이름은 구체적이어야 합니다. 실제 프로젝트에서는 특정 모듈로 바꾸세요(예: stream_copy.py, bulk.h). clib/cpplib는 공유 라이브러리 진입점으로 lib.c/lib.cpp를 유지합니다."
-
-#: src/lint/layout.py:35
-msgid "Add a top-level meson.build with project(...)."
-msgstr "최상위에 project(...)가 있는 meson.build를 추가하세요."
-
-#: src/lint/layout.py:36
-msgid "Run `zfr ize` (or `zfr create`) to install the standard AGPL-3.0 LICENSE."
-msgstr "표준 AGPL-3.0 LICENSE를 설치하려면 `zfr ize`(또는 `zfr create`)를 실행하세요."
-
-#: src/lint/layout.py:37
-msgid "Add README.md describing this project."
-msgstr "이 프로젝트를 설명하는 README.md를 추가하세요."
-
-#: src/lint/layout.py:38
-msgid "Add debian/ packaging (copy debian/ from the language template)."
-msgstr "debian/ 패키징을 추가하세요 (언어 템플릿에서 debian/를 복사)."
-
-#: src/lint/layout.py:39
-msgid "Add debian/changelog (zfr create writes one; or use dch)."
-msgstr "debian/changelog를 추가하세요 (zfr create가 작성하거나 dch를 사용)."
-
-#: src/lint/layout.py:40
-msgid "Add debian/copyright in machine-readable format, License: AGPL-3+."
-msgstr "기계가 읽을 수 있는 형식의 debian/copyright를 추가하세요. License: AGPL-3+."
-
-#: src/lint/layout.py:41
-msgid "Add debian/rules using dh --buildsystem=meson --builddirectory=debian/build."
-msgstr "dh --buildsystem=meson --builddirectory=debian/build를 쓰는 debian/rules를 추가하세요."
-
-#: src/lint/layout.py:42
-msgid "Add debian/source/format (typically '3.0 (native)')."
-msgstr "debian/source/format를 추가하세요(보통 '3.0 (native)')."
-
-#: src/lint/layout.py:46 src/lint/layout.py:55
-#, python-format
-msgid "present: %s"
-msgstr "있음: %s"
-
-#: src/lint/layout.py:49 src/lint/layout.py:62
-#, python-format
-msgid "missing %s"
-msgstr "%s 없음"
-
-#: src/lint/layout.py:65
-msgid "Add README-zh_CN.md (Simplified Chinese summary), matching other zephyr templates (legacy README-zh.md was renamed)."
-msgstr "다른 zephyr 템플릿과 맞추어 README-zh.md(중국어 요약)를 추가하세요."
-
-#: src/lint/layout.py:74
-#, python-format
-msgid "AsciiDoc man sources: %s"
-msgstr "AsciiDoc man 소스: %s"
-
-#: src/lint/layout.py:81
-msgid "no man/*.adoc man page source"
-msgstr "docs/*.adoc man 페이지 소스가 없음"
-
-#: src/lint/layout.py:83
-msgid "Add man/<puff>.adoc and a meson custom_target with asciidoctor -b manpage (see any language template)."
-msgstr "docs/<puff>.adoc와 asciidoctor -b manpage를 쓰는 meson custom_target을 추가하세요(아무 언어 템플릿이나 참고)."
-
-#: src/lint/layout.py:108
-#, python-format
-msgid "bash completion: %s"
-msgstr "bash 완성: %s"
-
-#: src/lint/layout.py:119
-msgid "no *.bash bash-completion script at project root"
-msgstr "프로젝트 루트에 *.bash bash-completion 스크립트가 없음"
-
-#: src/lint/layout.py:121
-msgid "Add <puff>.bash (or completions/<puff>.in) and install it to datadir/bash-completion/completions renamed to the command name (see meson.build in the template)."
-msgstr "<puff>.bash를 추가하고 명령 이름으로 바꾼 뒤 datadir/bash-completion/completions에 설치하세요(템플릿의 meson.build 참고)."
-
-#: src/lint/layout.py:129
-msgid "VERSION file present"
-msgstr "VERSION 파일 있음"
-
-#: src/lint/layout.py:135
-msgid "no VERSION file (changelog snapshot for tarball builds)"
-msgstr "VERSION 파일 없음(타르볼 빌드용 changelog 스냅샷)"
-
-#: src/lint/layout.py:137
-msgid "Create VERSION with the latest debian/changelog version (one line). Run `zfr ize` for `.githooks/pre-commit`, then `git config core.hooksPath .githooks`."
-msgstr "최신 debian/changelog 버전으로 VERSION을 만드세요(한 줄). .githooks/pre-commit 활성화: git config core.hooksPath .githooks"
-
-#: src/lint/layout.py:232
-msgid "no .githooks/pre-commit to sync VERSION from debian/changelog"
-msgstr "debian/changelog에서 VERSION을 동기화할 .githooks/pre-commit이 없음"
-
-#: src/lint/layout.py:234
-msgid "Run `zfr ize` (or `zfr create`) to install `.githooks/pre-commit` and set `git config core.hooksPath .githooks`. The hook syncs VERSION from debian/changelog."
-msgstr "`.githooks/pre-commit`을 설치하고 `git config core.hooksPath .githooks`를 설정하려면 `zfr ize`(또는 `zfr create`)를 실행하세요. 훅은 debian/changelog에서 VERSION을 동기화합니다."
-
-#: src/lint/layout.py:246
-#, python-format
-msgid "pre-commit syncs VERSION from debian/changelog (%s)"
-msgstr "pre-commit이 debian/changelog에서 VERSION을 동기화함 (%s)"
-
-#: src/lint/layout.py:254
-#, python-format
-msgid "%s exists but does not sync VERSION from debian/changelog"
-msgstr "%s가 있지만 debian/changelog에서 VERSION을 동기화하지 않음"
-
-#: src/lint/layout.py:256
-msgid "Run `zfr ize` to reset the standard pre-commit hook (reads debian/changelog, writes VERSION)."
-msgstr "표준 pre-commit 훅을 재설정하려면 `zfr ize`를 실행하세요(debian/changelog를 읽고 VERSION을 씁니다)."
-
-#: src/lint/leftovers.py:49
-#, python-format
-msgid "%s keeps the template placeholder banner (apps must rewrite it)"
-msgstr "%s가 템플릿 자리 표시 배너를 유지함(앱은 다시 써야 함)"
-
-#: src/lint/leftovers.py:52
-msgid "After `zfr create`/`zfr rename`, rewrite this README and remove the generated-from-template banner. Templates should keep this banner."
-msgstr "`zfr create`/`zfr rename` 이후 이 README를 다시 쓰고 generated-from-template 배너를 제거하세요. 템플릿은 이 배너를 유지해야 합니다."
-
-#: src/lint/leftovers.py:61
-#, python-format
-msgid "%s still has the template placeholder banner"
-msgstr "%s에 아직 템플릿 자리 표시 배너가 있음"
-
-#: src/lint/leftovers.py:64
-#, python-format
-msgid "Rewrite %s for this project. Remove the generated-from-template banner and describe the real commands, build, and license."
-msgstr "이 프로젝트에 맞게 %s를 다시 쓰세요. generated-from-template 배너를 제거하고 실제 명령, 빌드, 라이선스를 설명하세요."
-
-#: src/lint/leftovers.py:69
-#, python-format
-msgid "%s has no template banner"
-msgstr "%s에 템플릿 배너 없음"
-
-#: src/lint/leftovers.py:101
-#, python-format
-msgid "%s tree may contain zephyr/some_puff1 placeholders (expected)"
-msgstr "%s 트리에 zephyr/some_puff1 자리 표시가 있을 수 있음(예상됨)"
-
-#: src/lint/leftovers.py:132
-#, python-format
-msgid "found %(hits)d leftover template token(s) (zephyr/%(token)s): %(preview)s%(more)s"
-msgstr "남은 템플릿 토큰 %(hits)d개 발견 (zephyr/%(token)s): %(preview)s%(more)s"
-
-#: src/lint/leftovers.py:134
-msgid "Run `zfr rename <project> [puff ...]` or replace remaining zephyr/some_puff1 identifiers. After create, leftover tokens mean instantiation failed."
-msgstr "`zfr rename <project> [puff ...]`를 실행하거나 남은 zephyr/some_puff1 식별자를 바꾸세요. create 이후 남은 토큰은 인스턴스화가 실패했음을 뜻합니다."
-
-#: src/lint/leftovers.py:138
-msgid "no leftover zephyr/some_puff1 tokens"
-msgstr "남은 zephyr/some_puff1 토큰 없음"
-
-#: src/lint/meson.py:41
-msgid "project() present"
-msgstr "project() 있음"
-
-#: src/lint/meson.py:47
-msgid "meson.build has no project() call"
-msgstr "meson.build에 project() 호출이 없음"
-
-#: src/lint/meson.py:49
-msgid "project() must be the first Meson call. Copy the header from the language template."
-msgstr "project()는 첫 번째 Meson 호출이어야 합니다. 언어 템플릿에서 헤더를 복사하세요."
-
-#: src/lint/meson.py:54
-#, python-format
-msgid "license %s"
-msgstr "라이선스 %s"
-
-#: src/lint/meson.py:60
-msgid "meson license is not AGPL-3.0-or-later"
-msgstr "meson 라이선스가 AGPL-3.0-or-later가 아님"
-
-#: src/lint/meson.py:63
-#, python-format
-msgid "Set license: '%s' in project()."
-msgstr "project()에서 license: '%s'를 설정하세요."
-
-#: src/lint/meson.py:69
-#, python-format
-msgid "%s set"
-msgstr "%s 설정됨"
-
-#: src/lint/meson.py:75
-#, python-format
-msgid "missing %s (used for man pages)"
-msgstr "%s 없음(man 페이지에 사용)"
-
-#: src/lint/meson.py:77
-#, python-format
-msgid "Set %s next to project(), then pass -a project-author/email/year to asciidoctor."
-msgstr "project() 옆에 %s를 설정한 뒤 asciidoctor에 -a project-author/email/year를 넘기세요."
-
-#: src/lint/meson.py:82
-msgid "version uses `zfr version`"
-msgstr "버전이 `zfr version`을 사용함"
-
-#: src/lint/meson.py:88
-msgid "version still uses inline git describe; zephyr style is `zfr version`"
-msgstr "버전이 아직 인라인 git describe를 사용함; zephyr 방식은 `zfr version`"
-
-#: src/lint/meson.py:91
-msgid ""
-"In project(version: run_command(...)), prefer:\n"
-"  v=$(zfr version 2>/dev/null || true)\n"
-"  with fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
-"See bash/meson.build in the zephyr tree."
-msgstr ""
-"project(version: run_command(...))에서는 다음을 권장합니다:\n"
-"  v=$(zfr version 2>/dev/null || true)\n"
-"  폴백은 v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
-"zephyr 트리의 bash/meson.build를 참고하세요."
-
-#: src/lint/meson.py:102
-msgid "could not find `zfr version` or git describe in project version"
-msgstr "프로젝트 버전에 `zfr version` 또는 git describe가 없음"
-
-#: src/lint/meson.py:104
-msgid "Use `zfr version` for project() version (see bash/meson.build)."
-msgstr "project() 버전에는 `zfr version`을 쓰세요(bash/meson.build 참고)."
-
-#: src/lint/meson.py:109
-msgid "0.0.0 fallback present"
-msgstr "0.0.0 폴백 있음"
-
-#: src/lint/meson.py:115
-msgid "no explicit 0.0.0 fallback for missing git/VERSION"
-msgstr "git/VERSION가 없을 때 명시적 0.0.0 폴백이 없음"
-
-#: src/lint/meson.py:117
-msgid "Keep fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
-msgstr "폴백을 유지하세요 v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
-
-#: src/lint/meson.py:122
-msgid "asciidoctor man pages"
-msgstr "asciidoctor man 페이지"
-
-#: src/lint/meson.py:128
-msgid "meson.build does not invoke asciidoctor"
-msgstr "meson.build가 asciidoctor를 호출하지 않음"
-
-#: src/lint/meson.py:130
-msgid "find_program('asciidoctor') and custom_target(..., '-b', 'manpage', ...)."
-msgstr "find_program('asciidoctor') 및 custom_target(..., '-b', 'manpage', ...)."
-
-#: src/lint/meson.py:135
-msgid "run_target look present"
-msgstr "run_target look 있음"
-
-#: src/lint/meson.py:141
-msgid "no run_target('look') DESTDIR preview"
-msgstr "run_target('look') DESTDIR 미리보기 없음"
-
-#: src/lint/meson.py:143
-msgid "Add run_target look that meson install's into a tempdir and runs tree (see templates)."
-msgstr "tempdir에 meson install한 뒤 tree를 실행하는 run_target look을 추가하세요(템플릿 참고)."
-
-#: src/lint/meson.py:148
-msgid "installs bash-completion"
-msgstr "bash-completion을 설치함"
-
-#: src/lint/meson.py:154
-msgid "does not install bash-completion"
-msgstr "bash-completion을 설치하지 않음"
-
-#: src/lint/meson.py:156
-msgid "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
-msgstr "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command).를 사용하세요."
-
-#: src/lint/meson.py:168
-#, python-format
-msgid "meson.build has %s foreach puff man loops; keep exactly one"
-msgstr "meson.build has %s 앞쪽 푸프 남자가 니다; 정확히 하나를 유지"
-
-#: src/lint/meson.py:170
-msgid "Merge into a single `foreach puff : puffs` (or apps.keys()) loop. `zfr ize` consolidates duplicate puffs foreach blocks (legacy man_puffs is rewritten to puffs)."
-msgstr "단일 `foreach puff : man_puffs` (또는 apps.keys()) 루프에 합류합니다. `zfr ize`은 두 배로 man_puffs 앞쪽 블록을 통합합니다."
-
-#: src/lint/meson.py:180
-msgid "single foreach puff man loop"
-msgstr "단일 foreach puff man 루프"
 
 #: src/lint/report.py:111
 msgid "FAIL"
@@ -1806,19 +1170,423 @@ msgstr "힌트: 수정 후 프로젝트(또는 하위 디렉터리)에서 `zfr l
 msgid "AI hint: if the user requested this lint, also update debian/changelog and create verbose commits for the dirty working tree."
 msgstr "AI 힌트: 사용자가 이 끈을 요청한 경우 debian/changelog를 업데이트하고 더러운 작업 나무에 대한 구두로 헌신을 만들 수 있습니다."
 
-#: src/lint/rpm.py:26
+#: src/lint/rules/ZL0001/rule.py:62
+#, python-format
+msgid "Split or extract cohesive sections (a package subdirectory %(subdir)s with a thin %(rel)s entry point is one option, e.g. %(example)s; externalizing helpers without a subdirectory is also fine when that fits)."
+msgstr "응집된 부분을 나누거나 추출하십시오(얇은 진입점 %(rel)s을 두고 패키지 하위 디렉터리 %(subdir)s를 만드는 방법이 있습니다. 예: %(example)s. 맞으면 하위 디렉터리 없이 도우미를 밖으로 빼도 됩니다)."
+
+#: src/lint/rules/ZL0001/rule.py:117
+#, python-format
+msgid "%(rel)s is %(lines)d lines (>%(limit)d); file is very long"
+msgstr "%(rel)s는 %(lines)d줄(>%(limit)d); 파일이 매우 김"
+
+#: src/lint/rules/ZL0001/rule.py:129
+#, python-format
+msgid "%(rel)s is %(lines)d lines (>%(limit)d); consider splitting soon"
+msgstr "%(rel)s는 %(lines)d줄(>%(limit)d); 곧 모듈화를 고려하세요"
+
+#: src/lint/rules/ZL0001/rule.py:141
+msgid "no source files exceed length thresholds"
+msgstr "길이 임계값을 넘는 소스 파일이 없습니다"
+
+#: src/lint/rules/ZL0002/rule.py:36
+msgid "no oversized source files"
+msgstr "과대 소스 파일 없음"
+
+#: src/lint/rules/ZL0003/rule.py:37
+msgid "Add a top-level meson.build with project(...)."
+msgstr "최상위에 project(...)가 있는 meson.build를 추가하세요."
+
+#: src/lint/rules/ZL0003/rule.py:38
+msgid "Run `zfr ize` (or `zfr create`) to install the standard AGPL-3.0 LICENSE."
+msgstr "표준 AGPL-3.0 LICENSE를 설치하려면 `zfr ize`(또는 `zfr create`)를 실행하세요."
+
+#: src/lint/rules/ZL0003/rule.py:39
+msgid "Add README.md describing this project."
+msgstr "이 프로젝트를 설명하는 README.md를 추가하세요."
+
+#: src/lint/rules/ZL0003/rule.py:40
+msgid "Add debian/ packaging (copy debian/ from the language template)."
+msgstr "debian/ 패키징을 추가하세요 (언어 템플릿에서 debian/를 복사)."
+
+#: src/lint/rules/ZL0003/rule.py:41
+msgid "Add debian/changelog (zfr create writes one; or use dch)."
+msgstr "debian/changelog를 추가하세요 (zfr create가 작성하거나 dch를 사용)."
+
+#: src/lint/rules/ZL0003/rule.py:42
+msgid "Add debian/copyright in machine-readable format, License: AGPL-3+."
+msgstr "기계가 읽을 수 있는 형식의 debian/copyright를 추가하세요. License: AGPL-3+."
+
+#: src/lint/rules/ZL0003/rule.py:43
+msgid "Add debian/rules using dh --buildsystem=meson --builddirectory=debian/build."
+msgstr "dh --buildsystem=meson --builddirectory=debian/build를 쓰는 debian/rules를 추가하세요."
+
+#: src/lint/rules/ZL0003/rule.py:44
+msgid "Add debian/source/format (typically '3.0 (native)')."
+msgstr "debian/source/format를 추가하세요(보통 '3.0 (native)')."
+
+#: src/lint/rules/ZL0003/rule.py:49 src/lint/rules/ZL0003/rule.py:58
+#, python-format
+msgid "present: %s"
+msgstr "있음: %s"
+
+#: src/lint/rules/ZL0003/rule.py:52 src/lint/rules/ZL0003/rule.py:65
+#, python-format
+msgid "missing %s"
+msgstr "%s 없음"
+
+#: src/lint/rules/ZL0003/rule.py:68
+msgid "Add README-zh_CN.md (Simplified Chinese summary), matching other zephyr templates (legacy README-zh.md was renamed)."
+msgstr "다른 zephyr 템플릿과 맞추어 README-zh.md(중국어 요약)를 추가하세요."
+
+#: src/lint/rules/ZL0004/rule.py:41
+#, python-format
+msgid "AsciiDoc man sources: %s"
+msgstr "AsciiDoc man 소스: %s"
+
+#: src/lint/rules/ZL0004/rule.py:49
+msgid "no man/*.adoc man page source"
+msgstr "docs/*.adoc man 페이지 소스가 없음"
+
+#: src/lint/rules/ZL0004/rule.py:52
+msgid "Add man/<puff>.adoc and a meson custom_target with asciidoctor -b manpage (see any language template)."
+msgstr "docs/<puff>.adoc와 asciidoctor -b manpage를 쓰는 meson custom_target을 추가하세요(아무 언어 템플릿이나 참고)."
+
+#: src/lint/rules/ZL0005/rule.py:56
+#, python-format
+msgid "bash completion: %s"
+msgstr "bash 완성: %s"
+
+#: src/lint/rules/ZL0005/rule.py:69
+msgid "no *.bash bash-completion script at project root"
+msgstr "프로젝트 루트에 *.bash bash-completion 스크립트가 없음"
+
+#: src/lint/rules/ZL0005/rule.py:71
+msgid "Add <puff>.bash (or completions/<puff>.in) and install it to datadir/bash-completion/completions renamed to the command name (see meson.build in the template)."
+msgstr "<puff>.bash를 추가하고 명령 이름으로 바꾼 뒤 datadir/bash-completion/completions에 설치하세요(템플릿의 meson.build 참고)."
+
+#: src/lint/rules/ZL0006/rule.py:36
+msgid "VERSION file present"
+msgstr "VERSION 파일 있음"
+
+#: src/lint/rules/ZL0006/rule.py:41
+msgid "no VERSION file (changelog snapshot for tarball builds)"
+msgstr "VERSION 파일 없음(타르볼 빌드용 changelog 스냅샷)"
+
+#: src/lint/rules/ZL0006/rule.py:44
+msgid "Create VERSION with the latest debian/changelog version (one line). Run `zfr ize` for `.githooks/pre-commit`, then `git config core.hooksPath .githooks`."
+msgstr "최신 debian/changelog 버전으로 VERSION을 만드세요(한 줄). .githooks/pre-commit 활성화: git config core.hooksPath .githooks"
+
+#: src/lint/rules/ZL0007/rule.py:74
+msgid "no .githooks/pre-commit to sync VERSION from debian/changelog"
+msgstr "debian/changelog에서 VERSION을 동기화할 .githooks/pre-commit이 없음"
+
+#: src/lint/rules/ZL0007/rule.py:77
+msgid "Run `zfr ize` (or `zfr create`) to install `.githooks/pre-commit` and set `git config core.hooksPath .githooks`. The hook syncs VERSION from debian/changelog."
+msgstr "`.githooks/pre-commit`을 설치하고 `git config core.hooksPath .githooks`를 설정하려면 `zfr ize`(또는 `zfr create`)를 실행하세요. 훅은 debian/changelog에서 VERSION을 동기화합니다."
+
+#: src/lint/rules/ZL0007/rule.py:90
+#, python-format
+msgid "pre-commit syncs VERSION from debian/changelog (%s)"
+msgstr "pre-commit이 debian/changelog에서 VERSION을 동기화함 (%s)"
+
+#: src/lint/rules/ZL0007/rule.py:98
+#, python-format
+msgid "%s exists but does not sync VERSION from debian/changelog"
+msgstr "%s가 있지만 debian/changelog에서 VERSION을 동기화하지 않음"
+
+#: src/lint/rules/ZL0007/rule.py:101
+msgid "Run `zfr ize` to reset the standard pre-commit hook (reads debian/changelog, writes VERSION)."
+msgstr "표준 pre-commit 훅을 재설정하려면 `zfr ize`를 실행하세요(debian/changelog를 읽고 VERSION을 씁니다)."
+
+#: src/lint/rules/ZL0008/rule.py:43
+#, python-format
+msgid "Build-Depends has %s"
+msgstr "Build-Depends에 %s이(가) 있습니다"
+
+#: src/lint/rules/ZL0008/rule.py:49
+#, python-format
+msgid "Build-Depends missing %s"
+msgstr "Build-Depends에 %s이(가) 없습니다"
+
+#: src/lint/rules/ZL0008/rule.py:51
+#, python-format
+msgid "Add %s to Build-Depends (zephyr packages build with Meson + AsciiDoc man pages)."
+msgstr "Build-Depends에 %s을(를) 추가하세요(zephyr 패키지는 Meson과 AsciiDoc man 페이지로 빌드합니다)."
+
+#: src/lint/rules/ZL0009/rule.py:39
+msgid "debhelper-compat present"
+msgstr "debhelper-compat 있음"
+
+#: src/lint/rules/ZL0009/rule.py:44
+msgid "Build-Depends missing debhelper-compat (= 13)"
+msgstr "Build-Depends에 debhelper-compat (= 13)이 없습니다"
+
+#: src/lint/rules/ZL0009/rule.py:46
+msgid "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
+msgstr "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
+
+#: src/lint/rules/ZL0010/rule.py:47
+msgid "Package stanza missing Architecture"
+msgstr "Package 스탠자에 Architecture가 없습니다"
+
+#: src/lint/rules/ZL0010/rule.py:49
+msgid "Architecture: all  (scripts) or any (compiled)."
+msgstr "Architecture: all  (스크립트) 또는 any (컴파일됨)."
+
+#: src/lint/rules/ZL0010/rule.py:58
+#, python-format
+msgid "Architecture: %s (bash + Meson executable)"
+msgstr "Architecture: %s (바쉬 + Meson 실행 가능)"
+
+#: src/lint/rules/ZL0010/rule.py:66
+#, python-format
+msgid "bash packages should be Architecture: all (got %s)"
+msgstr "bash 패키지는 Architecture: all이어야 합니다(실제: %s)"
+
+#: src/lint/rules/ZL0010/rule.py:68
+msgid "Architecture: all"
+msgstr "Architecture: all"
+
+#: src/lint/rules/ZL0010/rule.py:76
+#, python-format
+msgid "%s packages are usually Architecture: any (got all)"
+msgstr "%s 패키지는 보통 Architecture: any입니다(실제: all)"
+
+#: src/lint/rules/ZL0010/rule.py:78 src/lint/rules/ZL0011/rule.py:53
+msgid "Architecture: any"
+msgstr "Architecture: any"
+
+#: src/lint/rules/ZL0010/rule.py:84
+#, python-format
+msgid "Architecture: %s"
+msgstr "필드 Architecture: %s"
+
+#: src/lint/rules/ZL0011/rule.py:48
+msgid "Architecture: all but Meson has executable(); ELF binaries need Architecture: any (same class of bug as RPM BuildArch: noarch)"
+msgstr "Architecture: 모두 Meson 실행 가능(); ELF 바이너리 필요 Architecture: 모든 (RPM BuildArch과 같은 오류 클래스: noarch)"
+
+#: src/lint/rules/ZL0012/rule.py:39
+#, python-format
+msgid "Homepage: %s"
+msgstr "필드 Homepage: %s"
+
+#: src/lint/rules/ZL0012/rule.py:44
+msgid "no Homepage"
+msgstr "Homepage가 없습니다"
+
+#: src/lint/rules/ZL0012/rule.py:46
+msgid "Set Homepage: to the project URL."
+msgstr "Homepage:를 프로젝트 URL로 설정하세요."
+
+#: src/lint/rules/ZL0013/rule.py:36
+msgid "dh meson debian/build"
+msgstr "dh가 meson과 debian/build를 사용함"
+
+#: src/lint/rules/ZL0013/rule.py:41
+msgid "debian/rules is not dh --buildsystem=meson --builddirectory=debian/build"
+msgstr "debian/rules가 dh --buildsystem=meson --builddirectory=debian/build가 아닙니다"
+
+#: src/lint/rules/ZL0013/rule.py:45
+msgid ""
+"Use:\n"
+"#!/usr/bin/make -f\n"
+"\n"
+"%:\n"
+"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
+msgstr ""
+"다음을 사용하세요:\n"
+"#!/usr/bin/make -f\n"
+"\n"
+"%:\n"
+"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
+
+#: src/lint/rules/ZL0014/rule.py:36
+msgid "copyright mentions AGPL"
+msgstr "copyright에 AGPL이 언급됨"
+
+#: src/lint/rules/ZL0014/rule.py:41
+msgid "debian/copyright does not mention AGPL"
+msgstr "debian/copyright에 AGPL이 언급되지 않음"
+
+#: src/lint/rules/ZL0014/rule.py:43
+msgid "Use the template debian/copyright (License: AGPL-3+)."
+msgstr "템플릿 debian/copyright를 사용하세요 (License: AGPL-3+)."
+
+#: src/lint/rules/ZL0015/rule.py:35
+#, python-format
+msgid "source format %s"
+msgstr "소스 형식 %s"
+
+#: src/lint/rules/ZL0016/rule.py:58
+#, fuzzy, python-format
+msgid "VERSION=%(file)r differs from changelog %(changelog)r; githook will sync on next commit"
+msgstr "VERSION=%(file)r != 변경 기록 %(changelog)r"
+
+#: src/lint/rules/ZL0016/rule.py:69
+#, python-format
+msgid "VERSION=%(file)r != changelog %(changelog)r"
+msgstr "VERSION=%(file)r != 변경 기록 %(changelog)r"
+
+#: src/lint/rules/ZL0016/rule.py:73
+msgid "VERSION should match the latest debian/changelog entry (pre-commit hook updates it). Git describe may still differ."
+msgstr "VERSION은 debian/changelog의 최신 항목과 일치해야 합니다(pre-commit 훅이 갱신합니다). Git describe는 여전히 다를 수 있습니다."
+
+#: src/lint/rules/ZL0016/rule.py:79
+#, python-format
+msgid "VERSION matches changelog %s"
+msgstr "VERSION이 변경 기록 %s와 일치"
+
+#: src/lint/rules/ZL0017/rule.py:48
+msgid "bash-shlib used in sources but missing from Depends"
+msgstr "bash-shlib사용된 샘플이지만, 사용된 샘플이 없어지는Depends"
+
+#: src/lint/rules/ZL0017/rule.py:50
+msgid "Depends: bash, bash-shlib, ${misc:Depends}"
+msgstr "Depends: bash, bash-shlib, ${misc:Depends}"
+
+#: src/lint/rules/ZL0017/rule.py:54
+msgid "Depends includes bash-shlib"
+msgstr "Depends에 bash-shlib 포함됨"
+
+#: src/lint/rules/ZL0017/rule.py:60
+msgid "Depends lists bash-shlib but sources do not use it"
+msgstr "Depends 목록 bash-shlib 하지만 출처는 사용하지 않습니다"
+
+#: src/lint/rules/ZL0017/rule.py:62
+msgid "Drop bash-shlib from Depends unless scripts `. shlib` / shlib-import."
+msgstr "bash-shlib을 Depends에서 끌어내지 않는 한 `. shlib` / shlib-import 스크립트가 없습니다."
+
+#: src/lint/rules/ZL0018/rule.py:39
+msgid "project() present"
+msgstr "project() 있음"
+
+#: src/lint/rules/ZL0018/rule.py:44
+msgid "meson.build has no project() call"
+msgstr "meson.build에 project() 호출이 없음"
+
+#: src/lint/rules/ZL0018/rule.py:46
+msgid "project() must be the first Meson call. Copy the header from the language template."
+msgstr "project()는 첫 번째 Meson 호출이어야 합니다. 언어 템플릿에서 헤더를 복사하세요."
+
+#: src/lint/rules/ZL0019/rule.py:43
+#, python-format
+msgid "license %s"
+msgstr "라이선스 %s"
+
+#: src/lint/rules/ZL0019/rule.py:48
+msgid "meson license is not AGPL-3.0-or-later"
+msgstr "meson 라이선스가 AGPL-3.0-or-later가 아님"
+
+#: src/lint/rules/ZL0019/rule.py:51
+#, python-format
+msgid "Set license: '%s' in project()."
+msgstr "project()에서 license: '%s'를 설정하세요."
+
+#: src/lint/rules/ZL0020/rule.py:41
+#, python-format
+msgid "%s set"
+msgstr "%s 설정됨"
+
+#: src/lint/rules/ZL0020/rule.py:47
+#, python-format
+msgid "missing %s (used for man pages)"
+msgstr "%s 없음(man 페이지에 사용)"
+
+#: src/lint/rules/ZL0020/rule.py:50
+#, python-format
+msgid "Set %s next to project(), then pass -a project-author/email/year to asciidoctor."
+msgstr "project() 옆에 %s를 설정한 뒤 asciidoctor에 -a project-author/email/year를 넘기세요."
+
+#: src/lint/rules/ZL0021/rule.py:42
+msgid "version uses `zfr version`"
+msgstr "버전이 `zfr version`을 사용함"
+
+#: src/lint/rules/ZL0021/rule.py:48
+msgid "version still uses inline git describe; zephyr style is `zfr version`"
+msgstr "버전이 아직 인라인 git describe를 사용함; zephyr 방식은 `zfr version`"
+
+#: src/lint/rules/ZL0021/rule.py:52
+msgid ""
+"In project(version: run_command(...)), prefer:\n"
+"  v=$(zfr version 2>/dev/null || true)\n"
+"  with fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
+"See bash/meson.build in the zephyr tree."
+msgstr ""
+"project(version: run_command(...))에서는 다음을 권장합니다:\n"
+"  v=$(zfr version 2>/dev/null || true)\n"
+"  폴백은 v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
+"zephyr 트리의 bash/meson.build를 참고하세요."
+
+#: src/lint/rules/ZL0021/rule.py:63
+msgid "could not find `zfr version` or git describe in project version"
+msgstr "프로젝트 버전에 `zfr version` 또는 git describe가 없음"
+
+#: src/lint/rules/ZL0021/rule.py:65
+msgid "Use `zfr version` for project() version (see bash/meson.build)."
+msgstr "project() 버전에는 `zfr version`을 쓰세요(bash/meson.build 참고)."
+
+#: src/lint/rules/ZL0022/rule.py:40
+msgid "0.0.0 fallback present"
+msgstr "0.0.0 폴백 있음"
+
+#: src/lint/rules/ZL0022/rule.py:45
+msgid "no explicit 0.0.0 fallback for missing git/VERSION"
+msgstr "git/VERSION가 없을 때 명시적 0.0.0 폴백이 없음"
+
+#: src/lint/rules/ZL0022/rule.py:47
+msgid "Keep fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
+msgstr "폴백을 유지하세요 v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
+
+#: src/lint/rules/ZL0023/rule.py:39
+msgid "asciidoctor man pages"
+msgstr "asciidoctor man 페이지"
+
+#: src/lint/rules/ZL0023/rule.py:44
+msgid "meson.build does not invoke asciidoctor"
+msgstr "meson.build가 asciidoctor를 호출하지 않음"
+
+#: src/lint/rules/ZL0023/rule.py:46
+msgid "find_program('asciidoctor') and custom_target(..., '-b', 'manpage', ...)."
+msgstr "find_program('asciidoctor') 및 custom_target(..., '-b', 'manpage', ...)."
+
+#: src/lint/rules/ZL0024/rule.py:39
+msgid "run_target look present"
+msgstr "run_target look 있음"
+
+#: src/lint/rules/ZL0024/rule.py:44
+msgid "no run_target('look') DESTDIR preview"
+msgstr "run_target('look') DESTDIR 미리보기 없음"
+
+#: src/lint/rules/ZL0024/rule.py:46
+msgid "Add run_target look that meson install's into a tempdir and runs tree (see templates)."
+msgstr "tempdir에 meson install한 뒤 tree를 실행하는 run_target look을 추가하세요(템플릿 참고)."
+
+#: src/lint/rules/ZL0025/rule.py:39
+msgid "installs bash-completion"
+msgstr "bash-completion을 설치함"
+
+#: src/lint/rules/ZL0025/rule.py:44
+msgid "does not install bash-completion"
+msgstr "bash-completion을 설치하지 않음"
+
+#: src/lint/rules/ZL0025/rule.py:47
+msgid "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
+msgstr "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command).를 사용하세요."
+
+#: src/lint/rules/ZL0026/rule.py:41
 msgid "no packaging/rpm/*.spec (optional, but zephyr style includes RPM next to debian/)"
 msgstr "rpm/*.spec 없음(선택 사항이지만 zephyr 스타일은 debian/ 옆에 RPM을 둠)"
 
-#: src/lint/rpm.py:31
+#: src/lint/rules/ZL0026/rule.py:45
 msgid "Copy packaging/rpm/ from a language template; name the spec after the package (packaging/rpm/<Source>.spec, not zephyr.spec) and keep a Makefile using `zfr version`. Align Name/Summary/Requires/URL with debian/control. Or run `zfr ize`."
 msgstr "언어 템플릿에서 rpm/을 복사하세요. spec 이름은 패키지명으로(rpm/<Source>.spec, zephyr.spec 아님) 두고 `zfr version`을 쓰는 Makefile을 유지하세요. Name/Summary/Requires/URL을 debian/control과 맞추세요. 또는 `zfr ize`를 실행하세요."
 
-#: src/lint/rpm.py:72
+#: src/lint/rules/ZL0027/rule.py:46
 msgid "packaging/rpm/Makefile uses project-local <project>/rpmbuild; zephyr style uses %_topdir ($HOME/rpmbuild, override via ~/.rpmmacros)"
 msgstr "packaging/rpm/Makefile 프로젝트를 사용-local <project>/rpmbuild; zephyr 스타일을 사용%_topdir ($HOME/rpmbuild, ~/.rpmmacros을 통해 위로)"
 
-#: src/lint/rpm.py:80
+#: src/lint/rules/ZL0027/rule.py:53
 #, python-brace-format
 msgid ""
 "TOPDIR ?= $(shell rpm --eval '%{_topdir}' 2>/dev/null)\n"
@@ -1828,77 +1596,76 @@ msgid ""
 "And make clean remove only this package's artifacts (not rm -rf $(TOPDIR)). Or run `zfr ize`."
 msgstr "TOPDIR$(shell rpm --eval '%{_topdir}' 2>/dev/null)이 ($(strip $(TOPDIR)) )TOPDIR* =$(HOME)/ 는rpmbuild그리고 깨끗하게 제거하십시오 이 패키지의 유물만 제거 (Rm 아닌)-rf $(TOPDIR)또는 달리기`zfr ize`는"
 
-#: src/lint/rpm.py:95
-#, no-python-format
+#: src/lint/rules/ZL0028/rule.py:45
 msgid "packaging/rpm/Makefile TOPDIR uses %_topdir / $HOME/rpmbuild"
 msgstr "packaging/rpm/Makefile TOPDIR 사용 %_topdir / $HOME/rpmbuild"
 
-#: src/lint/rpm.py:105
+#: src/lint/rules/ZL0029/rule.py:46
 msgid "packaging/rpm/Makefile `clean` does rm -rf $(TOPDIR); unsafe when TOPDIR is $HOME/rpmbuild"
 msgstr "packaging/rpm/Makefile `clean` rm -rf $(TOPDIR); TOPDIR이 $HOME/rpmbuild이 될 때 불안하다"
 
-#: src/lint/rpm.py:111
+#: src/lint/rules/ZL0029/rule.py:52
 msgid "Remove only this package's SPECS/SOURCES/RPMS/SRPMS/BUILD/BUILDROOT entries under $(TOPDIR). Or run `zfr ize`."
 msgstr "이 패키지의 SPECS/SOURCES/RPMS/SRPMS/BUILD/BUILDROOT 입력만 $(TOPDIR) 아래에서 제거하거나 `zfr ize`를 실행합니다."
 
-#: src/lint/rpm.py:124
+#: src/lint/rules/ZL0030/rule.py:48
 msgid "project-local rpmbuild/ directory present; builds should use %_topdir ($HOME/rpmbuild)"
 msgstr "프로젝트-local rpmbuild/ 디렉토리 존재; 건물은 %_topdir를 사용해야합니다 ($HOME/rpmbuild)"
 
-#: src/lint/rpm.py:128
+#: src/lint/rules/ZL0030/rule.py:52
 msgid "Remove rpmbuild/ after migrating; safe to delete."
 msgstr "이민 후 rpmbuild/ 제거; 안전하게 제거."
 
-#: src/lint/rpm.py:139
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0031/rule.py:50
+#, python-brace-format
 msgid "spec Version is dynamic %{version}"
 msgstr "spec Version이 동적 %{version}"
 
-#: src/lint/rpm.py:148
+#: src/lint/rules/ZL0031/rule.py:60
 msgid "spec Version is hardcoded; zephyr style injects `zfr version`"
 msgstr "spec Version이 하드코딩됨; zephyr 스타일은 `zfr version`을 넣음"
 
-#: src/lint/rpm.py:153
+#: src/lint/rules/ZL0031/rule.py:64
 msgid "Use Version: %{version} with %{!?version:%global version 0.0.0} and freeze via packaging/rpm/Makefile (`zfr version` / `zfr version -r`)."
 msgstr "Version: %{version}을 %{!?version:%global version 0.0.0}와 함께 쓰고 rpm/Makefile로 고정하세요(`zfr version` / `zfr version -r`)."
 
-#: src/lint/rpm.py:161
+#: src/lint/rules/ZL0032/rule.py:39 src/lint/rules/ZL0032/rule.py:52
 msgid "License {}"
 msgstr "라이선스 %s"
 
-#: src/lint/rpm.py:168
+#: src/lint/rules/ZL0032/rule.py:45 src/lint/rules/ZL0032/rule.py:58
 msgid "spec License is not AGPL-3.0-or-later"
 msgstr "spec License가 AGPL-3.0-or-later가 아님"
 
-#: src/lint/rpm.py:171
+#: src/lint/rules/ZL0032/rule.py:48 src/lint/rules/ZL0032/rule.py:60
 msgid "License:        {}"
 msgstr "License:        %s"
 
-#: src/lint/rpm.py:182
+#: src/lint/rules/ZL0033/rule.py:46
 msgid "spec URL={!r} != debian Homepage={!r}"
 msgstr "spec URL=%(url)r != debian Homepage=%(homepage)r"
 
-#: src/lint/rpm.py:186
+#: src/lint/rules/ZL0033/rule.py:49
 msgid "Set URL: to the same Homepage as debian/control."
 msgstr "URL:을 debian/control의 Homepage와 같게 설정하세요."
 
-#: src/lint/rpm.py:198
+#: src/lint/rules/ZL0034/rule.py:45
 msgid "spec Summary does not match debian Description first line"
 msgstr "spec Summary가 debian Description 첫 줄과 일치하지 않음"
 
-#: src/lint/rpm.py:201
+#: src/lint/rules/ZL0034/rule.py:48
 msgid "Summary:        {}"
 msgstr "Summary:        %s"
 
-#: src/lint/rpm.py:207
+#: src/lint/rules/ZL0035/rule.py:38
 msgid "spec uses Meson (not autotools)"
 msgstr "spec이 Meson을 사용(autotools 아님)"
 
-#: src/lint/rpm.py:214
+#: src/lint/rules/ZL0035/rule.py:44
 msgid "spec still uses autotools; zephyr packages build with Meson"
 msgstr "spec이 아직 autotools를 사용함; zephyr 패키지는 Meson으로 빌드"
 
-#: src/lint/rpm.py:218
+#: src/lint/rules/ZL0035/rule.py:47
 #, python-brace-format
 msgid ""
 "%build: meson setup build --prefix=%{_prefix} ... && meson compile -C build\n"
@@ -1907,15 +1674,15 @@ msgstr ""
 "%build: meson setup build --prefix=%{_prefix} ... && meson compile -C build\n"
 "%install: meson install -C build --destdir=%{buildroot}"
 
-#: src/lint/rpm.py:231
+#: src/lint/rules/ZL0036/rule.py:45
 msgid "Makefile uses `zfr version`"
 msgstr "Makefile이 `zfr version`을 사용"
 
-#: src/lint/rpm.py:240
+#: src/lint/rules/ZL0036/rule.py:53
 msgid "packaging/rpm/Makefile does not call `zfr version`"
 msgstr "rpm/Makefile이 `zfr version`을 호출하지 않음"
 
-#: src/lint/rpm.py:244
+#: src/lint/rules/ZL0036/rule.py:56
 msgid ""
 "VERSION := $(shell cd \"$(SRCDIR)\" && zfr version)\n"
 "RPM_VERSION := $(shell cd \"$(SRCDIR)\" && zfr version -r)"
@@ -1923,307 +1690,1076 @@ msgstr ""
 "VERSION := $(shell cd \"$(SRCDIR)\" && zfr version)\n"
 "RPM_VERSION := $(shell cd \"$(SRCDIR)\" && zfr version -r)"
 
-#: src/lint/rpm.py:254
+#: src/lint/rules/ZL0037/rule.py:44
 msgid "no packaging/rpm/Makefile convenience targets"
 msgstr "rpm/Makefile에 편의 타깃이 없음"
 
-#: src/lint/rpm.py:256
+#: src/lint/rules/ZL0037/rule.py:46
 msgid "Copy bash/packaging/rpm/Makefile (srpm/rpm via zfr version)."
 msgstr "bash/rpm/Makefile을 복사하세요(srpm/rpm은 zfr version 경유)."
 
-#: src/lint/rpm.py:268
+#: src/lint/rules/ZL0038/rule.py:48
 msgid "bash-shlib used in sources but missing from Requires"
 msgstr "bash-shlib사용된 샘플이지만, 사용된 샘플이 없어지는Requires"
 
-#: src/lint/rpm.py:270
+#: src/lint/rules/ZL0038/rule.py:50
 msgid "Requires:       bash-shlib  (same as debian Depends)"
 msgstr "Requires:       bash-shlib  (debian Depends와 동일)"
 
-#: src/lint/rpm.py:284
+#: src/lint/rules/ZL0039/rule.py:45
 msgid "{} still contains Debian ${{…}} substvars (rpmbuild treats them as literal deps)"
 msgstr "{} 여전히 Debian ${{…}} subvars를 포함합니다 (rpmbuild 문자 그대로 처리)"
 
-#: src/lint/rpm.py:290
+#: src/lint/rules/ZL0039/rule.py:51
 msgid "Strip ${misc:Depends} / ${shlibs:Depends} etc. (or run `zfr ize`)."
 msgstr "${misc:Depends} / ${shlibs:Depends} 등 스트립 (또는 `zfr ize` 실행)."
 
-#: src/lint/rpm.py:305
+#: src/lint/rules/ZL0040/rule.py:47
 msgid "BuildArch: noarch but Meson has executable(); rpmbuild rejects arch-dependent binaries in a noarch package"
 msgstr "BuildArch: noarch 그러나 Meson 실행 가능(); rpmbuild noarch 패키지에서 아크-dependent 바이너리를 거부합니다."
 
-#: src/lint/rpm.py:312
+#: src/lint/rules/ZL0040/rule.py:53
 #, python-brace-format
 msgid "Remove BuildArch: noarch (and %global debug_package %{nil} if present). Or run `zfr ize`."
 msgstr "BuildArch: noarch (그리고 %global debug_package %{nil}이 있는 경우) 또는 실행 `zfr ize`."
 
-#: src/lint/rpm.py:326
+#: src/lint/rules/ZL0041/rule.py:57
 #, python-brace-format
 msgid "%global debug_package %{nil} on a package with Meson executable() — debuginfo would be useful"
 msgstr "%global debug_package %{nil} Meson 실행 가능() — debuginfo이있는 패키지에 유용합니다."
 
-#: src/lint/rpm.py:331
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0041/rule.py:62
+#, python-brace-format
 msgid "Drop %global debug_package %{nil} for ELF packages."
 msgstr "%global debug_package %{nil}을 ELF 패키지로 던져 줍니다."
 
-#: src/lint/rpm.py:344
+#: src/lint/rules/ZL0042/rule.py:52
 #, python-format
 msgid "script-only package lacks BuildArch: noarch; rpmbuild then builds an empty debuginfo and fails (Empty %files file debugfiles.list)"
 msgstr "스크립트-only 패키지가 부족 BuildArch: noarch; rpmbuild 다음 빈 debuginfo을 만들고 실패 (빈 %files 파일 debugfiles.list)"
 
-#: src/lint/rpm.py:352
+#: src/lint/rules/ZL0042/rule.py:59
 #, python-brace-format
 msgid "Add `BuildArch: noarch` and `%global debug_package %{nil}` (or run `zfr ize`)."
 msgstr "`BuildArch: noarch` 및 `%global debug_package %{nil}`을 추가하십시오 (또는 `zfr ize`을 실행하십시오)."
 
-#: src/lint/rpm.py:364
+#: src/lint/rules/ZL0043/rule.py:44
 #, python-format
 msgid "RPM %files still lists template puff {}"
 msgstr "RPM %files 여전히 템플릿 푸프 {} 목록을 나열합니다."
 
-#: src/lint/rpm.py:370
+#: src/lint/rules/ZL0043/rule.py:48
 msgid "Replace {} with real command names (or run `zfr ize`)."
 msgstr "{}을 실제 명령 이름으로 대체하십시오 (또는 `zfr ize`을 실행하십시오)."
 
-#: src/lint/rpm.py:383
-#, no-python-format
+#: src/lint/rules/ZL0044/rule.py:46
+#, python-format
 msgid "%files covers gettext .mo catalogs Meson installs"
 msgstr "%files 덮개 gettext .mo 카탈로그 Meson 설치"
 
-#: src/lint/rpm.py:394
+#: src/lint/rules/ZL0044/rule.py:57
 #, python-format
 msgid "%files omits gettext .mo; rpmbuild will reject unpackaged locale/*/LC_MESSAGES/*.mo after meson install"
 msgstr "%files gettext .mo를 놓치고 rpmbuild meson 설치 후 포장되지 않은 locale/*/LC_MESSAGES/*.mo을 거부합니다."
 
-#: src/lint/rpm.py:401
+#: src/lint/rules/ZL0044/rule.py:63
 #, python-brace-format
 msgid "%{_datadir}/locale/*/LC_MESSAGES/<domain>.mo  (i18n.gettext domain, not always the project name). Or run `zfr ize`."
 msgstr "%{_datadir}/locale/*/LC_MESSAGES/<domain>.mo (i18n.gettext 도메인, 항상 프로젝트 이름이 아닙니다). 또는 실행 `zfr ize`."
 
-#: src/lint/rpm.py:417
-#, no-python-format
+#: src/lint/rules/ZL0045/rule.py:47
+#, python-format
 msgid "%files covers locale man pages Meson installs"
 msgstr "%files 지역 남성 페이지를 커버 Meson 설치"
 
-#: src/lint/rpm.py:428
+#: src/lint/rules/ZL0045/rule.py:58
 #, python-format
 msgid "%files omits locale mans; rpmbuild will reject unpackaged $mandir/<locale>/manN pages after meson install"
 msgstr "%files 지역 맨을 놓치고; rpmbuild은 포장되지 않은 $mandir/<locale>/manN 페이지를 거부합니다 meson 설치 후"
 
-#: src/lint/rpm.py:435
+#: src/lint/rules/ZL0045/rule.py:64
 #, python-brace-format
 msgid "%{_mandir}/*/man1/<cmd>.1*  (man/<lang>/*.adoc). Or run `zfr ize`."
 msgstr "%{_mandir}/*/man1/<cmd>.1* (docs/<lang>/*.adoc) 또는 실행 `zfr ize`."
 
-#: src/lint/rpm.py:457
-#, no-python-format
+#: src/lint/rules/ZL0046/rule.py:53
+#, python-format
 msgid "%files covers datadir/setup scripts Meson installs"
 msgstr "%files 덮개 datadir/setup 스크립트 Meson 설치"
 
-#: src/lint/rpm.py:468
+#: src/lint/rules/ZL0046/rule.py:64
 #, python-format
 msgid "%files omits datadir/setup/*; rpmbuild will reject unpackaged postinst/prerm after meson install"
 msgstr "%files datadir/setup/*을 놓치고 rpmbuild은 meson 설치 후 포장되지 않은 postinst/prerm을 거부합니다."
 
-#: src/lint/rpm.py:474
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0046/rule.py:69
+#, python-brace-format
 msgid "%{_datadir}/setup/%{name}/  (or run `zfr ize`)."
 msgstr "%{_datadir}/setup/%{name}/ (또는 실행 `zfr ize`)"
 
-#: src/lint/rpm.py:509
+#: src/lint/rules/ZL0047/rule.py:71
 #, python-format, python-brace-format
 msgid "%files is missing paths Meson installs: {preview}{more} (rpmbuild will fail with unpackaged or File not found)"
 msgstr "%files가 실종된 경로 Meson 설치: {preview}{more} (rpmbuild가 실패 하 고 불 포장 하 고 파일 찾을 수 없음)"
 
-#: src/lint/rpm.py:516
+#: src/lint/rules/ZL0047/rule.py:77
 #, python-format
 msgid "Rewrite %files from Meson install rules (bindir, completions, manN, pkgdata, perl5, includedir, sysconfdir, shlib.d, setup/). Or run `zfr ize`."
 msgstr "Meson에서 %files을 다시 작성하십시오 설치 규칙 (bindir, 완성, manN, pkgdata, perl5, includedir, sysconfdir, shlib.d, setup/). 또는 `zfr ize`을 실행합니다."
 
-#: src/lint/rpm.py:530
+#: src/lint/rules/ZL0047/rule.py:89
 #, python-format
 msgid "%files covers Meson install set ({} entries)"
 msgstr "%files 덮개 Meson 설치 세트 ({} 입력)"
 
-#: src/lint/rpm.py:548
+#: src/lint/rules/ZL0048/rule.py:59
 #, python-brace-format
 msgid "%files lists %{_datadir}/%{name}/ but Meson does not install package data there (Directory not found)"
 msgstr "%files 목록 %{_datadir}/%{name}/ 하지만 Meson은 패키지 데이터를 설치하지 않습니다 (지도 찾을 수 없습니다)"
 
-#: src/lint/rpm.py:554
+#: src/lint/rules/ZL0048/rule.py:65
 msgid "Remove the empty pkgdata line (Java template leftover). Or run `zfr ize`."
 msgstr "빈 pkgdata 라인을 제거하십시오 (왼쪽에 Java 템플릿). 또는 `zfr ize`을 실행합니다."
 
-#: src/lint/rpm.py:580
+#: src/lint/rules/ZL0049/rule.py:68
 #, python-format
 msgid "%files lists completion {listed!r} but Meson installs {want!r} (File not found)"
 msgstr "%files 완성 목록 {listed!r} 그러나 Meson 설치 {want!r} (파일 찾을 수 없음)"
 
-#: src/lint/rpm.py:586
+#: src/lint/rules/ZL0049/rule.py:74
 msgid "Use the installed basename ({}). Or run `zfr ize`."
 msgstr "설치된 기본 이름({})을 사용하거나 `zfr ize`을 실행합니다."
 
-#: src/lint/scripts_check.py:171
+#: src/lint/rules/ZL0050/rule.py:42
+#, python-format
+msgid "l10n level %s: no locale coverage required"
+msgstr "l10n 수준 %s: 로캘 적용이 필요하지 않음"
+
+#: src/lint/rules/ZL0050/rule.py:49
+#, python-format
+msgid "l10n level %(level)s (%(count)d locales)"
+msgstr "l10n 수준 %(level)s (%(count)d개 로캘)"
+
+#: src/lint/rules/ZL0051/rule.py:48
+msgid "no po/ directory (optional unless the project uses gettext)"
+msgstr "po/ 디렉터리 없음 (프로젝트가 gettext를 쓰지 않으면 선택 사항)"
+
+#: src/lint/rules/ZL0051/rule.py:50
+#, python-format
+msgid "If the app is translated, add po/ with LINGUAS + *.po and i18n.gettext() in meson.build. Required locales at %(level)s: %(locales)s (source language %(source)s)."
+msgstr "앱이 번역되어 있다면 po/에 LINGUAS + *.po를 두고 meson.build에 i18n.gettext()를 넣으세요. %(level)s에서 필요한 로캘: %(locales)s (원본 언어 %(source)s)."
+
+#: src/lint/rules/ZL0052/rule.py:49
+msgid "po/ exists but po/LINGUAS is missing or empty"
+msgstr "po/는 있지만 po/LINGUAS가 없거나 비어 있음"
+
+#: src/lint/rules/ZL0052/rule.py:52
+#, python-format
+msgid ""
+"Create po/LINGUAS listing at least:\n"
+"%(locales)s\n"
+"(English/%(source)s is the msgid source and is not listed.)"
+msgstr ""
+"po/LINGUAS를 만들고 최소한 다음을 나열하세요:\n"
+"%(locales)s\n"
+"(영어/%(source)s는 msgid 원본이므로 목록에 넣지 않습니다.)"
+
+#: src/lint/rules/ZL0053/rule.py:54
+#, python-format
+msgid "po/LINGUAS missing %(level)s locale(s): %(locales)s"
+msgstr "po/LINGUAS에 %(level)s 로캘이 없음: %(locales)s"
+
+#: src/lint/rules/ZL0053/rule.py:58
+#, python-format
+msgid "Level %(level)s requires primaries: %(locales)s (source %(source)s; legacy es→es_MX, pt→pt_BR). Run `zfr i18n -b` to auto-generate child locales."
+msgstr "级别 %(level)s 需要主干语言：%(locales)s（源 %(source)s；旧名 es→es_MX，pt→pt_BR）。运行 `zfr i18n -b` 自动生成子语言环境。"
+
+#: src/lint/rules/ZL0053/rule.py:73
+#, python-format
+msgid "po/LINGUAS covers %s primary locale set"
+msgstr "po/LINGUAS 覆盖 %s 主干语言集"
+
+#: src/lint/rules/ZL0054/rule.py:59
+#, python-format
+msgid "LINGUAS entries without po/<locale>.po: %s"
+msgstr "po/<locale>.po가 없는 LINGUAS 항목: %s"
+
+#: src/lint/rules/ZL0054/rule.py:62
+msgid "For each locale: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U --no-wrap po/<locale>.po <domain>.pot"
+msgstr "각 로캘마다: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U po/<locale>.po <domain>.pot"
+
+#: src/lint/rules/ZL0054/rule.py:79
+#, python-format
+msgid "%(level)s locale .po files present (%(count)d)"
+msgstr "%(level)s 로캘 .po 파일 있음 (%(count)d)"
+
+#: src/lint/rules/ZL0055/rule.py:60
+msgid "no po/: man locale translations not required"
+msgstr "po/: 남성 지역 번역이 필요하지 않습니다"
+
+#: src/lint/rules/ZL0055/rule.py:80
+#, python-format
+msgid "missing whole-document man translations for %(level)s: %(files)s"
+msgstr "%(level)s용 전체 문서 man 번역 없음: %(files)s"
+
+#: src/lint/rules/ZL0055/rule.py:84
+#, python-format
+msgid "Hand-translate man/<locale>/<name>.adoc (full document, not po4a). %(level)s requires: %(locales)s."
+msgstr "docs/<locale>/<name>.adoc를 직접 번역하세요(전체 문서, po4a 아님). %(level)s에 필요: %(locales)s."
+
+#: src/lint/rules/ZL0055/rule.py:94
+#, python-format
+msgid "%s whole-document man translations present"
+msgstr "%s 전체 문서 man 번역 있음"
+
+#: src/lint/rules/ZL0056/rule.py:73
+#, python-format
+msgid "man translation still contains the English Name line: %s"
+msgstr "man 번역에 아직 영어 Name 줄이 있음: %s"
+
+#: src/lint/rules/ZL0056/rule.py:77
+msgid "Translate the Name line; do not leave the English wording. For long adoc, googletranslator with http-proxy http://localhost:8118 can help (not for gettext)."
+msgstr "Name 줄을 번역하세요; 영어 문구를 그대로 두지 마세요. 긴 adoc에는 http-proxy http://localhost:8118과 함께 googletranslator가 도움이 됩니다(gettext에는 해당 없음)."
+
+#: src/lint/rules/ZL0057/rule.py:68 src/lint/rules/ZL0058/rule.py:46
+#: src/lint/rules/ZL0060/rule.py:49
+#, python-format
+msgid "%(label)s is %(val)r, expected %(expected)r (directory name)"
+msgstr "%(label)s은(는) %(val)r, 기대값은 %(expected)r (디렉터리 이름)"
+
+#: src/lint/rules/ZL0057/rule.py:72 src/lint/rules/ZL0058/rule.py:54
+#: src/lint/rules/ZL0060/rule.py:57
+#, python-format
+msgid "Set %(label)s to %(expected)r, or rename the directory. Use `zfr rename %(expected)s` if leftover template names remain."
+msgstr "%(label)s을(를) %(expected)r로 설정하거나 디렉터리 이름을 바꾸세요. 템플릿 이름이 남아 있으면 `zfr rename %(expected)s`를 사용하세요."
+
+#: src/lint/rules/ZL0057/rule.py:80 src/lint/rules/ZL0058/rule.py:64
+#: src/lint/rules/ZL0060/rule.py:67
+#, python-format
+msgid "%(label)s=%(val)s"
+msgstr "%(label)s=%(val)s"
+
+#: src/lint/rules/ZL0058/rule.py:72
+#, python-format
+msgid "meson project name=%s"
+msgstr "meson 프로젝트 이름=%s"
+
+#: src/lint/rules/ZL0059/rule.py:46
+#, python-format
+msgid "debian Source=%(source)r != meson project=%(meson)r"
+msgstr "debian Source=%(source)r != meson 프로젝트=%(meson)r"
+
+#: src/lint/rules/ZL0059/rule.py:49
+msgid "Keep Source, Package, and meson project() name identical."
+msgstr "Source, Package, meson project() 이름을 동일하게 유지하세요."
+
+#: src/lint/rules/ZL0060/rule.py:72
+#, python-format
+msgid "Source=%s"
+msgstr "Source=%s"
+
+#: src/lint/rules/ZL0061/rule.py:51
+#, python-format
+msgid "spec Name=%(spec)r != debian/meson name %(want)r"
+msgstr "spec Name=%(spec)r != debian/meson 이름 %(want)r"
+
+#: src/lint/rules/ZL0061/rule.py:55
+#, python-format
+msgid "Set Name: %s in the spec (same as debian Source)."
+msgstr "spec에 Name: %s를 설정하세요 (debian Source와 동일)."
+
+#: src/lint/rules/ZL0061/rule.py:63
+#, python-format
+msgid "spec Name=%s"
+msgstr "spec Name=%s"
+
+#: src/lint/rules/ZL0062/rule.py:43
+#, python-format
+msgid "legacy example module %s; use commons or a specific name"
+msgstr "구식 예제 모듈 %s; commons 또는 구체적인 이름을 사용하세요"
+
+#: src/lint/rules/ZL0062/rule.py:46
+msgid "Rename to src/commons.* (template convention) or a project-specific module name."
+msgstr "src/commons.* (템플릿 관례) 또는 프로젝트 전용 모듈 이름으로 바꾸세요."
+
+#: src/lint/rules/ZL0063/rule.py:50
+#, python-format
+msgid "%s is only a template example; can be removed if unnecessary"
+msgstr "%s는 공유 헬퍼용 템플릿 예제일 뿐입니다"
+
+#: src/lint/rules/ZL0063/rule.py:53
+msgid "commons.* is only a template example for shared helpers and can be removed if unnecessary. Prefer a concrete module name in real projects (e.g. stream_copy.py, bulk.h). clib/cpplib keep lib.c/lib.cpp as their shared library entry."
+msgstr "common_lib / commons는 “재사용할 조각을 추출한다”는 뜻이지만 파일 이름은 구체적이어야 합니다. 실제 프로젝트에서는 특정 모듈로 바꾸세요(예: stream_copy.py, bulk.h). clib/cpplib는 공유 라이브러리 진입점으로 lib.c/lib.cpp를 유지합니다."
+
+#: src/lint/rules/ZL0064/rule.py:41
+#, python-format
+msgid "src scripts: %s"
+msgstr "src 스크립트: %s"
+
+#: src/lint/rules/ZL0064/rule.py:53
+#, python-format
+msgid "root scripts: %s"
+msgstr "src 스크립트: %s"
+
+#: src/lint/rules/ZL0064/rule.py:64
+#, python-format
+msgid "setup-only package (%s); no bindir script puffs"
+msgstr "설정-only 패키지 (%s); 아무 bindir 스크립트 푸프"
+
+#: src/lint/rules/ZL0064/rule.py:76
+msgid "Meson executable + .c present; script .in not required"
+msgstr "Meson 실행 가능 + .c 현재; 스크립트 .in 필요하지 않습니다"
+
+#: src/lint/rules/ZL0064/rule.py:84
+msgid "no configure_file/executable; script .in not required"
+msgstr "아니오configure_file/executable· 스크립트 .in 필요하지 않은"
+
+#: src/lint/rules/ZL0064/rule.py:91
+msgid "no src/*.in or root *.in scripts"
+msgstr "src/*.in 스크립트가 없습니다"
+
+#: src/lint/rules/ZL0064/rule.py:94
+msgid "Keep configured scripts as src/<puff>.in (preferred) or <puff>.in with @PACKAGE@/@VERSION@ and meson configure_file + install_mode rwxr-xr-x."
+msgstr "구성된 스크립트는 @PACKAGE@/@VERSION@가 들어 있는 src/<puff>.in으로 두고 meson configure_file + install_mode rwxr-xr-x를 사용하세요."
+
+#: src/lint/rules/ZL0065/rule.py:33 src/lint/rules/ZL0066/rule.py:34
+#: src/lint/rules/ZL0067/rule.py:34 src/lint/rules/ZL0068/rule.py:34
+#: src/lint/rules/ZL0069/rule.py:34 src/lint/rules/ZL0070/rule.py:34
+#: src/lint/rules/ZL0071/rule.py:34 src/lint/rules/ZL0072/rule.py:34
+#: src/lint/rules/ZL0073/rule.py:34
+msgid "tests/ present"
+msgstr "tests/ 있음"
+
+#: src/lint/rules/ZL0065/rule.py:38
+msgid "no tests/ directory"
+msgstr "tests/ 디렉터리가 없습니다"
+
+#: src/lint/rules/ZL0065/rule.py:40
+msgid "Add tests/ and meson test() entries like the C family templates."
+msgstr "C 계열 템플릿처럼 tests/와 meson test() 항목을 추가하세요."
+
+#: src/lint/rules/ZL0066/rule.py:39
+msgid "no tests/ (cobol template uses cobc + meson test)"
+msgstr "tests/ 없음 (cobol 템플릿은 cobc + meson test를 사용)"
+
+#: src/lint/rules/ZL0066/rule.py:41
+msgid "Add tests/test_commons.sh or similar smoke test for cobc."
+msgstr "cobc용 tests/test_commons.sh 또는 비슷한 스모크 테스트를 추가하세요."
+
+#: src/lint/rules/ZL0067/rule.py:39
+msgid "no tests/ (fortran template uses gfortran + meson test)"
+msgstr "tests/ 없음 (fortran 템플릿은 gfortran + meson test를 사용)"
+
+#: src/lint/rules/ZL0067/rule.py:41
+msgid "Add tests/test_commons.f90 and meson test() executable."
+msgstr "tests/test_commons.f90와 meson test() 실행 파일을 추가하세요."
+
+#: src/lint/rules/ZL0068/rule.py:39
+msgid "no tests/ (pascal template uses fpc + meson test)"
+msgstr "tests/ 없음 (pascal 템플릿은 fpc + meson test를 사용)"
+
+#: src/lint/rules/ZL0068/rule.py:41
+msgid "Add tests/test_commons.pas and meson test() with fpc."
+msgstr "fpc를 사용하는 tests/test_commons.pas와 meson test()를 추가하세요."
+
+#: src/lint/rules/ZL0069/rule.py:39
+msgid "no tests/ (D template uses ldc/dmd + meson test)"
+msgstr "tests/ 없음 (D 템플릿은 ldc/dmd + meson test를 사용)"
+
+#: src/lint/rules/ZL0069/rule.py:41
+msgid "Add tests/test_commons.d and meson test() executable."
+msgstr "tests/test_commons.d와 meson test() 실행 파일을 추가하세요."
+
+#: src/lint/rules/ZL0070/rule.py:39
+msgid "no tests/ (kotlin template uses kotlinc + meson test)"
+msgstr "tests/ 없음 (kotlin 템플릿은 kotlinc + meson test를 사용)"
+
+#: src/lint/rules/ZL0070/rule.py:41
+msgid "Add tests/Test*.kt and meson test() compiling with kotlinc."
+msgstr "kotlinc로 컴파일하는 tests/Test*.kt와 meson test()를 추가하세요."
+
+#: src/lint/rules/ZL0071/rule.py:39
+msgid "no tests/ (nim template uses unittest + meson test)"
+msgstr "tests/ 없음 (nim 템플릿은 unittest + meson test를 사용)"
+
+#: src/lint/rules/ZL0071/rule.py:41
+msgid "Add tests/test_*.nim and meson test() with nim r."
+msgstr "nim r를 사용하는 tests/test_*.nim과 meson test()를 추가하세요."
+
+#: src/lint/rules/ZL0072/rule.py:39
+msgid "no tests/ (lua template uses lua tests + meson test)"
+msgstr "tests/ 없음 (lua 템플릿은 lua 테스트 + meson test를 사용)"
+
+#: src/lint/rules/ZL0072/rule.py:41
+msgid "Add tests/test_*.lua and meson test() invoking lua with LUA_PATH=src/?.lua."
+msgstr "LUA_PATH=src/?.lua로 lua를 실행하는 tests/test_*.lua와 meson test()를 추가하세요."
+
+#: src/lint/rules/ZL0073/rule.py:39
+msgid "no tests/ (python template uses unittest + meson test)"
+msgstr "tests/ 없음 (python 템플릿은 unittest + meson test를 사용)"
+
+#: src/lint/rules/ZL0073/rule.py:41
+msgid "Add tests/test_*.py and meson test() with PYTHONPATH=src."
+msgstr "PYTHONPATH=src로 tests/test_*.py와 meson test()를 추가하세요."
+
+#: src/lint/rules/ZL0074/rule.py:38
+msgid "missing build.zig"
+msgstr "build.zig이 없습니다"
+
+#: src/lint/rules/ZL0074/rule.py:40
+msgid "Add build.zig; meson should invoke `zig build -Doptimize=ReleaseFast`."
+msgstr "build.zig을 추가하고, meson은 `zig build -Doptimize=ReleaseFast`를 호출해야 합니다."
+
+#: src/lint/rules/ZL0075/rule.py:38
+msgid "missing Cargo.toml"
+msgstr "Cargo.toml이 없습니다"
+
+#: src/lint/rules/ZL0075/rule.py:40
+msgid "Rust zephyr projects keep Cargo.toml plus meson custom_target for the binary."
+msgstr "Rust zephyr 프로젝트는 바이너리용 Cargo.toml과 meson custom_target을 함께 둡니다."
+
+#: src/lint/rules/ZL0076/rule.py:38
+msgid "missing go.mod"
+msgstr "go.mod가 없습니다"
+
+#: src/lint/rules/ZL0076/rule.py:40
+msgid "Add go.mod; meson should `go build` with -X main.buildVersion from meson.project_version()."
+msgstr "go.mod를 추가하고, meson은 meson.project_version()의 -X main.buildVersion으로 `go build`를 실행해야 합니다."
+
+#: src/lint/rules/ZL0077/rule.py:40
+#, python-format
+msgid "%s tree may contain zephyr/some_puff1 placeholders (expected)"
+msgstr "%s 트리에 zephyr/some_puff1 자리 표시가 있을 수 있음(예상됨)"
+
+#: src/lint/rules/ZL0078/rule.py:67 src/lint/rules/ZL0079/rule.py:114
+#: src/lint/rules/ZL0079/rule.py:130 src/lint/rules/ZL0079/rule.py:136
+#: src/lint/rules/ZL0089/rule.py:76 src/lint/rules/ZL0089/rule.py:93
+#: src/lint/rules/ZL0090/rule.py:71 src/lint/rules/ZL0093/rule.py:68
+#, python-format
+msgid " (+%d more)"
+msgstr " (+%d개 더)"
+
+#: src/lint/rules/ZL0078/rule.py:72
+#, python-format
+msgid "found %(hits)d leftover template token(s) (zephyr/%(token)s): %(preview)s%(more)s"
+msgstr "남은 템플릿 토큰 %(hits)d개 발견 (zephyr/%(token)s): %(preview)s%(more)s"
+
+#: src/lint/rules/ZL0078/rule.py:75
+msgid "Run `zfr rename <project> [puff ...]` or replace remaining zephyr/some_puff1 identifiers. After create, leftover tokens mean instantiation failed."
+msgstr "`zfr rename <project> [puff ...]`를 실행하거나 남은 zephyr/some_puff1 식별자를 바꾸세요. create 이후 남은 토큰은 인스턴스화가 실패했음을 뜻합니다."
+
+#: src/lint/rules/ZL0078/rule.py:80
+msgid "no leftover zephyr/some_puff1 tokens"
+msgstr "남은 zephyr/some_puff1 토큰 없음"
+
+#: src/lint/rules/ZL0079/rule.py:53
+msgid "zfr CLI package is not a language template"
+msgstr "zfr CLI 패키지는 언어 템플릿이 아님"
+
+#: src/lint/rules/ZL0079/rule.py:110
+msgid "structural files from the language template are present"
+msgstr "언어 템플릿의 구조 파일이 있음"
+
+#: src/lint/rules/ZL0079/rule.py:119
+#, python-format
+msgid "language template %(lang)s optional scaffolding not in this tree: %(preview)s%(more)s"
+msgstr "언어 템플릿 %(lang)s에 이 트리에 없는 추가 골격이 있음: %(preview)s%(more)s"
+
+#: src/lint/rules/ZL0079/rule.py:122
+msgid "Optional only (safe to omit): non-rpm packaging/*, src/Makefile, and language helpers such as clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Do not copy build/ or debian leftover stamp files."
+msgstr "선택 사항만(생략해도 안전): non-rpm packaging/*, src/Makefile, 그리고 clib의 src/{bulk.h,c_pch.h,lib.c,lib.h} 같은 언어 헬퍼. build/나 debian 잔여 stamp 파일은 복사하지 마세요."
+
+#: src/lint/rules/ZL0079/rule.py:134
+#, python-format
+msgid " Also absent (optional, not required): %(opts)s."
+msgstr " 또한 없음(선택, 필수 아님): %(opts)s."
+
+#: src/lint/rules/ZL0079/rule.py:142
+#, python-format
+msgid "language template %(lang)s has extra scaffolding not in this tree: %(preview)s%(more)s"
+msgstr "언어 템플릿 %(lang)s에 이 트리에 없는 추가 골격이 있음: %(preview)s%(more)s"
+
+#: src/lint/rules/ZL0079/rule.py:146
+#, python-format
+msgid "Compare with the %(lang)s template under pkgdatadir. Copy missing [required] debian/man/docs/src/tests/packaging/rpm files (packaging/rpm/ uses %(name)s.spec, not zephyr.spec; debian/%(name)s.substvars not zephyr.substvars), or `zfr add` puffs. [optional] items (non-rpm packaging/*, src/Makefile, clib/cpplib bulk/pch/lib helpers, …) may be omitted. Do not copy build/ or debian leftover stamp files. Example commons modules are optional."
+msgstr "pkgdatadir 아래 %(lang)s 템플릿과 비교하세요. 빠진 debian/docs/src/rpm 파일을 복사하세요(rpm/은 %(name)s.spec, zephyr.spec 아님). 또는 `zfr add`로 puff를 넣으세요. build/나 debian 잔여 스탬프 파일은 복사하지 마세요. 예시 commons 모듈은 선택 사항입니다."
+
+#: src/lint/rules/ZL0080/rule.py:62
+#, python-format
+msgid "%s keeps the template placeholder banner (apps must rewrite it)"
+msgstr "%s가 템플릿 자리 표시 배너를 유지함(앱은 다시 써야 함)"
+
+#: src/lint/rules/ZL0080/rule.py:66
+msgid "After `zfr create`/`zfr rename`, rewrite this README and remove the generated-from-template banner. Templates should keep this banner."
+msgstr "`zfr create`/`zfr rename` 이후 이 README를 다시 쓰고 generated-from-template 배너를 제거하세요. 템플릿은 이 배너를 유지해야 합니다."
+
+#: src/lint/rules/ZL0080/rule.py:76
+#, python-format
+msgid "%s still has the template placeholder banner"
+msgstr "%s에 아직 템플릿 자리 표시 배너가 있음"
+
+#: src/lint/rules/ZL0080/rule.py:80
+#, python-format
+msgid "Rewrite %s for this project. Remove the generated-from-template banner and describe the real commands, build, and license."
+msgstr "이 프로젝트에 맞게 %s를 다시 쓰세요. generated-from-template 배너를 제거하고 실제 명령, 빌드, 라이선스를 설명하세요."
+
+#: src/lint/rules/ZL0081/rule.py:56
+#, python-format
+msgid "%s has no template banner"
+msgstr "%s에 템플릿 배너 없음"
+
+#: src/lint/rules/ZL0082/rule.py:47
+#, python-format
+msgid "gettext catalogs use line wrapping: %s"
+msgstr "gettext 카탈로그 사용 라인 포장: %s"
+
+#: src/lint/rules/ZL0082/rule.py:50
+msgid "Run `zfr ize` (ZI0016) or `msgcat --no-wrap -o file.po file.po` on each catalog; use msgmerge --no-wrap when updating from .pot."
+msgstr "각 카탈로그에서 `zfr ize` (ZI0016) 또는 `msgcat --no-wrap -o file.po file.po`을 실행하십시오; .pot에서 업데이트 할 때 msgmerge --no-wrap를 사용하십시오."
+
+#: src/lint/rules/ZL0082/rule.py:60
+msgid "gettext catalogs use --no-wrap (no line wrapping)"
+msgstr "gettext 카탈로그 사용 --no-wrap (선이 묶여 있지 않음)"
+
+#: src/lint/rules/ZL0083/rule.py:56
+msgid "missing root .gitignore"
+msgstr "Cargo.toml이 없습니다"
+
+#: src/lint/rules/ZL0083/rule.py:59
+msgid "Add a root .gitignore covering node_modules/, dist/, and other build artifacts. Component dirs (backend/, web/, …) should get their own .gitignore too."
+msgstr "gitignore 뿌리를 덮고 node_modules/, dist/, 그리고 다른 건축물을 추가합니다. 구성 요소 dirs (backend/, web/, ...) 자신의 .gitignore도 얻어야합니다."
+
+#: src/lint/rules/ZL0083/rule.py:68
+msgid "root .gitignore present"
+msgstr "루트 .gitignore 있음"
+
+#: src/lint/rules/ZL0083/rule.py:77
+#, python-format
+msgid "root .gitignore missing common patterns: %s"
+msgstr "뿌리 .gitignore 일반 패턴이 없어지는 것: %s"
+
+#: src/lint/rules/ZL0083/rule.py:79
+#, python-format
+msgid "Add %s to the project-root .gitignore."
+msgstr "프로젝트에 %s을 추가합니다-root .gitignore."
+
+#: src/lint/rules/ZL0083/rule.py:87
+msgid "root .gitignore covers node_modules/ and dist/"
+msgstr "뿌리 gitignore node_modules/ 및 dist/을 커버합니다."
+
+#: src/lint/rules/ZL0083/rule.py:97
+#, python-format
+msgid "root .gitignore could also ignore: %s"
+msgstr "뿌리 .gitignore 또한 무시할 수 있습니다 : %s"
+
+#: src/lint/rules/ZL0083/rule.py:114
+#, python-format
+msgid "missing %s (component directory exists)"
+msgstr "실종 %s (분자 디렉토리가 존재합니다)"
+
+#: src/lint/rules/ZL0083/rule.py:116
+#, python-format
+msgid "Add %s covering: %s"
+msgstr "추가 %s 커버: %s"
+
+#: src/lint/rules/ZL0083/rule.py:127
+#, fuzzy, python-format
+msgid "%s missing patterns: %s"
+msgstr "%s 없음"
+
+#: src/lint/rules/ZL0083/rule.py:129
+#, python-format
+msgid "Add to %s: %s"
+msgstr "%s에 추가 : %s"
+
+#: src/lint/rules/ZL0083/rule.py:137
+#, python-format
+msgid "%s covers required patterns"
+msgstr "%s 필요한 패턴을 커버합니다."
+
+#: src/lint/rules/ZL0084/rule.py:44
+#, python-format
+msgid "meson.build has %s foreach puff man loops; keep exactly one"
+msgstr "meson.build has %s 앞쪽 푸프 남자가 니다; 정확히 하나를 유지"
+
+#: src/lint/rules/ZL0084/rule.py:47
+msgid "Merge into a single `foreach puff : puffs` (or apps.keys()) loop. `zfr ize` consolidates duplicate puffs foreach blocks (legacy man_puffs is rewritten to puffs)."
+msgstr "단일 `foreach puff : man_puffs` (또는 apps.keys()) 루프에 합류합니다. `zfr ize`은 두 배로 man_puffs 앞쪽 블록을 통합합니다."
+
+#: src/lint/rules/ZL0084/rule.py:58
+msgid "single foreach puff man loop"
+msgstr "단일 foreach puff man 루프"
+
+#: src/lint/rules/ZL0089/rule.py:53
+#, python-format
+msgid "gettext catalog(s) effectively untranslated (≤20%%): %s"
+msgstr "gettext 카탈로그가 사실상 미번역(≤20%%): %s"
+
+#: src/lint/rules/ZL0089/rule.py:57
+#, python-format
+msgid "Empty msgstr and msgid→msgstr copies count as untranslated (English variants en_AU/en_GB/… are exempt when msgid is English). At ≤20%% completion, rewrite the whole .po by hand — do not write patch/sed scripts. %(poedit)s"
+msgstr "빈 msgstr와 msgid→msgstr 복사는 미번역으로 집계합니다(msgid가 영어일 때 영어 변형 en_AU/en_GB/…는 예외). 완성도 ≤20%%이면 전체 .po를 손으로 다시 쓰세요 — 패치/sed 스크립트를 쓰지 마세요. %(poedit)s"
+
+#: src/lint/rules/ZL0089/rule.py:70
+#, python-format
+msgid "gettext catalogs have usable translation coverage (%s)"
+msgstr "gettext 카탈로그 사용 라인 포장: %s"
+
+#: src/lint/rules/ZL0089/rule.py:87
+#, python-format
+msgid "gettext catalogs above 20%% completion (%s)"
+msgstr "gettext 카탈로그 사용 라인 포장: %s"
+
+#: src/lint/rules/ZL0090/rule.py:66
+#, python-format
+msgid "hardcoded install path %(sample)s in %(rel)s"
+msgstr "%(rel)s에 하드코딩된 설치 경로 %(sample)s"
+
+#: src/lint/rules/ZL0090/rule.py:80
+msgid "Replace with meson configure_file placeholders (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): rename to *.in and run `zfr ize`."
+msgstr "meson configure_file 자리 표시자(@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@)로 바꾸세요: *.in으로 이름을 바꾸고 `zfr ize`를 실행합니다."
+
+#: src/lint/rules/ZL0091/rule.py:61
+#, python-format
+msgid "hardcoded version %(sample)s in %(rel)s"
+msgstr "%(rel)s에 하드코딩된 버전 %(sample)s"
+
+#: src/lint/rules/ZL0091/rule.py:66
+msgid "Use @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h (C/C++). Run `zfr ize`."
+msgstr "@VERSION@(스크립트 → *.in + configure_file) 또는 config.h의 PROJECT_VERSION(C/C++)을 사용하세요. `zfr ize`를 실행합니다."
+
+#: src/lint/rules/ZL0092/rule.py:51
+msgid "zfr CLI package uses configure_file wrappers for install paths"
+msgstr "zfr CLI 패키지는 설치 경로에 configure_file 래퍼를 사용합니다"
+
+#: src/lint/rules/ZL0092/rule.py:88
+msgid "no hardcoded install paths or project version strings in sources"
+msgstr "소스에 하드코딩된 설치 경로나 프로젝트 버전 문자열이 없음"
+
+#: src/lint/rules/ZL0093/rule.py:53
+#, python-format
+msgid " (%d packaging field/snippet msgids are keep-English and not counted)"
+msgstr " (%d개의 패키징 필드/스니펫 msgid는 영어 유지이며 집계하지 않음)"
+
+#: src/lint/rules/ZL0093/rule.py:63
+#, python-format
+msgid "gettext catalog(s) have empty msgstr or omitted translations: %s"
+msgstr "gettext 카탈로그에 빈 msgstr 또는 생략된 번역이 있습니다: %s"
+
+#: src/lint/rules/ZL0093/rule.py:73
+#, python-format
+msgid "Empty msgstr and msgstr identical to msgid are omissions when a primary locale (zh_CN) translated the same msgid. Packaging field literals and code snippets that zh_CN also leaves in English do not need translation. %(poedit)s"
+msgstr "기본 로케일(zh_CN)이 같은 msgid를 번역했다면, 빈 msgstr와 msgid와 동일한 msgstr는 생략으로 봅니다. zh_CN도 영어로 두는 패키징 필드 리터럴과 코드 스니펫은 번역할 필요가 없습니다. %(poedit)s"
+
+#: src/lint/rules/ZL0094/rule.py:51
 #, python-format
 msgid "VERSION/PROJECT_VERSION substituted and used in %s"
 msgstr "VERSION/PROJECT_VERSION이 치환되어 %s에서 사용됨"
 
-#: src/lint/scripts_check.py:180
+#: src/lint/rules/ZL0094/rule.py:60
 msgid "meson configures VERSION/PROJECT_VERSION but no source uses it"
 msgstr "meson이 VERSION/PROJECT_VERSION을 구성하지만 사용하는 소스가 없습니다"
 
-#: src/lint/scripts_check.py:183
+#: src/lint/rules/ZL0094/rule.py:63
 msgid "Reference @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h in at least one source. Or run `zfr ize`."
 msgstr "적어도 하나의 소스에서 @VERSION@(스크립트 → *.in + configure_file) 또는 config.h의 PROJECT_VERSION을 참조하세요. 또는 `zfr ize`를 실행합니다."
 
-#: src/lint/scripts_check.py:194
+#: src/lint/rules/ZL0094/rule.py:74
 msgid "sources use @VERSION@/PROJECT_VERSION but meson does not substitute it"
 msgstr "소스는 @VERSION@/PROJECT_VERSION을 사용하지만 meson이 치환하지 않습니다"
 
-#: src/lint/scripts_check.py:197
+#: src/lint/rules/ZL0094/rule.py:77
 msgid "Add configuration_data set('VERSION', …) / set_quoted('PROJECT_VERSION', …) and configure_file. Or run `zfr ize`."
 msgstr "configuration_data의 set('VERSION', …) / set_quoted('PROJECT_VERSION', …)와 configure_file을 추가하세요. 또는 `zfr ize`를 실행합니다."
 
-#: src/lint/scripts_check.py:208
+#: src/lint/rules/ZL0094/rule.py:87
 msgid "no Meson VERSION/PROJECT_VERSION substitution found"
 msgstr "Meson VERSION/PROJECT_VERSION 치환을 찾지 못함"
 
-#: src/lint/scripts_check.py:211
+#: src/lint/rules/ZL0094/rule.py:90
 msgid "Wire meson configuration_data for VERSION and use it in a source. Or run `zfr ize`."
 msgstr "VERSION용 meson configuration_data를 연결하고 소스에서 사용하세요. 또는 `zfr ize`를 실행합니다."
 
-#: src/lint/scripts_check.py:243
+#: src/lint/rules/ZL0095/rule.py:56
 msgid "po/ present but no run_target('posync')"
 msgstr "po/는 있지만 run_target('posync')가 없음"
 
-#: src/lint/scripts_check.py:246
+#: src/lint/rules/ZL0095/rule.py:59
 msgid "Add run_target posync calling `zfr translate --sync` (or scripts/posync.sh). Or run `zfr ize`."
 msgstr "scripts/posync.sh를 호출하는 run_target posync를 추가하세요. 또는 `zfr ize`를 실행합니다."
 
-#: src/lint/scripts_check.py:257
+#: src/lint/rules/ZL0095/rule.py:71
 msgid "posync uses zfr translate --sync"
 msgstr "posync는 zfr translate --sync를 사용합니다"
 
-#: src/lint/scripts_check.py:267
+#: src/lint/rules/ZL0095/rule.py:81
 msgid "posync externalized as scripts/posync.sh"
 msgstr "posync가 scripts/posync.sh로 외부화됨"
 
-#: src/lint/scripts_check.py:276
+#: src/lint/rules/ZL0095/rule.py:90
 msgid "scripts/posync.sh exists but meson posync does not call it"
 msgstr "scripts/posync.sh는 있지만 meson posync가 호출하지 않습니다"
 
-#: src/lint/scripts_check.py:279
+#: src/lint/rules/ZL0095/rule.py:93
 msgid "Point run_target('posync') at `zfr translate --sync` or scripts/posync.sh. Or run `zfr ize`."
 msgstr "run_target('posync')가 scripts/posync.sh를 가리키게 하세요. 또는 `zfr ize`를 실행합니다."
 
-#: src/lint/scripts_check.py:288
+#: src/lint/rules/ZL0095/rule.py:102
 msgid "posync is inline in meson.build; use zfr translate --sync"
 msgstr "posync가 meson.build에 인라인되어 있습니다; scripts/posync.sh로 외부화하세요"
 
-#: src/lint/scripts_check.py:291
+#: src/lint/rules/ZL0095/rule.py:105
 msgid "Replace the inline posync body with `zfr translate --sync` (Python import inside zfr). Or run `zfr ize`."
 msgstr "인라인 posync 본문을 `zfr translate --sync`로 바꾸세요(zfr 내부 Python import). 또는 `zfr ize`를 실행하세요."
 
-#: src/lint/scripts_check.py:318
+#: src/lint/rules/ZL0096/rule.py:66
 #, python-format
 msgid "maintenance script %s should live under scripts/"
 msgstr "유지보수 스크립트 %s는 scripts/ 아래에 있어야 합니다"
 
-#: src/lint/scripts_check.py:320
+#: src/lint/rules/ZL0096/rule.py:68
+#, fuzzy, python-format
 msgid "Move to scripts/%s and update callers. Or run `zfr ize`."
 msgstr "빈 pkgdata 라인을 제거하십시오 (왼쪽에 Java 템플릿). 또는 `zfr ize`을 실행합니다."
 
-#: src/lint/scripts_check.py:347
+#: src/lint/rules/ZL0096/rule.py:93
 msgid "run_target('look') should use zfr build --look"
 msgstr "run_target('look')는 zfr build --look를 사용해야 합니다"
 
-#: src/lint/scripts_check.py:350
+#: src/lint/rules/ZL0096/rule.py:96
 msgid "Replace the inline look body with `zfr build --look`. Or run `zfr ize`."
 msgstr "인라인 look 본문을 `zfr build --look`로 바꾸세요. 또는 `zfr ize`를 실행하세요."
 
-#: src/lint/scripts_check.py:360
+#: src/lint/rules/ZL0096/rule.py:106
 #, python-format
 msgid "run_target('%s') should call scripts/%s.sh"
 msgstr "run_target('%s')는 scripts/%s.sh를 호출해야 합니다"
 
-#: src/lint/scripts_check.py:363
+#: src/lint/rules/ZL0096/rule.py:109
 #, python-format
 msgid "Extract the inline script to scripts/%s.sh and reference it from meson. Or run `zfr ize`."
 msgstr "인라인 스크립트를 scripts/%s.sh로 추출하고 meson에서 참조하세요. 또는 `zfr ize`를 실행합니다."
 
-#: src/lint/scripts_check.py:377
+#: src/lint/rules/ZL0096/rule.py:123
 msgid "build/deploy/maintenance scripts under scripts/ (or none)"
 msgstr "빌드/배포/유지보수 스크립트가 scripts/ 아래에 있음(또는 없음)"
+
+#: src/lint/rules/ZL0097/rule.py:42
+msgid "extended Description present"
+msgstr "확장 Description 있음"
+
+#: src/lint/rules/ZL0097/rule.py:47
+msgid "Description missing extended paragraph"
+msgstr "Description에 확장 단락이 없음"
+
+#: src/lint/rules/ZL0097/rule.py:49
+msgid "Add an indented continuation line after the synopsis (run `zfr ize`)."
+msgstr "시노피스 후에 격렬한 연속 라인을 추가하십시오 (행동 `zfr ize`)."
+
+#: src/lint/rules/ZL0098/rule.py:43
+msgid "Priority: extra is deprecated"
+msgstr "Priority: extra는 더 이상 사용되지 않습니다"
+
+#: src/lint/rules/ZL0098/rule.py:45
+msgid "Priority: optional (run `zfr ize` to fix)."
+msgstr "Priority : 선택적 (수정하기 위해 `zfr ize`를 실행)."
+
+#: src/lint/rules/ZL0098/rule.py:49
+#, python-format
+msgid "Priority: %s"
+msgstr "역할: %s"
+
+#: src/lint/rules/ZL0099/rule.py:38
+msgid "release workflow verifies matrix packages on the GitHub Release"
+msgstr "릴리스 워크플로가 GitHub Release의 매트릭스 패키지를 검증함"
+
+#: src/lint/rules/ZL0099/rule.py:46
+msgid "release workflow does not run verify-release-assets.sh"
+msgstr "릴리스 워크플로가 verify-release-assets.sh를 실행하지 않음"
+
+#: src/lint/rules/ZL0099/rule.py:48
+msgid "After downloading release assets (before private publish), run `./scripts/ci/verify-release-assets.sh \"$TAG\"` so a green matrix job that failed to upload still fails the release."
+msgstr "릴리스 자산을 받은 뒤(비공개 게시 전) `./scripts/ci/verify-release-assets.sh \"$TAG\"`를 실행하여, 업로드에 실패한 초록 매트릭스 작업도 릴리스를 실패하게 합니다."
+
+#: src/lint/rules/ZL0099/rule.py:62
+msgid "release workflow overlays scripts/ci from the workflow commit"
+msgstr "릴리스 워크플로가 워크플로 커밋의 scripts/ci를 덮어씀"
+
+#: src/lint/rules/ZL0099/rule.py:70
+msgid "release workflow does not overlay scripts/ci onto the release tag"
+msgstr "릴리스 워크플로가 릴리스 태그에 scripts/ci를 덮어쓰지 않음"
+
+#: src/lint/rules/ZL0099/rule.py:72
+msgid "When packaging `github.event.release.tag_name` / `inputs.tag`, sparse-checkout scripts/ci from github.sha and copy onto the tag tree so older tags still get current build-script fixes."
+msgstr "`github.event.release.tag_name` / `inputs.tag`를 패키징할 때 github.sha에서 scripts/ci를 sparse-checkout하여 태그 트리에 복사해, 오래된 태그도 현재 빌드 스크립트 수정을 받게 합니다."
+
+#: src/lint/rules/ZL0099/rule.py:84
+msgid "release upload steps skip empty artifact dirs (nullglob)"
+msgstr "릴리스 업로드 단계가 빈 산출물 디렉터리를 건너뜀(nullglob)"
+
+#: src/lint/rules/ZL0099/rule.py:92
+msgid "release upload should use nullglob and skip when no zips exist"
+msgstr "릴리스 업로드는 nullglob을 쓰고 zip이 없으면 건너뛰어야 함"
+
+#: src/lint/rules/ZL0099/rule.py:94
+msgid "Use `shopt -s nullglob` and exit 0 when the dist/* glob is empty so skipped arches do not fail `gh release upload`."
+msgstr "`shopt -s nullglob`을 쓰고 dist/* 글롭이 비면 0으로 종료하여, 건너뛴 아키텍처가 `gh release upload`를 실패시키지 않게 합니다."
+
+#: src/lint/rules/ZL0099/rule.py:120
+#, python-format
+msgid "missing %(path)s (multi-distro release package builds)"
+msgstr "%(path)s 없음(여러 배포판 릴리스 패키지 빌드)"
+
+#: src/lint/rules/ZL0099/rule.py:123
+msgid "Run `zfr ize` or `zfr create` to install the shared CI scaffold from zfr share/ci (ubuntu-latest + Docker; no build4/zfr in YAML). In a monorepo the workflow is installed at the git root with working-directory set to the package."
+msgstr "`zfr ize` 또는 `zfr create`를 실행해 zfr share/ci에서 공유 CI 발판을 설치합니다(ubuntu-latest + Docker; YAML에 build4/zfr 없음). 모노레포에서는 워크플로를 git 루트에 두고 working-directory를 패키지로 설정합니다."
+
+#: src/lint/rules/ZL0099/rule.py:138
+#, python-format
+msgid "%(path)s should trigger on release published"
+msgstr "%(path)s는 release published에서 시작해야 함"
+
+#: src/lint/rules/ZL0099/rule.py:140
+msgid "Keep `on: release: types: [published]` in the workflow."
+msgstr "워크플로에 `on: release: types: [published]`를 유지하십시오."
+
+#: src/lint/rules/ZL0099/rule.py:150
+#, python-format
+msgid "%(path)s should not reference %(token)s"
+msgstr "%(path)s는 %(token)s를 참조하면 안 됨"
+
+#: src/lint/rules/ZL0099/rule.py:152
+msgid "Build with stock Docker images and dpkg-buildpackage/rpmbuild only."
+msgstr "기본 Docker 이미지와 dpkg-buildpackage/rpmbuild로만 빌드하십시오."
+
+#: src/lint/rules/ZL0099/rule.py:161
+msgid "release workflow still uses apt component contrib"
+msgstr "릴리스 워크플로가 아직 apt 구성 요소 contrib를 사용함"
+
+#: src/lint/rules/ZL0099/rule.py:162
+msgid "Use REPODEB_COMPONENT: main (repodeb_aptly default component)."
+msgstr "REPODEB_COMPONENT: main을 사용하십시오(repodeb_aptly 기본 구성 요소)."
+
+#: src/lint/rules/ZL0099/rule.py:170
+msgid "release workflow uses apt component main"
+msgstr "릴리스 워크플로가 apt 구성 요소 main을 사용함"
+
+#: src/lint/rules/ZL0099/rule.py:181
+msgid "release-packages GitHub Actions workflow is present"
+msgstr "release-packages GitHub Actions 워크플로가 있음"
+
+#: src/lint/rules/ZL0100/rule.py:44
+msgid "verify-release-assets.sh resolves package name from debian/control"
+msgstr "verify-release-assets.sh가 debian/control에서 패키지 이름을 확인함"
+
+#: src/lint/rules/ZL0100/rule.py:52
+msgid "verify-release-assets.sh should use debian Source name, not dirname"
+msgstr "verify-release-assets.sh는 디렉터리 이름이 아니라 debian Source 이름을 써야 함"
+
+#: src/lint/rules/ZL0100/rule.py:54
+msgid "Match build-deb.sh: read `Source:` from debian/control so monorepo dirs (e.g. zfr/) still expect zephyr-debian-*.zip assets."
+msgstr "build-deb.sh와 같이 debian/control의 `Source:`를 읽어, 모노레포 디렉터리(예: zfr/)도 zephyr-debian-*.zip 자산을 기대하게 합니다."
+
+#: src/lint/rules/ZL0100/rule.py:85
+#, python-format
+msgid "build-deb.sh missing CI hardenings: %(items)s"
+msgstr "build-deb.sh에 CI 강화가 빠짐: %(items)s"
+
+#: src/lint/rules/ZL0100/rule.py:88
+msgid "Sync from zfr share/ci: bullseye uses snapshot + allow-downgrades + apt retry; loong64 remaps sources to deb.debian.org sid."
+msgstr "zfr share/ci에서 동기화: bullseye는 snapshot + allow-downgrades + apt 재시도; loong64는 소스를 deb.debian.org sid로 다시 매핑."
+
+#: src/lint/rules/ZL0100/rule.py:99
+msgid "build-deb.sh has bullseye snapshot/retry and loong64 official mirrors"
+msgstr "build-deb.sh에 bullseye snapshot/재시도와 loong64 공식 미러가 있음"
+
+#: src/lint/rules/ZL0100/rule.py:109
+msgid "build-deb.sh may embed apostrophes inside bash -lc '…'"
+msgstr "build-deb.sh가 bash -lc '…' 안에 아포스트로피를 넣을 수 있음"
+
+#: src/lint/rules/ZL0100/rule.py:111
+msgid "Avoid `'` inside the docker `bash -lc '…'` block (use double quotes or rephrase); a truncated remote script fails obscurely."
+msgstr "docker `bash -lc '…'` 블록 안의 `'`를 피하십시오(큰따옴표 또는 다시 쓰기). 잘린 원격 스크립트는 알기 어렵게 실패합니다."
+
+#: src/lint/rules/ZL0100/rule.py:134
+msgid "build-rpm.sh falls back to gem asciidoctor when needed"
+msgstr "필요할 때 build-rpm.sh가 gem asciidoctor로 대체함"
+
+#: src/lint/rules/ZL0100/rule.py:142
+msgid "build-rpm.sh should gem-install asciidoctor when the RPM lacks it"
+msgstr "RPM에 asciidoctor가 없으면 build-rpm.sh가 gem으로 설치해야 함"
+
+#: src/lint/rules/ZL0100/rule.py:144
+msgid "On el9/arm64 and similar, `dnf install asciidoctor` may be absent — `gem install --no-document asciidoctor || true`."
+msgstr "el9/arm64 등에서는 `dnf install asciidoctor`가 없을 수 있음 — `gem install --no-document asciidoctor || true`."
+
+#: src/lint/rules/ZL0100/rule.py:166
+msgid "build-mingw.sh sets PYTHONUTF8 for Windows console encoding"
+msgstr "build-mingw.sh가 Windows 콘솔 인코딩을 위해 PYTHONUTF8을 설정함"
+
+#: src/lint/rules/ZL0100/rule.py:174
+msgid "build-mingw.sh should export PYTHONUTF8=1"
+msgstr "build-mingw.sh는 PYTHONUTF8=1을 export해야 함"
+
+#: src/lint/rules/ZL0100/rule.py:176
+msgid "MinGW/MSYS Python defaults to a legacy code page; set PYTHONUTF8=1 (and prefer UTF-8 locale) before meson/ninja."
+msgstr "MinGW/MSYS Python은 기본적으로 레거시 코드 페이지를 씁니다. meson/ninja 전에 PYTHONUTF8=1을 설정하십시오(UTF-8 로캘 권장)."
+
+#: src/lint/rules/ZL0100/rule.py:205
+#, python-format
+msgid "missing CI helper scripts: %(paths)s"
+msgstr "CI 보조 스크립트 없음: %(paths)s"
+
+#: src/lint/rules/ZL0100/rule.py:207
+msgid "Install scripts/ci/* from zfr share/ci via `zfr ize`."
+msgstr "`zfr ize`로 zfr share/ci에서 scripts/ci/*를 설치하십시오."
+
+#: src/lint/rules/ZL0100/rule.py:216
+msgid "release CI helper scripts under scripts/ci/ are present"
+msgstr "scripts/ci/ 아래 릴리스 CI 보조 스크립트가 있음"
+
+#: src/lint/rules/ZL0101/rule.py:54
+#, python-format
+msgid "scripts/ci/matrix.json is not valid JSON: %(err)s"
+msgstr "scripts/ci/matrix.json이 유효한 JSON이 아님: %(err)s"
+
+#: src/lint/rules/ZL0101/rule.py:55
+msgid "Fix JSON syntax in scripts/ci/matrix.json."
+msgstr "scripts/ci/matrix.json의 JSON 문법을 고치십시오."
+
+#: src/lint/rules/ZL0101/rule.py:80
+#, python-format
+msgid "raspi cell %(label)s should use platform linux/arm/v6 (ARMv6+VFPv2)"
+msgstr "raspi 셀 %(label)s는 플랫폼 linux/arm/v6를 써야 함(ARMv6+VFPv2)"
+
+#: src/lint/rules/ZL0101/rule.py:85
+msgid "Set platform to linux/arm/v6 for raspi_* (not linux/arm/v7 Debian armhf)."
+msgstr "raspi_*의 platform을 linux/arm/v6로 설정하십시오(Debian armhf의 linux/arm/v7 아님)."
+
+#: src/lint/rules/ZL0101/rule.py:97
+#, python-format
+msgid "debian armhf cell %(label)s should use linux/arm/v7"
+msgstr "debian armhf 셀 %(label)s는 linux/arm/v7을 써야 함"
+
+#: src/lint/rules/ZL0101/rule.py:101
+msgid "Set platform to linux/arm/v7 for Debian armhf."
+msgstr "Debian armhf의 platform을 linux/arm/v7로 설정하십시오."
+
+#: src/lint/rules/ZL0101/rule.py:124
+#, python-format
+msgid "armhf is debian or raspi only; unexpected cells: %(cells)s"
+msgstr "armhf는 debian 또는 raspi 전용; 예상치 못한 셀: %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:127
+msgid "Debian armhf uses linux/arm/v7; raspi_bookworm uses linux/arm/v6. Do not add armhf to ubuntu/uos/kylin."
+msgstr "Debian armhf는 linux/arm/v7, raspi_bookworm은 linux/arm/v6를 씁니다. ubuntu/uos/kylin에 armhf를 넣지 마십시오."
+
+#: src/lint/rules/ZL0101/rule.py:137
+#, python-format
+msgid "loong64 is uos/kylin-only; unexpected cells: %(cells)s"
+msgstr "loong64는 uos/kylin 전용; 예상치 못한 셀: %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:140
+msgid "Keep loong64 only for uos_* / kylin_* (and those families should be loong64-only)."
+msgstr "loong64는 uos_* / kylin_*에만 두십시오(해당 계열도 loong64 전용이어야 함)."
+
+#: src/lint/rules/ZL0101/rule.py:150
+#, python-format
+msgid "EL8 cells are unsupported (Python 3.6): %(cells)s"
+msgstr "EL8 셀은 지원되지 않음(Python 3.6): %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:153
+msgid "Drop el8 from matrix.json; use el9+ (and install asciidoctor via gem when the distro package is missing)."
+msgstr "matrix.json에서 el8을 빼고 el9+를 사용하십시오(배포판 패키지가 없으면 gem으로 asciidoctor 설치)."
+
+#: src/lint/rules/ZL0101/rule.py:163
+#, python-format
+msgid "Ubuntu i386 cells have no Docker images: %(cells)s"
+msgstr "Ubuntu i386 셀에는 Docker 이미지가 없음: %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:165
+msgid "Drop Ubuntu i386 from matrix.json (use Debian i386 instead)."
+msgstr "matrix.json에서 Ubuntu i386을 빼십시오(대신 Debian i386 사용)."
+
+#: src/lint/rules/ZL0101/rule.py:174
+msgid "matrix.json arch policy: debian armhf/v7, raspi armhf/v6, uos/kylin=loong64; no el8 / Ubuntu i386"
+msgstr "matrix.json 아키텍처 정책: debian armhf/v7, raspi armhf/v6, uos/kylin=loong64; el8 / Ubuntu i386 없음"
+
+#: src/lint/rules/ZL0102/rule.py:64
+#, python-format
+msgid "build-rpm.sh mutates bash-builtins.pc; use packaging/rpm/*.patch + %%patch / %%autosetup instead"
+msgstr "build-rpm.sh가 bash-builtins.pc를 변경함; 대신 packaging/rpm/*.patch + %%patch / %%autosetup 사용"
+
+#: src/lint/rules/ZL0102/rule.py:68
+msgid "Ship an RPM-only patch under packaging/rpm/ (PatchN + %autosetup -p1). Copy *.patch into SOURCES; do not sed/cp system .pc files in the container."
+msgstr "packaging/rpm/ 아래에 RPM 전용 패치를 두십시오(PatchN + %autosetup -p1). *.patch를 SOURCES에 복사하고, 컨테이너에서 시스템 .pc 파일을 sed/cp 하지 마십시오."
+
+#: src/lint/rules/ZL0102/rule.py:80
+#, python-format
+msgid "build-rpm.sh maps bash-builtins→bash and copies packaging/rpm/*.patch for %%patch"
+msgstr "build-rpm.sh가 bash-builtins→bash로 매핑하고 %%patch용 packaging/rpm/*.patch를 복사함"
+
+#: src/lint/rules/ZL0102/rule.py:90
+msgid "build-rpm.sh maps bash-builtins→bash but does not copy *.patch"
+msgstr "build-rpm.sh가 bash-builtins→bash로 매핑하지만 *.patch를 복사하지 않음"
+
+#: src/lint/rules/ZL0102/rule.py:92
+msgid "Copy packaging/rpm/*.patch into rpmbuild SOURCES so the spec can apply them with %autosetup / %patch."
+msgstr "packaging/rpm/*.patch를 rpmbuild SOURCES에 복사해 spec이 %autosetup / %patch로 적용하게 하십시오."
+
+#: src/lint/rules/ZL0102/rule.py:103
+#, python-format
+msgid "build-rpm.sh should map Debian bash-builtins → bash and apply RPM-only patches via %%patch"
+msgstr "build-rpm.sh는 Debian bash-builtins → bash로 매핑하고 RPM 전용 패치를 %%patch로 적용해야 함"
+
+#: src/lint/rules/ZL0102/rule.py:107
+msgid "Map bash-builtins to the bash package; put Meson/pkg-config tweaks in packaging/rpm/*.patch and %autosetup -p1. See zfr share/ci/scripts/ci/build-rpm.sh."
+msgstr "bash-builtins를 bash 패키지에 매핑하고, Meson/pkg-config 조정은 packaging/rpm/*.patch와 %autosetup -p1에 두십시오. zfr share/ci/scripts/ci/build-rpm.sh를 보십시오."
+
+#: src/lint/rules/ZL0103/rule.py:44
+#, fuzzy
+msgid "no packaging/rpm/*.patch (optional RPM-only diffs)"
+msgstr "rpm/*.spec 없음(선택 사항이지만 zephyr 스타일은 debian/ 옆에 RPM을 둠)"
+
+#: src/lint/rules/ZL0103/rule.py:69
+#, python-format
+msgid "RPM-only patches %(names)s need PatchN: + %%autosetup/%%patch in %(spec)s"
+msgstr "RPM 전용 패치 %(names)s는 %(spec)s에 PatchN: + %%autosetup/%%patch가 필요함"
+
+#: src/lint/rules/ZL0103/rule.py:75
+#, python-brace-format
+msgid "List each packaging/rpm/*.patch as PatchN: after Source0, and use `%autosetup -n %{name}-%{srcversion} -p1` in %prep (or `%patch -PN -p1`). Run `zfr ize`."
+msgstr "Source0 뒤에 각 packaging/rpm/*.patch를 PatchN:으로 나열하고, %prep에서 `%autosetup -n %{name}-%{srcversion} -p1`(또는 `%patch -PN -p1`)을 사용하십시오. `zfr ize`를 실행하십시오."
+
+#: src/lint/rules/ZL0103/rule.py:87
+#, fuzzy, python-format
+msgid "packaging/rpm/Makefile should copy *.patch into %%_topdir/SOURCES for rpmbuild"
+msgstr "packaging/rpm/Makefile TOPDIR 사용 %_topdir / $HOME/rpmbuild"
+
+#: src/lint/rules/ZL0103/rule.py:92
+msgid "In the dist target, `cp -a *.patch $(TOPDIR)/SOURCES/` so PatchN: files are present beside the tarball."
+msgstr "dist 대상에서 `cp -a *.patch $(TOPDIR)/SOURCES/`를 실행해 PatchN: 파일이 tarball 옆에 있게 하십시오."
+
+#: src/lint/rules/ZL0103/rule.py:103
+#, python-format
+msgid "RPM-only patches wired via PatchN + %%autosetup (%(n)d)"
+msgstr "PatchN + %%autosetup으로 연결한 RPM 전용 패치(%(n)d)"
 
 #: src/lint/severity.py:27
 #, python-format
 msgid "invalid severity level %r (want note, warn, or error)"
 msgstr "잘못된 심각도 수준 %r(note, warn 또는 error 필요)"
 
-#: src/lint/source_size.py:85
-#, python-format
-msgid "Extract cohesive sections into package subdirectory %(subdir)s (e.g. %(example)s) and keep a thin %(rel)s entry point."
-msgstr "일관된 섹션을 패키지 하위 지점 %(subdir)s (예 : %(example)s)에 추출하고 얇은 %(rel)s 입력 지점을 유지합니다."
-
-#: src/lint/source_size.py:105
-#, python-format
-msgid "%(rel)s is %(lines)d lines (>%(limit)d); file is very long"
-msgstr "%(rel)s는 %(lines)d줄(>%(limit)d); 파일이 매우 김"
-
-#: src/lint/source_size.py:117
-#, python-format
-msgid "%(rel)s is %(lines)d lines (>%(limit)d); consider splitting soon"
-msgstr "%(rel)s는 %(lines)d줄(>%(limit)d); 곧 모듈화를 고려하세요"
-
-#: src/lint/source_size.py:129
-msgid "no source files exceed length thresholds"
-msgstr "길이 임계값을 넘는 소스 파일이 없습니다"
-
-#: src/lint/source_size.py:133
-msgid "no oversized source files"
-msgstr "과대 소스 파일 없음"
-
-#: src/lint/template.py:129
-msgid "zfr CLI package is not a language template"
-msgstr "zfr CLI 패키지는 언어 템플릿이 아님"
-
-#: src/lint/template.py:189
-msgid "structural files from the language template are present"
-msgstr "언어 템플릿의 구조 파일이 있음"
-
-#: src/lint/template.py:199
-#, python-format
-msgid "language template %(lang)s optional scaffolding not in this tree: %(preview)s%(more)s"
-msgstr "언어 템플릿 %(lang)s에 이 트리에 없는 추가 골격이 있음: %(preview)s%(more)s"
-
-#: src/lint/template.py:201
-msgid "Optional only (safe to omit): non-rpm packaging/*, src/Makefile, and language helpers such as clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Do not copy build/ or debian leftover stamp files."
-msgstr "선택 사항만(생략해도 안전): non-rpm packaging/*, src/Makefile, 그리고 clib의 src/{bulk.h,c_pch.h,lib.c,lib.h} 같은 언어 헬퍼. build/나 debian 잔여 stamp 파일은 복사하지 마세요."
-
-#: src/lint/template.py:213
-#, python-format
-msgid " Also absent (optional, not required): %(opts)s."
-msgstr " 또한 없음(선택, 필수 아님): %(opts)s."
-
-#: src/lint/template.py:221
-#, python-format
-msgid "language template %(lang)s has extra scaffolding not in this tree: %(preview)s%(more)s"
-msgstr "언어 템플릿 %(lang)s에 이 트리에 없는 추가 골격이 있음: %(preview)s%(more)s"
-
-#: src/lint/template.py:224
-#, python-format
-msgid "Compare with the %(lang)s template under pkgdatadir. Copy missing [required] debian/man/docs/src/tests/packaging/rpm files (packaging/rpm/ uses %(name)s.spec, not zephyr.spec; debian/%(name)s.substvars not zephyr.substvars), or `zfr add` puffs. [optional] items (non-rpm packaging/*, src/Makefile, clib/cpplib bulk/pch/lib helpers, …) may be omitted. Do not copy build/ or debian leftover stamp files. Example commons modules are optional."
-msgstr "pkgdatadir 아래 %(lang)s 템플릿과 비교하세요. 빠진 debian/docs/src/rpm 파일을 복사하세요(rpm/은 %(name)s.spec, zephyr.spec 아님). 또는 `zfr add`로 puff를 넣으세요. build/나 debian 잔여 스탬프 파일은 복사하지 마세요. 예시 commons 모듈은 선택 사항입니다."
-
 #: src/lintsel.py:22
 msgid "interactively select lint rules to ignore or force"
 msgstr "무시하거나 강제할 lint 규칙을 대화형으로 선택합니다"
 
 #: src/lintsel.py:24
-msgid "Open a TUI to toggle lint rule overrides for this project (.config/zfr/lint.options). Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
+#, fuzzy
+msgid "Open a TUI to toggle lint rule overrides for this project (.config/zfr/lint.options). Lists only rules that match this tree (plus any already overridden). Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
 msgstr "이 프로젝트의 lint 규칙 재정의를 전환하는 TUI를 엽니다(.config/zfr/lint.options). Space=기본/무시, Y=항상, N/-=무시, ~=반전, Ctrl+S 저장, Ctrl+D 저장 후 종료, Ctrl+Q 종료."
 
-#: src/lintsel.py:153
+#: src/lintsel.py:180
 msgid "zfr-lintsel requires an interactive TTY"
 msgstr "zfr-lintsel에는 대화형 TTY가 필요합니다"
 
@@ -2247,9 +2783,9 @@ msgstr "빌드 후 패키지를 업로드합니다(기본)"
 msgid "do not upload (skip dput / registry publish)"
 msgstr "업로드하지 않음(dput / 레지스트리 게시 건너뛰기)"
 
-#: src/package.py:59 src/release/__init__.py:72
-msgid "dput upload host for .changes (debian)"
-msgstr ".changes용 dput 업로드 호스트(debian)"
+#: src/package.py:59
+msgid "deprecated: configure ~/.config/zfr/scripts/upload_deb instead"
+msgstr "사용 중단: 대신 ~/.config/zfr/scripts/upload_deb를 설정하십시오"
 
 #: src/package.py:65
 msgid "skip Debian debuild"
@@ -2293,11 +2829,13 @@ msgid "print detected packaging kinds and exit"
 msgstr "감지된 패키징 종류를 출력하고 종료합니다"
 
 #: src/publish.py:23
-msgid "release then publish to marketplaces (npm / VSIX)"
+#, fuzzy
+msgid "release then publish to marketplaces (npm / VSIX / PyPI)"
 msgstr "릴리스한 뒤 마켓플레이스에 게시(npm / VSIX)"
 
 #: src/publish.py:25
-msgid "Run the full zfr release pipeline, then publish to public marketplaces when defined for this project (currently npm and VSIX). Also available as the zfr-publish wrapper."
+#, fuzzy
+msgid "Run the full zfr release pipeline, then publish to public marketplaces when defined for this project (currently npm, VSIX, and PyPI). Also available as the zfr-publish wrapper."
 msgstr "전체 zfr release 파이프라인을 실행한 뒤, 이 프로젝트에 정의된 경우 공개 마켓플레이스에 게시합니다(현재 npm 및 VSIX). zfr-publish 래퍼로도 사용할 수 있습니다."
 
 #: src/release/__init__.py:25
@@ -2323,6 +2861,10 @@ msgstr "기존 아티팩트 재사용; 없을 때만 빌드"
 #: src/release/__init__.py:65
 msgid "Build unsigned packages"
 msgstr "서명되지 않은 패키지 빌드"
+
+#: src/release/__init__.py:72
+msgid "dput upload host for .changes (debian)"
+msgstr ".changes용 dput 업로드 호스트(debian)"
 
 #: src/release/__init__.py:78
 msgid "Build debian package with build4 (Docker)"
@@ -2424,497 +2966,6 @@ msgstr "stderr에 packagedir/repodir/role 출력"
 #, python-format
 msgid "bool threshold 0-100 (default: %s)"
 msgstr "bool 임계값 0-100(기본값: %s)"
-
-#: src/std/ize_rules.py:11
-msgid "Convert Autotools/CMake with 2meson"
-msgstr "2meson으로 Autotools/CMake 변환"
-
-#: src/std/ize_rules.py:12
-msgid "Add missing language-template scaffold files"
-msgstr "누락된 언어 템플릿 스캐폴드 파일 추가"
-
-#: src/std/ize_rules.py:13
-msgid "Patch debian/control for zephyr style"
-msgstr "debian/control을 zephyr 스타일로 패치"
-
-#: src/std/ize_rules.py:14
-msgid "Align debian/rules with Meson dh helper"
-msgstr "debian/rules를 Meson dh 도우미에 맞춤"
-
-#: src/std/ize_rules.py:15
-msgid "Sync debian/docs with installed mans"
-msgstr "debian/docs를 설치된 man 페이지와 동기화"
-
-#: src/std/ize_rules.py:16
-msgid "Ensure debian/changelog and VERSION file"
-msgstr "debian/changelog와 VERSION 파일 보장"
-
-#: src/std/ize_rules.py:17
-msgid "Refresh LICENSE, .githooks, .cursor/rules from shipped zfr copies"
-msgstr "배포된 zfr 사본에서 LICENSE, .githooks, .cursor/rules 갱신"
-
-#: src/std/ize_rules.py:18
-msgid "Patch meson.build (version, license, docs, completion)"
-msgstr "meson.build 패치(버전, 라이선스, 문서, 완성)"
-
-#: src/std/ize_rules.py:19
-msgid "Convert groff man pages to man/*.adoc"
-msgstr "groff .1 man 페이지를 docs/*.adoc로 변환하지 않음"
-
-#: src/std/ize_rules.py:20
-msgid "Create AsciiDoc man page stubs"
-msgstr "asciidoctor man 페이지"
-
-#: src/std/ize_rules.py:21
-msgid "Add Meson asciidoctor man page targets"
-msgstr "asciidoctor man 페이지"
-
-#: src/std/ize_rules.py:22
-msgid "Add bash-completion stubs for command puffs"
-msgstr "명령 puff용 bash-completion 스텁 추가"
-
-#: src/std/ize_rules.py:23
-msgid "Align packaging/rpm/Makefile and RPM spec with debian/Meson"
-msgstr "rpm/Makefile에 편의 타깃이 없음"
-
-#: src/std/ize_rules.py:24
-msgid "Replace hardcoded versions/paths with @VERSION@/@PREFIX@ / config.h"
-msgstr "하드코딩된 버전을 @VERSION@ / config.h로 변환하지 않음"
-
-#: src/std/ize_rules.py:25
-msgid "Meson build+install derived locale catalogs"
-msgstr "将生成 %d 个派生 locale 文件"
-
-#: src/std/ize_rules.py:26
-msgid "Rewrite source .po catalogs without line wrapping"
-msgstr "gettext 카탈로그 사용 라인 포장: %s"
-
-#: src/std/ize_rules.py:27
-msgid "Bump patch version and git commit (--commit)"
-msgstr "패치 버전을 올리고 git commit(--commit)"
-
-#: src/std/ize_rules.py:28
-msgid "Ensure LINGUAS + .po for lint l10n level"
-msgstr "lint l10n 수준용 LINGUAS와 .po 보장"
-
-#: src/std/ize_rules.py:32
-msgid "Do not scaffold man/<locale>/*.adoc (missing man translations are lint-only)"
-msgstr "man/<locale>/*.adoc을 만들지 않음(누락된 man 번역은 lint 전용)"
-
-#: src/std/ize_rules.py:34
-msgid "Remove project-local rpmbuild/ leftover tree"
-msgstr "프로젝트 로컬 rpmbuild/ 잔여 트리 제거"
-
-#: src/std/ize_rules.py:38
-msgid "C-family bas i18n/logger/LOCALEDIR and gettext spacing"
-msgstr "C 계열 bas i18n/logger/LOCALEDIR 및 gettext 공백"
-
-#: src/std/ize_rules.py:43
-msgid "Externalize posync run_target to scripts/posync.sh"
-msgstr "posync가 scripts/posync.sh로 외부화됨"
-
-#: src/std/ize_rules.py:48
-msgid "Move build/deploy/maintenance scripts under scripts/"
-msgstr "빌드/배포/유지보수 스크립트가 scripts/ 아래에 있음(또는 없음)"
-
-#: src/std/lint_rules.py:12
-msgid "Source file length; extract to package subdirectory"
-msgstr "소스 파일 길이; 패키지 하위 디렉터리로 분리"
-
-#: src/std/lint_rules.py:13
-msgid "No oversized source files"
-msgstr "과대 소스 파일 없음"
-
-#: src/std/lint_rules.py:14
-msgid "Required layout file present or missing"
-msgstr "필수 레이아웃 파일 존재 여부"
-
-#: src/std/lint_rules.py:15
-msgid "AsciiDoc man page sources under man/"
-msgstr "AsciiDoc man 소스: %s"
-
-#: src/std/lint_rules.py:16
-msgid "Bash completion script at project root"
-msgstr "프로젝트 루트에 *.bash bash-completion 스크립트가 없음"
-
-#: src/std/lint_rules.py:17
-msgid "VERSION file synced with changelog"
-msgstr "VERSION이 변경 기록 %s와 일치"
-
-#: src/std/lint_rules.py:18
-msgid "Git pre-commit hook syncs VERSION"
-msgstr "Git pre-commit 훅이 VERSION 동기화"
-
-#: src/std/lint_rules.py:19
-msgid "debian/control Build-Depends entry"
-msgstr "debian/control Build-Depends 항목"
-
-#: src/std/lint_rules.py:20
-msgid "debhelper-compat in Build-Depends"
-msgstr "debhelper-compat 있음"
-
-#: src/std/lint_rules.py:21
-msgid "debian/control Architecture field"
-msgstr "debian/control Architecture 필드"
-
-#: src/std/lint_rules.py:22
-msgid "ELF binary vs Architecture: all"
-msgstr "Architecture: all"
-
-#: src/std/lint_rules.py:23
-msgid "debian/control Homepage field"
-msgstr "debian/control Homepage 필드"
-
-#: src/std/lint_rules.py:24
-msgid "debian/rules uses dh meson debian/build"
-msgstr "dh가 meson과 debian/build를 사용함"
-
-#: src/std/lint_rules.py:25
-msgid "debian/copyright mentions AGPL"
-msgstr "copyright에 AGPL이 언급됨"
-
-#: src/std/lint_rules.py:26
-msgid "debian/source/format native 3.0"
-msgstr "debian/source/format를 추가하세요(보통 '3.0 (native)')."
-
-#: src/std/lint_rules.py:27
-msgid "VERSION matches debian/changelog"
-msgstr "VERSION이 변경 기록 %s와 일치"
-
-#: src/std/lint_rules.py:28
-msgid "bash package Depends includes bash-shlib"
-msgstr "Depends에 bash-shlib 포함됨"
-
-#: src/std/lint_rules.py:29
-msgid "meson.build project() call"
-msgstr "meson.build에 project() 호출이 없음"
-
-#: src/std/lint_rules.py:30
-msgid "meson license AGPL-3.0-or-later"
-msgstr "meson 라이선스가 AGPL-3.0-or-later가 아님"
-
-#: src/std/lint_rules.py:31
-msgid "meson project_author/email/year"
-msgstr "meson 프로젝트 이름=%s"
-
-#: src/std/lint_rules.py:32
-msgid "Meson version from zfr version"
-msgstr "버전이 `zfr version`을 사용함"
-
-#: src/std/lint_rules.py:33
-msgid "Meson 0.0.0 version fallback"
-msgstr "Meson 0.0.0 버전 대체값"
-
-#: src/std/lint_rules.py:34
-msgid "Meson invokes asciidoctor for man pages"
-msgstr "asciidoctor man 페이지"
-
-#: src/std/lint_rules.py:35
-msgid "Meson run_target look DESTDIR preview"
-msgstr "run_target('look') DESTDIR 미리보기 없음"
-
-#: src/std/lint_rules.py:36
-msgid "Meson installs bash-completion"
-msgstr "bash-completion을 설치함"
-
-#: src/std/lint_rules.py:37
-msgid "Optional packaging/rpm/*.spec next to debian/"
-msgstr "rpm/*.spec 없음(선택 사항이지만 zephyr 스타일은 debian/ 옆에 RPM을 둠)"
-
-#: src/std/lint_rules.py:38
-msgid "packaging/rpm/Makefile uses project-local rpmbuild"
-msgstr "packaging/rpm/Makefile TOPDIR 사용 %_topdir / $HOME/rpmbuild"
-
-#: src/std/lint_rules.py:39
-msgid "packaging/rpm/Makefile TOPDIR uses %_topdir"
-msgstr "packaging/rpm/Makefile TOPDIR 사용 %_topdir / $HOME/rpmbuild"
-
-#: src/std/lint_rules.py:40
-msgid "packaging/rpm/Makefile clean removes entire TOPDIR"
-msgstr "rpm/Makefile에 편의 타깃이 없음"
-
-#: src/std/lint_rules.py:41
-msgid "Project-local rpmbuild/ directory"
-msgstr "프로젝트 로컬 rpmbuild/ 디렉터리"
-
-#: src/std/lint_rules.py:42
-msgid "RPM spec Version from zfr version"
-msgstr "spec Version이 동적 %{version}"
-
-#: src/std/lint_rules.py:43
-msgid "RPM spec License AGPL-3.0-or-later"
-msgstr "spec License가 AGPL-3.0-or-later가 아님"
-
-#: src/std/lint_rules.py:44
-msgid "RPM spec URL matches debian Homepage"
-msgstr "spec URL=%(url)r != debian Homepage=%(homepage)r"
-
-#: src/std/lint_rules.py:45
-msgid "RPM spec Summary matches debian Description"
-msgstr "spec Summary가 debian Description 첫 줄과 일치하지 않음"
-
-#: src/std/lint_rules.py:46
-msgid "RPM spec builds with Meson not autotools"
-msgstr "spec이 Meson을 사용(autotools 아님)"
-
-#: src/std/lint_rules.py:47
-msgid "packaging/rpm/Makefile calls zfr version"
-msgstr "rpm/Makefile이 `zfr version`을 호출하지 않음"
-
-#: src/std/lint_rules.py:48
-msgid "packaging/rpm/Makefile convenience targets"
-msgstr "rpm/Makefile에 편의 타깃이 없음"
-
-#: src/std/lint_rules.py:49
-msgid "bash RPM spec Requires bash-shlib"
-msgstr "bash RPM spec Requires에 bash-shlib 포함"
-
-#: src/std/lint_rules.py:50
-msgid "RPM Requires without Debian substvars"
-msgstr "Debian substvars 없는 RPM Requires"
-
-#: src/std/lint_rules.py:51
-msgid "noarch RPM with Meson executable()"
-msgstr "Architecture: %s (바쉬 + Meson 실행 가능)"
-
-#: src/std/lint_rules.py:52
-#, python-brace-format
-msgid "debug_package %{nil} on ELF package"
-msgstr "%global debug_package %{nil}을 ELF 패키지로 던져 줍니다."
-
-#: src/std/lint_rules.py:53
-msgid "Script-only RPM needs BuildArch: noarch"
-msgstr "스크립트 전용 RPM에는 BuildArch: noarch 필요"
-
-#: src/std/lint_rules.py:54
-#, python-format
-msgid "RPM %files lists template puff placeholder"
-msgstr "RPM %files 여전히 템플릿 푸프 {} 목록을 나열합니다."
-
-#: src/std/lint_rules.py:55
-#, python-format
-msgid "RPM %files covers gettext .mo catalogs"
-msgstr "%files 덮개 gettext .mo 카탈로그 Meson 설치"
-
-#: src/std/lint_rules.py:56
-#, python-format
-msgid "RPM %files covers locale man pages"
-msgstr "%files 지역 남성 페이지를 커버 Meson 설치"
-
-#: src/std/lint_rules.py:57
-#, python-format
-msgid "RPM %files covers datadir/setup scripts"
-msgstr "%files 덮개 datadir/setup 스크립트 Meson 설치"
-
-#: src/std/lint_rules.py:58
-#, python-format
-msgid "RPM %files covers Meson install paths"
-msgstr "%files 덮개 Meson 설치 세트 ({} 입력)"
-
-#: src/std/lint_rules.py:59
-#, python-format
-msgid "RPM %files spurious package data path"
-msgstr "RPM %files의 불필요한 패키지 데이터 경로"
-
-#: src/std/lint_rules.py:60
-msgid "RPM completion basename matches Meson"
-msgstr "RPM 완성 기본 이름이 Meson과 일치"
-
-#: src/std/lint_rules.py:61
-msgid "Configured l10n coverage level"
-msgstr "설정된 l10n 적용 수준"
-
-#: src/std/lint_rules.py:62
-msgid "Optional po/ gettext directory"
-msgstr "tests/ 디렉터리가 없습니다"
-
-#: src/std/lint_rules.py:63
-msgid "po/LINGUAS present when po/ exists"
-msgstr "po/가 있을 때 po/LINGUAS 존재"
-
-#: src/std/lint_rules.py:64
-msgid "LINGUAS covers required locales"
-msgstr "po/LINGUAS 覆盖 %s 主干语言集"
-
-#: src/std/lint_rules.py:65
-msgid "LINGUAS entries have matching .po files"
-msgstr "LINGUAS 항목에 대응하는 .po 파일"
-
-#: src/std/lint_rules.py:66
-msgid "Whole-document man translations for level"
-msgstr "%s 전체 문서 man 번역 있음"
-
-#: src/std/lint_rules.py:67
-msgid "Translated man still has English Name line"
-msgstr "man 번역에 아직 영어 Name 줄이 있음: %s"
-
-#: src/std/lint_rules.py:68
-msgid "Directory name matches packaging identity"
-msgstr "디렉터리 이름과 패키징 식별자 일치"
-
-#: src/std/lint_rules.py:69
-msgid "meson project name"
-msgstr "meson 프로젝트 이름=%s"
-
-#: src/std/lint_rules.py:70
-msgid "debian Source matches meson project name"
-msgstr "debian Source=%(source)r != meson 프로젝트=%(meson)r"
-
-#: src/std/lint_rules.py:71
-msgid "debian Source field"
-msgstr "debian Source 필드"
-
-#: src/std/lint_rules.py:72
-msgid "RPM spec Name matches package name"
-msgstr "RPM spec Name과 패키지 이름 일치"
-
-#: src/std/lint_rules.py:73
-msgid "Legacy example shared module name"
-msgstr "레거시 예제 공유 모듈 이름"
-
-#: src/std/lint_rules.py:74
-msgid "Template-only shared example module"
-msgstr "템플릿 전용 공유 예제 모듈"
-
-#: src/std/lint_rules.py:75
-msgid "Bash src/*.in scripts"
-msgstr "src/*.in 스크립트가 없습니다"
-
-#: src/std/lint_rules.py:76
-msgid "tests/ directory for C/C++ templates"
-msgstr "C/C++ 템플릿용 tests/ 디렉터리"
-
-#: src/std/lint_rules.py:77
-msgid "COBOL tests/ directory"
-msgstr "tests/ 디렉터리가 없습니다"
-
-#: src/std/lint_rules.py:78
-msgid "Fortran tests/ directory"
-msgstr "tests/ 디렉터리가 없습니다"
-
-#: src/std/lint_rules.py:79
-msgid "Pascal tests/ directory"
-msgstr "tests/ 디렉터리가 없습니다"
-
-#: src/std/lint_rules.py:80
-msgid "D tests/ directory"
-msgstr "tests/ 디렉터리가 없습니다"
-
-#: src/std/lint_rules.py:81
-msgid "Kotlin tests/ directory"
-msgstr "tests/ 디렉터리가 없습니다"
-
-#: src/std/lint_rules.py:82
-msgid "Nim tests/ directory"
-msgstr "tests/ 디렉터리가 없습니다"
-
-#: src/std/lint_rules.py:83
-msgid "Lua tests/ directory"
-msgstr "tests/ 디렉터리가 없습니다"
-
-#: src/std/lint_rules.py:84
-msgid "Python tests/ directory"
-msgstr "tests/ 디렉터리가 없습니다"
-
-#: src/std/lint_rules.py:85
-msgid "Zig build.zig present"
-msgstr "build.zig이 없습니다"
-
-#: src/std/lint_rules.py:86
-msgid "Rust Cargo.toml present"
-msgstr "run_target look 있음"
-
-#: src/std/lint_rules.py:87
-msgid "Go go.mod present"
-msgstr "루트 .gitignore 있음"
-
-#: src/std/lint_rules.py:88
-msgid "Template puff tokens expected in meta/template"
-msgstr "meta/template에 필요한 템플릿 puff 토큰"
-
-#: src/std/lint_rules.py:89
-msgid "No leftover zephyr/some_puff1 tokens in apps"
-msgstr "남은 zephyr/some_puff1 토큰 없음"
-
-#: src/std/lint_rules.py:90
-msgid "Language template structural files present"
-msgstr "언어 템플릿 기대사항"
-
-#: src/std/lint_rules.py:91
-msgid "README still has template placeholder banner"
-msgstr "%s에 아직 템플릿 자리 표시 배너가 있음"
-
-#: src/std/lint_rules.py:92
-msgid "README has no template banner"
-msgstr "%s에 템플릿 배너 없음"
-
-#: src/std/lint_rules.py:96
-msgid "gettext .po catalogs use --no-wrap (no line wrapping)"
-msgstr "gettext 카탈로그 사용 --no-wrap (선이 묶여 있지 않음)"
-
-#: src/std/lint_rules.py:103
-msgid "Root and component .gitignore coverage (node_modules/, dist/, backend/src/generated/, …)"
-msgstr "뿌리 gitignore node_modules/ 및 dist/을 커버합니다."
-
-#: src/std/lint_rules.py:109
-msgid "At most one foreach puff man-page loop in meson.build"
-msgstr "단일 foreach puff man 루프"
-
-#: src/std/lint_rules.py:116
-msgid "C-family main uses bas i18n.h/env.h, self_exe, init_i18n(LOCALEDIR)"
-msgstr "C 계열 main이 bas i18n.h/env.h, self_exe, init_i18n(LOCALEDIR) 사용"
-
-#: src/std/lint_rules.py:123
-msgid "C-family sources define_logger() via bas/log/deflog.h"
-msgstr "define_logger() 없음 #include <bas/log/deflog.h>"
-
-#: src/std/lint_rules.py:130
-msgid "meson config.h defines LOCALEDIR for init_i18n"
-msgstr "meson config.h가 init_i18n용 LOCALEDIR 정의"
-
-#: src/std/lint_rules.py:137
-msgid "gettext _() strings must not have leading/trailing spaces"
-msgstr "gettext _() 스트립은 leading/trailing 공간이 없습니다."
-
-#: src/std/lint_rules.py:144
-msgid "gettext .po completion (msgid-copy counts as untranslated; ≤20% ≈ missing)"
-msgstr "gettext .po 완성도(msgid 복사는 미번역; ≤20%는 누락으로 간주)"
-
-#: src/std/lint_rules.py:150
-msgid "Hardcoded FHS install paths in sources (use @DATADIR@ / configure_file)"
-msgstr "소스의 하드코딩된 FHS 설치 경로(@DATADIR@ / configure_file 사용)"
-
-#: src/std/lint_rules.py:157
-msgid "Hardcoded project version in sources (use @VERSION@ / PROJECT_VERSION)"
-msgstr "소스의 하드코딩된 프로젝트 버전(@VERSION@ / PROJECT_VERSION 사용)"
-
-#: src/std/lint_rules.py:164
-msgid "No hardcoded install paths or project version strings"
-msgstr "소스에 하드코딩된 설치 경로나 프로젝트 버전 문자열이 없음"
-
-#: src/std/lint_rules.py:170
-msgid "gettext .po empty msgstr or omitted msgid-copy (keep-English field literals exempt)"
-msgstr "gettext .po의 빈 msgstr 또는 생략된 msgid 복사(영문 필드 리터럴 제외)"
-
-#: src/std/lint_rules.py:176
-msgid "Project version substituted by Meson config and used in at least one source"
-msgstr "Meson 설정으로 치환되고 하나 이상의 소스에서 사용되는 프로젝트 버전"
-
-#: src/std/lint_rules.py:188
-msgid "posync run_target is externalized as scripts/posync.sh"
-msgstr "posync가 scripts/posync.sh로 외부화됨"
-
-#: src/std/lint_rules.py:199
-msgid "Build/deploy/maintenance scripts live under scripts/"
-msgstr "빌드/배포/유지보수 스크립트가 scripts/ 아래에 있음(또는 없음)"
-
-#: src/std/lint_rules.py:211
-msgid "debian/control extended Description present"
-msgstr "확장 Description 있음"
-
-#: src/std/lint_rules.py:218
-msgid "debian/control Priority field"
-msgstr "debian/control Priority 필드"
 
 #: src/terminal.py:75
 msgid "enable AI-oriented hints (default for AI terminals and non-interactive stdout)"

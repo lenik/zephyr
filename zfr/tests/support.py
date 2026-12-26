@@ -34,11 +34,21 @@ def _env() -> dict[str, str]:
     return env
 
 
-def run_zephyr(*args: str, cwd: Path | None = None, check: bool = True) -> subprocess.CompletedProcess[str]:
+def run_zephyr(
+    *args: str,
+    cwd: Path | None = None,
+    check: bool = True,
+    env: dict[str, str] | None = None,
+) -> subprocess.CompletedProcess[str]:
+    merged = _env()
+    merged["ZFR_ISSUES_NO_SYNC"] = "1"
+    merged["ZFR_CI_NO_FETCH"] = "1"
+    if env:
+        merged.update(env)
     proc = subprocess.run(
         [sys.executable, str(ZEPHYR), *args],
         cwd=cwd or ROOT,
-        env=_env(),
+        env=merged,
         capture_output=True,
         text=True,
     )
@@ -60,10 +70,13 @@ def run_wrapper(
         argv = [str(wrapper), *args]
         if not os.access(wrapper, os.X_OK):
             argv = ["bash", *argv]
+        env = _env()
+        env["ZFR_ISSUES_NO_SYNC"] = "1"
+        env["ZFR_CI_NO_FETCH"] = "1"
         proc = subprocess.run(
             argv,
             cwd=cwd or ROOT,
-            env=_env(),
+            env=env,
             capture_output=True,
             text=True,
         )

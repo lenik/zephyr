@@ -146,6 +146,53 @@ zfr add myapp another_app
   ใต้ Description) ผลลัพธ์สำหรับมนุษย์และ AI coder: แต่ละ finding มี code
   path และวิธีแก้ที่ชัดเจน เทอร์มินัล interactive ใช้สี CSR เว้นแต่ *NO_COLOR*
 
+*issues*::
+  สืบค้น issue ของโปรเจกต์ปัจจุบัน (ไล่จาก cwd ขึ้นไปยังโฟลเดอร์แม่)
+  ค่าเริ่มต้นใช้คลัง SQLite ที่ *.config/zfr/issues.sqlite* ที่รากของคลัง
+  issue GitHub จะไม่ถูกรวม เว้นแต่คุณรัน *issues pull* (GitHub ไป SQLite)
+  หรือ *issues push* (SQLite ไป GitHub)
+  *-r* / *--repo* เลือก issue GitHub ของโปรเจกต์อื่น
+  (*zephyr* หรือ *owner/name*)
+  ค่าเริ่มต้นแสดงรายการ issue ที่ *open* อาร์กิวเมนต์ตัวเลข (*#* ได้)
+  แสดง issue หนึ่งรายการพร้อมเนื้อหาและความเห็น คำที่เหลือค้นในชื่อและเนื้อหา
+  คำแรกเป็น *list* / *query* / *search* / *view* / *show* ได้
+  *issues report* ยื่น issue ในเครื่อง
+  *zfr report* คือ *issues --repo zephyr report*
+  *issues close N* ทำเครื่องหมายว่า issue *N* ประมวลผลแล้ว (คำความเห็นได้)
+  *issues comment N* เพิ่มความเห็น *issues pending* แสดง issue ที่ยังเปิด
+  และออกด้วย *1* ตราบใดที่ยังเหลือ
+  release ต้องประมวลผล issue ในเครื่อง publish ต้องประมวลผล issue GitHub ด้วย
+  *--state* เป็น *open* *closed* หรือ *all* (ค่าเริ่มต้น *open*)
+  *-L* / *--limit* จำกัดรายการ (ค่าเริ่มต้น *30*)
+  *-l* / *--label* กรอง (ซ้ำได้) *--json* พิมพ์ระเบียนมีโครงสร้าง
+  สำหรับสคริปต์และเครื่องมือ AI หาก stdout ไม่ใช่ TTY รายการคั่นด้วยแท็บ
+  (*number* *state* *title* *labels*)
+  *-q* / *--quiet* ละคำใบ้ AI ใช้ *zfr-issues* ได้เช่นกัน
+
+*report*::
+  ยื่น issue ไปที่โปรเจกต์ zephyr เป็นทางลัดของ
+  *zfr issues --repo zephyr report* ชื่อเรื่องจาก *-t* / *--title* หรืออาร์กิวเมนต์ที่เหลือ
+  เนื้อหาจาก *-b* / *--body* *--body-file* (*-* คือ stdin) หรือ stdin
+  เมื่อ stdin ไม่ใช่ TTY (ให้เอเจนต์ AI ส่งเนื้อหาทางท่อได้)
+  ใช้สำหรับรายงานที่เกี่ยวกับ zephyr เช่น สคริปต์ CI และข้อเสนอแนะกฎ lint/ize
+  *-l* / *--label* เพิ่มป้าย (ซ้ำได้) *-n* / *--dry-run* พิมพ์ issue
+  โดยไม่สร้าง *--json* พิมพ์ระเบียนที่สร้าง ใช้ *zfr-report* ได้เช่นกัน
+
+*ci*::
+  ดึงการรัน GitHub Actions เมทาดาทาของงาน และบันทึกความล้มเหลวไปที่
+  *.config/zfr/ci/* ที่รากคลัง ค่าเริ่มต้นคือดึง (ยกเว้น *--no-fetch*
+  หรือ *ZFR_CI_NO_FETCH*) แล้วพิมพ์สถานะ *fetch* ดาวน์โหลดการรันล่าสุด
+  *status* แสดงที่เก็บ *errors* พิมพ์ข้อความที่เก็บไว้ *check* จัดประเภท
+  ความล้มเหลว หากเป็นข้อผิดพลาดของสคริปต์/workflow CI ร่วม (YAML ของ
+  Actions และ *scripts/ci* จากแม่แบบ) และ *zfr build* ในเครื่องไม่มีข้อผิด
+  จะรายงานด้วย *zfr report* ไปยัง zephyr *pending* ออกด้วย *1* ขณะที่ยังมี
+  ความล้มเหลว CI ที่ยังไม่จัดการ *close RUN* ทำเครื่องหมายความล้มเหลว
+  ในโปรเจกต์ว่าจัดการแล้ว จัดการข้อผิดพลาด CI ก่อนออกรุ่นครั้งถัดไป
+  (ดู *.cursor/rules/ci-errors.mdc*)
+  *-L* / *--limit* จำกัดจำนวนการรัน (ค่าเริ่มต้น *8*)
+  *--json* พิมพ์ระเบียนแบบมีโครงสร้าง *-q* / *--quiet* ละคำใบ้ AI
+  ใช้ *zfr-ci* ได้เช่นกัน
+
 *shape*::
   พิมพ์คะแนน *zephyr shape* 0–100 สำหรับ *packagedir* ปัจจุบัน (tree ตรง
   สไตล์แพ็กเกจ zephyr มากแค่ไหน) ใน monorepo *packagedir* อาจต่างจาก
@@ -359,7 +406,7 @@ zfr add myapp another_app
 source tree (ไม่ใช่แพ็กเกจที่ติดตั้ง) มี *tests/* พร้อม coverage CLI
 ด้วย Python *unittest* *meson test* (ไดเรกทอรี build */build*) ค้นหา
 *tests/test_*.py* เทสสร้างโปรเจกต์ตัวอย่างชั่วคราวและทดสอบทุกคำสั่งย่อย
-(*create*, *add*, *remove*, *rename*, *about*, *version*, *lint*, *shape*,
+(*create*, *add*, *remove*, *rename*, *about*, *version*, *lint*, *issues*, *report*, *shape*,
 *dist*, *ize*, *release*, *detect*, *help*) wrapper *zfr-** การให้คะแนน
 confidence ภาษา catalog gettext และคู่มือ *man/<lang>/zfr.adoc* ต่อ locale
 เมื่อรันโดยไม่มี Meson ตั้ง *ZFR_PKGDATADIR* เป็น root checkout zephyr

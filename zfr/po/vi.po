@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zephyr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 01:03+0800\n"
+"POT-Creation-Date: 2026-12-26 12:51+0800\n"
 "PO-Revision-Date: 2026-08-25 18:13+0800\n"
 "Last-Translator: Cursor Agent\n"
 "Language-Team: Vietnamese\n"
@@ -96,6 +96,69 @@ msgstr "xem trước các tệp meson sẽ cài đặt (cây DESTDIR; thay scrip
 msgid "with --look, limit tree depth to N levels (implies --look; default is unlimited)"
 msgstr "với --look, giới hạn độ sâu cây còn N tầng (hàm ý --look; mặc định không giới hạn)"
 
+#: src/ci.py:28
+msgid "fetch GitHub Actions build outputs and errors into the project"
+msgstr "lấy đầu ra và lỗi dựng GitHub Actions vào dự án"
+
+#: src/ci.py:30
+msgid "Fetch GitHub Actions workflow runs, job metadata, and failed logs into .config/zfr/ci/ at the repository root. Default: fetch (unless --no-fetch) and print status. ``zfr ci errors`` prints stored error excerpts. ``zfr ci check`` classifies failures: common CI script/workflow errors with a clean local build are filed with zfr report against zephyr. ``zfr ci pending`` exits 1 while unhandled CI failures remain. ``zfr ci close RUN`` marks a project-local failure handled. Use --json for structured records."
+msgstr "Lấy lần chạy workflow GitHub Actions, siêu dữ liệu job và nhật ký lỗi vào .config/zfr/ci/ tại gốc kho. Mặc định: lấy (trừ --no-fetch) rồi in trạng thái. ``zfr ci errors`` in đoạn lỗi đã lưu. ``zfr ci check`` phân loại lỗi: lỗi script/workflow CI chung khi dựng cục bộ sạch được gửi bằng zfr report tới zephyr. ``zfr ci pending`` thoát với 1 khi còn lỗi CI chưa xử lý. ``zfr ci close RUN`` đánh dấu lỗi cục bộ của dự án là đã xử lý. Dùng --json cho bản ghi có cấu trúc."
+
+#: src/ci.py:45
+msgid "AI hint: `zfr ci fetch` stores Actions logs under .config/zfr/ci/; `zfr ci check` reports common CI script failures to zephyr when the local build is clean; `zfr ci pending` exits 1 until previous CI errors are handled; `zfr ci close RUN` marks a project-local failure."
+msgstr "Gợi ý AI: ``zfr ci fetch`` lưu nhật ký Actions dưới .config/zfr/ci/; khi dựng cục bộ sạch ``zfr ci check`` báo lỗi script CI chung tới zephyr; ``zfr ci pending`` thoát với 1 đến khi xử lý xong lỗi CI trước; ``zfr ci close RUN`` đánh dấu lỗi cục bộ của dự án."
+
+#: src/ci.py:52
+msgid "AI hint: handle previous CI errors before the next release. Fix project-local failures then `zfr ci close RUN`. Common CI script failures with a clean local build are reported by `zfr ci check`."
+msgstr "Gợi ý AI: xử lý lỗi CI trước lần phát hành kế. Sửa lỗi cục bộ của dự án rồi ``zfr ci close RUN``. Lỗi script CI chung khi dựng cục bộ sạch được ``zfr ci check`` báo cáo."
+
+#: src/ci.py:64 src/comments_cmd.py:42 src/issues.py:181 src/issues.py:240
+#: src/izesel.py:309 src/lintsel.py:311
+msgid "project directory (default: walk from cwd)"
+msgstr "thư mục dự án (mặc định: đi từ thư mục hiện tại)"
+
+#: src/ci.py:71
+msgid "maximum workflow runs to fetch (default: 8)"
+msgstr "số lần chạy workflow tối đa để lấy (mặc định: 8)"
+
+#: src/ci.py:76 src/issues.py:218 src/issues.py:282
+msgid "print JSON (for scripts and AI tools)"
+msgstr "in JSON (cho tập lệnh và công cụ AI)"
+
+#: src/ci.py:82 src/comments_cmd.py:67 src/issues.py:224 src/issues.py:288
+msgid "omit the AI hint trailer"
+msgstr "bỏ qua đoạn giới thiệu gợi ý AI"
+
+#: src/ci.py:87
+msgid "use the stored CI results; do not contact GitHub"
+msgstr "dùng kết quả CI đã lưu; không liên hệ GitHub"
+
+#: src/ci.py:92
+msgid "with check: classify only; do not file common CI issues"
+msgstr "với check: chỉ phân loại; không gửi sự cố CI chung"
+
+#: src/ci.py:98
+msgid "fetch|status|errors|check|pending|close RUN"
+msgstr "lấy|trạng thái|lỗi|kiểm tra|chờ xử lý|đóng RUN: fetch|status|errors|check|pending|close RUN"
+
+#: src/ci.py:170
+msgid "no stored CI errors\n"
+msgstr "không có lỗi CI đã lưu\n"
+
+#: src/ci.py:214
+msgid "CI run id required"
+msgstr "cần id lần chạy CI"
+
+#: src/ci.py:221
+#, python-format
+msgid "handled CI run %(run)s"
+msgstr "đã xử lý lần chạy CI %(run)s"
+
+#: src/ci.py:288
+#, python-format
+msgid "unknown ci action %s"
+msgstr "hành động ci không rõ %s"
+
 #: src/comments_cmd.py:20
 msgid "print or delete project/user lint.comments with an AI work hint"
 msgstr "in hoặc xóa nhận xét lint của dự án/người dùng với gợi ý công việc AI"
@@ -108,10 +171,6 @@ msgstr "In ra các nhận xét gợi ý lint từ .config/zfr/lint.comments (d�
 msgid "only these rule ids (default: all)"
 msgstr "ngưỡng bool 0-100 (mặc định: %s)"
 
-#: src/comments_cmd.py:42 src/lintsel.py:284
-msgid "project directory (default: walk from cwd)"
-msgstr "thư mục dự án (mặc định: đi từ thư mục hiện tại)"
-
 #: src/comments_cmd.py:49
 msgid "user comments only (~/.config/zfr/lint.comments)"
 msgstr "chỉ bình luận của người dùng (~/.config/zfr/lint.comments)"
@@ -123,10 +182,6 @@ msgstr "chỉ nhận xét dự án (.config/zfr/lint.comments)"
 #: src/comments_cmd.py:61
 msgid "delete matching comments (files or selected sections)"
 msgstr "xóa các bình luận trùng khớp (tệp hoặc phần đã chọn)"
-
-#: src/comments_cmd.py:67
-msgid "omit the AI hint trailer"
-msgstr "bỏ qua đoạn giới thiệu gợi ý AI"
 
 #: src/comments_cmd.py:93
 msgid "No matching lint.comments to delete."
@@ -191,6 +246,7 @@ msgid "Print the detected language of the current project and layout details on 
 msgstr "In ngôn ngữ phát hiện của dự án hiện tại và chi tiết bố cục ra stderr."
 
 #: src/dist.py:61
+#, fuzzy, python-format
 msgid "write the archive into DIR (default: meson-dist, or %%_topdir/SOURCES with --rpm; usually $HOME/rpmbuild)"
 msgstr "ghi kho lưu trữ vào DIR (mặc định: meson-dist, hoặc %_topdir/SOURCES ($HOME/rpmbuild) với --rpm)"
 
@@ -203,6 +259,7 @@ msgid "archive format (default: xz)"
 msgstr "định dạng kho lưu trữ (mặc định: xz)"
 
 #: src/dist.py:87
+#, fuzzy, python-format
 msgid "name the archive NAME-VERSION.tar.xz and write it to %%_topdir/SOURCES ($HOME/rpmbuild by default; ~/.rpmmacros) unless -o is given"
 msgstr "đặt tên kho lưu trữ NAME-VERSION.tar.xz và ghi vào %_topdir/SOURCES ($HOME/rpmbuild) trừ khi có -o"
 
@@ -338,312 +395,372 @@ msgstr "locale cần xem"
 msgid "--install-derived requires --po-dir and --domain"
 msgstr "--install-derived cần --po-dir và --domain"
 
-#: src/ize/__init__.py:76
+#: src/issues.py:36
+msgid "query local project issues; -r/--repo talks to GitHub"
+msgstr "truy vấn issue cục bộ của dự án; -r/--repo nói chuyện với GitHub"
+
+#: src/issues.py:38
+msgid "Query issues for the current project (walks parents from cwd). By default this is the SQLite file .config/zfr/issues.sqlite at the repository root. GitHub issues are not merged unless you run ``zfr issues pull`` (GitHub → SQLite) or ``zfr issues push`` (SQLite → GitHub). -r / --repo selects another project's GitHub issues (``zephyr`` or ``owner/name``). Default: list open issues. A numeric argument shows one issue. Remaining words search titles and bodies. ``zfr issues report`` files a local issue. ``zfr report`` is ``zfr issues --repo zephyr report``. ``zfr issues close N`` marks an issue processed. ``zfr issues pending`` exits 1 while any open issue remains. Output is tab-separated when stdout is not a TTY so AI tools can parse it. Use --json for structured records."
+msgstr "Truy vấn issue của dự án hiện tại (đi từ cwd lên thư mục cha). Mặc định là tệp SQLite .config/zfr/issues.sqlite ở gốc kho. Issue GitHub không được gộp trừ khi bạn chạy ``zfr issues pull`` (GitHub sang SQLite) hoặc ``zfr issues push`` (SQLite sang GitHub). -r / --repo chọn issue GitHub của dự án khác (``zephyr`` hoặc ``owner/name``). Mặc định: liệt kê issue đang mở. Đối số số hiện một issue. Các từ còn lại tìm trong tiêu đề và nội dung. ``zfr issues report`` gửi issue cục bộ. ``zfr report`` là ``zfr issues --repo zephyr report``. ``zfr issues close N`` đánh dấu issue đã xử lý. ``zfr issues pending`` thoát 1 khi vẫn còn mở. Đầu ra phân tách bằng tab khi stdout không phải TTY để công cụ AI đọc được. Dùng --json cho bản ghi có cấu trúc."
+
+#: src/issues.py:55
+msgid "report an issue to zephyr (issues --repo zephyr report)"
+msgstr "báo cáo issue tới zephyr (issues --repo zephyr report)"
+
+#: src/issues.py:57
+msgid "File an issue on the zephyr project. Same as ``zfr issues --repo zephyr report``. Title from -t or remaining arguments. Body from -b, --body-file, or stdin when stdin is not a TTY (AI-friendly). Zephyr-related reports (CI scripts, lint/ize rule suggestions) use this command. ``zfr issues report`` without --repo files on the current project's SQLite store."
+msgstr "Gửi issue lên dự án zephyr. Giống ``zfr issues --repo zephyr report``. Tiêu đề từ -t hoặc đối số còn lại. Nội dung từ -b, --body-file, hoặc stdin khi stdin không phải TTY (thân thiện với AI). Báo cáo liên quan zephyr (script CI, đề xuất quy tắc lint/ize) dùng lệnh này. ``zfr issues report`` không có --repo gửi vào kho SQLite của dự án hiện tại."
+
+#: src/issues.py:137
+msgid "AI hint: `zfr issues` lists local open issues; `-r/--repo zephyr` queries GitHub. `zfr issues pull` / `push` sync with GitHub when you ask. `zfr issues report` files a local issue; `zfr report` files on zephyr. `zfr issues close N` marks it processed. Pass --json for structured output."
+msgstr "Gợi ý AI: ``zfr issues`` liệt kê issue cục bộ đang mở; ``-r/--repo zephyr`` truy vấn GitHub. ``zfr issues pull`` / ``push`` đồng bộ với GitHub khi bạn yêu cầu. ``zfr issues report`` gửi issue cục bộ; ``zfr report`` gửi lên zephyr. ``zfr issues close N`` đánh dấu đã xử lý. Truyền --json cho đầu ra có cấu trúc."
+
+#: src/issues.py:144
+msgid "AI hint: process every open local issue, then `zfr issues close N`. Do not release while `zfr issues pending` still fails. Publish also requires GitHub issues processed (`zfr issues -r REPO pending`)."
+msgstr "Gợi ý AI: xử lý mọi issue cục bộ đang mở, rồi ``zfr issues close N``. Đừng phát hành khi ``zfr issues pending`` vẫn thất bại. Publish còn yêu cầu xử lý issue GitHub (``zfr issues -r REPO pending``)."
+
+#: src/issues.py:187
+msgid "GitHub repo: zephyr or owner/name (default: local SQLite)"
+msgstr "kho GitHub: zephyr hoặc owner/name (mặc định: SQLite cục bộ)"
+
+#: src/issues.py:193
+msgid "issue state filter (default: open)"
+msgstr "bộ lọc trạng thái issue (mặc định: open)"
+
+#: src/issues.py:200
+msgid "maximum issues to list (default: 30)"
+msgstr "số issue tối đa để liệt kê (mặc định: 30)"
+
+#: src/issues.py:207
+msgid "filter by label (repeatable)"
+msgstr "lọc theo nhãn (lặp lại được)"
+
+#: src/issues.py:213
+msgid "search query (also: remaining arguments)"
+msgstr "truy vấn tìm kiếm (cũng: đối số còn lại)"
+
+#: src/issues.py:229 src/issues.py:293
+msgid "ignored; GitHub sync is explicit via push/pull"
+msgstr "bỏ qua; đồng bộ GitHub là tường minh qua push/pull"
+
+#: src/issues.py:246
+msgid "GitHub repo: zephyr or owner/name (zfr report defaults to zephyr)"
+msgstr "kho GitHub: zephyr hoặc owner/name (zfr report mặc định là zephyr)"
+
+#: src/issues.py:252
+msgid "issue title (default: remaining arguments)"
+msgstr "tiêu đề issue (mặc định: đối số còn lại)"
+
+#: src/issues.py:258
+msgid "issue body (default: stdin when not a TTY)"
+msgstr "nội dung issue (mặc định: stdin khi không phải TTY)"
+
+#: src/issues.py:264
+msgid "read issue body from FILE (- for stdin)"
+msgstr "đọc nội dung issue từ FILE (- là stdin)"
+
+#: src/issues.py:271
+msgid "add label (repeatable)"
+msgstr "thêm nhãn (lặp lại được)"
+
+#: src/issues.py:277
+msgid "print the issue that would be filed, do not create it"
+msgstr "in issue sẽ được nộp, không tạo"
+
+#: src/issues.py:296
+msgid "issue title words"
+msgstr "các từ tiêu đề issue"
+
+#: src/issues.py:305
+msgid "with report: issue title (default: remaining arguments)"
+msgstr "với report: tiêu đề issue (mặc định: đối số còn lại)"
+
+#: src/issues.py:311
+msgid "with report: issue body (default: stdin when not a TTY)"
+msgstr "với report: nội dung issue (mặc định: stdin khi không phải TTY)"
+
+#: src/issues.py:317
+msgid "with report: read issue body from FILE (- for stdin)"
+msgstr "với report: đọc nội dung issue từ FILE (- là stdin)"
+
+#: src/issues.py:323
+msgid "with report: print the issue, do not create it"
+msgstr "với report: in issue, không tạo"
+
+#: src/issues.py:328
+msgid "issue number, search words, or: report|close|comment|pending|push|pull …"
+msgstr "số issue, từ tìm kiếm, hoặc: report|close|comment|pending|push|pull …"
+
+#: src/issues.py:346
+#, python-format
+msgid "invalid issue number %r"
+msgstr "số issue không hợp lệ %r"
+
+#: src/issues.py:365
+#, python-format
+msgid "pulled %(n)s GitHub issue(s)"
+msgstr "đã kéo %(n)s issue GitHub"
+
+#: src/issues.py:373
+#, python-format
+msgid "pushed GitHub issues (created %(created)s, closed %(closed)s)"
+msgstr "đã đẩy issue GitHub (tạo %(created)s, đóng %(closed)s)"
+
+#: src/issues.py:391 src/issues.py:399 src/issues.py:412
+#: src/issues_report.py:103 src/issues_report.py:111 src/issues_report.py:126
+msgid "issue number required"
+msgstr "cần số issue"
+
+#: src/issues.py:408 src/issues_report.py:122
+#, python-format
+msgid "closed #%(num)s"
+msgstr "đã đóng #%(num)s"
+
+#: src/issues.py:452
+#, python-format
+msgid "issue %s not found"
+msgstr "không tìm thấy issue %s"
+
+#: src/issues.py:454 src/issues_report.py:133
+msgid "comment body required"
+msgstr "cần nội dung bình luận"
+
+#: src/issues_fmt.py:41
+msgid "(no matching issues)"
+msgstr "(không có issue khớp)"
+
+#: src/issues_fmt.py:84 src/issues_report.py:236 src/issues_report.py:256
+msgid "(no description)"
+msgstr "(không có mô tả)"
+
+#: src/issues_fmt.py:88
+msgid "comments:"
+msgstr "bình luận:"
+
+#: src/issues_fmt.py:113
+#, python-format
+msgid "cannot read body file %(path)s: %(err)s"
+msgstr "không đọc được tệp nội dung %(path)s: %(err)s"
+
+#: src/issues_report.py:36
+#, python-format
+msgid "created %(url)s"
+msgstr "đã tạo %(url)s"
+
+#: src/issues_report.py:38
+#, python-format
+msgid "created #%(num)s"
+msgstr "đã tạo #%(num)s"
+
+#: src/issues_report.py:71
+msgid "cannot resolve the zephyr GitHub repository"
+msgstr "không xác định được kho GitHub của zephyr"
+
+#: src/issues_report.py:82
+msgid "cannot file on zephyr: gh unavailable and no local zephyr source"
+msgstr "không thể gửi lên zephyr: không có gh và không có mã nguồn zephyr cục bộ"
+
+#: src/issues_report.py:186
+msgid "issue title required (-t or arguments)"
+msgstr "cần tiêu đề issue (-t hoặc đối số)"
+
+#: src/ize/__init__.py:13
 msgid "refactor this project to current zephyr style"
 msgstr "refactor dự án này theo phong cách zephyr hiện tại"
 
-#: src/ize/__init__.py:77
+#: src/ize/__init__.py:15
 msgid "Refactor the current project to match current zephyr style: missing debian/rpm files, meson targets, AsciiDoc man pages, Meson version substitutions, and lint-level gettext coverage (LINGUAS + .po). Does not scaffold man/<locale> man translations. Walks from cwd toward parents."
 msgstr "Refactor dự án hiện tại theo phong cách zephyr hiện tại: thiếu tệp debian/rpm, target meson, trang man AsciiDoc và thay thế phiên bản Meson. Duyệt từ cwd lên cha."
 
-#: src/ize/__init__.py:81
+#: src/ize/__init__.py:34
 #, python-format
 msgid "language template to align with (default: detect; one of: %s)"
 msgstr "mẫu ngôn ngữ để căn chỉnh (mặc định: detect; một trong: %s)"
 
-#: src/ize/__init__.py:82
+#: src/ize/__init__.py:38
 msgid "print planned changes without writing files"
 msgstr "in các thay đổi đã lên kế hoạch mà không ghi tệp"
 
-#: src/ize/__init__.py:87
+#: src/ize/__init__.py:44
 msgid "list numbered ize standards (ZI*) as a table and exit"
 msgstr "danh sách các tiêu chuẩn thize (ZI*) như bàn và ra ngoài"
 
-#: src/ize/__init__.py:93
+#: src/ize/__init__.py:50
 msgid "show details for ize standard NUM (e.g. ZI0015, 15) and exit"
 msgstr "cho các chi tiết cho ize mặt đường NUM (t.ex. ZI0015, 15) và ra ngoài"
 
-#: src/ize/__init__.py:100
+#: src/ize/__init__.py:57
 msgid "bump patch version (debian/changelog + VERSION), git add -A, and commit ize changes with a verbose message"
 msgstr "bản bản phátch (debian/changelog + VERSION), git thêm -A, và thiết lập thay đổi với một thông điệp thiết"
 
-#: src/ize/__init__.py:109
+#: src/ize/__init__.py:66
 msgid "changelog author for --commit (Name or 'Name <email>'); default: reuse the previous debian/changelog trailer"
 msgstr "Chữ ghi điện thoại cho --commit (Tên hoặc 'Tên <email>'); mặc định: cửa thêm phục debian/changelog trước"
 
-#: src/ize/__init__.py:113
+#: src/ize/__init__.py:70
 msgid "also print skipped files"
 msgstr "cũng in các tệp đã bỏ qua"
 
-#: src/ize/__init__.py:119
+#: src/ize/__init__.py:75
+msgid "suppress the progress bar and 'No changes' tip"
+msgstr "ẩn thanh tiến trình và gợi ý «Không có thay đổi»"
+
+#: src/ize/__init__.py:82
 msgid "run 2meson to convert Autotools/CMake to Meson when present (default: on)"
 msgstr "chạy 2meson để chuyển Autotools/CMake sang Meson khi có (mặc định: bật)"
 
-#: src/ize/__init__.py:121
+#: src/ize/__init__.py:87
 msgid "do not convert groff .1 man pages to man/*.adoc"
 msgstr "không chuyển trang man groff .1 sang docs/*.adoc"
 
-#: src/ize/__init__.py:122
+#: src/ize/__init__.py:92
 msgid "do not turn hardcoded versions/paths into @VERSION@/@PREFIX@ / config.h"
 msgstr "không chuyển phiên bản hardcode thành @VERSION@ / config.h"
 
-#: src/ize/__init__.py:129
+#: src/ize/__init__.py:98
+msgid "open a local browser UI for matching ize rules and EditList diffs"
+msgstr "mở giao diện trình duyệt cục bộ cho quy tắc ize khớp và khác biệt EditList"
+
+#: src/ize/__init__.py:106
 msgid "suppress ize rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "ẩn ID quy tắc hoặc mã, phân tách bằng dấu phẩy (lặp lại được)"
 
-#: src/ize/__init__.py:137
+#: src/ize/__init__.py:113
+#, fuzzy
+msgid "force-enable ize rule ID(s) or code(s) even if unchecked (repeatable)"
+msgstr "ẩn ID quy tắc hoặc mã, phân tách bằng dấu phẩy (lặp lại được)"
+
+#: src/ize/__init__.py:121
 msgid "run only these ize rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "ẩn ID quy tắc hoặc mã, phân tách bằng dấu phẩy (lặp lại được)"
 
-#: src/ize/__init__.py:139 src/lint/__init__.py:248
+#: src/ize/__init__.py:127 src/lint/__init__.py:151
 #: src/translate/__init__.py:223
 msgid "CSR (console SGR) highlighting (default: auto)"
 msgstr "tô sáng CSR (console SGR) (mặc định: auto)"
 
-#: src/ize/__init__.py:151
+#: src/ize/__init__.py:142
 #, python-format
 msgid "unknown ize standard: %s"
 msgstr "tiêu chuẩn ize không rõ: %s"
 
-#: src/ize/engine/__init__.py:86
+#: src/ize/_cmd.py:254
+msgid "No changes."
+msgstr "Không có thay đổi."
+
+#: src/ize/browse.py:389
+#, fuzzy, python-format
+msgid "zfr ize browse: %s"
+msgstr "zfr lint duyệt: %s"
+
+#: src/ize/browse.py:390 src/lint/browse.py:568
+msgid "Press Ctrl+C to stop."
+msgstr "Nhấn Ctrl+C để dừng."
+
+#: src/ize/engine/__init__.py:77
 msgid "not selected via --only"
 msgstr "không được chọn qua --only"
 
-#: src/ize/engine/__init__.py:90
+#: src/ize/engine/__init__.py:81
 msgid "suppressed via -u/--uncheck"
 msgstr "đã tắt qua -u/--uncheck"
 
-#: src/ize/engine/scripts.py:178
+#: src/ize/engine/scripts.py:179
 #, python-format
 msgid "run_target('%s') → %s"
 msgstr "run_target('%s') → scripts/%s.sh"
 
-#: src/ize/engine/scripts.py:212
+#: src/ize/engine/scripts.py:213
 #, python-format
 msgid "run_target('%s') → scripts/%s.sh"
 msgstr "run_target('%s') → scripts/%s.sh"
+
+#: src/izesel.py:21
+#, fuzzy
+msgid "interactively select ize rules to ignore or force"
+msgstr "chọn tương tác các quy tắc lint để bỏ qua hoặc bắt buộc"
+
+#: src/izesel.py:23
+#, fuzzy
+msgid "Open a TUI to toggle ize rule overrides for this project (.config/zfr/ize.options). Lists only rules that match this tree (plus any already overridden). States: default / always(enable override) / ignored. Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
+msgstr "Mở một TUI để chuyển đổi ghi đè quy tắc lint cho dự án này (.config/zfr/lint.options). Space=mặc định/bỏ qua, Y=luôn, N/-=bỏ qua, ~=invert, Ctrl+S lưu, Ctrl+D lưu & thoát, Ctrl+Q thoát."
+
+#: src/izesel.py:179
+#, fuzzy
+msgid "zfr-izesel requires an interactive TTY"
+msgstr "zfr-lintsel yêu cầu một TTY tương tác"
 
 #: src/jobs.py:30
 msgid "job budget: omit or pass -j alone for auto (debuild/dpkg-buildpackage get bare -j); -j N pins a total budget split across concurrent planned workers"
 msgstr "ngân sách công việc: bỏ qua hoặc chỉ để -j để tự động (debuild/dpkg-buildpackage lấy -j trần); -j N ghim tổng ngân sách chia cho các công nhân kế hoạch đồng thời"
 
-#: src/lang/_c_bas.py:187
+#: src/lang/_c_bas.py:187 src/lint/rules/ZL0085/rule.py:49
 msgid "no int main() in src/; skip bas i18n main checks"
 msgstr "không có int main() trong src/; chạy chế chính bas i18n"
 
-#: src/lang/_c_bas.py:208
+#: src/lang/_c_bas.py:208 src/lint/rules/ZL0085/rule.py:69
 #, python-format
 msgid "main missing bas i18n setup: %s"
 msgstr "cơ hội bas i18n thất bại chính: %s"
 
-#: src/lang/_c_bas.py:211
+#: src/lang/_c_bas.py:211 src/lint/rules/ZL0085/rule.py:72
 msgid "In main: #include <bas/locale/i18n.h> and <bas/proc/env.h>; const char *exe = self_exe(); init_i18n(LOCALEDIR); (LOCALEDIR from meson config.h). Run `zfr ize`."
 msgstr "Trên chính: #include <bas/locale/i18n.h> và <bas/proc/env.h>; const bản * exe = self_exe(); init_i18n(LOCALEDIR); (LOCALEDIR từ meson cấp.h). Chạy `zfr ize`."
 
-#: src/lang/_c_bas.py:222
+#: src/lang/_c_bas.py:222 src/lint/rules/ZL0085/rule.py:83
 msgid "bas i18n main setup (self_exe + init_i18n)"
 msgstr "cấu hình chính (self_exe + init_i18n)"
 
-#: src/lang/_c_bas.py:233
+#: src/lang/_c_bas.py:233 src/lint/rules/ZL0086/rule.py:43
 msgid "no define_logger() in src/"
 msgstr "không có define_logger() trong src/"
 
-#: src/lang/_c_bas.py:236
+#: src/lang/_c_bas.py:236 src/lint/rules/ZL0086/rule.py:46
 msgid "In one .c/.cpp: #include <bas/log/deflog.h> then define_logger(); libraries may use __attribute__((weak)) define_logger(); Run `zfr ize`."
 msgstr "Trong một .c/.cpp: #include <bas/log/deflog.h> sau đó define_logger(); các viết sách có thể dùng _attribute_(feak) define_logger(); Chạy `zfr ize`."
 
-#: src/lang/_c_bas.py:250
+#: src/lang/_c_bas.py:250 src/lint/rules/ZL0086/rule.py:59
 msgid "define_logger() present"
 msgstr "có project()"
 
-#: src/lang/_c_bas.py:252
+#: src/lang/_c_bas.py:252 src/lint/rules/ZL0086/rule.py:61
 msgid "weak define_logger() present (library)"
 msgstr "có define_logger() weak (thư viện)"
 
-#: src/lang/_c_bas.py:258
+#: src/lang/_c_bas.py:258 src/lint/rules/ZL0086/rule.py:67
 msgid "define_logger() without #include <bas/log/deflog.h>"
 msgstr "define_logger() không có #include <bas/log/deflog.h>"
 
-#: src/lang/_c_bas.py:260
+#: src/lang/_c_bas.py:260 src/lint/rules/ZL0086/rule.py:69
 msgid "Add #include <bas/log/deflog.h> before define_logger();"
 msgstr "Thêm #include <bas/log/deflog.h> trước define_logger();"
 
-#: src/lang/_c_bas.py:276
+#: src/lang/_c_bas.py:276 src/lint/rules/ZL0087/rule.py:45
 msgid "meson.build missing LOCALEDIR in config.h"
 msgstr "meson.build mất LOCALEDIR trong cấp.h"
 
-#: src/lang/_c_bas.py:279
+#: src/lang/_c_bas.py:279 src/lint/rules/ZL0087/rule.py:48
 msgid "localedir = prefix / get_option('localedir'); config_h.set_quoted('LOCALEDIR', localedir); Run `zfr ize`."
 msgstr "localedir = prefix / get_ option('localedir'); config_h.set_quoted('LOCALEDIR', localedir); Chạy `zfr ize`."
 
-#: src/lang/_c_bas.py:289
+#: src/lang/_c_bas.py:289 src/lint/rules/ZL0087/rule.py:57
 msgid "meson LOCALEDIR present"
 msgstr "meson đã có LOCALEDIR"
 
-#: src/lang/_c_bas.py:306
+#: src/lang/_c_bas.py:306 src/lint/rules/ZL0088/rule.py:58
 #, python-format
 msgid "gettext string has leading/trailing spaces: %r"
 msgstr "gettext giữ leading/trailing vòng: %r"
 
-#: src/lang/_c_bas.py:310
+#: src/lang/_c_bas.py:310 src/lint/rules/ZL0088/rule.py:62
 msgid "Keep padding outside _(): e.g. fputs(\"  -v, --verbose      \", out); fputs(_(\"repeat for more verbose loggings\\n\"), out);"
 msgstr ""
 "Tiếp tục tục phân phá_n: t.ex. fputs(\"  -v, --verbose      \", out); fputs(_(\"repeat for more verbose loggings\\\n"
 "\"), out);"
 
-#: src/lang/_c_bas.py:320
+#: src/lang/_c_bas.py:320 src/lint/rules/ZL0088/rule.py:72
 msgid "gettext _() strings have no leading/trailing spaces"
 msgstr "gettext _() không có leading/trailing vòng"
-
-#: src/lang/antlr.py:42 src/lang/as.py:30 src/lang/bison.py:38 src/lang/c.py:24
-#: src/lang/clib.py:37 src/lang/cobol.py:32 src/lang/cpp.py:24
-#: src/lang/cpplib.py:37 src/lang/d.py:32 src/lang/fortran.py:32
-#: src/lang/gcc.py:48 src/lang/kotlin.py:22 src/lang/lua.py:22
-#: src/lang/nim.py:24 src/lang/pascal.py:32 src/lang/python.py:21
-msgid "tests/ present"
-msgstr "có tests/"
-
-#: src/lang/antlr.py:47 src/lang/as.py:35 src/lang/bison.py:43 src/lang/c.py:30
-#: src/lang/clib.py:43 src/lang/cpp.py:30 src/lang/cpplib.py:43
-#: src/lang/gcc.py:53
-msgid "no tests/ directory"
-msgstr "không có thư mục tests/"
-
-#: src/lang/antlr.py:49
-msgid "Add tests/TestCommons.java or fixture checks for parser output."
-msgstr "Thêm tests/TestCommons.java hoặc kiểm tra fixture cho đầu ra của trình phân tích."
-
-#: src/lang/as.py:37
-msgid "Add tests/smoke.sh and meson test() for stdin/stdout copy."
-msgstr "Thêm tests/smoke.sh và meson test() cho việc sao chép stdin/stdout."
-
-#: src/lang/bash.py:65
-#, python-format
-msgid "src scripts: %s"
-msgstr "tập lệnh src: %s"
-
-#: src/lang/bash.py:78
-#, python-format
-msgid "root scripts: %s"
-msgstr "tập lệnh src: %s"
-
-#: src/lang/bash.py:89
-#, python-format
-msgid "setup-only package (%s); no bindir script puffs"
-msgstr "tạo gói -only (%s); không có phát sổ bindir"
-
-#: src/lang/bash.py:105
-msgid "Meson executable + .c present; script .in not required"
-msgstr "Meson phát triển + .c; sổ .in không cần thiết"
-
-#: src/lang/bash.py:114
-msgid "no configure_file/executable; script .in not required"
-msgstr "không phải configure_file/executable; sổ .in không cần thiết"
-
-#: src/lang/bash.py:121
-msgid "no src/*.in or root *.in scripts"
-msgstr "không có tập lệnh src/*.in"
-
-#: src/lang/bash.py:124
-msgid "Keep configured scripts as src/<puff>.in (preferred) or <puff>.in with @PACKAGE@/@VERSION@ and meson configure_file + install_mode rwxr-xr-x."
-msgstr "Giữ các tập lệnh cấu hình dạng src/<puff>.in với @PACKAGE@/@VERSION@ và meson configure_file + install_mode rwxr-xr-x."
-
-#: src/lang/bison.py:45
-msgid "Add tests/ with fixture checks for parser dump/format output."
-msgstr "Thêm tests/ với kiểm tra fixture cho đầu ra dump/format của trình phân tích."
-
-#: src/lang/c.py:32 src/lang/clib.py:45 src/lang/cpp.py:32
-#: src/lang/cpplib.py:45 src/lang/gcc.py:55
-msgid "Add tests/ and meson test() entries like the C family templates."
-msgstr "Thêm tests/ và các mục meson test() giống các mẫu họ C."
-
-#: src/lang/cobol.py:37
-msgid "no tests/ (cobol template uses cobc + meson test)"
-msgstr "không có tests/ (mẫu cobol dùng cobc + meson test)"
-
-#: src/lang/cobol.py:39
-msgid "Add tests/test_commons.sh or similar smoke test for cobc."
-msgstr "Thêm tests/test_commons.sh hoặc bài kiểm tra khói tương tự cho cobc."
-
-#: src/lang/d.py:37
-msgid "no tests/ (D template uses ldc/dmd + meson test)"
-msgstr "không có tests/ (mẫu D dùng ldc/dmd + meson test)"
-
-#: src/lang/d.py:39
-msgid "Add tests/test_commons.d and meson test() executable."
-msgstr "Thêm tests/test_commons.d và tệp thực thi meson test()."
-
-#: src/lang/fortran.py:37
-msgid "no tests/ (fortran template uses gfortran + meson test)"
-msgstr "không có tests/ (mẫu fortran dùng gfortran + meson test)"
-
-#: src/lang/fortran.py:39
-msgid "Add tests/test_commons.f90 and meson test() executable."
-msgstr "Thêm tests/test_commons.f90 và tệp thực thi meson test()."
-
-#: src/lang/go.py:22
-msgid "missing go.mod"
-msgstr "thiếu go.mod"
-
-#: src/lang/go.py:23
-msgid "Add go.mod; meson should `go build` with -X main.buildVersion from meson.project_version()."
-msgstr "Thêm go.mod; meson nên gọi `go build` với -X main.buildVersion từ meson.project_version()."
-
-#: src/lang/kotlin.py:23
-msgid "no tests/ (kotlin template uses kotlinc + meson test)"
-msgstr "không có tests/ (mẫu kotlin dùng kotlinc + meson test)"
-
-#: src/lang/kotlin.py:24
-msgid "Add tests/Test*.kt and meson test() compiling with kotlinc."
-msgstr "Thêm tests/Test*.kt và meson test() biên dịch bằng kotlinc."
-
-#: src/lang/lua.py:23
-msgid "no tests/ (lua template uses lua tests + meson test)"
-msgstr "không có tests/ (mẫu lua dùng bài kiểm tra lua + meson test)"
-
-#: src/lang/lua.py:24
-msgid "Add tests/test_*.lua and meson test() invoking lua with LUA_PATH=src/?.lua."
-msgstr "Thêm tests/test_*.lua và meson test() gọi lua với LUA_PATH=src/?.lua."
-
-#: src/lang/nim.py:25
-msgid "no tests/ (nim template uses unittest + meson test)"
-msgstr "không có tests/ (mẫu nim dùng unittest + meson test)"
-
-#: src/lang/nim.py:26
-msgid "Add tests/test_*.nim and meson test() with nim r."
-msgstr "Thêm tests/test_*.nim và meson test() với nim r."
-
-#: src/lang/pascal.py:37
-msgid "no tests/ (pascal template uses fpc + meson test)"
-msgstr "không có tests/ (mẫu pascal dùng fpc + meson test)"
-
-#: src/lang/pascal.py:39
-msgid "Add tests/test_commons.pas and meson test() with fpc."
-msgstr "Thêm tests/test_commons.pas và meson test() với fpc."
-
-#: src/lang/python.py:22
-msgid "no tests/ (python template uses unittest + meson test)"
-msgstr "không có tests/ (mẫu python dùng unittest + meson test)"
-
-#: src/lang/python.py:23
-msgid "Add tests/test_*.py and meson test() with PYTHONPATH=src."
-msgstr "Thêm tests/test_*.py và meson test() với PYTHONPATH=src."
-
-#: src/lang/rust.py:22
-msgid "missing Cargo.toml"
-msgstr "thiếu Cargo.toml"
-
-#: src/lang/rust.py:23
-msgid "Rust zephyr projects keep Cargo.toml plus meson custom_target for the binary."
-msgstr "Dự án zephyr Rust giữ Cargo.toml kèm meson custom_target cho tệp nhị phân."
-
-#: src/lang/zig.py:23
-msgid "missing build.zig"
-msgstr "thiếu build.zig"
-
-#: src/lang/zig.py:24
-msgid "Add build.zig; meson should invoke `zig build -Doptimize=ReleaseFast`."
-msgstr "Thêm build.zig; meson nên gọi `zig build -Doptimize=ReleaseFast`."
 
 #: src/lasterror.py:16
 msgid "browse the last zfr package output interactively"
@@ -669,67 +786,67 @@ msgstr "xem nhật ký đã ghi với fdmpager (yêu cầu fdmux)"
 msgid "non-interactively replay KIND (deb, rpm, …) to stdout/stderr"
 msgstr "phát lại KIND (deb, rpm, …) một cách không tương tác ra stdout/stderr"
 
-#: src/lint/__init__.py:136
+#: src/lint/__init__.py:14
 msgid "validate project packaging and zephyr layout (walks parents from cwd)"
 msgstr "xác thực đóng gói dự án và bố cục zephyr (duyệt thư mục cha từ cwd)"
 
-#: src/lint/__init__.py:138
+#: src/lint/__init__.py:16
 msgid "Check the current zephyr project for missing files and packaging/style mistakes. Walks from cwd toward parent directories. CSR colors when stdout is a TTY. Style-contract blurbs default on for non-interactive stdout and AI-integrated terminals (Cursor, VS Code, Windsurf, …); off for a plain interactive shell. Override with -i/-I."
 msgstr "Kiểm tra dự án zephyr hiện tại (thiếu tệp, đóng gói/phong cách). Đi từ cwd lên thư mục cha. Màu CSR trên TTY. Khối hợp đồng phong cách mặc định bật cho stdout không tương tác và terminal AI; tắt trên shell tương tác thường. Ghi đè bằng -i/-I."
 
-#: src/lint/__init__.py:149
+#: src/lint/__init__.py:40
 msgid "show passing checks too"
 msgstr "cũng hiển thị các kiểm tra đã pass"
 
-#: src/lint/__init__.py:150
-msgid "only print errors"
-msgstr "chỉ in lỗi"
+#: src/lint/__init__.py:45
+msgid "only print errors; suppress the progress bar"
+msgstr "chỉ in lỗi; ẩn thanh tiến trình"
 
-#: src/lint/__init__.py:156
+#: src/lint/__init__.py:52
 msgid "open a local web UI with maximum-verbosity lint results, locale switcher, and per-finding [ize] actions"
 msgstr "mở giao diện web cục bộ với kết quả lint chi tiết tối đa, bộ chuyển đổi ngôn ngữ, và các hành động theo từng phát hiện [ize]"
 
-#: src/lint/__init__.py:170
+#: src/lint/__init__.py:66
 msgid "treat LEVEL as warning (LEVEL=note|warn|error; default note: note→warn; warn=no-op; error→warn)"
 msgstr "xử lý LEVEL như cảnh báo (LEVEL=note|warn|error; mặc định note: note→warn; warn=không làm gì; error→warn)"
 
-#: src/lint/__init__.py:184
+#: src/lint/__init__.py:80
 msgid "treat LEVEL as error (LEVEL=note|warn|error; default warn: warn→error; note→note+warn→error; error=no-op)"
 msgstr "xem LEVEL như lỗi (LEVEL=note|warn|error; mặc định warn: warn→error; note→note+warn→error; error=không hoạt động)"
 
-#: src/lint/__init__.py:193
+#: src/lint/__init__.py:89
 msgid "alias for -e/--error=warn (treat warnings as errors)"
 msgstr "bí danh cho -e/--error=warn (xử lý cảnh báo như lỗi)"
 
-#: src/lint/__init__.py:199
+#: src/lint/__init__.py:95
 msgid "list numbered lint standards (ZL*) as a table and exit"
 msgstr "danh sách các tiêu chuẩn lint số (ZL*) như một bàn và ra khỏi"
 
-#: src/lint/__init__.py:205
+#: src/lint/__init__.py:101
 msgid "show details for lint standard NUM (e.g. ZL0026, 26) and exit"
 msgstr "cho các chi tiết cho lint mặt tiêu NUM (t.ex. ZL0026, 26) và ra ngoài"
 
-#: src/lint/__init__.py:213
+#: src/lint/__init__.py:110
 msgid "required gettext/manpage locale coverage L0–L3 (default: L1; project file may override)"
 msgstr "Phạm vi locale gettext/sổ tay yêu cầu L0–L3 (mặc định L1; tệp dự án có thể ghi đè)"
 
-#: src/lint/__init__.py:221
+#: src/lint/__init__.py:120
 msgid "show zephyr style-contract / next-steps blurbs (default for pipes and AI terminals)"
 msgstr "hiển thị khối hợp đồng phong cách / bước tiếp theo (mặc định cho pipe và terminal AI)"
 
-#: src/lint/__init__.py:228
+#: src/lint/__init__.py:127
 msgid "hide zephyr style-contract / next-steps blurbs (default for plain interactive shell)"
 msgstr "ẩn khối hợp đồng phong cách / bước tiếp theo (mặc định cho shell tương tác thường)"
 
-#: src/lint/__init__.py:238
+#: src/lint/__init__.py:137
 msgid "suppress rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "ẩn ID quy tắc hoặc mã, phân tách bằng dấu phẩy (lặp lại được)"
 
-#: src/lint/__init__.py:246
+#: src/lint/__init__.py:145
 msgid "force-enable rule ID(s) or code(s) even if unchecked (repeatable)"
 msgstr "ẩn ID quy tắc hoặc mã, phân tách bằng dấu phẩy (lặp lại được)"
 
-#: src/lint/__init__.py:260
+#: src/lint/__init__.py:167
 #, python-format
 msgid "unknown lint standard: %s"
 msgstr "tiêu chuẩn lint không rõ: %s"
@@ -798,7 +915,7 @@ msgstr "Đang chạy…"
 msgid "fdmux is required (install the fdmux package)."
 msgstr "Cần fdmux (cài gói fdmux)."
 
-#: src/lint/browse.py:61 src/lint/docs.py:101
+#: src/lint/browse.py:61 src/lint/docs.py:103
 msgid "Documentation"
 msgstr "Tài liệu"
 
@@ -806,293 +923,109 @@ msgstr "Tài liệu"
 msgid "Add Comment"
 msgstr "Thêm nhận xét"
 
-#: src/lint/browse.py
+#: src/lint/browse.py:63
 msgid "View source"
 msgstr "Xem mã nguồn"
 
-#: src/lint/browse.py
+#: src/lint/browse.py:64
 msgid "(no source files)"
 msgstr "(không có tệp nguồn)"
 
-#: src/lint/browse.py:63
+#: src/lint/browse.py:65
 msgid "Enter comments…"
 msgstr "(không có tệp nguồn)"
 
-#: src/lint/browse.py:64
+#: src/lint/browse.py:66
 msgid "This project only"
 msgstr "Chỉ dự án này"
 
-#: src/lint/browse.py:65
+#: src/lint/browse.py:67
 msgid "Submit"
 msgstr "Gửi"
 
-#: src/lint/browse.py:66
+#: src/lint/browse.py:68
 msgid "Rule"
 msgstr "Quy tắc"
 
-#: src/lint/browse.py:67
+#: src/lint/browse.py:69
 msgid "Saved"
 msgstr "Đã lưu"
 
-#: src/lint/browse.py:68
+#: src/lint/browse.py:70
 msgid "Close"
 msgstr "Đóng"
 
-#: src/lint/browse.py:69
+#: src/lint/browse.py:71
 msgid "pass"
 msgstr "đạt"
 
-#: src/lint/browse.py:70
+#: src/lint/browse.py:72
 msgid "Light"
 msgstr "Sáng"
 
-#: src/lint/browse.py:71
+#: src/lint/browse.py:73
 msgid "Dark"
 msgstr "Tối"
 
-#: src/lint/browse.py:72
+#: src/lint/browse.py:74
+msgid "Theme"
+msgstr "Chủ đề"
+
+#: src/lint/browse.py:75
 msgid "Sort"
 msgstr "Sắp xếp"
 
-#: src/lint/browse.py:73
+#: src/lint/browse.py:76
 msgid "ID"
 msgstr "ID"
 
-#: src/lint/browse.py:74
+#: src/lint/browse.py:77
 msgid "Status"
 msgstr "Trạng thái"
 
-#: src/lint/browse.py:75
+#: src/lint/browse.py:78
 msgid "Name"
 msgstr "Tên"
 
-#: src/lint/browse.py:76
+#: src/lint/browse.py:79
 msgid "Request for new"
 msgstr "Đề xuất mới"
 
-#: src/lint/browse.py:78
+#: src/lint/browse.py:81
 msgid "Suggest a new lint rule (what to check, why, how)…"
 msgstr "Đề xuất quy tắc lint mới (kiểm gì, vì sao, thế nào)…"
 
-#: src/lint/browse.py:80
+#: src/lint/browse.py:83
 #, python-format
 msgid "First file: %s …"
 msgstr "Tệp đầu: %s …"
 
-#: src/lint/browse.py:81
+#: src/lint/browse.py:84
 msgid "Related files"
 msgstr "Tệp liên quan"
 
-#: src/lint/browse.py:554
+#: src/lint/browse.py:567
 #, python-format
 msgid "zfr lint browse: %s"
 msgstr "zfr lint duyệt: %s"
 
-#: src/lint/browse.py:555
-msgid "Press Ctrl+C to stop."
-msgstr "Nhấn Ctrl+C để dừng."
+#: src/lint/docs.py:120 src/lint/docs.py:132
+msgid "Overview"
+msgstr "Tổng quan"
 
-#: src/lint/debian.py:42
-#, python-format
-msgid "Build-Depends has %s"
-msgstr "Build-Depends có %s"
-
-#: src/lint/debian.py:48
-#, python-format
-msgid "Build-Depends missing %s"
-msgstr "Build-Depends thiếu %s"
-
-#: src/lint/debian.py:50
-#, python-format
-msgid "Add %s to Build-Depends (zephyr packages build with Meson + AsciiDoc man pages)."
-msgstr "Thêm %s vào Build-Depends (gói zephyr được xây bằng Meson + trang man AsciiDoc)."
-
-#: src/lint/debian.py:54
-msgid "debhelper-compat present"
-msgstr "có debhelper-compat"
-
-#: src/lint/debian.py:60
-msgid "Build-Depends missing debhelper-compat (= 13)"
-msgstr "Build-Depends thiếu debhelper-compat (= 13)"
-
-#: src/lint/debian.py:62
-msgid "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
-msgstr "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
-
-#: src/lint/debian.py:80
-msgid "Package stanza missing Architecture"
-msgstr "khổ Package thiếu Architecture"
-
-#: src/lint/debian.py:82
-msgid "Architecture: all  (scripts) or any (compiled)."
-msgstr "Architecture: all  (tập lệnh) hoặc any (đã biên dịch)."
-
-#: src/lint/debian.py:91
-#, python-format
-msgid "Architecture: %s (bash + Meson executable)"
-msgstr "Architecture: %s (bash + Meson khả năng)"
-
-#: src/lint/debian.py:100
-#, python-format
-msgid "bash packages should be Architecture: all (got %s)"
-msgstr "gói bash nên là Architecture: all (nhận được %s)"
-
-#: src/lint/debian.py:102
-msgid "Architecture: all"
-msgstr "Architecture: all"
-
-#: src/lint/debian.py:110
-#, python-format
-msgid "%s packages are usually Architecture: any (got all)"
-msgstr "gói %s thường là Architecture: any (nhận được all)"
-
-#: src/lint/debian.py:112 src/lint/debian.py:128
-msgid "Architecture: any"
-msgstr "Architecture: any"
-
-#: src/lint/debian.py:123
-msgid "Architecture: all but Meson has executable(); ELF binaries need Architecture: any (same class of bug as RPM BuildArch: noarch)"
-msgstr "Architecture: tất cả những gì Meson có executable(); ELF binaries cần Architecture: bất cứ thứ nào (cái lớp của vụ khổ như RPM BuildArch: noarch)"
-
-#: src/lint/debian.py:133
-#, python-format
-msgid "Architecture: %s"
-msgstr "trường Architecture: %s"
-
-#: src/lint/debian.py:138
-#, python-format
-msgid "Homepage: %s"
-msgstr "trường Homepage: %s"
-
-#: src/lint/debian.py:144
-msgid "no Homepage"
-msgstr "không có Homepage"
-
-#: src/lint/debian.py:146
-msgid "Set Homepage: to the project URL."
-msgstr "Đặt Homepage: thành URL của dự án."
-
-#: src/lint/debian.py:152
-msgid "dh meson debian/build"
-msgstr "dh với meson tại debian/build"
-
-#: src/lint/debian.py:158
-msgid "debian/rules is not dh --buildsystem=meson --builddirectory=debian/build"
-msgstr "debian/rules không phải dh --buildsystem=meson --builddirectory=debian/build"
-
-#: src/lint/debian.py:161
-#, no-python-format
-msgid ""
-"Use:\n"
-"#!/usr/bin/make -f\n"
-"\n"
-"%:\n"
-"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
-msgstr ""
-"Sử dụng:\n"
-"#!/usr/bin/make -f\n"
-"\n"
-"%:\n"
-"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
-
-#: src/lint/debian.py:167
-msgid "copyright mentions AGPL"
-msgstr "copyright đề cập AGPL"
-
-#: src/lint/debian.py:173
-msgid "debian/copyright does not mention AGPL"
-msgstr "debian/copyright không đề cập AGPL"
-
-#: src/lint/debian.py:175
-msgid "Use the template debian/copyright (License: AGPL-3+)."
-msgstr "Dùng bản mẫu debian/copyright (License: AGPL-3+)."
-
-#: src/lint/debian.py:181
-#, python-format
-msgid "source format %s"
-msgstr "định dạng nguồn %s"
-
-#: src/lint/debian.py:190
-#, python-format
-msgid "VERSION=%(file)r != changelog %(changelog)r"
-msgstr "VERSION=%(file)r != nhật ký %(changelog)r"
-
-#: src/lint/debian.py:192
-msgid "VERSION should match the latest debian/changelog entry (pre-commit hook updates it). Git describe may still differ."
-msgstr "VERSION phải khớp với mục mới nhất trong debian/changelog (móc pre-commit cập nhật nó). Git describe vẫn có thể khác."
-
-#: src/lint/debian.py:198
-#, python-format
-msgid "VERSION matches changelog %s"
-msgstr "VERSION khớp nhật ký %s"
-
-#: src/lint/debian.py:211
-msgid "bash-shlib used in sources but missing from Depends"
-msgstr "bash-shlib dùng trong nguồn nhưng mất từ Depends"
-
-#: src/lint/debian.py:213
-msgid "Depends: bash, bash-shlib, ${misc:Depends}"
-msgstr "Depends: bash, bash-shlib, ${misc:Depends}"
-
-#: src/lint/debian.py:218
-msgid "Depends includes bash-shlib"
-msgstr "Depends có bash-shlib"
-
-#: src/lint/debian.py:225
-msgid "Depends lists bash-shlib but sources do not use it"
-msgstr "Depends danh sách bash-shlib nhưng nguồn không dùng nó"
-
-#: src/lint/debian.py:227
-msgid "Drop bash-shlib from Depends unless scripts `. shlib` / shlib-import."
-msgstr "Bỏ bash-shlib từ Depends trừ khi số `. shlib` / shlib-import."
-
-#: src/lint/debian.py:237
-msgid "Priority: extra is deprecated"
-msgstr "Priority: extra đã lỗi thời"
-
-#: src/lint/debian.py:239
-msgid "Priority: optional (run `zfr ize` to fix)."
-msgstr "Priority: chọn lựa chọn (hãy chạy `zfr ize` để sửa)."
-
-#: src/lint/debian.py:243
-#, python-format
-msgid "Priority: %s"
-msgstr "vai trò: %s"
-
-#: src/lint/debian.py:250
-msgid "extended Description present"
-msgstr "đã có Description mở rộng"
-
-#: src/lint/debian.py:257
-msgid "Description missing extended paragraph"
-msgstr "Description thiếu đoạn mở rộng"
-
-#: src/lint/debian.py:259
-msgid "Add an indented continuation line after the synopsis (run `zfr ize`)."
-msgstr "Thêm một đường tiếp tục cấp sau sinopsis (chạy `zfr ize`)."
-
-#: src/lint/docs.py:236
-#, python-format
-msgid "Checker `%s` in `zfr lint`."
-msgstr "Bộ kiểm `%s` trong `zfr lint`."
-
-#: src/lint/docs.py:237
-msgid "varies"
-msgstr "thay đổi"
-
-#: src/lint/docs.py:259
+#: src/lint/docs.py:165
 msgid "No Solve mapping"
 msgstr "Không có ánh xạ Solve"
 
-#: src/lint/docs.py:261
+#: src/lint/docs.py:167
 msgid "This finding has no `zfr ize --only …` shortcut. Follow the fix text (or a broader `zfr ize` if several related gaps exist), then re-lint."
 msgstr "Phát hiện này không có lối tắt `zfr ize --only …`. Làm theo văn bản sửa (hoặc `zfr ize` rộng hơn nếu có nhiều khoảng trống liên quan), rồi lint lại."
 
-#: src/lint/docs.py:272
+#: src/lint/docs.py:176
 msgid "Solve / ize"
 msgstr "Solve và ize"
 
-#: src/lint/docs.py:274
+#: src/lint/docs.py:178
 #, python-format
 msgid ""
 "Clicking Solve runs only: %(targets)s.\n"
@@ -1103,159 +1036,11 @@ msgstr ""
 "CLI tương đương: `%(cmd)s`\n"
 "Dùng `-n` cho kế hoạch khô. Đầu ra được bắt bằng fdmux (stdout/stderr có thứ tự)."
 
-#: src/lint/gitignore.py:94
-msgid "missing root .gitignore"
-msgstr "thiếu Cargo.toml"
+#: src/lint/docs.py:196
+msgid "Detail"
+msgstr "Chi tiết"
 
-#: src/lint/gitignore.py:97
-msgid "Add a root .gitignore covering node_modules/, dist/, and other build artifacts. Component dirs (backend/, web/, …) should get their own .gitignore too."
-msgstr "Thêm một .gitignore rút node_modules/, dist/, và những thiết bị xây dựng khác. Thư mục phần phần (backend/, web/, ...) cũng nên có .gitignore."
-
-#: src/lint/gitignore.py:107
-msgid "root .gitignore present"
-msgstr "đã có .gitignore gốc"
-
-#: src/lint/gitignore.py:116
-#, python-format
-msgid "root .gitignore missing common patterns: %s"
-msgstr "rồ .gitignore mặt thường không có: %s"
-
-#: src/lint/gitignore.py:118
-#, python-format
-msgid "Add %s to the project-root .gitignore."
-msgstr "Thêm %s vào dự án-root .gitignore."
-
-#: src/lint/gitignore.py:126
-msgid "root .gitignore covers node_modules/ and dist/"
-msgstr "rao .gitignore phục node_modules/ và dist/"
-
-#: src/lint/gitignore.py:136
-#, python-format
-msgid "root .gitignore could also ignore: %s"
-msgstr "rao .gitignore cũng có thể không bỏ lời: %s"
-
-#: src/lint/gitignore.py:153
-#, python-format
-msgid "missing %s (component directory exists)"
-msgstr "mất %s (tập tin tốt có)"
-
-#: src/lint/gitignore.py:155
-#, python-format
-msgid "Add %s covering: %s"
-msgstr "Thêm %s phát hiện: %s"
-
-#: src/lint/gitignore.py:166
-msgid "%s missing patterns: %s"
-msgstr "thiếu %s"
-
-#: src/lint/gitignore.py:168
-#, python-format
-msgid "Add to %s: %s"
-msgstr "Thêm vào %s: %s"
-
-#: src/lint/gitignore.py:176
-#, python-format
-msgid "%s covers required patterns"
-msgstr "%s phân phần mẫu cần thiết"
-
-#: src/lint/hardcoded.py:161
-msgid "zfr CLI package uses configure_file wrappers for install paths"
-msgstr "Gói zfr CLI sử dụng configure_file wrappers cho các đường dẫn cài đặt"
-
-#: src/lint/hardcoded.py:191
-#, python-format
-msgid "hardcoded install path %(sample)s in %(rel)s"
-msgstr "đường dẫn cài đặt mã cứng %(sample)s trong %(rel)s"
-
-#: src/lint/hardcoded.py:196 src/lint/i18n_check.py:289
-#: src/lint/i18n_check.py:327 src/lint/i18n_check.py:345
-#: src/lint/leftovers.py:127 src/lint/template.py:194 src/lint/template.py:209
-#: src/lint/template.py:215
-#, python-format
-msgid " (+%d more)"
-msgstr " (+%d nữa)"
-
-#: src/lint/hardcoded.py:205
-msgid "Replace with meson configure_file placeholders (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): rename to *.in and run `zfr ize`."
-msgstr "Thay bằng các chỗ giữ chỗ meson configure_file (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): đổi tên thành *.in và chạy `zfr ize`."
-
-#: src/lint/hardcoded.py:219
-#, python-format
-msgid "hardcoded version %(sample)s in %(rel)s"
-msgstr "phiên bản cứng %(sample)s trong %(rel)s"
-
-#: src/lint/hardcoded.py:224
-msgid "Use @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h (C/C++). Run `zfr ize`."
-msgstr "Sử dụng @VERSION@ (scripts → *.in + configure_file) hoặc PROJECT_VERSION từ config.h (C/C++). Chạy `zfr ize`."
-
-#: src/lint/hardcoded.py:236
-msgid "no hardcoded install paths or project version strings in sources"
-msgstr "không có đường dẫn cài đặt hoặc chuỗi phiên bản dự án được mã hóa cứng trong mã nguồn"
-
-#: src/lint/i18n_check.py:62
-#, python-format
-msgid "l10n level %s: no locale coverage required"
-msgstr "mức l10n %s: không yêu cầu phủ locale"
-
-#: src/lint/i18n_check.py:71
-#, python-format
-msgid "l10n level %(level)s (%(count)d locales)"
-msgstr "mức l10n %(level)s (%(count)d locale)"
-
-#: src/lint/i18n_check.py:84
-msgid "no po/ directory (optional unless the project uses gettext)"
-msgstr "không có thư mục po/ (tùy chọn trừ khi dự án dùng gettext)"
-
-#: src/lint/i18n_check.py:85
-#, python-format
-msgid "If the app is translated, add po/ with LINGUAS + *.po and i18n.gettext() in meson.build. Required locales at %(level)s: %(locales)s (source language %(source)s)."
-msgstr "Nếu ứng dụng được dịch, thêm po/ với LINGUAS + *.po và i18n.gettext() trong meson.build. Locale bắt buộc ở %(level)s: %(locales)s (ngôn ngữ nguồn %(source)s)."
-
-#: src/lint/i18n_check.py:103
-msgid "po/ exists but po/LINGUAS is missing or empty"
-msgstr "po/ tồn tại nhưng po/LINGUAS thiếu hoặc trống"
-
-#: src/lint/i18n_check.py:105
-#, python-format
-msgid ""
-"Create po/LINGUAS listing at least:\n"
-"%(locales)s\n"
-"(English/%(source)s is the msgid source and is not listed.)"
-msgstr ""
-"Tạo po/LINGUAS liệt kê ít nhất:\n"
-"%(locales)s\n"
-"(tiếng Anh/%(source)s là nguồn msgid và không được liệt kê.)"
-
-#: src/lint/i18n_check.py:124
-#, python-format
-msgid "po/LINGUAS missing %(level)s locale(s): %(locales)s"
-msgstr "po/LINGUAS thiếu locale %(level)s: %(locales)s"
-
-#: src/lint/i18n_check.py:127
-#, python-format
-msgid "Level %(level)s requires primaries: %(locales)s (source %(source)s; legacy es→es_MX, pt→pt_BR). Run `zfr i18n -b` to auto-generate child locales."
-msgstr "Cấp %(level)s cần ngôn ngữ chính: %(locales)s (nguồn %(source)s; cũ es→es_MX, pt→pt_BR). Chạy `zfr i18n -b` để tự tạo locale con."
-
-#: src/lint/i18n_check.py:142
-#, python-format
-msgid "po/LINGUAS covers %s primary locale set"
-msgstr "po/LINGUAS bao phủ tập locale chính %s"
-
-#: src/lint/i18n_check.py:159
-#, python-format
-msgid "LINGUAS entries without po/<locale>.po: %s"
-msgstr "mục LINGUAS không có po/<locale>.po: %s"
-
-#: src/lint/i18n_check.py:161
-msgid "For each locale: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U --no-wrap po/<locale>.po <domain>.pot"
-msgstr "Với mỗi locale: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U po/<locale>.po <domain>.pot"
-
-#: src/lint/i18n_check.py:177
-#, python-format
-msgid "%(level)s locale .po files present (%(count)d)"
-msgstr "có tệp .po locale %(level)s (%(count)d)"
-
-#: src/lint/i18n_check.py:198
+#: src/lint/i18n_check.py:58
 msgid ""
 "Prefer `poedit` for catalog updates (no custom patch scripts). Translate new msgids yourself, then batch-apply:\n"
 "  poedit -l ab,de,fg <<EOT\n"
@@ -1265,436 +1050,15 @@ msgid ""
 "For whole-document README/man (adoc), `googletranslator` with http-proxy http://localhost:8118 can help; do not use it for gettext."
 msgstr "Ưu tiên `poedit` cho cập nhật danh mục (không dùng script sửa lỗi tùy chỉnh). Tự dịch các msgid mới, sau đó áp dụng theo lô:\\n  poedit -l ab,de,fg <<EOT\\n  <msgid>\\t<ab>\\t<de>\\t<fg>\\n  ...\\n  EOT\\nĐối với README/man toàn bộ tài liệu (adoc), `googletranslator` với http-proxy http://localhost:8118 có thể giúp; không dùng nó cho gettext."
 
-#: src/lint/i18n_check.py:238
+#: src/lint/i18n_check.py:131
 #, python-format
 msgid "%d empty"
 msgstr "%d trống"
 
-#: src/lint/i18n_check.py:240
+#: src/lint/i18n_check.py:133
 #, python-format
 msgid "%d omitted msgid-copy"
 msgstr "%d bỏ qua msgid-copy"
-
-#: src/lint/i18n_check.py:254
-#, python-format
-msgid "gettext catalogs use line wrapping: %s"
-msgstr "gettext dùng bộ đường: %s"
-
-#: src/lint/i18n_check.py:256
-msgid "Run `zfr ize` (ZI0016) or `msgcat --no-wrap -o file.po file.po` on each catalog; use msgmerge --no-wrap when updating from .pot."
-msgstr "Chạy `zfr ize` (ZI0016) hoặc `msgcat --no-wrap -o file.po file.po` trên mỗi bản thực; dùng msgmerge --no-wrap khi tạo hình từ .pot."
-
-#: src/lint/i18n_check.py:265
-msgid "gettext catalogs use --no-wrap (no line wrapping)"
-msgstr "gettext dùng --no-wrap (cái bộ đường không có)"
-
-#: src/lint/i18n_check.py:274
-#, python-format
-msgid " (%d packaging field/snippet msgids are keep-English and not counted)"
-msgstr "(%d trường đóng gói/snippet msgids được giữ bằng tiếng Anh và không được tính)"
-
-#: src/lint/i18n_check.py:284
-#, python-format
-msgid "gettext catalog(s) have empty msgstr or omitted translations: %s"
-msgstr "Các bản dịch gettext có msgstr trống hoặc bỏ sót các bản dịch: %s"
-
-#: src/lint/i18n_check.py:293
-#, python-format
-msgid "Empty msgstr and msgstr identical to msgid are omissions when a primary locale (zh_CN) translated the same msgid. Packaging field literals and code snippets that zh_CN also leaves in English do not need translation. %(poedit)s"
-msgstr "msgstr trống và msgstr giống với msgid là những thiếu sót khi một ngôn ngữ chính (zh_CN) dịch cùng msgid. Việc đóng gói các hằng số trường và đoạn mã mà zh_CN cũng để nguyên bằng tiếng Anh không cần dịch. %(poedit)s"
-
-#: src/lint/i18n_check.py:306
-#, python-format
-msgid "gettext catalog(s) effectively untranslated (≤20%%): %s"
-msgstr "danh mục gettext chưa được dịch hiệu quả (≤20%%): %s"
-
-#: src/lint/i18n_check.py:309
-#, python-format
-msgid "Empty msgstr and msgid→msgstr copies count as untranslated (English variants en_AU/en_GB/… are exempt when msgid is English). At ≤20%% completion, rewrite the whole .po by hand — do not write patch/sed scripts. %(poedit)s"
-msgstr "msgstr và msgid trống → bản sao msgstr được coi là chưa dịch (các biến thể tiếng Anh en_AU/en_GB/… được miễn khi msgid là tiếng Anh). Khi hoàn thành ≤20%%, hãy viết lại toàn bộ .po bằng tay — không viết script patch/sed. %(poedit)s"
-
-#: src/lint/i18n_check.py:321
-#, python-format
-msgid "gettext catalogs have usable translation coverage (%s)"
-msgstr "gettext dùng bộ đường: %s"
-
-#: src/lint/i18n_check.py:339
-#, python-format
-msgid "gettext catalogs above 20%% completion (%s)"
-msgstr "gettext dùng bộ đường: %s"
-
-#: src/lint/i18n_check.py:382
-#, python-format
-msgid "missing whole-document man translations for %(level)s: %(files)s"
-msgstr "thiếu bản dịch man toàn văn cho %(level)s: %(files)s"
-
-#: src/lint/i18n_check.py:385
-#, python-format
-msgid "Hand-translate man/<locale>/<name>.adoc (full document, not po4a). %(level)s requires: %(locales)s."
-msgstr "Dịch tay docs/<locale>/<name>.adoc (toàn bộ tài liệu, không phải po4a). %(level)s yêu cầu: %(locales)s."
-
-#: src/lint/i18n_check.py:395
-#, python-format
-msgid "%s whole-document man translations present"
-msgstr "có bản dịch man toàn văn %s"
-
-#: src/lint/i18n_check.py:404
-#, python-format
-msgid "man translation still contains the English Name line: %s"
-msgstr "bản dịch man vẫn còn dòng Name tiếng Anh: %s"
-
-#: src/lint/i18n_check.py:407
-msgid "Translate the Name line; do not leave the English wording. For long adoc, googletranslator with http-proxy http://localhost:8118 can help (not for gettext)."
-msgstr "Dịch dòng Tên; không để nguyên từ tiếng Anh. Đối với adoc dài, googletranslator với http-proxy http://localhost:8118 có thể giúp (không dùng cho gettext)."
-
-#: src/lint/i18n_check.py:417
-msgid "no po/: man locale translations not required"
-msgstr "không phải po/: bản bản bản thân của người không cần thiết"
-
-#: src/lint/identity.py:57
-#, python-format
-msgid "%(label)s is %(val)r, expected %(expected)r (directory name)"
-msgstr "%(label)s là %(val)r, kỳ vọng %(expected)r (tên thư mục)"
-
-#: src/lint/identity.py:60
-#, python-format
-msgid "Set %(label)s to %(expected)r, or rename the directory. Use `zfr rename %(expected)s` if leftover template names remain."
-msgstr "Đặt %(label)s thành %(expected)r, hoặc đổi tên thư mục. Dùng `zfr rename %(expected)s` nếu còn tên từ bản mẫu."
-
-#: src/lint/identity.py:66
-#, python-format
-msgid "%(label)s=%(val)s"
-msgstr "%(label)s=%(val)s"
-
-#: src/lint/identity.py:69
-#, python-format
-msgid "meson project name=%s"
-msgstr "tên dự án meson=%s"
-
-#: src/lint/identity.py:75
-#, python-format
-msgid "debian Source=%(source)r != meson project=%(meson)r"
-msgstr "debian Source=%(source)r != dự án meson=%(meson)r"
-
-#: src/lint/identity.py:78
-msgid "Keep Source, Package, and meson project() name identical."
-msgstr "Giữ Source, Package và tên meson project() giống nhau."
-
-#: src/lint/identity.py:82
-#, python-format
-msgid "Source=%s"
-msgstr "Source=%s"
-
-#: src/lint/identity.py:95
-#, python-format
-msgid "spec Name=%(spec)r != debian/meson name %(want)r"
-msgstr "spec Name=%(spec)r != tên debian/meson %(want)r"
-
-#: src/lint/identity.py:99
-#, python-format
-msgid "Set Name: %s in the spec (same as debian Source)."
-msgstr "Đặt Name: %s trong spec (giống debian Source)."
-
-#: src/lint/identity.py:103
-#, python-format
-msgid "spec Name=%s"
-msgstr "spec Name=%s"
-
-#: src/lint/lang_bits.py:31
-#, python-format
-msgid "legacy example module %s; use commons or a specific name"
-msgstr "mô-đun ví dụ cũ %s; dùng commons hoặc một tên cụ thể"
-
-#: src/lint/lang_bits.py:33
-msgid "Rename to src/commons.* (template convention) or a project-specific module name."
-msgstr "Đổi tên thành src/commons.* (quy ước bản mẫu) hoặc tên mô-đun riêng của dự án."
-
-#: src/lint/lang_bits.py:44
-#, python-format
-msgid "%s is only a template example; can be removed if unnecessary"
-msgstr "%s chỉ là ví dụ bản mẫu cho các hàm trợ giúp dùng chung"
-
-#: src/lint/lang_bits.py:46
-msgid "commons.* is only a template example for shared helpers and can be removed if unnecessary. Prefer a concrete module name in real projects (e.g. stream_copy.py, bulk.h). clib/cpplib keep lib.c/lib.cpp as their shared library entry."
-msgstr "common_lib / commons nghĩa là “tách các phần tái sử dụng”, nhưng tên tệp phải cụ thể. Trong dự án thật, đổi thành mô-đun xác định (ví dụ stream_copy.py, bulk.h). clib/cpplib giữ lib.c/lib.cpp làm lối vào thư viện dùng chung."
-
-#: src/lint/layout.py:35
-msgid "Add a top-level meson.build with project(...)."
-msgstr "Thêm meson.build cấp trên cùng với project(...)."
-
-#: src/lint/layout.py:36
-msgid "Run `zfr ize` (or `zfr create`) to install the standard AGPL-3.0 LICENSE."
-msgstr "Chạy `zfr ize` (hoặc `zfr create`) để cài đặt AGPL-3.0 LICENSE chuẩn."
-
-#: src/lint/layout.py:37
-msgid "Add README.md describing this project."
-msgstr "Thêm README.md mô tả dự án này."
-
-#: src/lint/layout.py:38
-msgid "Add debian/ packaging (copy debian/ from the language template)."
-msgstr "Thêm đóng gói debian/ (sao chép debian/ từ bản mẫu ngôn ngữ)."
-
-#: src/lint/layout.py:39
-msgid "Add debian/changelog (zfr create writes one; or use dch)."
-msgstr "Thêm debian/changelog (zfr create ghi một bản; hoặc dùng dch)."
-
-#: src/lint/layout.py:40
-msgid "Add debian/copyright in machine-readable format, License: AGPL-3+."
-msgstr "Thêm debian/copyright ở định dạng máy đọc được, License: AGPL-3+."
-
-#: src/lint/layout.py:41
-msgid "Add debian/rules using dh --buildsystem=meson --builddirectory=debian/build."
-msgstr "Thêm debian/rules dùng dh --buildsystem=meson --builddirectory=debian/build."
-
-#: src/lint/layout.py:42
-msgid "Add debian/source/format (typically '3.0 (native)')."
-msgstr "Thêm debian/source/format (thường là '3.0 (native)')."
-
-#: src/lint/layout.py:46 src/lint/layout.py:55
-#, python-format
-msgid "present: %s"
-msgstr "có: %s"
-
-#: src/lint/layout.py:49 src/lint/layout.py:62
-#, python-format
-msgid "missing %s"
-msgstr "thiếu %s"
-
-#: src/lint/layout.py:65
-msgid "Add README-zh_CN.md (Simplified Chinese summary), matching other zephyr templates (legacy README-zh.md was renamed)."
-msgstr "Thêm README-zh.md (tóm tắt tiếng Trung), cho khớp các bản mẫu zephyr khác."
-
-#: src/lint/layout.py:74
-#, python-format
-msgid "AsciiDoc man sources: %s"
-msgstr "Nguồn man AsciiDoc: %s"
-
-#: src/lint/layout.py:81
-msgid "no man/*.adoc man page source"
-msgstr "không có nguồn trang man docs/*.adoc"
-
-#: src/lint/layout.py:83
-msgid "Add man/<puff>.adoc and a meson custom_target with asciidoctor -b manpage (see any language template)."
-msgstr "Thêm docs/<puff>.adoc và một custom_target meson với asciidoctor -b manpage (xem bất kỳ mẫu ngôn ngữ nào)."
-
-#: src/lint/layout.py:108
-#, python-format
-msgid "bash completion: %s"
-msgstr "bổ sung bash: %s"
-
-#: src/lint/layout.py:119
-msgid "no *.bash bash-completion script at project root"
-msgstr "không có tập lệnh bash-completion *.bash ở gốc dự án"
-
-#: src/lint/layout.py:121
-msgid "Add <puff>.bash (or completions/<puff>.in) and install it to datadir/bash-completion/completions renamed to the command name (see meson.build in the template)."
-msgstr "Thêm <puff>.bash và cài vào datadir/bash-completion/completions, đổi tên thành tên lệnh (xem meson.build trong mẫu)."
-
-#: src/lint/layout.py:129
-msgid "VERSION file present"
-msgstr "có tệp VERSION"
-
-#: src/lint/layout.py:135
-msgid "no VERSION file (changelog snapshot for tarball builds)"
-msgstr "không có tệp VERSION (ảnh chụp changelog cho bản dựng tarball)"
-
-#: src/lint/layout.py:137
-msgid "Create VERSION with the latest debian/changelog version (one line). Run `zfr ize` for `.githooks/pre-commit`, then `git config core.hooksPath .githooks`."
-msgstr "Tạo VERSION với phiên bản debian/changelog mới nhất (một dòng). Bật .githooks/pre-commit: git config core.hooksPath .githooks"
-
-#: src/lint/layout.py:232
-msgid "no .githooks/pre-commit to sync VERSION from debian/changelog"
-msgstr "không có .githooks/pre-commit để đồng bộ VERSION từ debian/changelog"
-
-#: src/lint/layout.py:234
-msgid "Run `zfr ize` (or `zfr create`) to install `.githooks/pre-commit` and set `git config core.hooksPath .githooks`. The hook syncs VERSION from debian/changelog."
-msgstr "Chạy `zfr ize` (hoặc `zfr create`) để cài đặt `.githooks/pre-commit` và thiết lập `git config core.hooksPath .githooks`. Hook sẽ đồng bộ VERSION từ debian/changelog."
-
-#: src/lint/layout.py:246
-#, python-format
-msgid "pre-commit syncs VERSION from debian/changelog (%s)"
-msgstr "pre-commit đồng bộ VERSION từ debian/changelog (%s)"
-
-#: src/lint/layout.py:254
-#, python-format
-msgid "%s exists but does not sync VERSION from debian/changelog"
-msgstr "%s tồn tại nhưng không đồng bộ VERSION từ debian/changelog"
-
-#: src/lint/layout.py:256
-msgid "Run `zfr ize` to reset the standard pre-commit hook (reads debian/changelog, writes VERSION)."
-msgstr "Chạy `zfr ize` để đặt lại hook pre-commit chuẩn (đọc debian/changelog, ghi VERSION)."
-
-#: src/lint/leftovers.py:49
-#, python-format
-msgid "%s keeps the template placeholder banner (apps must rewrite it)"
-msgstr "%s vẫn giữ biểu ngữ chỗ trống của mẫu (ứng dụng phải viết lại)"
-
-#: src/lint/leftovers.py:52
-msgid "After `zfr create`/`zfr rename`, rewrite this README and remove the generated-from-template banner. Templates should keep this banner."
-msgstr "Sau `zfr create`/`zfr rename`, viết lại README này và gỡ biểu ngữ generated-from-template. Các mẫu nên giữ biểu ngữ này."
-
-#: src/lint/leftovers.py:61
-#, python-format
-msgid "%s still has the template placeholder banner"
-msgstr "%s vẫn còn biểu ngữ chỗ trống của mẫu"
-
-#: src/lint/leftovers.py:64
-#, python-format
-msgid "Rewrite %s for this project. Remove the generated-from-template banner and describe the real commands, build, and license."
-msgstr "Viết lại %s cho dự án này. Gỡ biểu ngữ generated-from-template và mô tả lệnh thật, bản dựng và giấy phép."
-
-#: src/lint/leftovers.py:69
-#, python-format
-msgid "%s has no template banner"
-msgstr "%s không có biểu ngữ mẫu"
-
-#: src/lint/leftovers.py:101
-#, python-format
-msgid "%s tree may contain zephyr/some_puff1 placeholders (expected)"
-msgstr "cây %s có thể chứa chỗ trống zephyr/some_puff1 (đúng như kỳ vọng)"
-
-#: src/lint/leftovers.py:132
-#, python-format
-msgid "found %(hits)d leftover template token(s) (zephyr/%(token)s): %(preview)s%(more)s"
-msgstr "tìm thấy %(hits)d mã mẫu còn lại (zephyr/%(token)s): %(preview)s%(more)s"
-
-#: src/lint/leftovers.py:134
-msgid "Run `zfr rename <project> [puff ...]` or replace remaining zephyr/some_puff1 identifiers. After create, leftover tokens mean instantiation failed."
-msgstr "Chạy `zfr rename <project> [puff ...]` hoặc thay các định danh zephyr/some_puff1 còn lại. Sau create, mã còn sót nghĩa là khởi tạo thất bại."
-
-#: src/lint/leftovers.py:138
-msgid "no leftover zephyr/some_puff1 tokens"
-msgstr "không còn mã zephyr/some_puff1"
-
-#: src/lint/meson.py:41
-msgid "project() present"
-msgstr "có project()"
-
-#: src/lint/meson.py:47
-msgid "meson.build has no project() call"
-msgstr "meson.build không có lời gọi project()"
-
-#: src/lint/meson.py:49
-msgid "project() must be the first Meson call. Copy the header from the language template."
-msgstr "project() phải là lời gọi Meson đầu tiên. Sao chép phần đầu từ mẫu ngôn ngữ."
-
-#: src/lint/meson.py:54
-#, python-format
-msgid "license %s"
-msgstr "giấy phép %s"
-
-#: src/lint/meson.py:60
-msgid "meson license is not AGPL-3.0-or-later"
-msgstr "giấy phép meson không phải AGPL-3.0-or-later"
-
-#: src/lint/meson.py:63
-#, python-format
-msgid "Set license: '%s' in project()."
-msgstr "Đặt license: '%s' trong project()."
-
-#: src/lint/meson.py:69
-#, python-format
-msgid "%s set"
-msgstr "đã đặt %s"
-
-#: src/lint/meson.py:75
-#, python-format
-msgid "missing %s (used for man pages)"
-msgstr "thiếu %s (dùng cho trang man)"
-
-#: src/lint/meson.py:77
-#, python-format
-msgid "Set %s next to project(), then pass -a project-author/email/year to asciidoctor."
-msgstr "Đặt %s cạnh project(), rồi truyền -a project-author/email/year cho asciidoctor."
-
-#: src/lint/meson.py:82
-msgid "version uses `zfr version`"
-msgstr "phiên bản dùng `zfr version`"
-
-#: src/lint/meson.py:88
-msgid "version still uses inline git describe; zephyr style is `zfr version`"
-msgstr "phiên bản vẫn dùng git describe nội tuyến; phong cách zephyr là `zfr version`"
-
-#: src/lint/meson.py:91
-msgid ""
-"In project(version: run_command(...)), prefer:\n"
-"  v=$(zfr version 2>/dev/null || true)\n"
-"  with fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
-"See bash/meson.build in the zephyr tree."
-msgstr ""
-"Trong project(version: run_command(...)), nên dùng:\n"
-"  v=$(zfr version 2>/dev/null || true)\n"
-"  với dự phòng v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
-"Xem bash/meson.build trong cây zephyr."
-
-#: src/lint/meson.py:102
-msgid "could not find `zfr version` or git describe in project version"
-msgstr "không tìm thấy `zfr version` hoặc git describe trong phiên bản dự án"
-
-#: src/lint/meson.py:104
-msgid "Use `zfr version` for project() version (see bash/meson.build)."
-msgstr "Dùng `zfr version` cho phiên bản project() (xem bash/meson.build)."
-
-#: src/lint/meson.py:109
-msgid "0.0.0 fallback present"
-msgstr "có dự phòng 0.0.0"
-
-#: src/lint/meson.py:115
-msgid "no explicit 0.0.0 fallback for missing git/VERSION"
-msgstr "không có dự phòng 0.0.0 tường minh khi thiếu git/VERSION"
-
-#: src/lint/meson.py:117
-msgid "Keep fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
-msgstr "Giữ dự phòng v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
-
-#: src/lint/meson.py:122
-msgid "asciidoctor man pages"
-msgstr "trang man qua asciidoctor"
-
-#: src/lint/meson.py:128
-msgid "meson.build does not invoke asciidoctor"
-msgstr "meson.build không gọi asciidoctor"
-
-#: src/lint/meson.py:130
-msgid "find_program('asciidoctor') and custom_target(..., '-b', 'manpage', ...)."
-msgstr "find_program('asciidoctor') và custom_target(..., '-b', 'manpage', ...)."
-
-#: src/lint/meson.py:135
-msgid "run_target look present"
-msgstr "có run_target look"
-
-#: src/lint/meson.py:141
-msgid "no run_target('look') DESTDIR preview"
-msgstr "không có xem trước DESTDIR của run_target('look')"
-
-#: src/lint/meson.py:143
-msgid "Add run_target look that meson install's into a tempdir and runs tree (see templates)."
-msgstr "Thêm run_target look để meson install vào tempdir rồi chạy tree (xem các mẫu)."
-
-#: src/lint/meson.py:148
-msgid "installs bash-completion"
-msgstr "cài bash-completion"
-
-#: src/lint/meson.py:154
-msgid "does not install bash-completion"
-msgstr "không cài bash-completion"
-
-#: src/lint/meson.py:156
-msgid "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
-msgstr "Dùng install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
-
-#: src/lint/meson.py:168
-#, python-format
-msgid "meson.build has %s foreach puff man loops; keep exactly one"
-msgstr "meson.build có %s for each puff clups man; giữ chính xác một"
-
-#: src/lint/meson.py:170
-msgid "Merge into a single `foreach puff : puffs` (or apps.keys()) loop. `zfr ize` consolidates duplicate puffs foreach blocks (legacy man_puffs is rewritten to puffs)."
-msgstr "Hội vào một `foreach puff : man_puffs` (hoặc apps.keys()) loop. `zfr ize` đặt phần man_puffs cho mỗi bông."
-
-#: src/lint/meson.py:180
-msgid "single foreach puff man loop"
-msgstr "một vòng foreach puff man"
 
 #: src/lint/report.py:111
 msgid "FAIL"
@@ -1800,19 +1164,423 @@ msgstr "Gợi ý: sau khi sửa, chạy lại `zfr lint` từ dự án (hoặc t
 msgid "AI hint: if the user requested this lint, also update debian/changelog and create verbose commits for the dirty working tree."
 msgstr "AI nhắn: nếu dùng yêu cầu lint này, cũng tạo ra debian/changelog và tạo ra phiền thiết bị cho cây làm việc khổ."
 
-#: src/lint/rpm.py:26
+#: src/lint/rules/ZL0001/rule.py:62
+#, python-format
+msgid "Split or extract cohesive sections (a package subdirectory %(subdir)s with a thin %(rel)s entry point is one option, e.g. %(example)s; externalizing helpers without a subdirectory is also fine when that fits)."
+msgstr "Tách hoặc trích các phần gắn kết (thư mục con gói %(subdir)s với điểm vào mỏng %(rel)s là một cách, ví dụ %(example)s; đưa trợ giúp ra ngoài mà không tạo thư mục con cũng ổn nếu phù hợp)."
+
+#: src/lint/rules/ZL0001/rule.py:117
+#, python-format
+msgid "%(rel)s is %(lines)d lines (>%(limit)d); file is very long"
+msgstr "%(rel)s có %(lines)d dòng (>%(limit)d); tệp rất dài"
+
+#: src/lint/rules/ZL0001/rule.py:129
+#, python-format
+msgid "%(rel)s is %(lines)d lines (>%(limit)d); consider splitting soon"
+msgstr "%(rel)s có %(lines)d dòng (>%(limit)d); hãy cân nhắc tách mô-đun sớm"
+
+#: src/lint/rules/ZL0001/rule.py:141
+msgid "no source files exceed length thresholds"
+msgstr "không có tệp nguồn nào vượt ngưỡng độ dài"
+
+#: src/lint/rules/ZL0002/rule.py:36
+msgid "no oversized source files"
+msgstr "không có tệp nguồn quá lớn"
+
+#: src/lint/rules/ZL0003/rule.py:37
+msgid "Add a top-level meson.build with project(...)."
+msgstr "Thêm meson.build cấp trên cùng với project(...)."
+
+#: src/lint/rules/ZL0003/rule.py:38
+msgid "Run `zfr ize` (or `zfr create`) to install the standard AGPL-3.0 LICENSE."
+msgstr "Chạy `zfr ize` (hoặc `zfr create`) để cài đặt AGPL-3.0 LICENSE chuẩn."
+
+#: src/lint/rules/ZL0003/rule.py:39
+msgid "Add README.md describing this project."
+msgstr "Thêm README.md mô tả dự án này."
+
+#: src/lint/rules/ZL0003/rule.py:40
+msgid "Add debian/ packaging (copy debian/ from the language template)."
+msgstr "Thêm đóng gói debian/ (sao chép debian/ từ bản mẫu ngôn ngữ)."
+
+#: src/lint/rules/ZL0003/rule.py:41
+msgid "Add debian/changelog (zfr create writes one; or use dch)."
+msgstr "Thêm debian/changelog (zfr create ghi một bản; hoặc dùng dch)."
+
+#: src/lint/rules/ZL0003/rule.py:42
+msgid "Add debian/copyright in machine-readable format, License: AGPL-3+."
+msgstr "Thêm debian/copyright ở định dạng máy đọc được, License: AGPL-3+."
+
+#: src/lint/rules/ZL0003/rule.py:43
+msgid "Add debian/rules using dh --buildsystem=meson --builddirectory=debian/build."
+msgstr "Thêm debian/rules dùng dh --buildsystem=meson --builddirectory=debian/build."
+
+#: src/lint/rules/ZL0003/rule.py:44
+msgid "Add debian/source/format (typically '3.0 (native)')."
+msgstr "Thêm debian/source/format (thường là '3.0 (native)')."
+
+#: src/lint/rules/ZL0003/rule.py:49 src/lint/rules/ZL0003/rule.py:58
+#, python-format
+msgid "present: %s"
+msgstr "có: %s"
+
+#: src/lint/rules/ZL0003/rule.py:52 src/lint/rules/ZL0003/rule.py:65
+#, python-format
+msgid "missing %s"
+msgstr "thiếu %s"
+
+#: src/lint/rules/ZL0003/rule.py:68
+msgid "Add README-zh_CN.md (Simplified Chinese summary), matching other zephyr templates (legacy README-zh.md was renamed)."
+msgstr "Thêm README-zh.md (tóm tắt tiếng Trung), cho khớp các bản mẫu zephyr khác."
+
+#: src/lint/rules/ZL0004/rule.py:41
+#, python-format
+msgid "AsciiDoc man sources: %s"
+msgstr "Nguồn man AsciiDoc: %s"
+
+#: src/lint/rules/ZL0004/rule.py:49
+msgid "no man/*.adoc man page source"
+msgstr "không có nguồn trang man docs/*.adoc"
+
+#: src/lint/rules/ZL0004/rule.py:52
+msgid "Add man/<puff>.adoc and a meson custom_target with asciidoctor -b manpage (see any language template)."
+msgstr "Thêm docs/<puff>.adoc và một custom_target meson với asciidoctor -b manpage (xem bất kỳ mẫu ngôn ngữ nào)."
+
+#: src/lint/rules/ZL0005/rule.py:56
+#, python-format
+msgid "bash completion: %s"
+msgstr "bổ sung bash: %s"
+
+#: src/lint/rules/ZL0005/rule.py:69
+msgid "no *.bash bash-completion script at project root"
+msgstr "không có tập lệnh bash-completion *.bash ở gốc dự án"
+
+#: src/lint/rules/ZL0005/rule.py:71
+msgid "Add <puff>.bash (or completions/<puff>.in) and install it to datadir/bash-completion/completions renamed to the command name (see meson.build in the template)."
+msgstr "Thêm <puff>.bash và cài vào datadir/bash-completion/completions, đổi tên thành tên lệnh (xem meson.build trong mẫu)."
+
+#: src/lint/rules/ZL0006/rule.py:36
+msgid "VERSION file present"
+msgstr "có tệp VERSION"
+
+#: src/lint/rules/ZL0006/rule.py:41
+msgid "no VERSION file (changelog snapshot for tarball builds)"
+msgstr "không có tệp VERSION (ảnh chụp changelog cho bản dựng tarball)"
+
+#: src/lint/rules/ZL0006/rule.py:44
+msgid "Create VERSION with the latest debian/changelog version (one line). Run `zfr ize` for `.githooks/pre-commit`, then `git config core.hooksPath .githooks`."
+msgstr "Tạo VERSION với phiên bản debian/changelog mới nhất (một dòng). Bật .githooks/pre-commit: git config core.hooksPath .githooks"
+
+#: src/lint/rules/ZL0007/rule.py:74
+msgid "no .githooks/pre-commit to sync VERSION from debian/changelog"
+msgstr "không có .githooks/pre-commit để đồng bộ VERSION từ debian/changelog"
+
+#: src/lint/rules/ZL0007/rule.py:77
+msgid "Run `zfr ize` (or `zfr create`) to install `.githooks/pre-commit` and set `git config core.hooksPath .githooks`. The hook syncs VERSION from debian/changelog."
+msgstr "Chạy `zfr ize` (hoặc `zfr create`) để cài đặt `.githooks/pre-commit` và thiết lập `git config core.hooksPath .githooks`. Hook sẽ đồng bộ VERSION từ debian/changelog."
+
+#: src/lint/rules/ZL0007/rule.py:90
+#, python-format
+msgid "pre-commit syncs VERSION from debian/changelog (%s)"
+msgstr "pre-commit đồng bộ VERSION từ debian/changelog (%s)"
+
+#: src/lint/rules/ZL0007/rule.py:98
+#, python-format
+msgid "%s exists but does not sync VERSION from debian/changelog"
+msgstr "%s tồn tại nhưng không đồng bộ VERSION từ debian/changelog"
+
+#: src/lint/rules/ZL0007/rule.py:101
+msgid "Run `zfr ize` to reset the standard pre-commit hook (reads debian/changelog, writes VERSION)."
+msgstr "Chạy `zfr ize` để đặt lại hook pre-commit chuẩn (đọc debian/changelog, ghi VERSION)."
+
+#: src/lint/rules/ZL0008/rule.py:43
+#, python-format
+msgid "Build-Depends has %s"
+msgstr "Build-Depends có %s"
+
+#: src/lint/rules/ZL0008/rule.py:49
+#, python-format
+msgid "Build-Depends missing %s"
+msgstr "Build-Depends thiếu %s"
+
+#: src/lint/rules/ZL0008/rule.py:51
+#, python-format
+msgid "Add %s to Build-Depends (zephyr packages build with Meson + AsciiDoc man pages)."
+msgstr "Thêm %s vào Build-Depends (gói zephyr được xây bằng Meson + trang man AsciiDoc)."
+
+#: src/lint/rules/ZL0009/rule.py:39
+msgid "debhelper-compat present"
+msgstr "có debhelper-compat"
+
+#: src/lint/rules/ZL0009/rule.py:44
+msgid "Build-Depends missing debhelper-compat (= 13)"
+msgstr "Build-Depends thiếu debhelper-compat (= 13)"
+
+#: src/lint/rules/ZL0009/rule.py:46
+msgid "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
+msgstr "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
+
+#: src/lint/rules/ZL0010/rule.py:47
+msgid "Package stanza missing Architecture"
+msgstr "khổ Package thiếu Architecture"
+
+#: src/lint/rules/ZL0010/rule.py:49
+msgid "Architecture: all  (scripts) or any (compiled)."
+msgstr "Architecture: all  (tập lệnh) hoặc any (đã biên dịch)."
+
+#: src/lint/rules/ZL0010/rule.py:58
+#, python-format
+msgid "Architecture: %s (bash + Meson executable)"
+msgstr "Architecture: %s (bash + Meson khả năng)"
+
+#: src/lint/rules/ZL0010/rule.py:66
+#, python-format
+msgid "bash packages should be Architecture: all (got %s)"
+msgstr "gói bash nên là Architecture: all (nhận được %s)"
+
+#: src/lint/rules/ZL0010/rule.py:68
+msgid "Architecture: all"
+msgstr "Architecture: all"
+
+#: src/lint/rules/ZL0010/rule.py:76
+#, python-format
+msgid "%s packages are usually Architecture: any (got all)"
+msgstr "gói %s thường là Architecture: any (nhận được all)"
+
+#: src/lint/rules/ZL0010/rule.py:78 src/lint/rules/ZL0011/rule.py:53
+msgid "Architecture: any"
+msgstr "Architecture: any"
+
+#: src/lint/rules/ZL0010/rule.py:84
+#, python-format
+msgid "Architecture: %s"
+msgstr "trường Architecture: %s"
+
+#: src/lint/rules/ZL0011/rule.py:48
+msgid "Architecture: all but Meson has executable(); ELF binaries need Architecture: any (same class of bug as RPM BuildArch: noarch)"
+msgstr "Architecture: tất cả những gì Meson có executable(); ELF binaries cần Architecture: bất cứ thứ nào (cái lớp của vụ khổ như RPM BuildArch: noarch)"
+
+#: src/lint/rules/ZL0012/rule.py:39
+#, python-format
+msgid "Homepage: %s"
+msgstr "trường Homepage: %s"
+
+#: src/lint/rules/ZL0012/rule.py:44
+msgid "no Homepage"
+msgstr "không có Homepage"
+
+#: src/lint/rules/ZL0012/rule.py:46
+msgid "Set Homepage: to the project URL."
+msgstr "Đặt Homepage: thành URL của dự án."
+
+#: src/lint/rules/ZL0013/rule.py:36
+msgid "dh meson debian/build"
+msgstr "dh với meson tại debian/build"
+
+#: src/lint/rules/ZL0013/rule.py:41
+msgid "debian/rules is not dh --buildsystem=meson --builddirectory=debian/build"
+msgstr "debian/rules không phải dh --buildsystem=meson --builddirectory=debian/build"
+
+#: src/lint/rules/ZL0013/rule.py:45
+msgid ""
+"Use:\n"
+"#!/usr/bin/make -f\n"
+"\n"
+"%:\n"
+"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
+msgstr ""
+"Sử dụng:\n"
+"#!/usr/bin/make -f\n"
+"\n"
+"%:\n"
+"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
+
+#: src/lint/rules/ZL0014/rule.py:36
+msgid "copyright mentions AGPL"
+msgstr "copyright đề cập AGPL"
+
+#: src/lint/rules/ZL0014/rule.py:41
+msgid "debian/copyright does not mention AGPL"
+msgstr "debian/copyright không đề cập AGPL"
+
+#: src/lint/rules/ZL0014/rule.py:43
+msgid "Use the template debian/copyright (License: AGPL-3+)."
+msgstr "Dùng bản mẫu debian/copyright (License: AGPL-3+)."
+
+#: src/lint/rules/ZL0015/rule.py:35
+#, python-format
+msgid "source format %s"
+msgstr "định dạng nguồn %s"
+
+#: src/lint/rules/ZL0016/rule.py:58
+#, fuzzy, python-format
+msgid "VERSION=%(file)r differs from changelog %(changelog)r; githook will sync on next commit"
+msgstr "VERSION=%(file)r != nhật ký %(changelog)r"
+
+#: src/lint/rules/ZL0016/rule.py:69
+#, python-format
+msgid "VERSION=%(file)r != changelog %(changelog)r"
+msgstr "VERSION=%(file)r != nhật ký %(changelog)r"
+
+#: src/lint/rules/ZL0016/rule.py:73
+msgid "VERSION should match the latest debian/changelog entry (pre-commit hook updates it). Git describe may still differ."
+msgstr "VERSION phải khớp với mục mới nhất trong debian/changelog (móc pre-commit cập nhật nó). Git describe vẫn có thể khác."
+
+#: src/lint/rules/ZL0016/rule.py:79
+#, python-format
+msgid "VERSION matches changelog %s"
+msgstr "VERSION khớp nhật ký %s"
+
+#: src/lint/rules/ZL0017/rule.py:48
+msgid "bash-shlib used in sources but missing from Depends"
+msgstr "bash-shlib dùng trong nguồn nhưng mất từ Depends"
+
+#: src/lint/rules/ZL0017/rule.py:50
+msgid "Depends: bash, bash-shlib, ${misc:Depends}"
+msgstr "Depends: bash, bash-shlib, ${misc:Depends}"
+
+#: src/lint/rules/ZL0017/rule.py:54
+msgid "Depends includes bash-shlib"
+msgstr "Depends có bash-shlib"
+
+#: src/lint/rules/ZL0017/rule.py:60
+msgid "Depends lists bash-shlib but sources do not use it"
+msgstr "Depends danh sách bash-shlib nhưng nguồn không dùng nó"
+
+#: src/lint/rules/ZL0017/rule.py:62
+msgid "Drop bash-shlib from Depends unless scripts `. shlib` / shlib-import."
+msgstr "Bỏ bash-shlib từ Depends trừ khi số `. shlib` / shlib-import."
+
+#: src/lint/rules/ZL0018/rule.py:39
+msgid "project() present"
+msgstr "có project()"
+
+#: src/lint/rules/ZL0018/rule.py:44
+msgid "meson.build has no project() call"
+msgstr "meson.build không có lời gọi project()"
+
+#: src/lint/rules/ZL0018/rule.py:46
+msgid "project() must be the first Meson call. Copy the header from the language template."
+msgstr "project() phải là lời gọi Meson đầu tiên. Sao chép phần đầu từ mẫu ngôn ngữ."
+
+#: src/lint/rules/ZL0019/rule.py:43
+#, python-format
+msgid "license %s"
+msgstr "giấy phép %s"
+
+#: src/lint/rules/ZL0019/rule.py:48
+msgid "meson license is not AGPL-3.0-or-later"
+msgstr "giấy phép meson không phải AGPL-3.0-or-later"
+
+#: src/lint/rules/ZL0019/rule.py:51
+#, python-format
+msgid "Set license: '%s' in project()."
+msgstr "Đặt license: '%s' trong project()."
+
+#: src/lint/rules/ZL0020/rule.py:41
+#, python-format
+msgid "%s set"
+msgstr "đã đặt %s"
+
+#: src/lint/rules/ZL0020/rule.py:47
+#, python-format
+msgid "missing %s (used for man pages)"
+msgstr "thiếu %s (dùng cho trang man)"
+
+#: src/lint/rules/ZL0020/rule.py:50
+#, python-format
+msgid "Set %s next to project(), then pass -a project-author/email/year to asciidoctor."
+msgstr "Đặt %s cạnh project(), rồi truyền -a project-author/email/year cho asciidoctor."
+
+#: src/lint/rules/ZL0021/rule.py:42
+msgid "version uses `zfr version`"
+msgstr "phiên bản dùng `zfr version`"
+
+#: src/lint/rules/ZL0021/rule.py:48
+msgid "version still uses inline git describe; zephyr style is `zfr version`"
+msgstr "phiên bản vẫn dùng git describe nội tuyến; phong cách zephyr là `zfr version`"
+
+#: src/lint/rules/ZL0021/rule.py:52
+msgid ""
+"In project(version: run_command(...)), prefer:\n"
+"  v=$(zfr version 2>/dev/null || true)\n"
+"  with fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
+"See bash/meson.build in the zephyr tree."
+msgstr ""
+"Trong project(version: run_command(...)), nên dùng:\n"
+"  v=$(zfr version 2>/dev/null || true)\n"
+"  với dự phòng v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
+"Xem bash/meson.build trong cây zephyr."
+
+#: src/lint/rules/ZL0021/rule.py:63
+msgid "could not find `zfr version` or git describe in project version"
+msgstr "không tìm thấy `zfr version` hoặc git describe trong phiên bản dự án"
+
+#: src/lint/rules/ZL0021/rule.py:65
+msgid "Use `zfr version` for project() version (see bash/meson.build)."
+msgstr "Dùng `zfr version` cho phiên bản project() (xem bash/meson.build)."
+
+#: src/lint/rules/ZL0022/rule.py:40
+msgid "0.0.0 fallback present"
+msgstr "có dự phòng 0.0.0"
+
+#: src/lint/rules/ZL0022/rule.py:45
+msgid "no explicit 0.0.0 fallback for missing git/VERSION"
+msgstr "không có dự phòng 0.0.0 tường minh khi thiếu git/VERSION"
+
+#: src/lint/rules/ZL0022/rule.py:47
+msgid "Keep fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
+msgstr "Giữ dự phòng v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
+
+#: src/lint/rules/ZL0023/rule.py:39
+msgid "asciidoctor man pages"
+msgstr "trang man qua asciidoctor"
+
+#: src/lint/rules/ZL0023/rule.py:44
+msgid "meson.build does not invoke asciidoctor"
+msgstr "meson.build không gọi asciidoctor"
+
+#: src/lint/rules/ZL0023/rule.py:46
+msgid "find_program('asciidoctor') and custom_target(..., '-b', 'manpage', ...)."
+msgstr "find_program('asciidoctor') và custom_target(..., '-b', 'manpage', ...)."
+
+#: src/lint/rules/ZL0024/rule.py:39
+msgid "run_target look present"
+msgstr "có run_target look"
+
+#: src/lint/rules/ZL0024/rule.py:44
+msgid "no run_target('look') DESTDIR preview"
+msgstr "không có xem trước DESTDIR của run_target('look')"
+
+#: src/lint/rules/ZL0024/rule.py:46
+msgid "Add run_target look that meson install's into a tempdir and runs tree (see templates)."
+msgstr "Thêm run_target look để meson install vào tempdir rồi chạy tree (xem các mẫu)."
+
+#: src/lint/rules/ZL0025/rule.py:39
+msgid "installs bash-completion"
+msgstr "cài bash-completion"
+
+#: src/lint/rules/ZL0025/rule.py:44
+msgid "does not install bash-completion"
+msgstr "không cài bash-completion"
+
+#: src/lint/rules/ZL0025/rule.py:47
+msgid "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
+msgstr "Dùng install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
+
+#: src/lint/rules/ZL0026/rule.py:41
 msgid "no packaging/rpm/*.spec (optional, but zephyr style includes RPM next to debian/)"
 msgstr "không có rpm/*.spec (tùy chọn, nhưng phong cách zephyr đặt RPM cạnh debian/)"
 
-#: src/lint/rpm.py:31
+#: src/lint/rules/ZL0026/rule.py:45
 msgid "Copy packaging/rpm/ from a language template; name the spec after the package (packaging/rpm/<Source>.spec, not zephyr.spec) and keep a Makefile using `zfr version`. Align Name/Summary/Requires/URL with debian/control. Or run `zfr ize`."
 msgstr "Sao chép rpm/ từ mẫu ngôn ngữ; đặt tên spec theo gói (rpm/<Source>.spec, không phải zephyr.spec) và giữ Makefile dùng `zfr version`. Khớp Name/Summary/Requires/URL với debian/control. Hoặc chạy `zfr ize`."
 
-#: src/lint/rpm.py:72
+#: src/lint/rules/ZL0027/rule.py:46
 msgid "packaging/rpm/Makefile uses project-local <project>/rpmbuild; zephyr style uses %_topdir ($HOME/rpmbuild, override via ~/.rpmmacros)"
 msgstr "packaging/rpm/Makefile dùng dự án-local <project>/rpmbuild; hình zephyr dùng %_topdir ($HOME/rpmbuild, thiết bằng ~/.rpmmacros)"
 
-#: src/lint/rpm.py:80
+#: src/lint/rules/ZL0027/rule.py:53
 #, python-brace-format
 msgid ""
 "TOPDIR ?= $(shell rpm --eval '%{_topdir}' 2>/dev/null)\n"
@@ -1822,77 +1590,76 @@ msgid ""
 "And make clean remove only this package's artifacts (not rm -rf $(TOPDIR)). Or run `zfr ize`."
 msgstr "TOPDIR ?= $(shell rpm --eval '%{_topdir}' 2>/dev/null) ifeq ($(strip $(TOPDIR)), TOPDIR := $(HOME)/rpmbuild entif Và làm sạch chỉ sạch những tạo vật của gói này (hớ không phải rm -rf $(TOPDIR)). Hoặc chạy `zfr ize`."
 
-#: src/lint/rpm.py:95
-#, no-python-format
+#: src/lint/rules/ZL0028/rule.py:45
 msgid "packaging/rpm/Makefile TOPDIR uses %_topdir / $HOME/rpmbuild"
 msgstr "packaging/rpm/Makefile TOPDIR dùng %_topdir / $HOME/rpmbuild"
 
-#: src/lint/rpm.py:105
+#: src/lint/rules/ZL0029/rule.py:46
 msgid "packaging/rpm/Makefile `clean` does rm -rf $(TOPDIR); unsafe when TOPDIR is $HOME/rpmbuild"
 msgstr "packaging/rpm/Makefile `clean` rm -rf $(TOPDIR); an toàn khi TOPDIR là $HOME/rpmbuild"
 
-#: src/lint/rpm.py:111
+#: src/lint/rules/ZL0029/rule.py:52
 msgid "Remove only this package's SPECS/SOURCES/RPMS/SRPMS/BUILD/BUILDROOT entries under $(TOPDIR). Or run `zfr ize`."
 msgstr "Chỉ cần bỏ những tập truyền SPECS/SOURCES/RPMS/SRPMS/BUILD/BUILDROOT trong $(TOPDIR). Hoặc chạy `zfr ize`."
 
-#: src/lint/rpm.py:124
+#: src/lint/rules/ZL0030/rule.py:48
 msgid "project-local rpmbuild/ directory present; builds should use %_topdir ($HOME/rpmbuild)"
 msgstr "dự án -local rpmbuild/ tập tin tạo tại; tạo nên dùng %_topdir ($HOME/rpmbuild)"
 
-#: src/lint/rpm.py:128
+#: src/lint/rules/ZL0030/rule.py:52
 msgid "Remove rpmbuild/ after migrating; safe to delete."
 msgstr "Bỏ rpmbuild/ sau khi chuyển chuyển; an to xóa."
 
-#: src/lint/rpm.py:139
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0031/rule.py:50
+#, python-brace-format
 msgid "spec Version is dynamic %{version}"
 msgstr "Version của spec là động %{version}"
 
-#: src/lint/rpm.py:148
+#: src/lint/rules/ZL0031/rule.py:60
 msgid "spec Version is hardcoded; zephyr style injects `zfr version`"
 msgstr "Version của spec bị ghi cứng; phong cách zephyr chèn `zfr version`"
 
-#: src/lint/rpm.py:153
+#: src/lint/rules/ZL0031/rule.py:64
 msgid "Use Version: %{version} with %{!?version:%global version 0.0.0} and freeze via packaging/rpm/Makefile (`zfr version` / `zfr version -r`)."
 msgstr "Dùng Version: %{version} với %{!?version:%global version 0.0.0} và đóng băng qua rpm/Makefile (`zfr version` / `zfr version -r`)."
 
-#: src/lint/rpm.py:161
+#: src/lint/rules/ZL0032/rule.py:39 src/lint/rules/ZL0032/rule.py:52
 msgid "License {}"
 msgstr "Giấy phép %s"
 
-#: src/lint/rpm.py:168
+#: src/lint/rules/ZL0032/rule.py:45 src/lint/rules/ZL0032/rule.py:58
 msgid "spec License is not AGPL-3.0-or-later"
 msgstr "License của spec không phải AGPL-3.0-or-later"
 
-#: src/lint/rpm.py:171
+#: src/lint/rules/ZL0032/rule.py:48 src/lint/rules/ZL0032/rule.py:60
 msgid "License:        {}"
 msgstr "License:        %s"
 
-#: src/lint/rpm.py:182
+#: src/lint/rules/ZL0033/rule.py:46
 msgid "spec URL={!r} != debian Homepage={!r}"
 msgstr "spec URL=%(url)r != debian Homepage=%(homepage)r"
 
-#: src/lint/rpm.py:186
+#: src/lint/rules/ZL0033/rule.py:49
 msgid "Set URL: to the same Homepage as debian/control."
 msgstr "Đặt URL: trùng Homepage trong debian/control."
 
-#: src/lint/rpm.py:198
+#: src/lint/rules/ZL0034/rule.py:45
 msgid "spec Summary does not match debian Description first line"
 msgstr "Summary của spec không khớp dòng đầu debian Description"
 
-#: src/lint/rpm.py:201
+#: src/lint/rules/ZL0034/rule.py:48
 msgid "Summary:        {}"
 msgstr "Summary:        %s"
 
-#: src/lint/rpm.py:207
+#: src/lint/rules/ZL0035/rule.py:38
 msgid "spec uses Meson (not autotools)"
 msgstr "spec dùng Meson (không phải autotools)"
 
-#: src/lint/rpm.py:214
+#: src/lint/rules/ZL0035/rule.py:44
 msgid "spec still uses autotools; zephyr packages build with Meson"
 msgstr "spec vẫn dùng autotools; gói zephyr được xây bằng Meson"
 
-#: src/lint/rpm.py:218
+#: src/lint/rules/ZL0035/rule.py:47
 #, python-brace-format
 msgid ""
 "%build: meson setup build --prefix=%{_prefix} ... && meson compile -C build\n"
@@ -1901,15 +1668,15 @@ msgstr ""
 "%build: meson setup build --prefix=%{_prefix} ... && meson compile -C build\n"
 "%install: meson install -C build --destdir=%{buildroot}"
 
-#: src/lint/rpm.py:231
+#: src/lint/rules/ZL0036/rule.py:45
 msgid "Makefile uses `zfr version`"
 msgstr "Makefile dùng `zfr version`"
 
-#: src/lint/rpm.py:240
+#: src/lint/rules/ZL0036/rule.py:53
 msgid "packaging/rpm/Makefile does not call `zfr version`"
 msgstr "rpm/Makefile không gọi `zfr version`"
 
-#: src/lint/rpm.py:244
+#: src/lint/rules/ZL0036/rule.py:56
 msgid ""
 "VERSION := $(shell cd \"$(SRCDIR)\" && zfr version)\n"
 "RPM_VERSION := $(shell cd \"$(SRCDIR)\" && zfr version -r)"
@@ -1917,307 +1684,1076 @@ msgstr ""
 "VERSION := $(shell cd \"$(SRCDIR)\" && zfr version)\n"
 "RPM_VERSION := $(shell cd \"$(SRCDIR)\" && zfr version -r)"
 
-#: src/lint/rpm.py:254
+#: src/lint/rules/ZL0037/rule.py:44
 msgid "no packaging/rpm/Makefile convenience targets"
 msgstr "không có mục tiêu tiện trong rpm/Makefile"
 
-#: src/lint/rpm.py:256
+#: src/lint/rules/ZL0037/rule.py:46
 msgid "Copy bash/packaging/rpm/Makefile (srpm/rpm via zfr version)."
 msgstr "Sao chép bash/rpm/Makefile (srpm/rpm qua zfr version)."
 
-#: src/lint/rpm.py:268
+#: src/lint/rules/ZL0038/rule.py:48
 msgid "bash-shlib used in sources but missing from Requires"
 msgstr "bash-shlib dùng trong nguồn nhưng mất từ Requires"
 
-#: src/lint/rpm.py:270
+#: src/lint/rules/ZL0038/rule.py:50
 msgid "Requires:       bash-shlib  (same as debian Depends)"
 msgstr "Requires:       bash-shlib  (giống debian Depends)"
 
-#: src/lint/rpm.py:284
+#: src/lint/rules/ZL0039/rule.py:45
 msgid "{} still contains Debian ${{…}} substvars (rpmbuild treats them as literal deps)"
 msgstr "{} vẫn còn có Debian ${{…}} substvars (rpmbuild đối xử họ như deps thông tin)"
 
-#: src/lint/rpm.py:290
+#: src/lint/rules/ZL0039/rule.py:51
 msgid "Strip ${misc:Depends} / ${shlibs:Depends} etc. (or run `zfr ize`)."
 msgstr "Bộ ${misc:Depends} / ${shlibs:Depends} thêm (hoặc chạy `zfr ize`)."
 
-#: src/lint/rpm.py:305
+#: src/lint/rules/ZL0040/rule.py:47
 msgid "BuildArch: noarch but Meson has executable(); rpmbuild rejects arch-dependent binaries in a noarch package"
 msgstr "BuildArch: noarch nhưng Meson có executemal(); rpmbuild bỏ bộ thiết -dependent trong một gói noarch"
 
-#: src/lint/rpm.py:312
+#: src/lint/rules/ZL0040/rule.py:53
 #, python-brace-format
 msgid "Remove BuildArch: noarch (and %global debug_package %{nil} if present). Or run `zfr ize`."
 msgstr "Bỏ BuildArch: noarch (anh %global debug_package %{nil} nếu có). Hoặc chạy `zfr ize`."
 
-#: src/lint/rpm.py:326
+#: src/lint/rules/ZL0041/rule.py:57
 #, python-brace-format
 msgid "%global debug_package %{nil} on a package with Meson executable() — debuginfo would be useful"
 msgstr "%global debug_package %{nil} trên gói với Meson executable() - debuginfo sẽ có lợi ích"
 
-#: src/lint/rpm.py:331
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0041/rule.py:62
+#, python-brace-format
 msgid "Drop %global debug_package %{nil} for ELF packages."
 msgstr "Bỏ %global debug_package %{nil} cho ELF gói."
 
-#: src/lint/rpm.py:344
+#: src/lint/rules/ZL0042/rule.py:52
 #, python-format
 msgid "script-only package lacks BuildArch: noarch; rpmbuild then builds an empty debuginfo and fails (Empty %files file debugfiles.list)"
 msgstr "tài liệu-onlygói không thêmBuildArch:noarch;rpmbuildsau đó xây dựng một vật đấtdebuginfovà thất bại (Tiếng vật%filesTập tin thông tin.list)"
 
-#: src/lint/rpm.py:352
+#: src/lint/rules/ZL0042/rule.py:59
 #, python-brace-format
 msgid "Add `BuildArch: noarch` and `%global debug_package %{nil}` (or run `zfr ize`)."
 msgstr "Thêm `BuildArch: noarch` và `%global debug_package %{nil}` (hoặc chạy `zfr ize`)."
 
-#: src/lint/rpm.py:364
+#: src/lint/rules/ZL0043/rule.py:44
 #, python-format
 msgid "RPM %files still lists template puff {}"
 msgstr "RPM %files vẫn còn danh sách mẫu phạm {}"
 
-#: src/lint/rpm.py:370
+#: src/lint/rules/ZL0043/rule.py:48
 msgid "Replace {} with real command names (or run `zfr ize`)."
 msgstr "Thay đổi {} với tên lệnh thật (hoặc chạy `zfr ize`)."
 
-#: src/lint/rpm.py:383
-#, no-python-format
+#: src/lint/rules/ZL0044/rule.py:46
+#, python-format
 msgid "%files covers gettext .mo catalogs Meson installs"
 msgstr "%files phục gettext .mo catalog Meson đặt"
 
-#: src/lint/rpm.py:394
+#: src/lint/rules/ZL0044/rule.py:57
 #, python-format
 msgid "%files omits gettext .mo; rpmbuild will reject unpackaged locale/*/LC_MESSAGES/*.mo after meson install"
 msgstr "%files bỏ gettext .mo; rpmbuild sẽ từ bỏ locale/*/LC_MESSAGES/*.mo sau khi meson đặt"
 
-#: src/lint/rpm.py:401
+#: src/lint/rules/ZL0044/rule.py:63
 #, python-brace-format
 msgid "%{_datadir}/locale/*/LC_MESSAGES/<domain>.mo  (i18n.gettext domain, not always the project name). Or run `zfr ize`."
 msgstr "%{_datadir}/locale/*/LC_MESSAGES/<domain>.mo (i18n.gettext chỗ, không luôn luôn tên dự án). Hoặc chạy `zfr ize`."
 
-#: src/lint/rpm.py:417
-#, no-python-format
+#: src/lint/rules/ZL0045/rule.py:47
+#, python-format
 msgid "%files covers locale man pages Meson installs"
 msgstr "%files phục trang man nơi tài Meson"
 
-#: src/lint/rpm.py:428
+#: src/lint/rules/ZL0045/rule.py:58
 #, python-format
 msgid "%files omits locale mans; rpmbuild will reject unpackaged $mandir/<locale>/manN pages after meson install"
 msgstr "%files bỏ mất những người địa phương; rpmbuild sẽ từ chối đổi phân phá $mandir/<locale>/manN trang sau khi meson đặt"
 
-#: src/lint/rpm.py:435
+#: src/lint/rules/ZL0045/rule.py:64
 #, python-brace-format
 msgid "%{_mandir}/*/man1/<cmd>.1*  (man/<lang>/*.adoc). Or run `zfr ize`."
 msgstr "%{_mandir}/*/man1/<cmd>.1* (docs/<lang>/*.adoc). Hoặc chạy `zfr ize`."
 
-#: src/lint/rpm.py:457
-#, no-python-format
+#: src/lint/rules/ZL0046/rule.py:53
+#, python-format
 msgid "%files covers datadir/setup scripts Meson installs"
 msgstr "%files phát hiện datadir/setup số Meson"
 
-#: src/lint/rpm.py:468
+#: src/lint/rules/ZL0046/rule.py:64
 #, python-format
 msgid "%files omits datadir/setup/*; rpmbuild will reject unpackaged postinst/prerm after meson install"
 msgstr "%files bỏ datadir/setup/*; rpmbuild sẽ từ bỏ postinst/prerm sau khi meson đặt"
 
-#: src/lint/rpm.py:474
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0046/rule.py:69
+#, python-brace-format
 msgid "%{_datadir}/setup/%{name}/  (or run `zfr ize`)."
 msgstr "%{_datadir}/setup/%{name}/ (hoặc chạy `zfr ize`)."
 
-#: src/lint/rpm.py:509
+#: src/lint/rules/ZL0047/rule.py:71
 #, python-format, python-brace-format
 msgid "%files is missing paths Meson installs: {preview}{more} (rpmbuild will fail with unpackaged or File not found)"
 msgstr "%files mất các đường Meson đặt: {preview}{more} (rpmbuild sẽ thất bại với sự thiết bị bỏ hoặc tập tin không tìm thấy)"
 
-#: src/lint/rpm.py:516
+#: src/lint/rules/ZL0047/rule.py:77
 #, python-format
 msgid "Rewrite %files from Meson install rules (bindir, completions, manN, pkgdata, perl5, includedir, sysconfdir, shlib.d, setup/). Or run `zfr ize`."
 msgstr "Hãy đặt %files từ Meson đặt luật (bindir, hoàn toàn, manN, pkgdata, perl5, includedir, sysconfdir, shlib.d, setup/). Hoặc chạy `zfr ize`."
 
-#: src/lint/rpm.py:530
+#: src/lint/rules/ZL0047/rule.py:89
 #, python-format
 msgid "%files covers Meson install set ({} entries)"
 msgstr "%files cho Meson đặt nổi ({} tập tin)"
 
-#: src/lint/rpm.py:548
+#: src/lint/rules/ZL0048/rule.py:59
 #, python-brace-format
 msgid "%files lists %{_datadir}/%{name}/ but Meson does not install package data there (Directory not found)"
 msgstr "%files danh sách %{_datadir}/%{name}/ nhưng Meson không đặt dữ liệu gói ở đó (tạo sĩ không tìm thấy)"
 
-#: src/lint/rpm.py:554
+#: src/lint/rules/ZL0048/rule.py:65
 msgid "Remove the empty pkgdata line (Java template leftover). Or run `zfr ize`."
 msgstr "Bỏ mẫu pkgdata rỗng (mấy mẫu xa xa xa xa xan). Hoặc chạy `zfr ize`."
 
-#: src/lint/rpm.py:580
+#: src/lint/rules/ZL0049/rule.py:68
 #, python-format
 msgid "%files lists completion {listed!r} but Meson installs {want!r} (File not found)"
 msgstr "%files danh sách hoàn thành {listed!r} nhưng Meson đặt {want!r} (tập tin không tìm thấy)"
 
-#: src/lint/rpm.py:586
+#: src/lint/rules/ZL0049/rule.py:74
 msgid "Use the installed basename ({}). Or run `zfr ize`."
 msgstr "Dùng tên bản vệ ({}). Hoặc chạy `zfr ize`."
 
-#: src/lint/scripts_check.py:171
+#: src/lint/rules/ZL0050/rule.py:42
+#, python-format
+msgid "l10n level %s: no locale coverage required"
+msgstr "mức l10n %s: không yêu cầu phủ locale"
+
+#: src/lint/rules/ZL0050/rule.py:49
+#, python-format
+msgid "l10n level %(level)s (%(count)d locales)"
+msgstr "mức l10n %(level)s (%(count)d locale)"
+
+#: src/lint/rules/ZL0051/rule.py:48
+msgid "no po/ directory (optional unless the project uses gettext)"
+msgstr "không có thư mục po/ (tùy chọn trừ khi dự án dùng gettext)"
+
+#: src/lint/rules/ZL0051/rule.py:50
+#, python-format
+msgid "If the app is translated, add po/ with LINGUAS + *.po and i18n.gettext() in meson.build. Required locales at %(level)s: %(locales)s (source language %(source)s)."
+msgstr "Nếu ứng dụng được dịch, thêm po/ với LINGUAS + *.po và i18n.gettext() trong meson.build. Locale bắt buộc ở %(level)s: %(locales)s (ngôn ngữ nguồn %(source)s)."
+
+#: src/lint/rules/ZL0052/rule.py:49
+msgid "po/ exists but po/LINGUAS is missing or empty"
+msgstr "po/ tồn tại nhưng po/LINGUAS thiếu hoặc trống"
+
+#: src/lint/rules/ZL0052/rule.py:52
+#, python-format
+msgid ""
+"Create po/LINGUAS listing at least:\n"
+"%(locales)s\n"
+"(English/%(source)s is the msgid source and is not listed.)"
+msgstr ""
+"Tạo po/LINGUAS liệt kê ít nhất:\n"
+"%(locales)s\n"
+"(tiếng Anh/%(source)s là nguồn msgid và không được liệt kê.)"
+
+#: src/lint/rules/ZL0053/rule.py:54
+#, python-format
+msgid "po/LINGUAS missing %(level)s locale(s): %(locales)s"
+msgstr "po/LINGUAS thiếu locale %(level)s: %(locales)s"
+
+#: src/lint/rules/ZL0053/rule.py:58
+#, python-format
+msgid "Level %(level)s requires primaries: %(locales)s (source %(source)s; legacy es→es_MX, pt→pt_BR). Run `zfr i18n -b` to auto-generate child locales."
+msgstr "Cấp %(level)s cần ngôn ngữ chính: %(locales)s (nguồn %(source)s; cũ es→es_MX, pt→pt_BR). Chạy `zfr i18n -b` để tự tạo locale con."
+
+#: src/lint/rules/ZL0053/rule.py:73
+#, python-format
+msgid "po/LINGUAS covers %s primary locale set"
+msgstr "po/LINGUAS bao phủ tập locale chính %s"
+
+#: src/lint/rules/ZL0054/rule.py:59
+#, python-format
+msgid "LINGUAS entries without po/<locale>.po: %s"
+msgstr "mục LINGUAS không có po/<locale>.po: %s"
+
+#: src/lint/rules/ZL0054/rule.py:62
+msgid "For each locale: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U --no-wrap po/<locale>.po <domain>.pot"
+msgstr "Với mỗi locale: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U po/<locale>.po <domain>.pot"
+
+#: src/lint/rules/ZL0054/rule.py:79
+#, python-format
+msgid "%(level)s locale .po files present (%(count)d)"
+msgstr "có tệp .po locale %(level)s (%(count)d)"
+
+#: src/lint/rules/ZL0055/rule.py:60
+msgid "no po/: man locale translations not required"
+msgstr "không phải po/: bản bản bản thân của người không cần thiết"
+
+#: src/lint/rules/ZL0055/rule.py:80
+#, python-format
+msgid "missing whole-document man translations for %(level)s: %(files)s"
+msgstr "thiếu bản dịch man toàn văn cho %(level)s: %(files)s"
+
+#: src/lint/rules/ZL0055/rule.py:84
+#, python-format
+msgid "Hand-translate man/<locale>/<name>.adoc (full document, not po4a). %(level)s requires: %(locales)s."
+msgstr "Dịch tay docs/<locale>/<name>.adoc (toàn bộ tài liệu, không phải po4a). %(level)s yêu cầu: %(locales)s."
+
+#: src/lint/rules/ZL0055/rule.py:94
+#, python-format
+msgid "%s whole-document man translations present"
+msgstr "có bản dịch man toàn văn %s"
+
+#: src/lint/rules/ZL0056/rule.py:73
+#, python-format
+msgid "man translation still contains the English Name line: %s"
+msgstr "bản dịch man vẫn còn dòng Name tiếng Anh: %s"
+
+#: src/lint/rules/ZL0056/rule.py:77
+msgid "Translate the Name line; do not leave the English wording. For long adoc, googletranslator with http-proxy http://localhost:8118 can help (not for gettext)."
+msgstr "Dịch dòng Tên; không để nguyên từ tiếng Anh. Đối với adoc dài, googletranslator với http-proxy http://localhost:8118 có thể giúp (không dùng cho gettext)."
+
+#: src/lint/rules/ZL0057/rule.py:68 src/lint/rules/ZL0058/rule.py:46
+#: src/lint/rules/ZL0060/rule.py:49
+#, python-format
+msgid "%(label)s is %(val)r, expected %(expected)r (directory name)"
+msgstr "%(label)s là %(val)r, kỳ vọng %(expected)r (tên thư mục)"
+
+#: src/lint/rules/ZL0057/rule.py:72 src/lint/rules/ZL0058/rule.py:54
+#: src/lint/rules/ZL0060/rule.py:57
+#, python-format
+msgid "Set %(label)s to %(expected)r, or rename the directory. Use `zfr rename %(expected)s` if leftover template names remain."
+msgstr "Đặt %(label)s thành %(expected)r, hoặc đổi tên thư mục. Dùng `zfr rename %(expected)s` nếu còn tên từ bản mẫu."
+
+#: src/lint/rules/ZL0057/rule.py:80 src/lint/rules/ZL0058/rule.py:64
+#: src/lint/rules/ZL0060/rule.py:67
+#, python-format
+msgid "%(label)s=%(val)s"
+msgstr "%(label)s=%(val)s"
+
+#: src/lint/rules/ZL0058/rule.py:72
+#, python-format
+msgid "meson project name=%s"
+msgstr "tên dự án meson=%s"
+
+#: src/lint/rules/ZL0059/rule.py:46
+#, python-format
+msgid "debian Source=%(source)r != meson project=%(meson)r"
+msgstr "debian Source=%(source)r != dự án meson=%(meson)r"
+
+#: src/lint/rules/ZL0059/rule.py:49
+msgid "Keep Source, Package, and meson project() name identical."
+msgstr "Giữ Source, Package và tên meson project() giống nhau."
+
+#: src/lint/rules/ZL0060/rule.py:72
+#, python-format
+msgid "Source=%s"
+msgstr "Source=%s"
+
+#: src/lint/rules/ZL0061/rule.py:51
+#, python-format
+msgid "spec Name=%(spec)r != debian/meson name %(want)r"
+msgstr "spec Name=%(spec)r != tên debian/meson %(want)r"
+
+#: src/lint/rules/ZL0061/rule.py:55
+#, python-format
+msgid "Set Name: %s in the spec (same as debian Source)."
+msgstr "Đặt Name: %s trong spec (giống debian Source)."
+
+#: src/lint/rules/ZL0061/rule.py:63
+#, python-format
+msgid "spec Name=%s"
+msgstr "spec Name=%s"
+
+#: src/lint/rules/ZL0062/rule.py:43
+#, python-format
+msgid "legacy example module %s; use commons or a specific name"
+msgstr "mô-đun ví dụ cũ %s; dùng commons hoặc một tên cụ thể"
+
+#: src/lint/rules/ZL0062/rule.py:46
+msgid "Rename to src/commons.* (template convention) or a project-specific module name."
+msgstr "Đổi tên thành src/commons.* (quy ước bản mẫu) hoặc tên mô-đun riêng của dự án."
+
+#: src/lint/rules/ZL0063/rule.py:50
+#, python-format
+msgid "%s is only a template example; can be removed if unnecessary"
+msgstr "%s chỉ là ví dụ bản mẫu cho các hàm trợ giúp dùng chung"
+
+#: src/lint/rules/ZL0063/rule.py:53
+msgid "commons.* is only a template example for shared helpers and can be removed if unnecessary. Prefer a concrete module name in real projects (e.g. stream_copy.py, bulk.h). clib/cpplib keep lib.c/lib.cpp as their shared library entry."
+msgstr "common_lib / commons nghĩa là “tách các phần tái sử dụng”, nhưng tên tệp phải cụ thể. Trong dự án thật, đổi thành mô-đun xác định (ví dụ stream_copy.py, bulk.h). clib/cpplib giữ lib.c/lib.cpp làm lối vào thư viện dùng chung."
+
+#: src/lint/rules/ZL0064/rule.py:41
+#, python-format
+msgid "src scripts: %s"
+msgstr "tập lệnh src: %s"
+
+#: src/lint/rules/ZL0064/rule.py:53
+#, python-format
+msgid "root scripts: %s"
+msgstr "tập lệnh src: %s"
+
+#: src/lint/rules/ZL0064/rule.py:64
+#, python-format
+msgid "setup-only package (%s); no bindir script puffs"
+msgstr "tạo gói -only (%s); không có phát sổ bindir"
+
+#: src/lint/rules/ZL0064/rule.py:76
+msgid "Meson executable + .c present; script .in not required"
+msgstr "Meson phát triển + .c; sổ .in không cần thiết"
+
+#: src/lint/rules/ZL0064/rule.py:84
+msgid "no configure_file/executable; script .in not required"
+msgstr "không phải configure_file/executable; sổ .in không cần thiết"
+
+#: src/lint/rules/ZL0064/rule.py:91
+msgid "no src/*.in or root *.in scripts"
+msgstr "không có tập lệnh src/*.in"
+
+#: src/lint/rules/ZL0064/rule.py:94
+msgid "Keep configured scripts as src/<puff>.in (preferred) or <puff>.in with @PACKAGE@/@VERSION@ and meson configure_file + install_mode rwxr-xr-x."
+msgstr "Giữ các tập lệnh cấu hình dạng src/<puff>.in với @PACKAGE@/@VERSION@ và meson configure_file + install_mode rwxr-xr-x."
+
+#: src/lint/rules/ZL0065/rule.py:33 src/lint/rules/ZL0066/rule.py:34
+#: src/lint/rules/ZL0067/rule.py:34 src/lint/rules/ZL0068/rule.py:34
+#: src/lint/rules/ZL0069/rule.py:34 src/lint/rules/ZL0070/rule.py:34
+#: src/lint/rules/ZL0071/rule.py:34 src/lint/rules/ZL0072/rule.py:34
+#: src/lint/rules/ZL0073/rule.py:34
+msgid "tests/ present"
+msgstr "có tests/"
+
+#: src/lint/rules/ZL0065/rule.py:38
+msgid "no tests/ directory"
+msgstr "không có thư mục tests/"
+
+#: src/lint/rules/ZL0065/rule.py:40
+msgid "Add tests/ and meson test() entries like the C family templates."
+msgstr "Thêm tests/ và các mục meson test() giống các mẫu họ C."
+
+#: src/lint/rules/ZL0066/rule.py:39
+msgid "no tests/ (cobol template uses cobc + meson test)"
+msgstr "không có tests/ (mẫu cobol dùng cobc + meson test)"
+
+#: src/lint/rules/ZL0066/rule.py:41
+msgid "Add tests/test_commons.sh or similar smoke test for cobc."
+msgstr "Thêm tests/test_commons.sh hoặc bài kiểm tra khói tương tự cho cobc."
+
+#: src/lint/rules/ZL0067/rule.py:39
+msgid "no tests/ (fortran template uses gfortran + meson test)"
+msgstr "không có tests/ (mẫu fortran dùng gfortran + meson test)"
+
+#: src/lint/rules/ZL0067/rule.py:41
+msgid "Add tests/test_commons.f90 and meson test() executable."
+msgstr "Thêm tests/test_commons.f90 và tệp thực thi meson test()."
+
+#: src/lint/rules/ZL0068/rule.py:39
+msgid "no tests/ (pascal template uses fpc + meson test)"
+msgstr "không có tests/ (mẫu pascal dùng fpc + meson test)"
+
+#: src/lint/rules/ZL0068/rule.py:41
+msgid "Add tests/test_commons.pas and meson test() with fpc."
+msgstr "Thêm tests/test_commons.pas và meson test() với fpc."
+
+#: src/lint/rules/ZL0069/rule.py:39
+msgid "no tests/ (D template uses ldc/dmd + meson test)"
+msgstr "không có tests/ (mẫu D dùng ldc/dmd + meson test)"
+
+#: src/lint/rules/ZL0069/rule.py:41
+msgid "Add tests/test_commons.d and meson test() executable."
+msgstr "Thêm tests/test_commons.d và tệp thực thi meson test()."
+
+#: src/lint/rules/ZL0070/rule.py:39
+msgid "no tests/ (kotlin template uses kotlinc + meson test)"
+msgstr "không có tests/ (mẫu kotlin dùng kotlinc + meson test)"
+
+#: src/lint/rules/ZL0070/rule.py:41
+msgid "Add tests/Test*.kt and meson test() compiling with kotlinc."
+msgstr "Thêm tests/Test*.kt và meson test() biên dịch bằng kotlinc."
+
+#: src/lint/rules/ZL0071/rule.py:39
+msgid "no tests/ (nim template uses unittest + meson test)"
+msgstr "không có tests/ (mẫu nim dùng unittest + meson test)"
+
+#: src/lint/rules/ZL0071/rule.py:41
+msgid "Add tests/test_*.nim and meson test() with nim r."
+msgstr "Thêm tests/test_*.nim và meson test() với nim r."
+
+#: src/lint/rules/ZL0072/rule.py:39
+msgid "no tests/ (lua template uses lua tests + meson test)"
+msgstr "không có tests/ (mẫu lua dùng bài kiểm tra lua + meson test)"
+
+#: src/lint/rules/ZL0072/rule.py:41
+msgid "Add tests/test_*.lua and meson test() invoking lua with LUA_PATH=src/?.lua."
+msgstr "Thêm tests/test_*.lua và meson test() gọi lua với LUA_PATH=src/?.lua."
+
+#: src/lint/rules/ZL0073/rule.py:39
+msgid "no tests/ (python template uses unittest + meson test)"
+msgstr "không có tests/ (mẫu python dùng unittest + meson test)"
+
+#: src/lint/rules/ZL0073/rule.py:41
+msgid "Add tests/test_*.py and meson test() with PYTHONPATH=src."
+msgstr "Thêm tests/test_*.py và meson test() với PYTHONPATH=src."
+
+#: src/lint/rules/ZL0074/rule.py:38
+msgid "missing build.zig"
+msgstr "thiếu build.zig"
+
+#: src/lint/rules/ZL0074/rule.py:40
+msgid "Add build.zig; meson should invoke `zig build -Doptimize=ReleaseFast`."
+msgstr "Thêm build.zig; meson nên gọi `zig build -Doptimize=ReleaseFast`."
+
+#: src/lint/rules/ZL0075/rule.py:38
+msgid "missing Cargo.toml"
+msgstr "thiếu Cargo.toml"
+
+#: src/lint/rules/ZL0075/rule.py:40
+msgid "Rust zephyr projects keep Cargo.toml plus meson custom_target for the binary."
+msgstr "Dự án zephyr Rust giữ Cargo.toml kèm meson custom_target cho tệp nhị phân."
+
+#: src/lint/rules/ZL0076/rule.py:38
+msgid "missing go.mod"
+msgstr "thiếu go.mod"
+
+#: src/lint/rules/ZL0076/rule.py:40
+msgid "Add go.mod; meson should `go build` with -X main.buildVersion from meson.project_version()."
+msgstr "Thêm go.mod; meson nên gọi `go build` với -X main.buildVersion từ meson.project_version()."
+
+#: src/lint/rules/ZL0077/rule.py:40
+#, python-format
+msgid "%s tree may contain zephyr/some_puff1 placeholders (expected)"
+msgstr "cây %s có thể chứa chỗ trống zephyr/some_puff1 (đúng như kỳ vọng)"
+
+#: src/lint/rules/ZL0078/rule.py:67 src/lint/rules/ZL0079/rule.py:114
+#: src/lint/rules/ZL0079/rule.py:130 src/lint/rules/ZL0079/rule.py:136
+#: src/lint/rules/ZL0089/rule.py:76 src/lint/rules/ZL0089/rule.py:93
+#: src/lint/rules/ZL0090/rule.py:71 src/lint/rules/ZL0093/rule.py:68
+#, python-format
+msgid " (+%d more)"
+msgstr " (+%d nữa)"
+
+#: src/lint/rules/ZL0078/rule.py:72
+#, python-format
+msgid "found %(hits)d leftover template token(s) (zephyr/%(token)s): %(preview)s%(more)s"
+msgstr "tìm thấy %(hits)d mã mẫu còn lại (zephyr/%(token)s): %(preview)s%(more)s"
+
+#: src/lint/rules/ZL0078/rule.py:75
+msgid "Run `zfr rename <project> [puff ...]` or replace remaining zephyr/some_puff1 identifiers. After create, leftover tokens mean instantiation failed."
+msgstr "Chạy `zfr rename <project> [puff ...]` hoặc thay các định danh zephyr/some_puff1 còn lại. Sau create, mã còn sót nghĩa là khởi tạo thất bại."
+
+#: src/lint/rules/ZL0078/rule.py:80
+msgid "no leftover zephyr/some_puff1 tokens"
+msgstr "không còn mã zephyr/some_puff1"
+
+#: src/lint/rules/ZL0079/rule.py:53
+msgid "zfr CLI package is not a language template"
+msgstr "gói zfr CLI không phải mẫu ngôn ngữ"
+
+#: src/lint/rules/ZL0079/rule.py:110
+msgid "structural files from the language template are present"
+msgstr "các tệp cấu trúc từ mẫu ngôn ngữ đã có"
+
+#: src/lint/rules/ZL0079/rule.py:119
+#, python-format
+msgid "language template %(lang)s optional scaffolding not in this tree: %(preview)s%(more)s"
+msgstr "mẫu ngôn ngữ %(lang)s có khung phụ không có trong cây này: %(preview)s%(more)s"
+
+#: src/lint/rules/ZL0079/rule.py:122
+msgid "Optional only (safe to omit): non-rpm packaging/*, src/Makefile, and language helpers such as clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Do not copy build/ or debian leftover stamp files."
+msgstr "Chỉ tùy chọn (an toàn để bỏ qua): đóng gói không phải rpm/*, src/Makefile, và các trợ giúp ngôn ngữ như clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Không sao chép thư mục build/ hoặc các tệp dấu còn sót lại của debian."
+
+#: src/lint/rules/ZL0079/rule.py:134
+#, python-format
+msgid " Also absent (optional, not required): %(opts)s."
+msgstr "Cũng vắng mặt (tùy chọn, không bắt buộc): %(opts)s."
+
+#: src/lint/rules/ZL0079/rule.py:142
+#, python-format
+msgid "language template %(lang)s has extra scaffolding not in this tree: %(preview)s%(more)s"
+msgstr "mẫu ngôn ngữ %(lang)s có khung phụ không có trong cây này: %(preview)s%(more)s"
+
+#: src/lint/rules/ZL0079/rule.py:146
+#, python-format
+msgid "Compare with the %(lang)s template under pkgdatadir. Copy missing [required] debian/man/docs/src/tests/packaging/rpm files (packaging/rpm/ uses %(name)s.spec, not zephyr.spec; debian/%(name)s.substvars not zephyr.substvars), or `zfr add` puffs. [optional] items (non-rpm packaging/*, src/Makefile, clib/cpplib bulk/pch/lib helpers, …) may be omitted. Do not copy build/ or debian leftover stamp files. Example commons modules are optional."
+msgstr "So với mẫu %(lang)s dưới pkgdatadir. Sao chép các tệp debian/docs/src/rpm còn thiếu (rpm/ dùng %(name)s.spec, không phải zephyr.spec), hoặc `zfr add` puff. Đừng sao chép build/ hay tệp stamp debian còn sót. Mô-đun commons ví dụ là tùy chọn."
+
+#: src/lint/rules/ZL0080/rule.py:62
+#, python-format
+msgid "%s keeps the template placeholder banner (apps must rewrite it)"
+msgstr "%s vẫn giữ biểu ngữ chỗ trống của mẫu (ứng dụng phải viết lại)"
+
+#: src/lint/rules/ZL0080/rule.py:66
+msgid "After `zfr create`/`zfr rename`, rewrite this README and remove the generated-from-template banner. Templates should keep this banner."
+msgstr "Sau `zfr create`/`zfr rename`, viết lại README này và gỡ biểu ngữ generated-from-template. Các mẫu nên giữ biểu ngữ này."
+
+#: src/lint/rules/ZL0080/rule.py:76
+#, python-format
+msgid "%s still has the template placeholder banner"
+msgstr "%s vẫn còn biểu ngữ chỗ trống của mẫu"
+
+#: src/lint/rules/ZL0080/rule.py:80
+#, python-format
+msgid "Rewrite %s for this project. Remove the generated-from-template banner and describe the real commands, build, and license."
+msgstr "Viết lại %s cho dự án này. Gỡ biểu ngữ generated-from-template và mô tả lệnh thật, bản dựng và giấy phép."
+
+#: src/lint/rules/ZL0081/rule.py:56
+#, python-format
+msgid "%s has no template banner"
+msgstr "%s không có biểu ngữ mẫu"
+
+#: src/lint/rules/ZL0082/rule.py:47
+#, python-format
+msgid "gettext catalogs use line wrapping: %s"
+msgstr "gettext dùng bộ đường: %s"
+
+#: src/lint/rules/ZL0082/rule.py:50
+msgid "Run `zfr ize` (ZI0016) or `msgcat --no-wrap -o file.po file.po` on each catalog; use msgmerge --no-wrap when updating from .pot."
+msgstr "Chạy `zfr ize` (ZI0016) hoặc `msgcat --no-wrap -o file.po file.po` trên mỗi bản thực; dùng msgmerge --no-wrap khi tạo hình từ .pot."
+
+#: src/lint/rules/ZL0082/rule.py:60
+msgid "gettext catalogs use --no-wrap (no line wrapping)"
+msgstr "gettext dùng --no-wrap (cái bộ đường không có)"
+
+#: src/lint/rules/ZL0083/rule.py:56
+msgid "missing root .gitignore"
+msgstr "thiếu Cargo.toml"
+
+#: src/lint/rules/ZL0083/rule.py:59
+msgid "Add a root .gitignore covering node_modules/, dist/, and other build artifacts. Component dirs (backend/, web/, …) should get their own .gitignore too."
+msgstr "Thêm một .gitignore rút node_modules/, dist/, và những thiết bị xây dựng khác. Thư mục phần phần (backend/, web/, ...) cũng nên có .gitignore."
+
+#: src/lint/rules/ZL0083/rule.py:68
+msgid "root .gitignore present"
+msgstr "đã có .gitignore gốc"
+
+#: src/lint/rules/ZL0083/rule.py:77
+#, python-format
+msgid "root .gitignore missing common patterns: %s"
+msgstr "rồ .gitignore mặt thường không có: %s"
+
+#: src/lint/rules/ZL0083/rule.py:79
+#, python-format
+msgid "Add %s to the project-root .gitignore."
+msgstr "Thêm %s vào dự án-root .gitignore."
+
+#: src/lint/rules/ZL0083/rule.py:87
+msgid "root .gitignore covers node_modules/ and dist/"
+msgstr "rao .gitignore phục node_modules/ và dist/"
+
+#: src/lint/rules/ZL0083/rule.py:97
+#, python-format
+msgid "root .gitignore could also ignore: %s"
+msgstr "rao .gitignore cũng có thể không bỏ lời: %s"
+
+#: src/lint/rules/ZL0083/rule.py:114
+#, python-format
+msgid "missing %s (component directory exists)"
+msgstr "mất %s (tập tin tốt có)"
+
+#: src/lint/rules/ZL0083/rule.py:116
+#, python-format
+msgid "Add %s covering: %s"
+msgstr "Thêm %s phát hiện: %s"
+
+#: src/lint/rules/ZL0083/rule.py:127
+#, fuzzy, python-format
+msgid "%s missing patterns: %s"
+msgstr "thiếu %s"
+
+#: src/lint/rules/ZL0083/rule.py:129
+#, python-format
+msgid "Add to %s: %s"
+msgstr "Thêm vào %s: %s"
+
+#: src/lint/rules/ZL0083/rule.py:137
+#, python-format
+msgid "%s covers required patterns"
+msgstr "%s phân phần mẫu cần thiết"
+
+#: src/lint/rules/ZL0084/rule.py:44
+#, python-format
+msgid "meson.build has %s foreach puff man loops; keep exactly one"
+msgstr "meson.build có %s for each puff clups man; giữ chính xác một"
+
+#: src/lint/rules/ZL0084/rule.py:47
+msgid "Merge into a single `foreach puff : puffs` (or apps.keys()) loop. `zfr ize` consolidates duplicate puffs foreach blocks (legacy man_puffs is rewritten to puffs)."
+msgstr "Hội vào một `foreach puff : man_puffs` (hoặc apps.keys()) loop. `zfr ize` đặt phần man_puffs cho mỗi bông."
+
+#: src/lint/rules/ZL0084/rule.py:58
+msgid "single foreach puff man loop"
+msgstr "một vòng foreach puff man"
+
+#: src/lint/rules/ZL0089/rule.py:53
+#, python-format
+msgid "gettext catalog(s) effectively untranslated (≤20%%): %s"
+msgstr "danh mục gettext chưa được dịch hiệu quả (≤20%%): %s"
+
+#: src/lint/rules/ZL0089/rule.py:57
+#, python-format
+msgid "Empty msgstr and msgid→msgstr copies count as untranslated (English variants en_AU/en_GB/… are exempt when msgid is English). At ≤20%% completion, rewrite the whole .po by hand — do not write patch/sed scripts. %(poedit)s"
+msgstr "msgstr và msgid trống → bản sao msgstr được coi là chưa dịch (các biến thể tiếng Anh en_AU/en_GB/… được miễn khi msgid là tiếng Anh). Khi hoàn thành ≤20%%, hãy viết lại toàn bộ .po bằng tay — không viết script patch/sed. %(poedit)s"
+
+#: src/lint/rules/ZL0089/rule.py:70
+#, python-format
+msgid "gettext catalogs have usable translation coverage (%s)"
+msgstr "gettext dùng bộ đường: %s"
+
+#: src/lint/rules/ZL0089/rule.py:87
+#, python-format
+msgid "gettext catalogs above 20%% completion (%s)"
+msgstr "gettext dùng bộ đường: %s"
+
+#: src/lint/rules/ZL0090/rule.py:66
+#, python-format
+msgid "hardcoded install path %(sample)s in %(rel)s"
+msgstr "đường dẫn cài đặt mã cứng %(sample)s trong %(rel)s"
+
+#: src/lint/rules/ZL0090/rule.py:80
+msgid "Replace with meson configure_file placeholders (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): rename to *.in and run `zfr ize`."
+msgstr "Thay bằng các chỗ giữ chỗ meson configure_file (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): đổi tên thành *.in và chạy `zfr ize`."
+
+#: src/lint/rules/ZL0091/rule.py:61
+#, python-format
+msgid "hardcoded version %(sample)s in %(rel)s"
+msgstr "phiên bản cứng %(sample)s trong %(rel)s"
+
+#: src/lint/rules/ZL0091/rule.py:66
+msgid "Use @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h (C/C++). Run `zfr ize`."
+msgstr "Sử dụng @VERSION@ (scripts → *.in + configure_file) hoặc PROJECT_VERSION từ config.h (C/C++). Chạy `zfr ize`."
+
+#: src/lint/rules/ZL0092/rule.py:51
+msgid "zfr CLI package uses configure_file wrappers for install paths"
+msgstr "Gói zfr CLI sử dụng configure_file wrappers cho các đường dẫn cài đặt"
+
+#: src/lint/rules/ZL0092/rule.py:88
+msgid "no hardcoded install paths or project version strings in sources"
+msgstr "không có đường dẫn cài đặt hoặc chuỗi phiên bản dự án được mã hóa cứng trong mã nguồn"
+
+#: src/lint/rules/ZL0093/rule.py:53
+#, python-format
+msgid " (%d packaging field/snippet msgids are keep-English and not counted)"
+msgstr "(%d trường đóng gói/snippet msgids được giữ bằng tiếng Anh và không được tính)"
+
+#: src/lint/rules/ZL0093/rule.py:63
+#, python-format
+msgid "gettext catalog(s) have empty msgstr or omitted translations: %s"
+msgstr "Các bản dịch gettext có msgstr trống hoặc bỏ sót các bản dịch: %s"
+
+#: src/lint/rules/ZL0093/rule.py:73
+#, python-format
+msgid "Empty msgstr and msgstr identical to msgid are omissions when a primary locale (zh_CN) translated the same msgid. Packaging field literals and code snippets that zh_CN also leaves in English do not need translation. %(poedit)s"
+msgstr "msgstr trống và msgstr giống với msgid là những thiếu sót khi một ngôn ngữ chính (zh_CN) dịch cùng msgid. Việc đóng gói các hằng số trường và đoạn mã mà zh_CN cũng để nguyên bằng tiếng Anh không cần dịch. %(poedit)s"
+
+#: src/lint/rules/ZL0094/rule.py:51
 #, python-format
 msgid "VERSION/PROJECT_VERSION substituted and used in %s"
 msgstr "PHIÊN BẢN/PROJECT_VERSION đã được thay thế và sử dụng trong %s"
 
-#: src/lint/scripts_check.py:180
+#: src/lint/rules/ZL0094/rule.py:60
 msgid "meson configures VERSION/PROJECT_VERSION but no source uses it"
 msgstr "meson cấu hình VERSION/PROJECT_VERSION nhưng không có nguồn nào sử dụng nó"
 
-#: src/lint/scripts_check.py:183
+#: src/lint/rules/ZL0094/rule.py:63
 msgid "Reference @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h in at least one source. Or run `zfr ize`."
 msgstr "Tham chiếu @VERSION@ (scripts → *.in + configure_file) hoặc PROJECT_VERSION từ config.h trong ít nhất một nguồn. Hoặc chạy `zfr ize`."
 
-#: src/lint/scripts_check.py:194
+#: src/lint/rules/ZL0094/rule.py:74
 msgid "sources use @VERSION@/PROJECT_VERSION but meson does not substitute it"
 msgstr "các nguồn sử dụng @VERSION@/PROJECT_VERSION nhưng meson không thay thế nó"
 
-#: src/lint/scripts_check.py:197
+#: src/lint/rules/ZL0094/rule.py:77
 msgid "Add configuration_data set('VERSION', …) / set_quoted('PROJECT_VERSION', …) and configure_file. Or run `zfr ize`."
 msgstr "Thêm configuration_data set('VERSION', …) / set_quoted('PROJECT_VERSION', …) và configure_file. Hoặc chạy `zfr ize`."
 
-#: src/lint/scripts_check.py:208
+#: src/lint/rules/ZL0094/rule.py:87
 msgid "no Meson VERSION/PROJECT_VERSION substitution found"
 msgstr "không tìm thấy sự thay thế VERSION/PROJECT_VERSION của Meson"
 
-#: src/lint/scripts_check.py:211
+#: src/lint/rules/ZL0094/rule.py:90
 msgid "Wire meson configuration_data for VERSION and use it in a source. Or run `zfr ize`."
 msgstr "Nối meson configuration_data cho VERSION và sử dụng nó trong một nguồn. Hoặc chạy `zfr ize`."
 
-#: src/lint/scripts_check.py:243
+#: src/lint/rules/ZL0095/rule.py:56
 msgid "po/ present but no run_target('posync')"
 msgstr "có/ hiện diện nhưng không có run_target('posync')"
 
-#: src/lint/scripts_check.py:246
+#: src/lint/rules/ZL0095/rule.py:59
 msgid "Add run_target posync calling `zfr translate --sync` (or scripts/posync.sh). Or run `zfr ize`."
 msgstr "Thêm cuộc gọi run_target posync scripts/posync.sh. Hoặc chạy `zfr ize`."
 
-#: src/lint/scripts_check.py:257
+#: src/lint/rules/ZL0095/rule.py:71
 msgid "posync uses zfr translate --sync"
 msgstr "posync dùng zfr translate --sync"
 
-#: src/lint/scripts_check.py:267
+#: src/lint/rules/ZL0095/rule.py:81
 msgid "posync externalized as scripts/posync.sh"
 msgstr "posync được ngoại hóa dưới dạng scripts/posync.sh"
 
-#: src/lint/scripts_check.py:276
+#: src/lint/rules/ZL0095/rule.py:90
 msgid "scripts/posync.sh exists but meson posync does not call it"
 msgstr "scripts/posync.sh tồn tại nhưng meson posync không gọi nó"
 
-#: src/lint/scripts_check.py:279
+#: src/lint/rules/ZL0095/rule.py:93
 msgid "Point run_target('posync') at `zfr translate --sync` or scripts/posync.sh. Or run `zfr ize`."
 msgstr "Chỉ run_target('posync') tại scripts/posync.sh. Hoặc chạy `zfr ize`."
 
-#: src/lint/scripts_check.py:288
+#: src/lint/rules/ZL0095/rule.py:102
 msgid "posync is inline in meson.build; use zfr translate --sync"
 msgstr "posync đang trong dòng ở meson.build; ngoại tuyến sang scripts/posync.sh"
 
-#: src/lint/scripts_check.py:291
+#: src/lint/rules/ZL0095/rule.py:105
 msgid "Replace the inline posync body with `zfr translate --sync` (Python import inside zfr). Or run `zfr ize`."
 msgstr "Thay thân posync nội tuyến bằng `zfr translate --sync` (import Python trong zfr). Hoặc chạy `zfr ize`."
 
-#: src/lint/scripts_check.py:318
+#: src/lint/rules/ZL0096/rule.py:66
 #, python-format
 msgid "maintenance script %s should live under scripts/"
 msgstr "kịch bản bảo trì %s nên nằm dưới scripts/"
 
-#: src/lint/scripts_check.py:320
+#: src/lint/rules/ZL0096/rule.py:68
+#, fuzzy, python-format
 msgid "Move to scripts/%s and update callers. Or run `zfr ize`."
 msgstr "Bỏ mẫu pkgdata rỗng (mấy mẫu xa xa xa xa xan). Hoặc chạy `zfr ize`."
 
-#: src/lint/scripts_check.py:347
+#: src/lint/rules/ZL0096/rule.py:93
 msgid "run_target('look') should use zfr build --look"
 msgstr "run_target('look') nên dùng zfr build --look"
 
-#: src/lint/scripts_check.py:350
+#: src/lint/rules/ZL0096/rule.py:96
 msgid "Replace the inline look body with `zfr build --look`. Or run `zfr ize`."
 msgstr "Thay thân look nội tuyến bằng `zfr build --look`. Hoặc chạy `zfr ize`."
 
-#: src/lint/scripts_check.py:360
+#: src/lint/rules/ZL0096/rule.py:106
 #, python-format
 msgid "run_target('%s') should call scripts/%s.sh"
 msgstr "run_target('%s') nên gọi scripts/%s.sh"
 
-#: src/lint/scripts_check.py:363
+#: src/lint/rules/ZL0096/rule.py:109
 #, python-format
 msgid "Extract the inline script to scripts/%s.sh and reference it from meson. Or run `zfr ize`."
 msgstr "Trích xuất script nội tuyến sang scripts/%s.sh và tham chiếu nó từ meson. Hoặc chạy `zfr ize`."
 
-#: src/lint/scripts_check.py:377
+#: src/lint/rules/ZL0096/rule.py:123
 msgid "build/deploy/maintenance scripts under scripts/ (or none)"
 msgstr "các tập lệnh xây dựng/triển khai/bảo trì dưới scripts/ (hoặc không có)"
+
+#: src/lint/rules/ZL0097/rule.py:42
+msgid "extended Description present"
+msgstr "đã có Description mở rộng"
+
+#: src/lint/rules/ZL0097/rule.py:47
+msgid "Description missing extended paragraph"
+msgstr "Description thiếu đoạn mở rộng"
+
+#: src/lint/rules/ZL0097/rule.py:49
+msgid "Add an indented continuation line after the synopsis (run `zfr ize`)."
+msgstr "Thêm một đường tiếp tục cấp sau sinopsis (chạy `zfr ize`)."
+
+#: src/lint/rules/ZL0098/rule.py:43
+msgid "Priority: extra is deprecated"
+msgstr "Priority: extra đã lỗi thời"
+
+#: src/lint/rules/ZL0098/rule.py:45
+msgid "Priority: optional (run `zfr ize` to fix)."
+msgstr "Priority: chọn lựa chọn (hãy chạy `zfr ize` để sửa)."
+
+#: src/lint/rules/ZL0098/rule.py:49
+#, python-format
+msgid "Priority: %s"
+msgstr "vai trò: %s"
+
+#: src/lint/rules/ZL0099/rule.py:38
+msgid "release workflow verifies matrix packages on the GitHub Release"
+msgstr "luồng phát hành xác minh gói ma trận trên GitHub Release"
+
+#: src/lint/rules/ZL0099/rule.py:46
+msgid "release workflow does not run verify-release-assets.sh"
+msgstr "luồng phát hành không chạy verify-release-assets.sh"
+
+#: src/lint/rules/ZL0099/rule.py:48
+msgid "After downloading release assets (before private publish), run `./scripts/ci/verify-release-assets.sh \"$TAG\"` so a green matrix job that failed to upload still fails the release."
+msgstr "Sau khi tải tài sản phát hành (trước khi xuất bản riêng), chạy `./scripts/ci/verify-release-assets.sh \"$TAG\"` để việc ma trận xanh nhưng tải lên thất bại vẫn làm phát hành thất bại."
+
+#: src/lint/rules/ZL0099/rule.py:62
+msgid "release workflow overlays scripts/ci from the workflow commit"
+msgstr "luồng phát hành phủ scripts/ci từ commit của luồng"
+
+#: src/lint/rules/ZL0099/rule.py:70
+msgid "release workflow does not overlay scripts/ci onto the release tag"
+msgstr "luồng phát hành không phủ scripts/ci lên thẻ phát hành"
+
+#: src/lint/rules/ZL0099/rule.py:72
+msgid "When packaging `github.event.release.tag_name` / `inputs.tag`, sparse-checkout scripts/ci from github.sha and copy onto the tag tree so older tags still get current build-script fixes."
+msgstr "Khi đóng gói `github.event.release.tag_name` / `inputs.tag`, sparse-checkout scripts/ci từ github.sha và chép vào cây thẻ để thẻ cũ vẫn nhận bản sửa tập lệnh dựng hiện tại."
+
+#: src/lint/rules/ZL0099/rule.py:84
+msgid "release upload steps skip empty artifact dirs (nullglob)"
+msgstr "các bước tải lên phát hành bỏ qua thư mục tạo phẩm trống (nullglob)"
+
+#: src/lint/rules/ZL0099/rule.py:92
+msgid "release upload should use nullglob and skip when no zips exist"
+msgstr "tải lên phát hành nên dùng nullglob và bỏ qua khi không có zip"
+
+#: src/lint/rules/ZL0099/rule.py:94
+msgid "Use `shopt -s nullglob` and exit 0 when the dist/* glob is empty so skipped arches do not fail `gh release upload`."
+msgstr "Dùng `shopt -s nullglob` và thoát 0 khi glob dist/* trống để kiến trúc bị bỏ qua không làm `gh release upload` thất bại."
+
+#: src/lint/rules/ZL0099/rule.py:120
+#, python-format
+msgid "missing %(path)s (multi-distro release package builds)"
+msgstr "thiếu %(path)s (dựng gói phát hành đa bản phân phối)"
+
+#: src/lint/rules/ZL0099/rule.py:123
+msgid "Run `zfr ize` or `zfr create` to install the shared CI scaffold from zfr share/ci (ubuntu-latest + Docker; no build4/zfr in YAML). In a monorepo the workflow is installed at the git root with working-directory set to the package."
+msgstr "Chạy `zfr ize` hoặc `zfr create` để cài khung CI dùng chung từ zfr share/ci (ubuntu-latest + Docker; không có build4/zfr trong YAML). Trong monorepo, luồng được cài ở gốc git với working-directory trỏ tới gói."
+
+#: src/lint/rules/ZL0099/rule.py:138
+#, python-format
+msgid "%(path)s should trigger on release published"
+msgstr "%(path)s nên kích hoạt khi release published"
+
+#: src/lint/rules/ZL0099/rule.py:140
+msgid "Keep `on: release: types: [published]` in the workflow."
+msgstr "Giữ `on: release: types: [published]` trong luồng."
+
+#: src/lint/rules/ZL0099/rule.py:150
+#, python-format
+msgid "%(path)s should not reference %(token)s"
+msgstr "%(path)s không được tham chiếu %(token)s"
+
+#: src/lint/rules/ZL0099/rule.py:152
+msgid "Build with stock Docker images and dpkg-buildpackage/rpmbuild only."
+msgstr "Chỉ dựng bằng ảnh Docker gốc và dpkg-buildpackage/rpmbuild."
+
+#: src/lint/rules/ZL0099/rule.py:161
+msgid "release workflow still uses apt component contrib"
+msgstr "luồng phát hành vẫn dùng thành phần apt contrib"
+
+#: src/lint/rules/ZL0099/rule.py:162
+msgid "Use REPODEB_COMPONENT: main (repodeb_aptly default component)."
+msgstr "Dùng REPODEB_COMPONENT: main (thành phần mặc định của repodeb_aptly)."
+
+#: src/lint/rules/ZL0099/rule.py:170
+msgid "release workflow uses apt component main"
+msgstr "luồng phát hành dùng thành phần apt main"
+
+#: src/lint/rules/ZL0099/rule.py:181
+msgid "release-packages GitHub Actions workflow is present"
+msgstr "luồng GitHub Actions release-packages đã có"
+
+#: src/lint/rules/ZL0100/rule.py:44
+msgid "verify-release-assets.sh resolves package name from debian/control"
+msgstr "verify-release-assets.sh lấy tên gói từ debian/control"
+
+#: src/lint/rules/ZL0100/rule.py:52
+msgid "verify-release-assets.sh should use debian Source name, not dirname"
+msgstr "verify-release-assets.sh nên dùng tên Source của debian, không phải tên thư mục"
+
+#: src/lint/rules/ZL0100/rule.py:54
+msgid "Match build-deb.sh: read `Source:` from debian/control so monorepo dirs (e.g. zfr/) still expect zephyr-debian-*.zip assets."
+msgstr "Khớp build-deb.sh: đọc `Source:` từ debian/control để thư mục monorepo (ví dụ zfr/) vẫn kỳ vọng tệp zephyr-debian-*.zip."
+
+#: src/lint/rules/ZL0100/rule.py:85
+#, python-format
+msgid "build-deb.sh missing CI hardenings: %(items)s"
+msgstr "build-deb.sh thiếu gia cố CI: %(items)s"
+
+#: src/lint/rules/ZL0100/rule.py:88
+msgid "Sync from zfr share/ci: bullseye uses snapshot + allow-downgrades + apt retry; loong64 remaps sources to deb.debian.org sid."
+msgstr "Đồng bộ từ zfr share/ci: bullseye dùng snapshot + allow-downgrades + thử lại apt; loong64 ánh xạ nguồn sang deb.debian.org sid."
+
+#: src/lint/rules/ZL0100/rule.py:99
+msgid "build-deb.sh has bullseye snapshot/retry and loong64 official mirrors"
+msgstr "build-deb.sh có snapshot/thử lại bullseye và gương chính thức loong64"
+
+#: src/lint/rules/ZL0100/rule.py:109
+msgid "build-deb.sh may embed apostrophes inside bash -lc '…'"
+msgstr "build-deb.sh có thể nhúng dấu nháy đơn trong bash -lc '…'"
+
+#: src/lint/rules/ZL0100/rule.py:111
+msgid "Avoid `'` inside the docker `bash -lc '…'` block (use double quotes or rephrase); a truncated remote script fails obscurely."
+msgstr "Tránh `'` trong khối docker `bash -lc '…'` (dùng ngoặc kép hoặc viết lại); tập lệnh từ xa bị cắt sẽ thất bại khó hiểu."
+
+#: src/lint/rules/ZL0100/rule.py:134
+msgid "build-rpm.sh falls back to gem asciidoctor when needed"
+msgstr "khi cần, build-rpm.sh chuyển sang asciidoctor qua gem"
+
+#: src/lint/rules/ZL0100/rule.py:142
+msgid "build-rpm.sh should gem-install asciidoctor when the RPM lacks it"
+msgstr "build-rpm.sh nên cài asciidoctor bằng gem khi RPM thiếu"
+
+#: src/lint/rules/ZL0100/rule.py:144
+msgid "On el9/arm64 and similar, `dnf install asciidoctor` may be absent — `gem install --no-document asciidoctor || true`."
+msgstr "Trên el9/arm64 và tương tự, `dnf install asciidoctor` có thể không có — `gem install --no-document asciidoctor || true`."
+
+#: src/lint/rules/ZL0100/rule.py:166
+msgid "build-mingw.sh sets PYTHONUTF8 for Windows console encoding"
+msgstr "build-mingw.sh đặt PYTHONUTF8 cho mã hóa bảng điều khiển Windows"
+
+#: src/lint/rules/ZL0100/rule.py:174
+msgid "build-mingw.sh should export PYTHONUTF8=1"
+msgstr "build-mingw.sh nên xuất PYTHONUTF8=1"
+
+#: src/lint/rules/ZL0100/rule.py:176
+msgid "MinGW/MSYS Python defaults to a legacy code page; set PYTHONUTF8=1 (and prefer UTF-8 locale) before meson/ninja."
+msgstr "Python MinGW/MSYS mặc định dùng trang mã cũ; đặt PYTHONUTF8=1 (và ưu tiên locale UTF-8) trước meson/ninja."
+
+#: src/lint/rules/ZL0100/rule.py:205
+#, python-format
+msgid "missing CI helper scripts: %(paths)s"
+msgstr "thiếu tập lệnh hỗ trợ CI: %(paths)s"
+
+#: src/lint/rules/ZL0100/rule.py:207
+msgid "Install scripts/ci/* from zfr share/ci via `zfr ize`."
+msgstr "Cài scripts/ci/* từ zfr share/ci bằng `zfr ize`."
+
+#: src/lint/rules/ZL0100/rule.py:216
+msgid "release CI helper scripts under scripts/ci/ are present"
+msgstr "các tập lệnh hỗ trợ CI phát hành dưới scripts/ci/ đã có"
+
+#: src/lint/rules/ZL0101/rule.py:54
+#, python-format
+msgid "scripts/ci/matrix.json is not valid JSON: %(err)s"
+msgstr "scripts/ci/matrix.json không phải JSON hợp lệ: %(err)s"
+
+#: src/lint/rules/ZL0101/rule.py:55
+msgid "Fix JSON syntax in scripts/ci/matrix.json."
+msgstr "Sửa cú pháp JSON trong scripts/ci/matrix.json."
+
+#: src/lint/rules/ZL0101/rule.py:80
+#, python-format
+msgid "raspi cell %(label)s should use platform linux/arm/v6 (ARMv6+VFPv2)"
+msgstr "ô raspi %(label)s nên dùng nền tảng linux/arm/v6 (ARMv6+VFPv2)"
+
+#: src/lint/rules/ZL0101/rule.py:85
+msgid "Set platform to linux/arm/v6 for raspi_* (not linux/arm/v7 Debian armhf)."
+msgstr "Đặt platform thành linux/arm/v6 cho raspi_* (không phải linux/arm/v7 của Debian armhf)."
+
+#: src/lint/rules/ZL0101/rule.py:97
+#, python-format
+msgid "debian armhf cell %(label)s should use linux/arm/v7"
+msgstr "ô debian armhf %(label)s nên dùng linux/arm/v7"
+
+#: src/lint/rules/ZL0101/rule.py:101
+msgid "Set platform to linux/arm/v7 for Debian armhf."
+msgstr "Đặt platform thành linux/arm/v7 cho Debian armhf."
+
+#: src/lint/rules/ZL0101/rule.py:124
+#, python-format
+msgid "armhf is debian or raspi only; unexpected cells: %(cells)s"
+msgstr "armhf chỉ dành cho debian hoặc raspi; ô bất ngờ: %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:127
+msgid "Debian armhf uses linux/arm/v7; raspi_bookworm uses linux/arm/v6. Do not add armhf to ubuntu/uos/kylin."
+msgstr "Debian armhf dùng linux/arm/v7; raspi_bookworm dùng linux/arm/v6. Đừng thêm armhf vào ubuntu/uos/kylin."
+
+#: src/lint/rules/ZL0101/rule.py:137
+#, python-format
+msgid "loong64 is uos/kylin-only; unexpected cells: %(cells)s"
+msgstr "loong64 chỉ dành cho uos/kylin; ô bất ngờ: %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:140
+msgid "Keep loong64 only for uos_* / kylin_* (and those families should be loong64-only)."
+msgstr "Giữ loong64 chỉ cho uos_* / kylin_* (và các họ đó chỉ nên là loong64)."
+
+#: src/lint/rules/ZL0101/rule.py:150
+#, python-format
+msgid "EL8 cells are unsupported (Python 3.6): %(cells)s"
+msgstr "ô EL8 không được hỗ trợ (Python 3.6): %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:153
+msgid "Drop el8 from matrix.json; use el9+ (and install asciidoctor via gem when the distro package is missing)."
+msgstr "Bỏ el8 khỏi matrix.json; dùng el9+ (và cài asciidoctor bằng gem khi thiếu gói bản phân phối)."
+
+#: src/lint/rules/ZL0101/rule.py:163
+#, python-format
+msgid "Ubuntu i386 cells have no Docker images: %(cells)s"
+msgstr "ô Ubuntu i386 không có ảnh Docker: %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:165
+msgid "Drop Ubuntu i386 from matrix.json (use Debian i386 instead)."
+msgstr "Bỏ Ubuntu i386 khỏi matrix.json (dùng Debian i386 thay thế)."
+
+#: src/lint/rules/ZL0101/rule.py:174
+msgid "matrix.json arch policy: debian armhf/v7, raspi armhf/v6, uos/kylin=loong64; no el8 / Ubuntu i386"
+msgstr "chính sách kiến trúc matrix.json: debian armhf/v7, raspi armhf/v6, uos/kylin=loong64; không có el8 / Ubuntu i386"
+
+#: src/lint/rules/ZL0102/rule.py:64
+#, python-format
+msgid "build-rpm.sh mutates bash-builtins.pc; use packaging/rpm/*.patch + %%patch / %%autosetup instead"
+msgstr "build-rpm.sh sửa bash-builtins.pc; hãy dùng packaging/rpm/*.patch + %%patch / %%autosetup"
+
+#: src/lint/rules/ZL0102/rule.py:68
+msgid "Ship an RPM-only patch under packaging/rpm/ (PatchN + %autosetup -p1). Copy *.patch into SOURCES; do not sed/cp system .pc files in the container."
+msgstr "Đưa bản vá chỉ dành cho RPM dưới packaging/rpm/ (PatchN + %autosetup -p1). Chép *.patch vào SOURCES; đừng sed/cp tệp .pc hệ thống trong container."
+
+#: src/lint/rules/ZL0102/rule.py:80
+#, python-format
+msgid "build-rpm.sh maps bash-builtins→bash and copies packaging/rpm/*.patch for %%patch"
+msgstr "build-rpm.sh ánh xạ bash-builtins→bash và chép packaging/rpm/*.patch cho %%patch"
+
+#: src/lint/rules/ZL0102/rule.py:90
+msgid "build-rpm.sh maps bash-builtins→bash but does not copy *.patch"
+msgstr "build-rpm.sh ánh xạ bash-builtins→bash nhưng không chép *.patch"
+
+#: src/lint/rules/ZL0102/rule.py:92
+msgid "Copy packaging/rpm/*.patch into rpmbuild SOURCES so the spec can apply them with %autosetup / %patch."
+msgstr "Chép packaging/rpm/*.patch vào SOURCES của rpmbuild để spec áp dụng bằng %autosetup / %patch."
+
+#: src/lint/rules/ZL0102/rule.py:103
+#, python-format
+msgid "build-rpm.sh should map Debian bash-builtins → bash and apply RPM-only patches via %%patch"
+msgstr "build-rpm.sh nên ánh xạ bash-builtins của Debian → bash và áp dụng bản vá chỉ RPM qua %%patch"
+
+#: src/lint/rules/ZL0102/rule.py:107
+msgid "Map bash-builtins to the bash package; put Meson/pkg-config tweaks in packaging/rpm/*.patch and %autosetup -p1. See zfr share/ci/scripts/ci/build-rpm.sh."
+msgstr "Ánh xạ bash-builtins sang gói bash; đặt chỉnh Meson/pkg-config trong packaging/rpm/*.patch và %autosetup -p1. Xem zfr share/ci/scripts/ci/build-rpm.sh."
+
+#: src/lint/rules/ZL0103/rule.py:44
+#, fuzzy
+msgid "no packaging/rpm/*.patch (optional RPM-only diffs)"
+msgstr "không có rpm/*.spec (tùy chọn, nhưng phong cách zephyr đặt RPM cạnh debian/)"
+
+#: src/lint/rules/ZL0103/rule.py:69
+#, python-format
+msgid "RPM-only patches %(names)s need PatchN: + %%autosetup/%%patch in %(spec)s"
+msgstr "bản vá chỉ RPM %(names)s cần PatchN: + %%autosetup/%%patch trong %(spec)s"
+
+#: src/lint/rules/ZL0103/rule.py:75
+#, python-brace-format
+msgid "List each packaging/rpm/*.patch as PatchN: after Source0, and use `%autosetup -n %{name}-%{srcversion} -p1` in %prep (or `%patch -PN -p1`). Run `zfr ize`."
+msgstr "Liệt kê từng packaging/rpm/*.patch thành PatchN: sau Source0, và dùng `%autosetup -n %{name}-%{srcversion} -p1` trong %prep (hoặc `%patch -PN -p1`). Chạy `zfr ize`."
+
+#: src/lint/rules/ZL0103/rule.py:87
+#, fuzzy, python-format
+msgid "packaging/rpm/Makefile should copy *.patch into %%_topdir/SOURCES for rpmbuild"
+msgstr "packaging/rpm/Makefile TOPDIR dùng %_topdir / $HOME/rpmbuild"
+
+#: src/lint/rules/ZL0103/rule.py:92
+msgid "In the dist target, `cp -a *.patch $(TOPDIR)/SOURCES/` so PatchN: files are present beside the tarball."
+msgstr "Trong đích dist, chạy `cp -a *.patch $(TOPDIR)/SOURCES/` để tệp PatchN: nằm cạnh tarball."
+
+#: src/lint/rules/ZL0103/rule.py:103
+#, python-format
+msgid "RPM-only patches wired via PatchN + %%autosetup (%(n)d)"
+msgstr "bản vá chỉ RPM được nối qua PatchN + %%autosetup (%(n)d)"
 
 #: src/lint/severity.py:27
 #, python-format
 msgid "invalid severity level %r (want note, warn, or error)"
 msgstr "cấp độ nghiêm trọng không hợp lệ %r (muốn note, warn, hoặc error)"
 
-#: src/lint/source_size.py:85
-#, python-format
-msgid "Extract cohesive sections into package subdirectory %(subdir)s (e.g. %(example)s) and keep a thin %(rel)s entry point."
-msgstr "Chạy các phần cohesive vào phần thư mục %(subdir)s (t.ex. %(example)s) và giữ một tiếng nhận nhận %(rel)s."
-
-#: src/lint/source_size.py:105
-#, python-format
-msgid "%(rel)s is %(lines)d lines (>%(limit)d); file is very long"
-msgstr "%(rel)s có %(lines)d dòng (>%(limit)d); tệp rất dài"
-
-#: src/lint/source_size.py:117
-#, python-format
-msgid "%(rel)s is %(lines)d lines (>%(limit)d); consider splitting soon"
-msgstr "%(rel)s có %(lines)d dòng (>%(limit)d); hãy cân nhắc tách mô-đun sớm"
-
-#: src/lint/source_size.py:129
-msgid "no source files exceed length thresholds"
-msgstr "không có tệp nguồn nào vượt ngưỡng độ dài"
-
-#: src/lint/source_size.py:133
-msgid "no oversized source files"
-msgstr "không có tệp nguồn quá lớn"
-
-#: src/lint/template.py:129
-msgid "zfr CLI package is not a language template"
-msgstr "gói zfr CLI không phải mẫu ngôn ngữ"
-
-#: src/lint/template.py:189
-msgid "structural files from the language template are present"
-msgstr "các tệp cấu trúc từ mẫu ngôn ngữ đã có"
-
-#: src/lint/template.py:199
-#, python-format
-msgid "language template %(lang)s optional scaffolding not in this tree: %(preview)s%(more)s"
-msgstr "mẫu ngôn ngữ %(lang)s có khung phụ không có trong cây này: %(preview)s%(more)s"
-
-#: src/lint/template.py:201
-msgid "Optional only (safe to omit): non-rpm packaging/*, src/Makefile, and language helpers such as clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Do not copy build/ or debian leftover stamp files."
-msgstr "Chỉ tùy chọn (an toàn để bỏ qua): đóng gói không phải rpm/*, src/Makefile, và các trợ giúp ngôn ngữ như clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Không sao chép thư mục build/ hoặc các tệp dấu còn sót lại của debian."
-
-#: src/lint/template.py:213
-#, python-format
-msgid " Also absent (optional, not required): %(opts)s."
-msgstr "Cũng vắng mặt (tùy chọn, không bắt buộc): %(opts)s."
-
-#: src/lint/template.py:221
-#, python-format
-msgid "language template %(lang)s has extra scaffolding not in this tree: %(preview)s%(more)s"
-msgstr "mẫu ngôn ngữ %(lang)s có khung phụ không có trong cây này: %(preview)s%(more)s"
-
-#: src/lint/template.py:224
-#, python-format
-msgid "Compare with the %(lang)s template under pkgdatadir. Copy missing [required] debian/man/docs/src/tests/packaging/rpm files (packaging/rpm/ uses %(name)s.spec, not zephyr.spec; debian/%(name)s.substvars not zephyr.substvars), or `zfr add` puffs. [optional] items (non-rpm packaging/*, src/Makefile, clib/cpplib bulk/pch/lib helpers, …) may be omitted. Do not copy build/ or debian leftover stamp files. Example commons modules are optional."
-msgstr "So với mẫu %(lang)s dưới pkgdatadir. Sao chép các tệp debian/docs/src/rpm còn thiếu (rpm/ dùng %(name)s.spec, không phải zephyr.spec), hoặc `zfr add` puff. Đừng sao chép build/ hay tệp stamp debian còn sót. Mô-đun commons ví dụ là tùy chọn."
-
 #: src/lintsel.py:22
 msgid "interactively select lint rules to ignore or force"
 msgstr "chọn tương tác các quy tắc lint để bỏ qua hoặc bắt buộc"
 
 #: src/lintsel.py:24
-msgid "Open a TUI to toggle lint rule overrides for this project (.config/zfr/lint.options). Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
+#, fuzzy
+msgid "Open a TUI to toggle lint rule overrides for this project (.config/zfr/lint.options). Lists only rules that match this tree (plus any already overridden). Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
 msgstr "Mở một TUI để chuyển đổi ghi đè quy tắc lint cho dự án này (.config/zfr/lint.options). Space=mặc định/bỏ qua, Y=luôn, N/-=bỏ qua, ~=invert, Ctrl+S lưu, Ctrl+D lưu & thoát, Ctrl+Q thoát."
 
-#: src/lintsel.py:153
+#: src/lintsel.py:180
 msgid "zfr-lintsel requires an interactive TTY"
 msgstr "zfr-lintsel yêu cầu một TTY tương tác"
 
@@ -2241,9 +2777,9 @@ msgstr "tải lên các gói sau khi xây dựng (mặc định)"
 msgid "do not upload (skip dput / registry publish)"
 msgstr "không tải lên (bỏ qua dput / xuất bản từ đăng ký)"
 
-#: src/package.py:59 src/release/__init__.py:72
-msgid "dput upload host for .changes (debian)"
-msgstr "máy chủ upload dput cho .changes (debian)"
+#: src/package.py:59
+msgid "deprecated: configure ~/.config/zfr/scripts/upload_deb instead"
+msgstr "đã lỗi thời: hãy cấu hình ~/.config/zfr/scripts/upload_deb thay thế"
 
 #: src/package.py:65
 msgid "skip Debian debuild"
@@ -2287,11 +2823,13 @@ msgid "print detected packaging kinds and exit"
 msgstr "in các loại bao bì được phát hiện và thoát"
 
 #: src/publish.py:23
-msgid "release then publish to marketplaces (npm / VSIX)"
+#, fuzzy
+msgid "release then publish to marketplaces (npm / VSIX / PyPI)"
 msgstr "phát hành rồi sau đó xuất bản lên các chợ (npm / VSIX)"
 
 #: src/publish.py:25
-msgid "Run the full zfr release pipeline, then publish to public marketplaces when defined for this project (currently npm and VSIX). Also available as the zfr-publish wrapper."
+#, fuzzy
+msgid "Run the full zfr release pipeline, then publish to public marketplaces when defined for this project (currently npm, VSIX, and PyPI). Also available as the zfr-publish wrapper."
 msgstr "Chạy toàn bộ quy trình phát hành zfr, sau đó xuất bản lên các thị trường công cộng khi được xác định cho dự án này (hiện tại là npm và VSIX). Cũng có sẵn dưới dạng trình bao zfr-publish."
 
 #: src/release/__init__.py:25
@@ -2317,6 +2855,10 @@ msgstr "tái sử dụng artifact hiện có; chỉ build khi thiếu"
 #: src/release/__init__.py:65
 msgid "Build unsigned packages"
 msgstr "build gói chưa ký"
+
+#: src/release/__init__.py:72
+msgid "dput upload host for .changes (debian)"
+msgstr "máy chủ upload dput cho .changes (debian)"
 
 #: src/release/__init__.py:78
 msgid "Build debian package with build4 (Docker)"
@@ -2418,497 +2960,6 @@ msgstr "in packagedir/repodir/role ra stderr"
 #, python-format
 msgid "bool threshold 0-100 (default: %s)"
 msgstr "ngưỡng bool 0-100 (mặc định: %s)"
-
-#: src/std/ize_rules.py:11
-msgid "Convert Autotools/CMake with 2meson"
-msgstr "Chuyển đổi Autotools/CMake bằng 2meson"
-
-#: src/std/ize_rules.py:12
-msgid "Add missing language-template scaffold files"
-msgstr "Thêm tệp khung mẫu ngôn ngữ còn thiếu"
-
-#: src/std/ize_rules.py:13
-msgid "Patch debian/control for zephyr style"
-msgstr "Sửa debian/control theo phong cách zephyr"
-
-#: src/std/ize_rules.py:14
-msgid "Align debian/rules with Meson dh helper"
-msgstr "Căn chỉnh debian/rules với trình trợ giúp Meson dh"
-
-#: src/std/ize_rules.py:15
-msgid "Sync debian/docs with installed mans"
-msgstr "Đồng bộ debian/docs với trang man đã cài"
-
-#: src/std/ize_rules.py:16
-msgid "Ensure debian/changelog and VERSION file"
-msgstr "Đảm bảo debian/changelog và tệp VERSION"
-
-#: src/std/ize_rules.py:17
-msgid "Refresh LICENSE, .githooks, .cursor/rules from shipped zfr copies"
-msgstr "Làm mới LICENSE, .githooks, .cursor/rules từ bản sao zfr đi kèm"
-
-#: src/std/ize_rules.py:18
-msgid "Patch meson.build (version, license, docs, completion)"
-msgstr "Sửa meson.build (phiên bản, giấy phép, tài liệu, hoàn thành)"
-
-#: src/std/ize_rules.py:19
-msgid "Convert groff man pages to man/*.adoc"
-msgstr "không chuyển trang man groff .1 sang docs/*.adoc"
-
-#: src/std/ize_rules.py:20
-msgid "Create AsciiDoc man page stubs"
-msgstr "trang man qua asciidoctor"
-
-#: src/std/ize_rules.py:21
-msgid "Add Meson asciidoctor man page targets"
-msgstr "trang man qua asciidoctor"
-
-#: src/std/ize_rules.py:22
-msgid "Add bash-completion stubs for command puffs"
-msgstr "Thêm khung bash-completion cho puff lệnh"
-
-#: src/std/ize_rules.py:23
-msgid "Align packaging/rpm/Makefile and RPM spec with debian/Meson"
-msgstr "không có mục tiêu tiện trong rpm/Makefile"
-
-#: src/std/ize_rules.py:24
-msgid "Replace hardcoded versions/paths with @VERSION@/@PREFIX@ / config.h"
-msgstr "không chuyển phiên bản hardcode thành @VERSION@ / config.h"
-
-#: src/std/ize_rules.py:25
-msgid "Meson build+install derived locale catalogs"
-msgstr "sẽ tạo %d tệp locale phái sinh"
-
-#: src/std/ize_rules.py:26
-msgid "Rewrite source .po catalogs without line wrapping"
-msgstr "gettext dùng bộ đường: %s"
-
-#: src/std/ize_rules.py:27
-msgid "Bump patch version and git commit (--commit)"
-msgstr "Tăng phiên bản vá và chạy git commit (--commit)"
-
-#: src/std/ize_rules.py:28
-msgid "Ensure LINGUAS + .po for lint l10n level"
-msgstr "Đảm bảo LINGUAS và .po cho mức lint l10n"
-
-#: src/std/ize_rules.py:32
-msgid "Do not scaffold man/<locale>/*.adoc (missing man translations are lint-only)"
-msgstr "Không tạo man/<locale>/*.adoc (bản dịch man thiếu chỉ dành cho lint)"
-
-#: src/std/ize_rules.py:34
-msgid "Remove project-local rpmbuild/ leftover tree"
-msgstr "Xóa cây rpmbuild/ cục bộ còn sót"
-
-#: src/std/ize_rules.py:38
-msgid "C-family bas i18n/logger/LOCALEDIR and gettext spacing"
-msgstr "bas i18n/logger/LOCALEDIR họ C và khoảng trắng gettext"
-
-#: src/std/ize_rules.py:43
-msgid "Externalize posync run_target to scripts/posync.sh"
-msgstr "posync được ngoại hóa dưới dạng scripts/posync.sh"
-
-#: src/std/ize_rules.py:48
-msgid "Move build/deploy/maintenance scripts under scripts/"
-msgstr "các tập lệnh xây dựng/triển khai/bảo trì dưới scripts/ (hoặc không có)"
-
-#: src/std/lint_rules.py:12
-msgid "Source file length; extract to package subdirectory"
-msgstr "Độ dài tệp nguồn; tách vào thư mục con của gói"
-
-#: src/std/lint_rules.py:13
-msgid "No oversized source files"
-msgstr "không có tệp nguồn quá lớn"
-
-#: src/std/lint_rules.py:14
-msgid "Required layout file present or missing"
-msgstr "Tệp bố cục bắt buộc có mặt hoặc bị thiếu"
-
-#: src/std/lint_rules.py:15
-msgid "AsciiDoc man page sources under man/"
-msgstr "Nguồn man AsciiDoc: %s"
-
-#: src/std/lint_rules.py:16
-msgid "Bash completion script at project root"
-msgstr "không có tập lệnh bash-completion *.bash ở gốc dự án"
-
-#: src/std/lint_rules.py:17
-msgid "VERSION file synced with changelog"
-msgstr "VERSION khớp nhật ký %s"
-
-#: src/std/lint_rules.py:18
-msgid "Git pre-commit hook syncs VERSION"
-msgstr "Hook Git pre-commit đồng bộ VERSION"
-
-#: src/std/lint_rules.py:19
-msgid "debian/control Build-Depends entry"
-msgstr "Mục Build-Depends trong debian/control"
-
-#: src/std/lint_rules.py:20
-msgid "debhelper-compat in Build-Depends"
-msgstr "có debhelper-compat"
-
-#: src/std/lint_rules.py:21
-msgid "debian/control Architecture field"
-msgstr "Trường Architecture trong debian/control"
-
-#: src/std/lint_rules.py:22
-msgid "ELF binary vs Architecture: all"
-msgstr "Architecture: all"
-
-#: src/std/lint_rules.py:23
-msgid "debian/control Homepage field"
-msgstr "Trường Homepage trong debian/control"
-
-#: src/std/lint_rules.py:24
-msgid "debian/rules uses dh meson debian/build"
-msgstr "dh với meson tại debian/build"
-
-#: src/std/lint_rules.py:25
-msgid "debian/copyright mentions AGPL"
-msgstr "copyright đề cập AGPL"
-
-#: src/std/lint_rules.py:26
-msgid "debian/source/format native 3.0"
-msgstr "Thêm debian/source/format (thường là '3.0 (native)')."
-
-#: src/std/lint_rules.py:27
-msgid "VERSION matches debian/changelog"
-msgstr "VERSION khớp nhật ký %s"
-
-#: src/std/lint_rules.py:28
-msgid "bash package Depends includes bash-shlib"
-msgstr "Depends có bash-shlib"
-
-#: src/std/lint_rules.py:29
-msgid "meson.build project() call"
-msgstr "meson.build không có lời gọi project()"
-
-#: src/std/lint_rules.py:30
-msgid "meson license AGPL-3.0-or-later"
-msgstr "giấy phép meson không phải AGPL-3.0-or-later"
-
-#: src/std/lint_rules.py:31
-msgid "meson project_author/email/year"
-msgstr "tên dự án meson=%s"
-
-#: src/std/lint_rules.py:32
-msgid "Meson version from zfr version"
-msgstr "phiên bản dùng `zfr version`"
-
-#: src/std/lint_rules.py:33
-msgid "Meson 0.0.0 version fallback"
-msgstr "Phiên bản dự phòng Meson 0.0.0"
-
-#: src/std/lint_rules.py:34
-msgid "Meson invokes asciidoctor for man pages"
-msgstr "trang man qua asciidoctor"
-
-#: src/std/lint_rules.py:35
-msgid "Meson run_target look DESTDIR preview"
-msgstr "không có xem trước DESTDIR của run_target('look')"
-
-#: src/std/lint_rules.py:36
-msgid "Meson installs bash-completion"
-msgstr "cài bash-completion"
-
-#: src/std/lint_rules.py:37
-msgid "Optional packaging/rpm/*.spec next to debian/"
-msgstr "không có rpm/*.spec (tùy chọn, nhưng phong cách zephyr đặt RPM cạnh debian/)"
-
-#: src/std/lint_rules.py:38
-msgid "packaging/rpm/Makefile uses project-local rpmbuild"
-msgstr "packaging/rpm/Makefile TOPDIR dùng %_topdir / $HOME/rpmbuild"
-
-#: src/std/lint_rules.py:39
-msgid "packaging/rpm/Makefile TOPDIR uses %_topdir"
-msgstr "packaging/rpm/Makefile TOPDIR dùng %_topdir / $HOME/rpmbuild"
-
-#: src/std/lint_rules.py:40
-msgid "packaging/rpm/Makefile clean removes entire TOPDIR"
-msgstr "không có mục tiêu tiện trong rpm/Makefile"
-
-#: src/std/lint_rules.py:41
-msgid "Project-local rpmbuild/ directory"
-msgstr "Thư mục rpmbuild/ cục bộ của dự án"
-
-#: src/std/lint_rules.py:42
-msgid "RPM spec Version from zfr version"
-msgstr "Version của spec là động %{version}"
-
-#: src/std/lint_rules.py:43
-msgid "RPM spec License AGPL-3.0-or-later"
-msgstr "License của spec không phải AGPL-3.0-or-later"
-
-#: src/std/lint_rules.py:44
-msgid "RPM spec URL matches debian Homepage"
-msgstr "spec URL=%(url)r != debian Homepage=%(homepage)r"
-
-#: src/std/lint_rules.py:45
-msgid "RPM spec Summary matches debian Description"
-msgstr "Summary của spec không khớp dòng đầu debian Description"
-
-#: src/std/lint_rules.py:46
-msgid "RPM spec builds with Meson not autotools"
-msgstr "spec dùng Meson (không phải autotools)"
-
-#: src/std/lint_rules.py:47
-msgid "packaging/rpm/Makefile calls zfr version"
-msgstr "rpm/Makefile không gọi `zfr version`"
-
-#: src/std/lint_rules.py:48
-msgid "packaging/rpm/Makefile convenience targets"
-msgstr "không có mục tiêu tiện trong rpm/Makefile"
-
-#: src/std/lint_rules.py:49
-msgid "bash RPM spec Requires bash-shlib"
-msgstr "Requires của RPM spec bash gồm bash-shlib"
-
-#: src/std/lint_rules.py:50
-msgid "RPM Requires without Debian substvars"
-msgstr "RPM Requires không có substvars Debian"
-
-#: src/std/lint_rules.py:51
-msgid "noarch RPM with Meson executable()"
-msgstr "Architecture: %s (bash + Meson khả năng)"
-
-#: src/std/lint_rules.py:52
-#, python-brace-format
-msgid "debug_package %{nil} on ELF package"
-msgstr "Bỏ %global debug_package %{nil} cho ELF gói."
-
-#: src/std/lint_rules.py:53
-msgid "Script-only RPM needs BuildArch: noarch"
-msgstr "RPM chỉ chứa script cần BuildArch: noarch"
-
-#: src/std/lint_rules.py:54
-#, python-format
-msgid "RPM %files lists template puff placeholder"
-msgstr "RPM %files vẫn còn danh sách mẫu phạm {}"
-
-#: src/std/lint_rules.py:55
-#, python-format
-msgid "RPM %files covers gettext .mo catalogs"
-msgstr "%files phục gettext .mo catalog Meson đặt"
-
-#: src/std/lint_rules.py:56
-#, python-format
-msgid "RPM %files covers locale man pages"
-msgstr "%files phục trang man nơi tài Meson"
-
-#: src/std/lint_rules.py:57
-#, python-format
-msgid "RPM %files covers datadir/setup scripts"
-msgstr "%files phát hiện datadir/setup số Meson"
-
-#: src/std/lint_rules.py:58
-#, python-format
-msgid "RPM %files covers Meson install paths"
-msgstr "%files cho Meson đặt nổi ({} tập tin)"
-
-#: src/std/lint_rules.py:59
-#, python-format
-msgid "RPM %files spurious package data path"
-msgstr "Đường dẫn dữ liệu gói thừa trong RPM %files"
-
-#: src/std/lint_rules.py:60
-msgid "RPM completion basename matches Meson"
-msgstr "Tên cơ sở hoàn thành RPM khớp với Meson"
-
-#: src/std/lint_rules.py:61
-msgid "Configured l10n coverage level"
-msgstr "Mức bao phủ l10n đã cấu hình"
-
-#: src/std/lint_rules.py:62
-msgid "Optional po/ gettext directory"
-msgstr "không có thư mục tests/"
-
-#: src/std/lint_rules.py:63
-msgid "po/LINGUAS present when po/ exists"
-msgstr "po/LINGUAS có mặt khi po/ tồn tại"
-
-#: src/std/lint_rules.py:64
-msgid "LINGUAS covers required locales"
-msgstr "po/LINGUAS bao phủ tập locale chính %s"
-
-#: src/std/lint_rules.py:65
-msgid "LINGUAS entries have matching .po files"
-msgstr "Các mục LINGUAS có tệp .po tương ứng"
-
-#: src/std/lint_rules.py:66
-msgid "Whole-document man translations for level"
-msgstr "có bản dịch man toàn văn %s"
-
-#: src/std/lint_rules.py:67
-msgid "Translated man still has English Name line"
-msgstr "bản dịch man vẫn còn dòng Name tiếng Anh: %s"
-
-#: src/std/lint_rules.py:68
-msgid "Directory name matches packaging identity"
-msgstr "Tên thư mục khớp với định danh đóng gói"
-
-#: src/std/lint_rules.py:69
-msgid "meson project name"
-msgstr "tên dự án meson=%s"
-
-#: src/std/lint_rules.py:70
-msgid "debian Source matches meson project name"
-msgstr "debian Source=%(source)r != dự án meson=%(meson)r"
-
-#: src/std/lint_rules.py:71
-msgid "debian Source field"
-msgstr "Trường Source Debian"
-
-#: src/std/lint_rules.py:72
-msgid "RPM spec Name matches package name"
-msgstr "Name trong RPM spec khớp với tên gói"
-
-#: src/std/lint_rules.py:73
-msgid "Legacy example shared module name"
-msgstr "Tên mô-đun dùng chung ví dụ cũ"
-
-#: src/std/lint_rules.py:74
-msgid "Template-only shared example module"
-msgstr "Mô-đun dùng chung ví dụ chỉ có trong mẫu"
-
-#: src/std/lint_rules.py:75
-msgid "Bash src/*.in scripts"
-msgstr "không có tập lệnh src/*.in"
-
-#: src/std/lint_rules.py:76
-msgid "tests/ directory for C/C++ templates"
-msgstr "Thư mục tests/ cho mẫu C/C++"
-
-#: src/std/lint_rules.py:77
-msgid "COBOL tests/ directory"
-msgstr "không có thư mục tests/"
-
-#: src/std/lint_rules.py:78
-msgid "Fortran tests/ directory"
-msgstr "không có thư mục tests/"
-
-#: src/std/lint_rules.py:79
-msgid "Pascal tests/ directory"
-msgstr "không có thư mục tests/"
-
-#: src/std/lint_rules.py:80
-msgid "D tests/ directory"
-msgstr "không có thư mục tests/"
-
-#: src/std/lint_rules.py:81
-msgid "Kotlin tests/ directory"
-msgstr "không có thư mục tests/"
-
-#: src/std/lint_rules.py:82
-msgid "Nim tests/ directory"
-msgstr "không có thư mục tests/"
-
-#: src/std/lint_rules.py:83
-msgid "Lua tests/ directory"
-msgstr "không có thư mục tests/"
-
-#: src/std/lint_rules.py:84
-msgid "Python tests/ directory"
-msgstr "không có thư mục tests/"
-
-#: src/std/lint_rules.py:85
-msgid "Zig build.zig present"
-msgstr "thiếu build.zig"
-
-#: src/std/lint_rules.py:86
-msgid "Rust Cargo.toml present"
-msgstr "có run_target look"
-
-#: src/std/lint_rules.py:87
-msgid "Go go.mod present"
-msgstr "đã có .gitignore gốc"
-
-#: src/std/lint_rules.py:88
-msgid "Template puff tokens expected in meta/template"
-msgstr "Token puff mẫu dự kiến trong meta/template"
-
-#: src/std/lint_rules.py:89
-msgid "No leftover zephyr/some_puff1 tokens in apps"
-msgstr "không còn mã zephyr/some_puff1"
-
-#: src/std/lint_rules.py:90
-msgid "Language template structural files present"
-msgstr "Kỳ vọng mẫu ngôn ngữ"
-
-#: src/std/lint_rules.py:91
-msgid "README still has template placeholder banner"
-msgstr "%s vẫn còn biểu ngữ chỗ trống của mẫu"
-
-#: src/std/lint_rules.py:92
-msgid "README has no template banner"
-msgstr "%s không có biểu ngữ mẫu"
-
-#: src/std/lint_rules.py:96
-msgid "gettext .po catalogs use --no-wrap (no line wrapping)"
-msgstr "gettext dùng --no-wrap (cái bộ đường không có)"
-
-#: src/std/lint_rules.py:103
-msgid "Root and component .gitignore coverage (node_modules/, dist/, backend/src/generated/, …)"
-msgstr "rao .gitignore phục node_modules/ và dist/"
-
-#: src/std/lint_rules.py:109
-msgid "At most one foreach puff man-page loop in meson.build"
-msgstr "một vòng foreach puff man"
-
-#: src/std/lint_rules.py:116
-msgid "C-family main uses bas i18n.h/env.h, self_exe, init_i18n(LOCALEDIR)"
-msgstr "main họ C dùng bas i18n.h/env.h, self_exe, init_i18n(LOCALEDIR)"
-
-#: src/std/lint_rules.py:123
-msgid "C-family sources define_logger() via bas/log/deflog.h"
-msgstr "define_logger() không có #include <bas/log/deflog.h>"
-
-#: src/std/lint_rules.py:130
-msgid "meson config.h defines LOCALEDIR for init_i18n"
-msgstr "meson config.h định nghĩa LOCALEDIR cho init_i18n"
-
-#: src/std/lint_rules.py:137
-msgid "gettext _() strings must not have leading/trailing spaces"
-msgstr "gettext _() không có leading/trailing vòng"
-
-#: src/std/lint_rules.py:144
-msgid "gettext .po completion (msgid-copy counts as untranslated; ≤20% ≈ missing)"
-msgstr "Độ hoàn tất gettext .po (sao chép msgid là chưa dịch; ≤20% xem như thiếu)"
-
-#: src/std/lint_rules.py:150
-msgid "Hardcoded FHS install paths in sources (use @DATADIR@ / configure_file)"
-msgstr "Đường dẫn cài đặt FHS mã hóa cứng trong nguồn (dùng @DATADIR@ / configure_file)"
-
-#: src/std/lint_rules.py:157
-msgid "Hardcoded project version in sources (use @VERSION@ / PROJECT_VERSION)"
-msgstr "Phiên bản dự án mã hóa cứng trong nguồn (dùng @VERSION@ / PROJECT_VERSION)"
-
-#: src/std/lint_rules.py:164
-msgid "No hardcoded install paths or project version strings"
-msgstr "không có đường dẫn cài đặt hoặc chuỗi phiên bản dự án được mã hóa cứng trong mã nguồn"
-
-#: src/std/lint_rules.py:170
-msgid "gettext .po empty msgstr or omitted msgid-copy (keep-English field literals exempt)"
-msgstr "msgstr rỗng hoặc bỏ qua bản sao msgid trong gettext .po (trừ trường tiếng Anh)"
-
-#: src/std/lint_rules.py:176
-msgid "Project version substituted by Meson config and used in at least one source"
-msgstr "Phiên bản dự án được cấu hình Meson thay thế và dùng trong ít nhất một nguồn"
-
-#: src/std/lint_rules.py:188
-msgid "posync run_target is externalized as scripts/posync.sh"
-msgstr "posync được ngoại hóa dưới dạng scripts/posync.sh"
-
-#: src/std/lint_rules.py:199
-msgid "Build/deploy/maintenance scripts live under scripts/"
-msgstr "các tập lệnh xây dựng/triển khai/bảo trì dưới scripts/ (hoặc không có)"
-
-#: src/std/lint_rules.py:211
-msgid "debian/control extended Description present"
-msgstr "đã có Description mở rộng"
-
-#: src/std/lint_rules.py:218
-msgid "debian/control Priority field"
-msgstr "Trường Priority trong debian/control"
 
 #: src/terminal.py:75
 msgid "enable AI-oriented hints (default for AI terminals and non-interactive stdout)"

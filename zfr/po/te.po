@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zephyr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 01:03+0800\n"
+"POT-Creation-Date: 2026-12-26 12:51+0800\n"
 "PO-Revision-Date: 2026-08-25 18:13+0800\n"
 "Last-Translator: Cursor Agent\n"
 "Language-Team: Telugu\n"
@@ -85,6 +85,69 @@ msgstr "meson ఇన్‌స్టాల్ చేసే ఫైల్‌ల మ
 msgid "with --look, limit tree depth to N levels (implies --look; default is unlimited)"
 msgstr "--look తో ట్రీ లోతును N స్థాయిలకు పరిమితం చేయండి (--look సూచిస్తుంది; డిఫాల్ట్ అపరిమితం)"
 
+#: src/ci.py:28
+msgid "fetch GitHub Actions build outputs and errors into the project"
+msgstr "GitHub Actions బిల్డ్ అవుట్‌పుట్‌లు మరియు లోపాలను ప్రాజెక్ట్‌లోకి తీసుకురావడం"
+
+#: src/ci.py:30
+msgid "Fetch GitHub Actions workflow runs, job metadata, and failed logs into .config/zfr/ci/ at the repository root. Default: fetch (unless --no-fetch) and print status. ``zfr ci errors`` prints stored error excerpts. ``zfr ci check`` classifies failures: common CI script/workflow errors with a clean local build are filed with zfr report against zephyr. ``zfr ci pending`` exits 1 while unhandled CI failures remain. ``zfr ci close RUN`` marks a project-local failure handled. Use --json for structured records."
+msgstr "GitHub Actions వర్క్‌ఫ్లో రన్‌లు, జాబ్ మెటాడేటా మరియు వైఫల్య లాగ్‌లను రిపోజిటరీ మూలంలోని .config/zfr/ci/లో నిల్వ చేస్తుంది. అప్రమేయం: తీసుకురావడం (--no-fetch మినహా) మరియు స్థితిని ముద్రించడం. ``zfr ci errors`` నిల్వ చేసిన లోప సారాంశాలను ముద్రిస్తుంది. ``zfr ci check`` వైఫల్యాలను వర్గీకరిస్తుంది: శుభ్రమైన స్థానిక బిల్డ్‌తో ఉమ్మడి CI స్క్రిప్ట్/వర్క్‌ఫ్లో లోపాలు zfr reportతో zephyrకు నివేదించబడతాయి. ``zfr ci pending`` నిర్వహించని CI వైఫల్యాలు ఉన్నంత వరకు 1తో నిష్క్రమిస్తుంది. ``zfr ci close RUN`` ప్రాజెక్ట్ స్థానిక వైఫల్యాన్ని నిర్వహించినట్లు గుర్తిస్తుంది. నిర్మాణ రికార్డులకు --json వాడండి."
+
+#: src/ci.py:45
+msgid "AI hint: `zfr ci fetch` stores Actions logs under .config/zfr/ci/; `zfr ci check` reports common CI script failures to zephyr when the local build is clean; `zfr ci pending` exits 1 until previous CI errors are handled; `zfr ci close RUN` marks a project-local failure."
+msgstr "AI సూచన: ``zfr ci fetch`` Actions లాగ్‌లను .config/zfr/ci/లో నిల్వ చేస్తుంది; స్థానిక బిల్డ్ శుభ్రంగా ఉంటే ``zfr ci check`` ఉమ్మడి CI స్క్రిప్ట్ వైఫల్యాలను zephyrకు నివేదిస్తుంది; మునుపటి CI లోపాలు నిర్వహించబడే వరకు ``zfr ci pending`` 1తో నిష్క్రమిస్తుంది; ``zfr ci close RUN`` ప్రాజెక్ట్ స్థానిక వైఫల్యాన్ని గుర్తిస్తుంది."
+
+#: src/ci.py:52
+msgid "AI hint: handle previous CI errors before the next release. Fix project-local failures then `zfr ci close RUN`. Common CI script failures with a clean local build are reported by `zfr ci check`."
+msgstr "AI సూచన: తదుపరి విడుదలకు ముందు మునుపటి CI లోపాలను నిర్వహించండి. ప్రాజెక్ట్ స్థానిక వైఫల్యాలను సరిచేసి ``zfr ci close RUN``. శుభ్రమైన స్థానిక బిల్డ్‌తో ఉమ్మడి CI స్క్రిప్ట్ వైఫల్యాలను ``zfr ci check`` నివేదిస్తుంది."
+
+#: src/ci.py:64 src/comments_cmd.py:42 src/issues.py:181 src/issues.py:240
+#: src/izesel.py:309 src/lintsel.py:311
+msgid "project directory (default: walk from cwd)"
+msgstr "ప్రాజెక్ట్ డైరెక్టరీ (డిఫావల్ట్: cwd నుండి నడవండి)"
+
+#: src/ci.py:71
+msgid "maximum workflow runs to fetch (default: 8)"
+msgstr "తీసుకురావాల్సిన వర్క్‌ఫ్లో రన్‌ల గరిష్ఠం (అప్రమేయం: 8)"
+
+#: src/ci.py:76 src/issues.py:218 src/issues.py:282
+msgid "print JSON (for scripts and AI tools)"
+msgstr "JSON ముద్రించు (స్క్రిప్ట్‌లు మరియు AI సాధనాల కోసం)"
+
+#: src/ci.py:82 src/comments_cmd.py:67 src/issues.py:224 src/issues.py:288
+msgid "omit the AI hint trailer"
+msgstr "AI సూచన ట్రైలర్‌ను వదిలివేయండి"
+
+#: src/ci.py:87
+msgid "use the stored CI results; do not contact GitHub"
+msgstr "నిల్వ చేసిన CI ఫలితాలను వాడండి; GitHubను సంప్రదించవద్దు"
+
+#: src/ci.py:92
+msgid "with check: classify only; do not file common CI issues"
+msgstr "checkతో: వర్గీకరించడం మాత్రమే; ఉమ్మడి CI సమస్యలను నమోదు చేయవద్దు"
+
+#: src/ci.py:98
+msgid "fetch|status|errors|check|pending|close RUN"
+msgstr "తీసుకురా|స్థితి|లోపాలు|తనిఖీ|పెండింగ్|మూసివేయి RUN: fetch|status|errors|check|pending|close RUN"
+
+#: src/ci.py:170
+msgid "no stored CI errors\n"
+msgstr "నిల్వ చేసిన CI లోపాలు లేవు\n"
+
+#: src/ci.py:214
+msgid "CI run id required"
+msgstr "CI రన్ id అవసరం"
+
+#: src/ci.py:221
+#, python-format
+msgid "handled CI run %(run)s"
+msgstr "CI రన్ %(run)s నిర్వహించబడింది"
+
+#: src/ci.py:288
+#, python-format
+msgid "unknown ci action %s"
+msgstr "తెలియని ci చర్య %s"
+
 #: src/comments_cmd.py:20
 msgid "print or delete project/user lint.comments with an AI work hint"
 msgstr "AI పని సూచనతో ప్రాజెక్ట్/వినియోగదారి లింట్.commentsను ప్రింట్ చేయండి లేదా తొలగించండి"
@@ -97,10 +160,6 @@ msgstr ".config/zfr/lint.comments (ప్రాజెక్ట్) మరియ�
 msgid "only these rule ids (default: all)"
 msgstr "బూలియన్ గడువు 0–100 (అప్రమేయం: %s)"
 
-#: src/comments_cmd.py:42 src/lintsel.py:284
-msgid "project directory (default: walk from cwd)"
-msgstr "ప్రాజెక్ట్ డైరెక్టరీ (డిఫావల్ట్: cwd నుండి నడవండి)"
-
 #: src/comments_cmd.py:49
 msgid "user comments only (~/.config/zfr/lint.comments)"
 msgstr "వాడుకరి వ్యాఖ్యలు మాత్రమే (~/.config/zfr/lint.comments)"
@@ -112,10 +171,6 @@ msgstr "ప్రాజెక్ట్ వ్యాఖ్యలు మాత్�
 #: src/comments_cmd.py:61
 msgid "delete matching comments (files or selected sections)"
 msgstr "సమానమైన వ్యాఖ్యలను తొలగించండి (ఫైళ్లు లేదా ఎంపిక చేసిన విభాగాలు)"
-
-#: src/comments_cmd.py:67
-msgid "omit the AI hint trailer"
-msgstr "AI సూచన ట్రైలర్‌ను వదిలివేయండి"
 
 #: src/comments_cmd.py:93
 msgid "No matching lint.comments to delete."
@@ -180,6 +235,7 @@ msgid "Print the detected language of the current project and layout details on 
 msgstr "ప్రస్తుత ప్రాజెక్టు యొక్క గుర్తించిన భాషను మరియు అమరిక వివరాలను stderrపై చూపించు."
 
 #: src/dist.py:61
+#, fuzzy, python-format
 msgid "write the archive into DIR (default: meson-dist, or %%_topdir/SOURCES with --rpm; usually $HOME/rpmbuild)"
 msgstr "ఆర్కైవ్‌ను DIRలో రాయి (అప్రమేయం: meson-dist, లేదా --rpmతో %_topdir/SOURCES ($HOME/rpmbuild))"
 
@@ -192,6 +248,7 @@ msgid "archive format (default: xz)"
 msgstr "ఆర్కైవ్ రూపం (అప్రమేయం: xz)"
 
 #: src/dist.py:87
+#, fuzzy, python-format
 msgid "name the archive NAME-VERSION.tar.xz and write it to %%_topdir/SOURCES ($HOME/rpmbuild by default; ~/.rpmmacros) unless -o is given"
 msgstr "ఆర్కైవ్ పేరు NAME-VERSION.tar.xz; -o ఇవ్వకపోతే %_topdir/SOURCES ($HOME/rpmbuild)లో రాయి"
 
@@ -327,312 +384,372 @@ msgstr "పరిశీలించుటకు స్థానం"
 msgid "--install-derived requires --po-dir and --domain"
 msgstr "--install-derived --po-dir మరియు --domain అవసరం"
 
-#: src/ize/__init__.py:76
+#: src/issues.py:36
+msgid "query local project issues; -r/--repo talks to GitHub"
+msgstr "స్థానిక ప్రాజెక్ట్ issueలను ప్రశ్నించు; -r/--repo GitHubతో మాట్లాడుతుంది"
+
+#: src/issues.py:38
+msgid "Query issues for the current project (walks parents from cwd). By default this is the SQLite file .config/zfr/issues.sqlite at the repository root. GitHub issues are not merged unless you run ``zfr issues pull`` (GitHub → SQLite) or ``zfr issues push`` (SQLite → GitHub). -r / --repo selects another project's GitHub issues (``zephyr`` or ``owner/name``). Default: list open issues. A numeric argument shows one issue. Remaining words search titles and bodies. ``zfr issues report`` files a local issue. ``zfr report`` is ``zfr issues --repo zephyr report``. ``zfr issues close N`` marks an issue processed. ``zfr issues pending`` exits 1 while any open issue remains. Output is tab-separated when stdout is not a TTY so AI tools can parse it. Use --json for structured records."
+msgstr "ప్రస్తుత ప్రాజెక్ట్ issueలను ప్రశ్నిస్తుంది (cwd నుండి తల్లి డైరెక్టరీల వైపు వెళ్తుంది). అప్రమేయం రిపోజిటరీ మూలంలోని SQLite ఫైల్ .config/zfr/issues.sqlite. ``zfr issues pull`` (GitHub నుండి SQLite) లేదా ``zfr issues push`` (SQLite నుండి GitHub) నడపకపోతే GitHub issueలు కలపబడవు. -r / --repo మరొక ప్రాజెక్ట్ GitHub issueలను ఎంచుకుంటుంది (``zephyr`` లేదా ``owner/name``). అప్రమేయం: తెరిచి ఉన్న issueలను జాబితా చేయి. సంఖ్యా ఆర్గ్యుమెంట్ ఒక issueను చూపిస్తుంది. మిగిలిన పదాలు శీర్షికలు మరియు శరీరాల్లో వెతుకుతాయి. ``zfr issues report`` స్థానిక issueను నమోదు చేస్తుంది. ``zfr report`` అంటే ``zfr issues --repo zephyr report``. ``zfr issues close N`` issueను ప్రాసెస్ అయినట్లు గుర్తిస్తుంది. ``zfr issues pending`` తెరిచి ఉన్నంత వరకు 1తో నిష్క్రమిస్తుంది. stdout TTY కాకపోతే అవుట్‌పుట్ ట్యాబ్‌తో వేరు చేయబడుతుంది, AI సాధనాలు చదవడానికి. నిర్మాణాత్మక రికార్డులకు --json వాడండి."
+
+#: src/issues.py:55
+msgid "report an issue to zephyr (issues --repo zephyr report)"
+msgstr "zephyrకు issueను నివేదించు (issues --repo zephyr report)"
+
+#: src/issues.py:57
+msgid "File an issue on the zephyr project. Same as ``zfr issues --repo zephyr report``. Title from -t or remaining arguments. Body from -b, --body-file, or stdin when stdin is not a TTY (AI-friendly). Zephyr-related reports (CI scripts, lint/ize rule suggestions) use this command. ``zfr issues report`` without --repo files on the current project's SQLite store."
+msgstr "zephyr ప్రాజెక్ట్‌లో issueను నమోదు చేస్తుంది. ``zfr issues --repo zephyr report`` లాగే. శీర్షిక -t లేదా మిగిలిన ఆర్గ్యుమెంట్ల నుండి. శరీరం -b, --body-file, లేదా stdin TTY కానప్పుడు stdin (AIకి అనుకూలం). CI స్క్రిప్ట్‌లు, lint/ize నియమ సూచనల వంటి zephyr సంబంధిత నివేదికలు ఈ ఆదేశాన్ని వాడతాయి. --repo లేని ``zfr issues report`` ప్రస్తుత ప్రాజెక్ట్ SQLite నిల్వలో నమోదు చేస్తుంది."
+
+#: src/issues.py:137
+msgid "AI hint: `zfr issues` lists local open issues; `-r/--repo zephyr` queries GitHub. `zfr issues pull` / `push` sync with GitHub when you ask. `zfr issues report` files a local issue; `zfr report` files on zephyr. `zfr issues close N` marks it processed. Pass --json for structured output."
+msgstr "AI సూచన: ``zfr issues`` స్థానిక తెరిచి ఉన్న issueలను జాబితా చేస్తుంది; ``-r/--repo zephyr`` GitHubను ప్రశ్నిస్తుంది. ``zfr issues pull`` / ``push`` మీరు అడిగినప్పుడు GitHubతో సమకాలీకరిస్తుంది. ``zfr issues report`` స్థానిక issueను నమోదు చేస్తుంది; ``zfr report`` zephyrపై నమోదు చేస్తుంది. ``zfr issues close N`` దాన్ని ప్రాసెస్ అయినట్లు గుర్తిస్తుంది. నిర్మాణాత్మక అవుట్‌పుట్‌కు --json ఇవ్వండి."
+
+#: src/issues.py:144
+msgid "AI hint: process every open local issue, then `zfr issues close N`. Do not release while `zfr issues pending` still fails. Publish also requires GitHub issues processed (`zfr issues -r REPO pending`)."
+msgstr "AI సూచన: తెరిచి ఉన్న ప్రతి స్థానిక issueను ప్రాసెస్ చేసి, తర్వాత ``zfr issues close N``. ``zfr issues pending`` ఇంకా విఫలమవుతున్నప్పుడు విడుదల చేయవద్దు. Publishకు GitHub issueలు కూడా ప్రాసెస్ కావాలి (``zfr issues -r REPO pending``)."
+
+#: src/issues.py:187
+msgid "GitHub repo: zephyr or owner/name (default: local SQLite)"
+msgstr "GitHub రిపో: zephyr లేదా owner/name (అప్రమేయం: స్థానిక SQLite)"
+
+#: src/issues.py:193
+msgid "issue state filter (default: open)"
+msgstr "issue స్థితి వడపోత (డిఫాల్ట్: open)"
+
+#: src/issues.py:200
+msgid "maximum issues to list (default: 30)"
+msgstr "జాబితా చేయదగిన గరిష్ఠ issues (డిఫాల్ట్: 30)"
+
+#: src/issues.py:207
+msgid "filter by label (repeatable)"
+msgstr "లేబుల్ ద్వారా వడపోత (పునరావృతం)"
+
+#: src/issues.py:213
+msgid "search query (also: remaining arguments)"
+msgstr "శోధన ప్రశ్న (ఇంకా: మిగిలిన వాదనలు)"
+
+#: src/issues.py:229 src/issues.py:293
+msgid "ignored; GitHub sync is explicit via push/pull"
+msgstr "విస్మరించబడింది; GitHub సమకాలీకరణ push/pull ద్వారా స్పష్టం"
+
+#: src/issues.py:246
+msgid "GitHub repo: zephyr or owner/name (zfr report defaults to zephyr)"
+msgstr "GitHub రిపో: zephyr లేదా owner/name (zfr report అప్రమేయంగా zephyr)"
+
+#: src/issues.py:252
+msgid "issue title (default: remaining arguments)"
+msgstr "issue శీర్షిక (డిఫాల్ట్: మిగిలిన వాదనలు)"
+
+#: src/issues.py:258
+msgid "issue body (default: stdin when not a TTY)"
+msgstr "issue శరీరం (డిఫాల్ట్: TTY కానప్పుడు stdin)"
+
+#: src/issues.py:264
+msgid "read issue body from FILE (- for stdin)"
+msgstr "FILE నుండి issue శరీరం చదువు (- అంటే stdin)"
+
+#: src/issues.py:271
+msgid "add label (repeatable)"
+msgstr "లేబుల్ జోడించు (పునరావృతం)"
+
+#: src/issues.py:277
+msgid "print the issue that would be filed, do not create it"
+msgstr "నమోదయ్యే issueను ముద్రించు, సృష్టించవద్దు"
+
+#: src/issues.py:296
+msgid "issue title words"
+msgstr "issue శీర్షిక పదాలు"
+
+#: src/issues.py:305
+msgid "with report: issue title (default: remaining arguments)"
+msgstr "reportతో: issue శీర్షిక (డిఫాల్ట్: మిగిలిన వాదనలు)"
+
+#: src/issues.py:311
+msgid "with report: issue body (default: stdin when not a TTY)"
+msgstr "reportతో: issue శరీరం (డిఫాల్ట్: TTY కానప్పుడు stdin)"
+
+#: src/issues.py:317
+msgid "with report: read issue body from FILE (- for stdin)"
+msgstr "reportతో: FILE నుండి issue శరీరం చదువు (- అంటే stdin)"
+
+#: src/issues.py:323
+msgid "with report: print the issue, do not create it"
+msgstr "reportతో: issueను ముద్రించు, సృష్టించవద్దు"
+
+#: src/issues.py:328
+msgid "issue number, search words, or: report|close|comment|pending|push|pull …"
+msgstr "issue సంఖ్య, శోధన పదాలు, లేదా: report|close|comment|pending|push|pull …"
+
+#: src/issues.py:346
+#, python-format
+msgid "invalid issue number %r"
+msgstr "చెల్లని issue సంఖ్య %r"
+
+#: src/issues.py:365
+#, python-format
+msgid "pulled %(n)s GitHub issue(s)"
+msgstr "%(n)s GitHub issueలు లాగబడ్డాయి"
+
+#: src/issues.py:373
+#, python-format
+msgid "pushed GitHub issues (created %(created)s, closed %(closed)s)"
+msgstr "GitHub issueలు పంపబడ్డాయి (సృష్టి %(created)s, మూసివేత %(closed)s)"
+
+#: src/issues.py:391 src/issues.py:399 src/issues.py:412
+#: src/issues_report.py:103 src/issues_report.py:111 src/issues_report.py:126
+msgid "issue number required"
+msgstr "issue సంఖ్య అవసరం"
+
+#: src/issues.py:408 src/issues_report.py:122
+#, python-format
+msgid "closed #%(num)s"
+msgstr "మూసివేయబడింది #%(num)s"
+
+#: src/issues.py:452
+#, python-format
+msgid "issue %s not found"
+msgstr "issue %s కనబడలేదు"
+
+#: src/issues.py:454 src/issues_report.py:133
+msgid "comment body required"
+msgstr "వ్యాఖ్య శరీరం అవసరం"
+
+#: src/issues_fmt.py:41
+msgid "(no matching issues)"
+msgstr "(సరిపోలే issues లేవు)"
+
+#: src/issues_fmt.py:84 src/issues_report.py:236 src/issues_report.py:256
+msgid "(no description)"
+msgstr "(వివరణ లేదు)"
+
+#: src/issues_fmt.py:88
+msgid "comments:"
+msgstr "వ్యాఖ్యలు:"
+
+#: src/issues_fmt.py:113
+#, python-format
+msgid "cannot read body file %(path)s: %(err)s"
+msgstr "శరీర ఫైల్ %(path)s చదవలేకపోయాము: %(err)s"
+
+#: src/issues_report.py:36
+#, python-format
+msgid "created %(url)s"
+msgstr "సృష్టించబడింది %(url)s"
+
+#: src/issues_report.py:38
+#, python-format
+msgid "created #%(num)s"
+msgstr "సృష్టించబడింది #%(num)s"
+
+#: src/issues_report.py:71
+msgid "cannot resolve the zephyr GitHub repository"
+msgstr "zephyr GitHub రిపోజిటరీని నిర్ధారించలేకపోయింది"
+
+#: src/issues_report.py:82
+msgid "cannot file on zephyr: gh unavailable and no local zephyr source"
+msgstr "zephyrపై నమోదు చేయలేము: gh లేదు మరియు స్థానిక zephyr మూలం లేదు"
+
+#: src/issues_report.py:186
+msgid "issue title required (-t or arguments)"
+msgstr "issue శీర్షిక అవసరం (-t లేదా వాదనలు)"
+
+#: src/ize/__init__.py:13
 msgid "refactor this project to current zephyr style"
 msgstr "ఈ ప్రాజెక్టును ప్రస్తుత zephyr శైలికి సరిపోయేలా మార్చు"
 
-#: src/ize/__init__.py:77
+#: src/ize/__init__.py:15
 msgid "Refactor the current project to match current zephyr style: missing debian/rpm files, meson targets, AsciiDoc man pages, Meson version substitutions, and lint-level gettext coverage (LINGUAS + .po). Does not scaffold man/<locale> man translations. Walks from cwd toward parents."
 msgstr "ప్రస్తుత ప్రాజెక్టును zephyr శైలికి సరిపోయేలా మారుస్తుంది: లేని debian/rpm ఫైళ్లు, meson లక్ష్యాలు, AsciiDoc మాన్యువల్ పేజీలు, Meson సంస్కరణ భర్తీలు. ప్రస్తుత సంచయం నుండి పైకి వెతుకుతుంది."
 
-#: src/ize/__init__.py:81
+#: src/ize/__init__.py:34
 #, python-format
 msgid "language template to align with (default: detect; one of: %s)"
 msgstr "సరిపోల్చాల్సిన భాషా మూస (అప్రమేయం: గుర్తించు; వీటిలో ఒకటి: %s)"
 
-#: src/ize/__init__.py:82
+#: src/ize/__init__.py:38
 msgid "print planned changes without writing files"
 msgstr "ఫైళ్లు రాయకుండా ప్రణాళికను చూపించు"
 
-#: src/ize/__init__.py:87
+#: src/ize/__init__.py:44
 msgid "list numbered ize standards (ZI*) as a table and exit"
 msgstr "టేబ్లగా సంఖ్య లైజ ప్రమాణములను (ZI*) జాబితా మరియు బయటకు వెళ్ళి"
 
-#: src/ize/__init__.py:93
+#: src/ize/__init__.py:50
 msgid "show details for ize standard NUM (e.g. ZI0015, 15) and exit"
 msgstr "ize స్మాంటర్ NUM కొరకు వివరములు చూపుము (వీద. ZI0015, 15) మరియు బయటకు వెళ్ళు"
 
-#: src/ize/__init__.py:100
+#: src/ize/__init__.py:57
 msgid "bump patch version (debian/changelog + VERSION), git add -A, and commit ize changes with a verbose message"
 msgstr "bump pack వర్షన్ (debian/changelog + VERSION), git -Aను జతచేయుము, మరియు వర్బోషన్ సందేశంతో ize మార్పులను కమ్సెంట్"
 
-#: src/ize/__init__.py:109
+#: src/ize/__init__.py:66
 msgid "changelog author for --commit (Name or 'Name <email>'); default: reuse the previous debian/changelog trailer"
 msgstr "--commit కొరకు మాన్జలోగ్ మూలకర్త (నామము లేదా 'నామము <email>'; అప్రమేయ: ముందు debian/changelog ట్రైలర్‌ను పునఃస్థాపించుము"
 
-#: src/ize/__init__.py:113
+#: src/ize/__init__.py:70
 msgid "also print skipped files"
 msgstr "దాటవేసిన ఫైళ్లను కూడా చూపించు"
 
-#: src/ize/__init__.py:119
+#: src/ize/__init__.py:75
+msgid "suppress the progress bar and 'No changes' tip"
+msgstr "పురోగతి పట్టీని మరియు «మార్పులు లేవు» సూచనను దాచు"
+
+#: src/ize/__init__.py:82
 msgid "run 2meson to convert Autotools/CMake to Meson when present (default: on)"
 msgstr "Autotools/CMake ప్రస్తుతంనప్పుడు Meson కు మార్పుచేయుటకు 2meson నడుపుము (అప్రమేయ: ఆన్)"
 
-#: src/ize/__init__.py:121
+#: src/ize/__init__.py:87
 msgid "do not convert groff .1 man pages to man/*.adoc"
 msgstr "groff .1 మాన్యువల్ పేజీలను docs/*.adocగా మార్చవద్దు"
 
-#: src/ize/__init__.py:122
+#: src/ize/__init__.py:92
 msgid "do not turn hardcoded versions/paths into @VERSION@/@PREFIX@ / config.h"
 msgstr "కఠినంగా రాసిన సంస్కరణలను @VERSION@ / config.hగా మార్చవద్దు"
 
-#: src/ize/__init__.py:129
+#: src/ize/__init__.py:98
+msgid "open a local browser UI for matching ize rules and EditList diffs"
+msgstr "సరిపోలే ize నియమాలు మరియు EditList తేడాల కోసం స్థానిక బ్రౌజర్ UI తెరువు"
+
+#: src/ize/__init__.py:106
 msgid "suppress ize rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "రూల్ ID లేదా కోడ్ ను దాచిపెట్టుము, కమ్ -separated (పునఃప్రారంభించగలదు)"
 
-#: src/ize/__init__.py:137
+#: src/ize/__init__.py:113
+#, fuzzy
+msgid "force-enable ize rule ID(s) or code(s) even if unchecked (repeatable)"
+msgstr "నియమా ID(లు) లేదా కోడ్(లు)ను దిగుమతిచేయుము, కమ్ -separated (పునఃప్రారంభించగల)"
+
+#: src/ize/__init__.py:121
 msgid "run only these ize rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "రూల్ ID లేదా కోడ్ ను దాచిపెట్టుము, కమ్ -separated (పునఃప్రారంభించగలదు)"
 
-#: src/ize/__init__.py:139 src/lint/__init__.py:248
+#: src/ize/__init__.py:127 src/lint/__init__.py:151
 #: src/translate/__init__.py:223
 msgid "CSR (console SGR) highlighting (default: auto)"
 msgstr "CSR (కన్సోల్ SGR) రంగులు (అప్రమేయం: auto)"
 
-#: src/ize/__init__.py:151
+#: src/ize/__init__.py:142
 #, python-format
 msgid "unknown ize standard: %s"
 msgstr "తెలియని ize స్థితి: %s"
 
-#: src/ize/engine/__init__.py:86
+#: src/ize/_cmd.py:254
+msgid "No changes."
+msgstr "మార్పులు లేవు."
+
+#: src/ize/browse.py:389
+#, fuzzy, python-format
+msgid "zfr ize browse: %s"
+msgstr "zfr lint బ్రౌజ్: %s"
+
+#: src/ize/browse.py:390 src/lint/browse.py:568
+msgid "Press Ctrl+C to stop."
+msgstr "ఆపడానికి Ctrl+C నొక్కండి."
+
+#: src/ize/engine/__init__.py:77
 msgid "not selected via --only"
 msgstr "--only ద్వారా ఎంచుకోబడలేదు"
 
-#: src/ize/engine/__init__.py:90
+#: src/ize/engine/__init__.py:81
 msgid "suppressed via -u/--uncheck"
 msgstr "-u/--uncheck ద్వారా ముద్రించబడింది"
 
-#: src/ize/engine/scripts.py:178
+#: src/ize/engine/scripts.py:179
 #, python-format
 msgid "run_target('%s') → %s"
 msgstr "run_target('%s') → scripts/%s.sh"
 
-#: src/ize/engine/scripts.py:212
+#: src/ize/engine/scripts.py:213
 #, python-format
 msgid "run_target('%s') → scripts/%s.sh"
 msgstr "run_target('%s') → scripts/%s.sh"
+
+#: src/izesel.py:21
+#, fuzzy
+msgid "interactively select ize rules to ignore or force"
+msgstr "మరచిపేయవలసిన లేదా రావలసిన లింట్ రూల్స్‌ని పరస్పరంగా ఎంచుకోండి"
+
+#: src/izesel.py:23
+#, fuzzy
+msgid "Open a TUI to toggle ize rule overrides for this project (.config/zfr/ize.options). Lists only rules that match this tree (plus any already overridden). States: default / always(enable override) / ignored. Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
+msgstr "ఈ ప్రాజెక్ట్ కోసం లింట్ రూల్ ఓవర్‌రైడ్లను టోగుల్ చేయడానికి TUIని తెరవండి (.config/zfr/lint.options). స్పేస్=డిఫాల్ట్/మరియు నిర్లక్ష్యం, Y=ఎల్లప్పుడూ, N/-=నిర్లక్ష్యం, ~=invert, Ctrl+S సేవ్ చేయండి, Ctrl+D సేవ్ & క్విట్, Ctrl+Q క్విట్."
+
+#: src/izesel.py:179
+#, fuzzy
+msgid "zfr-izesel requires an interactive TTY"
+msgstr "zfr-lintsel ఇంటరాక్టివ్ TTYని అవసరం పడుతుంది"
 
 #: src/jobs.py:30
 msgid "job budget: omit or pass -j alone for auto (debuild/dpkg-buildpackage get bare -j); -j N pins a total budget split across concurrent planned workers"
 msgstr "జాబ్ బడ్జెట్: ఆటో కి ఒంటరిగా -j ను మినహాయించండి లేదా వెళ్ళించండి (debuild/dpkg-buildpackage -j ను పొందుతుంది); -j N ఫ్లాన్ చేసిన ఉద్యోగుల మధ్య మొత్తం బడ్జెట్ ను విభజిస్తుంది"
 
-#: src/lang/_c_bas.py:187
+#: src/lang/_c_bas.py:187 src/lint/rules/ZL0085/rule.py:49
 msgid "no int main() in src/; skip bas i18n main checks"
 msgstr "src/ నందు యిన్ట్ మైన్() లేదు; బస్ i18n ముఖ్య సెక్స్ ను దాటవేయండి"
 
-#: src/lang/_c_bas.py:208
+#: src/lang/_c_bas.py:208 src/lint/rules/ZL0085/rule.py:69
 #, python-format
 msgid "main missing bas i18n setup: %s"
 msgstr "ముఖ్యమైన బేస్ ఇ18n అమర్పు: %s"
 
-#: src/lang/_c_bas.py:211
+#: src/lang/_c_bas.py:211 src/lint/rules/ZL0085/rule.py:72
 msgid "In main: #include <bas/locale/i18n.h> and <bas/proc/env.h>; const char *exe = self_exe(); init_i18n(LOCALEDIR); (LOCALEDIR from meson config.h). Run `zfr ize`."
 msgstr "ముఖ్యమైన: #include <bas/locale/i18n.h> మరియు <bas/proc/env.h>; కన్స్ట్ అక్షరము * exe = self_exe(); init_i18n(LOCALEDIR); (LOCALEDIR meson ఆకృతీకరణ.h నుండి. `zfr ize` నడుపుము."
 
-#: src/lang/_c_bas.py:222
+#: src/lang/_c_bas.py:222 src/lint/rules/ZL0085/rule.py:83
 msgid "bas i18n main setup (self_exe + init_i18n)"
 msgstr "బేస్ i18n ముఖ్య అమర్పు (self_exe + init_i18n)"
 
-#: src/lang/_c_bas.py:233
+#: src/lang/_c_bas.py:233 src/lint/rules/ZL0086/rule.py:43
 msgid "no define_logger() in src/"
 msgstr "define_logger () src/ నందు లేదు"
 
-#: src/lang/_c_bas.py:236
+#: src/lang/_c_bas.py:236 src/lint/rules/ZL0086/rule.py:46
 msgid "In one .c/.cpp: #include <bas/log/deflog.h> then define_logger(); libraries may use __attribute__((weak)) define_logger(); Run `zfr ize`."
 msgstr "ఒక .c/.cppలో: #include <bas/log/deflog.h> తరువాత define_logger(); లైబ్రరీలు __(feak) define_logger(); `zfr ize` నడుపుము."
 
-#: src/lang/_c_bas.py:250
+#: src/lang/_c_bas.py:250 src/lint/rules/ZL0086/rule.py:59
 msgid "define_logger() present"
 msgstr "project() ఉంది"
 
-#: src/lang/_c_bas.py:252
+#: src/lang/_c_bas.py:252 src/lint/rules/ZL0086/rule.py:61
 msgid "weak define_logger() present (library)"
 msgstr "బలహీన define_logger () ప్రస్తుతం (లైబ్రరీ)"
 
-#: src/lang/_c_bas.py:258
+#: src/lang/_c_bas.py:258 src/lint/rules/ZL0086/rule.py:67
 msgid "define_logger() without #include <bas/log/deflog.h>"
 msgstr "define_logger () #include <bas/log/deflog.h> లేకుండా"
 
-#: src/lang/_c_bas.py:260
+#: src/lang/_c_bas.py:260 src/lint/rules/ZL0086/rule.py:69
 msgid "Add #include <bas/log/deflog.h> before define_logger();"
 msgstr "define_logger() ముందు #include <bas/log/deflog.h> జతచేయుము;"
 
-#: src/lang/_c_bas.py:276
+#: src/lang/_c_bas.py:276 src/lint/rules/ZL0087/rule.py:45
 msgid "meson.build missing LOCALEDIR in config.h"
 msgstr "meson.build LOCALEDIR కలిగిపోయింది ఆన్ఫిగ్ లో.h"
 
-#: src/lang/_c_bas.py:279
+#: src/lang/_c_bas.py:279 src/lint/rules/ZL0087/rule.py:48
 msgid "localedir = prefix / get_option('localedir'); config_h.set_quoted('LOCALEDIR', localedir); Run `zfr ize`."
 msgstr "localedir = prefix / get_ option('localedir'); config_h.set_quoted('LOCALEDIR', localedir; `zfr ize` నడుపుము."
 
-#: src/lang/_c_bas.py:289
+#: src/lang/_c_bas.py:289 src/lint/rules/ZL0087/rule.py:57
 msgid "meson LOCALEDIR present"
 msgstr "meson LOCALEDIR వుపయోగించు"
 
-#: src/lang/_c_bas.py:306
+#: src/lang/_c_bas.py:306 src/lint/rules/ZL0088/rule.py:58
 #, python-format
 msgid "gettext string has leading/trailing spaces: %r"
 msgstr "gettext స్టీంగ్ leading/trailing ఖాళీలు ఉన్నాయి: %r"
 
-#: src/lang/_c_bas.py:310
+#: src/lang/_c_bas.py:310 src/lint/rules/ZL0088/rule.py:62
 msgid "Keep padding outside _(): e.g. fputs(\"  -v, --verbose      \", out); fputs(_(\"repeat for more verbose loggings\\n\"), out);"
 msgstr ""
 "పాడ్‌డింగ్‌ను బయటకు పెట్టండి (_(): ఉదాహరణకు fputs(\"  -v, --verbose      \", out); fputs(_(\"repeat for more verbose loggings\\\n"
 "\"), out);"
 
-#: src/lang/_c_bas.py:320
+#: src/lang/_c_bas.py:320 src/lint/rules/ZL0088/rule.py:72
 msgid "gettext _() strings have no leading/trailing spaces"
 msgstr "gettext _() స్టీంగ్లు leading/trailing స్పేస్లులేకపోయాయి"
-
-#: src/lang/antlr.py:42 src/lang/as.py:30 src/lang/bison.py:38 src/lang/c.py:24
-#: src/lang/clib.py:37 src/lang/cobol.py:32 src/lang/cpp.py:24
-#: src/lang/cpplib.py:37 src/lang/d.py:32 src/lang/fortran.py:32
-#: src/lang/gcc.py:48 src/lang/kotlin.py:22 src/lang/lua.py:22
-#: src/lang/nim.py:24 src/lang/pascal.py:32 src/lang/python.py:21
-msgid "tests/ present"
-msgstr "tests/ ఉంది"
-
-#: src/lang/antlr.py:47 src/lang/as.py:35 src/lang/bison.py:43 src/lang/c.py:30
-#: src/lang/clib.py:43 src/lang/cpp.py:30 src/lang/cpplib.py:43
-#: src/lang/gcc.py:53
-msgid "no tests/ directory"
-msgstr "tests/ డైరెక్టరీ లేదు"
-
-#: src/lang/antlr.py:49
-msgid "Add tests/TestCommons.java or fixture checks for parser output."
-msgstr "పార్సర్ అవుట్‌పుట్ కోసం tests/TestCommons.java లేదా fixture తనిఖీలు జోడించండి."
-
-#: src/lang/as.py:37
-msgid "Add tests/smoke.sh and meson test() for stdin/stdout copy."
-msgstr "stdin/stdout కాపీ కోసం tests/smoke.sh మరియు meson test() జోడించండి."
-
-#: src/lang/bash.py:65
-#, python-format
-msgid "src scripts: %s"
-msgstr "src స్క్రిప్ట్‌లు: %s"
-
-#: src/lang/bash.py:78
-#, python-format
-msgid "root scripts: %s"
-msgstr "src స్క్రిప్ట్‌లు: %s"
-
-#: src/lang/bash.py:89
-#, python-format
-msgid "setup-only package (%s); no bindir script puffs"
-msgstr "-only ప్యాకేజీ (%s); bindir స్క్రిప్ట్ పుఫ్స్ లేదు"
-
-#: src/lang/bash.py:105
-msgid "Meson executable + .c present; script .in not required"
-msgstr "Meson క్రియాశీలము + .c ప్రస్తుతము; స్క్రిప్ట్ .in అవసరం లేదు"
-
-#: src/lang/bash.py:114
-msgid "no configure_file/executable; script .in not required"
-msgstr "configure_file/executable; స్క్రిప్ట్ .in అవసరం లేదు"
-
-#: src/lang/bash.py:121
-msgid "no src/*.in or root *.in scripts"
-msgstr "src/*.in స్క్రిప్ట్‌లు లేవు"
-
-#: src/lang/bash.py:124
-msgid "Keep configured scripts as src/<puff>.in (preferred) or <puff>.in with @PACKAGE@/@VERSION@ and meson configure_file + install_mode rwxr-xr-x."
-msgstr "కాన్ఫిగర్ చేసిన స్క్రిప్ట్‌లను src/<puff>.inగా @PACKAGE@/@VERSION@తో ఉంచి meson configure_file + install_mode rwxr-xr-x వాడండి."
-
-#: src/lang/bison.py:45
-msgid "Add tests/ with fixture checks for parser dump/format output."
-msgstr "పార్సర్ dump/format అవుట్‌పుట్ కోసం fixture తనిఖీలతో tests/ జోడించండి."
-
-#: src/lang/c.py:32 src/lang/clib.py:45 src/lang/cpp.py:32
-#: src/lang/cpplib.py:45 src/lang/gcc.py:55
-msgid "Add tests/ and meson test() entries like the C family templates."
-msgstr "C కుటుంబ టెంప్లేట్ల మాదిరిగా tests/ మరియు meson test() ఎంట్రీలు జోడించండి."
-
-#: src/lang/cobol.py:37
-msgid "no tests/ (cobol template uses cobc + meson test)"
-msgstr "tests/ లేదు (cobol టెంప్లేట్ cobc + meson test వాడుతుంది)"
-
-#: src/lang/cobol.py:39
-msgid "Add tests/test_commons.sh or similar smoke test for cobc."
-msgstr "cobc కోసం tests/test_commons.sh లేదా ఇలాంటి స్మోక్ పరీక్ష జోడించండి."
-
-#: src/lang/d.py:37
-msgid "no tests/ (D template uses ldc/dmd + meson test)"
-msgstr "tests/ లేదు (D టెంప్లేట్ ldc/dmd + meson test వాడుతుంది)"
-
-#: src/lang/d.py:39
-msgid "Add tests/test_commons.d and meson test() executable."
-msgstr "tests/test_commons.d మరియు meson test() ఎగ్జిక్యూటబుల్ జోడించండి."
-
-#: src/lang/fortran.py:37
-msgid "no tests/ (fortran template uses gfortran + meson test)"
-msgstr "tests/ లేదు (fortran టెంప్లేట్ gfortran + meson test వాడుతుంది)"
-
-#: src/lang/fortran.py:39
-msgid "Add tests/test_commons.f90 and meson test() executable."
-msgstr "tests/test_commons.f90 మరియు meson test() ఎగ్జిక్యూటబుల్ జోడించండి."
-
-#: src/lang/go.py:22
-msgid "missing go.mod"
-msgstr "go.mod లేదు"
-
-#: src/lang/go.py:23
-msgid "Add go.mod; meson should `go build` with -X main.buildVersion from meson.project_version()."
-msgstr "go.mod జోడించండి; meson meson.project_version() నుండి -X main.buildVersionతో `go build` నడపాలి."
-
-#: src/lang/kotlin.py:23
-msgid "no tests/ (kotlin template uses kotlinc + meson test)"
-msgstr "tests/ లేదు (kotlin టెంప్లేట్ kotlinc + meson test వాడుతుంది)"
-
-#: src/lang/kotlin.py:24
-msgid "Add tests/Test*.kt and meson test() compiling with kotlinc."
-msgstr "kotlincతో కంపైల్ చేసే tests/Test*.kt మరియు meson test() జోడించండి."
-
-#: src/lang/lua.py:23
-msgid "no tests/ (lua template uses lua tests + meson test)"
-msgstr "tests/ లేదు (lua టెంప్లేట్ lua పరీక్షలు + meson test వాడుతుంది)"
-
-#: src/lang/lua.py:24
-msgid "Add tests/test_*.lua and meson test() invoking lua with LUA_PATH=src/?.lua."
-msgstr "LUA_PATH=src/?.luaతో luaను నడిపే tests/test_*.lua మరియు meson test() జోడించండి."
-
-#: src/lang/nim.py:25
-msgid "no tests/ (nim template uses unittest + meson test)"
-msgstr "tests/ లేదు (nim టెంప్లేట్ unittest + meson test వాడుతుంది)"
-
-#: src/lang/nim.py:26
-msgid "Add tests/test_*.nim and meson test() with nim r."
-msgstr "nim rతో tests/test_*.nim మరియు meson test() జోడించండి."
-
-#: src/lang/pascal.py:37
-msgid "no tests/ (pascal template uses fpc + meson test)"
-msgstr "tests/ లేదు (pascal టెంప్లేట్ fpc + meson test వాడుతుంది)"
-
-#: src/lang/pascal.py:39
-msgid "Add tests/test_commons.pas and meson test() with fpc."
-msgstr "fpcతో tests/test_commons.pas మరియు meson test() జోడించండి."
-
-#: src/lang/python.py:22
-msgid "no tests/ (python template uses unittest + meson test)"
-msgstr "tests/ లేదు (python టెంప్లేట్ unittest + meson test వాడుతుంది)"
-
-#: src/lang/python.py:23
-msgid "Add tests/test_*.py and meson test() with PYTHONPATH=src."
-msgstr "PYTHONPATH=srcతో tests/test_*.py మరియు meson test() జోడించండి."
-
-#: src/lang/rust.py:22
-msgid "missing Cargo.toml"
-msgstr "Cargo.toml లేదు"
-
-#: src/lang/rust.py:23
-msgid "Rust zephyr projects keep Cargo.toml plus meson custom_target for the binary."
-msgstr "Rust zephyr ప్రాజెక్టులు బైనరీ కోసం Cargo.tomlతో పాటు meson custom_target ఉంచుతాయి."
-
-#: src/lang/zig.py:23
-msgid "missing build.zig"
-msgstr "build.zig లేదు"
-
-#: src/lang/zig.py:24
-msgid "Add build.zig; meson should invoke `zig build -Doptimize=ReleaseFast`."
-msgstr "build.zig జోడించండి; meson `zig build -Doptimize=ReleaseFast`ను నడపాలి."
 
 #: src/lasterror.py:16
 msgid "browse the last zfr package output interactively"
@@ -658,67 +775,67 @@ msgstr "fdmpager తో దర్జా చేసిన లాగ్‌లను
 msgid "non-interactively replay KIND (deb, rpm, …) to stdout/stderr"
 msgstr "నాన్-ఇంటరాక్టివ్‌గా KIND (deb, rpm, …) ను stdout/stderr కు తిరిగి ఆడించండి"
 
-#: src/lint/__init__.py:136
+#: src/lint/__init__.py:14
 msgid "validate project packaging and zephyr layout (walks parents from cwd)"
 msgstr "ప్రాజెక్టు ప్యాకేజింగ్ మరియు zephyr అమరికను తనిఖీ చేయి (ప్రస్తుత సంచయం నుండి పైకి వెతుకుతుంది)"
 
-#: src/lint/__init__.py:138
+#: src/lint/__init__.py:16
 msgid "Check the current zephyr project for missing files and packaging/style mistakes. Walks from cwd toward parent directories. CSR colors when stdout is a TTY. Style-contract blurbs default on for non-interactive stdout and AI-integrated terminals (Cursor, VS Code, Windsurf, …); off for a plain interactive shell. Override with -i/-I."
 msgstr "ప్రస్తుత zephyr ప్రాజెక్టులో లేని ఫైళ్లు మరియు ప్యాకేజింగ్/శైలి తప్పులను చూస్తుంది. ప్రస్తుత సంచయం నుండి పైకి వెతుకుతుంది. stdout టెర్మినల్ అయితే CSR రంగులు."
 
-#: src/lint/__init__.py:149
+#: src/lint/__init__.py:40
 msgid "show passing checks too"
 msgstr "విజయవంతమైన తనిఖీలను కూడా చూపించు"
 
-#: src/lint/__init__.py:150
-msgid "only print errors"
-msgstr "లోపాలు మాత్రమే చూపించు"
+#: src/lint/__init__.py:45
+msgid "only print errors; suppress the progress bar"
+msgstr "లోపాలను మాత్రమే ముద్రించు; పురోగతి పట్టీని దాచు"
 
-#: src/lint/__init__.py:156
+#: src/lint/__init__.py:52
 msgid "open a local web UI with maximum-verbosity lint results, locale switcher, and per-finding [ize] actions"
 msgstr "గరిష్ట-వెerbosity లింట్ ఫలితాలతో, లోకల్ వెబ్ UI, లోకేల్ స్విచ్చర్, మరియు ప్రతి ఫైండ్ల కోసం [ize] చర్యలను తెరవండి"
 
-#: src/lint/__init__.py:170
+#: src/lint/__init__.py:66
 msgid "treat LEVEL as warning (LEVEL=note|warn|error; default note: note→warn; warn=no-op; error→warn)"
 msgstr "LEVEL ను హెచ్చరికగా పరిగణించండి (LEVEL=note|warn|error; డిఫాల్ట్ నోట్: note→warn; warn=no-op; error→warn)"
 
-#: src/lint/__init__.py:184
+#: src/lint/__init__.py:80
 msgid "treat LEVEL as error (LEVEL=note|warn|error; default warn: warn→error; note→note+warn→error; error=no-op)"
 msgstr "LEVEL ను తప్పుగా (error) పరిగణించండి (LEVEL=note|warn|error; డిఫాల్ట్ warn: warn→error; note→note+warn→error; error=no-op)"
 
-#: src/lint/__init__.py:193
+#: src/lint/__init__.py:89
 msgid "alias for -e/--error=warn (treat warnings as errors)"
 msgstr "-e/--error=warn కోసం భేదపేర్లను (హెచ్చరికలను తప్పిదాలుగా తీసుకోవాలి)"
 
-#: src/lint/__init__.py:199
+#: src/lint/__init__.py:95
 msgid "list numbered lint standards (ZL*) as a table and exit"
 msgstr "అంఖ్య లీంట్ ప్రమాణములను (ZL*) జాబితాను పెట్టుకొని బయటకు తీసుకుని"
 
-#: src/lint/__init__.py:205
+#: src/lint/__init__.py:101
 msgid "show details for lint standard NUM (e.g. ZL0026, 26) and exit"
 msgstr "lint స్మాంటర్ NUM కొరకు వివరాలను చూపుము (उ. యు. ZL0026, 26) మరియు బయటకు వెళ్ళు"
 
-#: src/lint/__init__.py:213
+#: src/lint/__init__.py:110
 msgid "required gettext/manpage locale coverage L0–L3 (default: L1; project file may override)"
 msgstr "అవసరమైన gettext/మాన్యువల్ locale కవరేజ్ L0–L3 (డిఫాల్ట్ L1; ప్రాజెక్టు ఫైల్ భర్తీ చేయవచ్చు)"
 
-#: src/lint/__init__.py:221
+#: src/lint/__init__.py:120
 msgid "show zephyr style-contract / next-steps blurbs (default for pipes and AI terminals)"
 msgstr "zephyr శైలి -contract / తరువాత-steps బలాబ్స్ (పైపులు మరియు AI టెర్మినల్లు కొరకు అప్రమేయము) చూపుము"
 
-#: src/lint/__init__.py:228
+#: src/lint/__init__.py:127
 msgid "hide zephyr style-contract / next-steps blurbs (default for plain interactive shell)"
 msgstr "zephyr శైలిని దాచించుము-contract / తరువాత-steps స్లేబ్స్ (సాధారణ ఇంటెరెక్టెక్షన్ షెల్ కొరకు అప్రమేయ)"
 
-#: src/lint/__init__.py:238
+#: src/lint/__init__.py:137
 msgid "suppress rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "నియమా ID(లు) లేదా కోడ్(లు)ను దిగుమతిచేయుము, కమ్ -separated (పునఃప్రారంభించగల)"
 
-#: src/lint/__init__.py:246
+#: src/lint/__init__.py:145
 msgid "force-enable rule ID(s) or code(s) even if unchecked (repeatable)"
 msgstr "నియమా ID(లు) లేదా కోడ్(లు)ను దిగుమతిచేయుము, కమ్ -separated (పునఃప్రారంభించగల)"
 
-#: src/lint/__init__.py:260
+#: src/lint/__init__.py:167
 #, python-format
 msgid "unknown lint standard: %s"
 msgstr "తెలియని lint ప్రమాణము: %s"
@@ -787,7 +904,7 @@ msgstr "నడుస్తోంది…"
 msgid "fdmux is required (install the fdmux package)."
 msgstr "fdmux అవసరం (fdmux ప్యాకేజీని ఇన్‌స్టాల్ చేయండి)."
 
-#: src/lint/browse.py:61 src/lint/docs.py:101
+#: src/lint/browse.py:61 src/lint/docs.py:103
 msgid "Documentation"
 msgstr "డాక్యుమెంటేషన్"
 
@@ -795,293 +912,109 @@ msgstr "డాక్యుమెంటేషన్"
 msgid "Add Comment"
 msgstr "వ్యాఖ్య జోడించు"
 
-#: src/lint/browse.py
+#: src/lint/browse.py:63
 msgid "View source"
 msgstr "మూలం చూడండి"
 
-#: src/lint/browse.py
+#: src/lint/browse.py:64
 msgid "(no source files)"
 msgstr "(మూల ఫైళ్ళు లేవు)"
 
-#: src/lint/browse.py:63
+#: src/lint/browse.py:65
 msgid "Enter comments…"
 msgstr "(మూల ఫైళ్ళు లేవు)"
 
-#: src/lint/browse.py:64
+#: src/lint/browse.py:66
 msgid "This project only"
 msgstr "ఈ ప్రాజెక్ట్ మాత్రమే"
 
-#: src/lint/browse.py:65
+#: src/lint/browse.py:67
 msgid "Submit"
 msgstr "సమర్పించు"
 
-#: src/lint/browse.py:66
+#: src/lint/browse.py:68
 msgid "Rule"
 msgstr "నియమం"
 
-#: src/lint/browse.py:67
+#: src/lint/browse.py:69
 msgid "Saved"
 msgstr "సేవ్ అయింది"
 
-#: src/lint/browse.py:68
+#: src/lint/browse.py:70
 msgid "Close"
 msgstr "మూసివేయి"
 
-#: src/lint/browse.py:69
+#: src/lint/browse.py:71
 msgid "pass"
 msgstr "పాస్"
 
-#: src/lint/browse.py:70
+#: src/lint/browse.py:72
 msgid "Light"
 msgstr "లైట్"
 
-#: src/lint/browse.py:71
+#: src/lint/browse.py:73
 msgid "Dark"
 msgstr "డార్క్"
 
-#: src/lint/browse.py:72
+#: src/lint/browse.py:74
+msgid "Theme"
+msgstr "థీమ్"
+
+#: src/lint/browse.py:75
 msgid "Sort"
 msgstr "క్రమబద్ధీకరించు"
 
-#: src/lint/browse.py:73
+#: src/lint/browse.py:76
 msgid "ID"
 msgstr "ID"
 
-#: src/lint/browse.py:74
+#: src/lint/browse.py:77
 msgid "Status"
 msgstr "స్థితి"
 
-#: src/lint/browse.py:75
+#: src/lint/browse.py:78
 msgid "Name"
 msgstr "పేరు"
 
-#: src/lint/browse.py:76
+#: src/lint/browse.py:79
 msgid "Request for new"
 msgstr "కొత్త అభ్యర్థన"
 
-#: src/lint/browse.py:78
+#: src/lint/browse.py:81
 msgid "Suggest a new lint rule (what to check, why, how)…"
 msgstr "కొత్త lint నియమం సూచించండి (ఏమి, ఎందుకు, ఎలా)…"
 
-#: src/lint/browse.py:80
+#: src/lint/browse.py:83
 #, python-format
 msgid "First file: %s …"
 msgstr "మొదటి ఫైల్: %s …"
 
-#: src/lint/browse.py:81
+#: src/lint/browse.py:84
 msgid "Related files"
 msgstr "సంబంధిత ఫైల్‌లు"
 
-#: src/lint/browse.py:554
+#: src/lint/browse.py:567
 #, python-format
 msgid "zfr lint browse: %s"
 msgstr "zfr lint బ్రౌజ్: %s"
 
-#: src/lint/browse.py:555
-msgid "Press Ctrl+C to stop."
-msgstr "ఆపడానికి Ctrl+C నొక్కండి."
+#: src/lint/docs.py:120 src/lint/docs.py:132
+msgid "Overview"
+msgstr "అవలోకనం"
 
-#: src/lint/debian.py:42
-#, python-format
-msgid "Build-Depends has %s"
-msgstr "Build-Dependsలో %s ఉంది"
-
-#: src/lint/debian.py:48
-#, python-format
-msgid "Build-Depends missing %s"
-msgstr "Build-Dependsలో %s లేదు"
-
-#: src/lint/debian.py:50
-#, python-format
-msgid "Add %s to Build-Depends (zephyr packages build with Meson + AsciiDoc man pages)."
-msgstr "Build-Dependsకు %s జోడించండి (zephyr ప్యాకేజీలు Meson + AsciiDoc man పేజీలతో నిర్మితమవుతాయి)."
-
-#: src/lint/debian.py:54
-msgid "debhelper-compat present"
-msgstr "debhelper-compat ఉంది"
-
-#: src/lint/debian.py:60
-msgid "Build-Depends missing debhelper-compat (= 13)"
-msgstr "Build-Dependsలో debhelper-compat (= 13) లేదు"
-
-#: src/lint/debian.py:62
-msgid "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
-msgstr "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
-
-#: src/lint/debian.py:80
-msgid "Package stanza missing Architecture"
-msgstr "Package స్టాన్జాలో Architecture లేదు"
-
-#: src/lint/debian.py:82
-msgid "Architecture: all  (scripts) or any (compiled)."
-msgstr "Architecture: all  (స్క్రిప్ట్‌లు) లేదా any (కంపైల్ చేసినవి)."
-
-#: src/lint/debian.py:91
-#, python-format
-msgid "Architecture: %s (bash + Meson executable)"
-msgstr "Architecture: %s (బష్ + Meson క్రియాశీల)"
-
-#: src/lint/debian.py:100
-#, python-format
-msgid "bash packages should be Architecture: all (got %s)"
-msgstr "bash ప్యాకేజీలు Architecture: all అయి ఉండాలి (వచ్చింది %s)"
-
-#: src/lint/debian.py:102
-msgid "Architecture: all"
-msgstr "Architecture: all"
-
-#: src/lint/debian.py:110
-#, python-format
-msgid "%s packages are usually Architecture: any (got all)"
-msgstr "%s ప్యాకేజీలు సాధారణంగా Architecture: any (వచ్చింది all)"
-
-#: src/lint/debian.py:112 src/lint/debian.py:128
-msgid "Architecture: any"
-msgstr "Architecture: any"
-
-#: src/lint/debian.py:123
-msgid "Architecture: all but Meson has executable(); ELF binaries need Architecture: any (same class of bug as RPM BuildArch: noarch)"
-msgstr "Architecture: అన్ని లేక Mesonను కలిగినది (); ELF బనరీలు అవసరం Architecture: ఏదైనా (RPM BuildArch వరకు బాగ్ యొక్క ఒకే క్లాస్: noarch)"
-
-#: src/lint/debian.py:133
-#, python-format
-msgid "Architecture: %s"
-msgstr "ఫీల్డ్ Architecture: %s"
-
-#: src/lint/debian.py:138
-#, python-format
-msgid "Homepage: %s"
-msgstr "ఫీల్డ్ Homepage: %s"
-
-#: src/lint/debian.py:144
-msgid "no Homepage"
-msgstr "Homepage లేదు"
-
-#: src/lint/debian.py:146
-msgid "Set Homepage: to the project URL."
-msgstr "Homepage:ను ప్రాజెక్ట్ URLకు సెట్ చేయండి."
-
-#: src/lint/debian.py:152
-msgid "dh meson debian/build"
-msgstr "dh meson debian/build వాడుతోంది"
-
-#: src/lint/debian.py:158
-msgid "debian/rules is not dh --buildsystem=meson --builddirectory=debian/build"
-msgstr "debian/rules dh --buildsystem=meson --builddirectory=debian/build కాదు"
-
-#: src/lint/debian.py:161
-#, no-python-format
-msgid ""
-"Use:\n"
-"#!/usr/bin/make -f\n"
-"\n"
-"%:\n"
-"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
-msgstr ""
-"ఉపయోగించండి:\n"
-"#!/usr/bin/make -f\n"
-"\n"
-"%:\n"
-"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
-
-#: src/lint/debian.py:167
-msgid "copyright mentions AGPL"
-msgstr "కాపీరైట్ AGPLను పేర్కొంటుంది"
-
-#: src/lint/debian.py:173
-msgid "debian/copyright does not mention AGPL"
-msgstr "debian/copyright AGPLను పేర్కొనడం లేదు"
-
-#: src/lint/debian.py:175
-msgid "Use the template debian/copyright (License: AGPL-3+)."
-msgstr "టెంప్లేట్ debian/copyrightను ఉపయోగించండి (License: AGPL-3+)."
-
-#: src/lint/debian.py:181
-#, python-format
-msgid "source format %s"
-msgstr "మూల ఆకృతి %s"
-
-#: src/lint/debian.py:190
-#, python-format
-msgid "VERSION=%(file)r != changelog %(changelog)r"
-msgstr "VERSION=%(file)r != చేంజ్‌లాగ్ %(changelog)r"
-
-#: src/lint/debian.py:192
-msgid "VERSION should match the latest debian/changelog entry (pre-commit hook updates it). Git describe may still differ."
-msgstr "VERSION తాజా debian/changelog ఎంట్రీతో సరిపోలాలి (pre-commit హుక్ దాన్ని నవీకరిస్తుంది). Git describe ఇంకా భిన్నంగా ఉండవచ్చు."
-
-#: src/lint/debian.py:198
-#, python-format
-msgid "VERSION matches changelog %s"
-msgstr "VERSION చేంజ్‌లాగ్ %sతో సరిపోలుతుంది"
-
-#: src/lint/debian.py:211
-msgid "bash-shlib used in sources but missing from Depends"
-msgstr "bash-shlib మూలాల్లో వుపయోగించబడింది కానీ Depends నుండి లేదు"
-
-#: src/lint/debian.py:213
-msgid "Depends: bash, bash-shlib, ${misc:Depends}"
-msgstr "Depends: bash, bash-shlib, ${misc:Depends}"
-
-#: src/lint/debian.py:218
-msgid "Depends includes bash-shlib"
-msgstr "Dependsలో bash-shlib ఉంది"
-
-#: src/lint/debian.py:225
-msgid "Depends lists bash-shlib but sources do not use it"
-msgstr "Depends bash-shlib జాబితాలుగానీ మూలములను దానిని వుపయోగించరు"
-
-#: src/lint/debian.py:227
-msgid "Drop bash-shlib from Depends unless scripts `. shlib` / shlib-import."
-msgstr "డ్రాప్bash-shlibనుండిDependsస్క్రిప్ట్లు కాదు`. shlib`/shlib-import."
-
-#: src/lint/debian.py:237
-msgid "Priority: extra is deprecated"
-msgstr "Priority: అదనపు ముఖ్యమైనది"
-
-#: src/lint/debian.py:239
-msgid "Priority: optional (run `zfr ize` to fix)."
-msgstr "Priority: ఐచ్చికమైనది (సరిచేయుటకు `zfr ize` నడుపుము)."
-
-#: src/lint/debian.py:243
-#, python-format
-msgid "Priority: %s"
-msgstr "పాత్ర: %s"
-
-#: src/lint/debian.py:250
-msgid "extended Description present"
-msgstr "విస్తరించిన Description వుంది"
-
-#: src/lint/debian.py:257
-msgid "Description missing extended paragraph"
-msgstr "Description విస్తరించిన పేరా లేదు"
-
-#: src/lint/debian.py:259
-msgid "Add an indented continuation line after the synopsis (run `zfr ize`)."
-msgstr "సైనోప్సుస్ తర్వాత ఇన్‌పీంటెడ్ కొనసాగించు వరుస జతచేయుము (`zfr ize` నడుపుము)."
-
-#: src/lint/docs.py:236
-#, python-format
-msgid "Checker `%s` in `zfr lint`."
-msgstr "`zfr lint`లో చెకర్ `%s`."
-
-#: src/lint/docs.py:237
-msgid "varies"
-msgstr "మారుతుంది"
-
-#: src/lint/docs.py:259
+#: src/lint/docs.py:165
 msgid "No Solve mapping"
 msgstr "Solve మ్యాపింగ్ లేదు"
 
-#: src/lint/docs.py:261
+#: src/lint/docs.py:167
 msgid "This finding has no `zfr ize --only …` shortcut. Follow the fix text (or a broader `zfr ize` if several related gaps exist), then re-lint."
 msgstr "ఈ కనుగొనికి `zfr ize --only …` షార్ట్‌కట్ లేదు. ఫిక్స్ టెక్స్ట్‌ను అనుసరించండి (లేదా సంబంధిత అంతరాలు ఉంటే విస్తృత `zfr ize`), తర్వాత మళ్లీ lint చేయండి."
 
-#: src/lint/docs.py:272
+#: src/lint/docs.py:176
 msgid "Solve / ize"
 msgstr "పరిష్కరించు / ize"
 
-#: src/lint/docs.py:274
+#: src/lint/docs.py:178
 #, python-format
 msgid ""
 "Clicking Solve runs only: %(targets)s.\n"
@@ -1092,159 +1025,11 @@ msgstr ""
 "సమానమైన CLI: `%(cmd)s`\n"
 "డ్రై ప్లాన్‌కు `-n` ఉపయోగించండి. అవుట్‌పుట్ fdmuxతో క్యాప్చర్ అవుతుంది (క్రమబద్ధమైన stdout/stderr)."
 
-#: src/lint/gitignore.py:94
-msgid "missing root .gitignore"
-msgstr "Cargo.toml లేదు"
+#: src/lint/docs.py:196
+msgid "Detail"
+msgstr "వివరం"
 
-#: src/lint/gitignore.py:97
-msgid "Add a root .gitignore covering node_modules/, dist/, and other build artifacts. Component dirs (backend/, web/, …) should get their own .gitignore too."
-msgstr "ఒక మూలం.gitignore కలిగి node_modules/, dist/, మరియు ఇతర కట్టడ భాగములను కలిగిన మూలాన్ని జతచేయుము. భాగం డైరెక్టర్లు (backend/, web/, ...) వారి సొంత .gitignoreను కూడా పొందాలి."
-
-#: src/lint/gitignore.py:107
-msgid "root .gitignore present"
-msgstr "మూలం.gitignore ప్రస్తుతం"
-
-#: src/lint/gitignore.py:116
-#, python-format
-msgid "root .gitignore missing common patterns: %s"
-msgstr "రూట్ .gitignore సాధారణ రూట్లు లేదు: %s"
-
-#: src/lint/gitignore.py:118
-#, python-format
-msgid "Add %s to the project-root .gitignore."
-msgstr "ప్రోజెక్టుకు %s జతచేయుము-root .gitignore."
-
-#: src/lint/gitignore.py:126
-msgid "root .gitignore covers node_modules/ and dist/"
-msgstr "మూలం.gitignore node_modules/ మరియు dist/ కవర్స్"
-
-#: src/lint/gitignore.py:136
-#, python-format
-msgid "root .gitignore could also ignore: %s"
-msgstr "మూట్.gitignore కూడా అలవర్చుకోవచ్చు: %s"
-
-#: src/lint/gitignore.py:153
-#, python-format
-msgid "missing %s (component directory exists)"
-msgstr "లేదు %s (సూచిక డైరెక్టరీ అవుతుంది)"
-
-#: src/lint/gitignore.py:155
-#, python-format
-msgid "Add %s covering: %s"
-msgstr "%s కప్పు: %s"
-
-#: src/lint/gitignore.py:166
-msgid "%s missing patterns: %s"
-msgstr "%s లేదు"
-
-#: src/lint/gitignore.py:168
-#, python-format
-msgid "Add to %s: %s"
-msgstr "%s కు జతచేయుము: %s"
-
-#: src/lint/gitignore.py:176
-#, python-format
-msgid "%s covers required patterns"
-msgstr "%s అవసరమైన పొడవులను కవర్చుతుంది"
-
-#: src/lint/hardcoded.py:161
-msgid "zfr CLI package uses configure_file wrappers for install paths"
-msgstr "zfr CLI ప్యాకేజ్ ఇన్‌స్టాల్ మార్గాల కోసం configure_file ర్యాపర్స్‌ను ఉపయోగిస్తుంది"
-
-#: src/lint/hardcoded.py:191
-#, python-format
-msgid "hardcoded install path %(sample)s in %(rel)s"
-msgstr "హార్డ్కోడెడ్ ఇన్‌స్టాల్ పథం %(sample)s లో %(rel)s"
-
-#: src/lint/hardcoded.py:196 src/lint/i18n_check.py:289
-#: src/lint/i18n_check.py:327 src/lint/i18n_check.py:345
-#: src/lint/leftovers.py:127 src/lint/template.py:194 src/lint/template.py:209
-#: src/lint/template.py:215
-#, python-format
-msgid " (+%d more)"
-msgstr " (+%d మరిన్ని)"
-
-#: src/lint/hardcoded.py:205
-msgid "Replace with meson configure_file placeholders (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): rename to *.in and run `zfr ize`."
-msgstr "మెసన్ configure_file ప్లేస్‌హోల్డర్లతో (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@) భర్తీ చేయండి: *.in గా పేరు మార్చి `zfr ize` నడపండి."
-
-#: src/lint/hardcoded.py:219
-#, python-format
-msgid "hardcoded version %(sample)s in %(rel)s"
-msgstr "హార్డ్‌కోడ్ చేసిన వెర్షన్ %(sample)s లో %(rel)s"
-
-#: src/lint/hardcoded.py:224
-msgid "Use @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h (C/C++). Run `zfr ize`."
-msgstr "config.h (C/C++) నుండి @VERSION@ (scripts → *.in + configure_file) లేదా PROJECT_VERSION ఉపయోగించండి. `zfr ize` నడపండి."
-
-#: src/lint/hardcoded.py:236
-msgid "no hardcoded install paths or project version strings in sources"
-msgstr "సోర్స్‌లో ఎలాంటి హార్డ్‌కోడ్ చేయబడిన ఇన్‌స్టాల్ పథాలు లేదా ప్రాజెక్ట్ వెర్షన్ స్ట్రింగ్‌లు లేవు"
-
-#: src/lint/i18n_check.py:62
-#, python-format
-msgid "l10n level %s: no locale coverage required"
-msgstr "l10n స్థాయి %s: లొకేల్ కవరేజ్ అవసరం లేదు"
-
-#: src/lint/i18n_check.py:71
-#, python-format
-msgid "l10n level %(level)s (%(count)d locales)"
-msgstr "l10n స్థాయి %(level)s (%(count)d లొకేల్‌లు)"
-
-#: src/lint/i18n_check.py:84
-msgid "no po/ directory (optional unless the project uses gettext)"
-msgstr "po/ డైరెక్టరీ లేదు (ప్రాజెక్ట్ gettext వాడకపోతే ఐచ్ఛికం)"
-
-#: src/lint/i18n_check.py:85
-#, python-format
-msgid "If the app is translated, add po/ with LINGUAS + *.po and i18n.gettext() in meson.build. Required locales at %(level)s: %(locales)s (source language %(source)s)."
-msgstr "యాప్ అనువదించబడితే, meson.buildలో i18n.gettext()తో po/లో LINGUAS + *.po జోడించండి. %(level)s వద్ద అవసరమైన లొకేల్‌లు: %(locales)s (మూల భాష %(source)s)."
-
-#: src/lint/i18n_check.py:103
-msgid "po/ exists but po/LINGUAS is missing or empty"
-msgstr "po/ ఉంది కానీ po/LINGUAS లేదు లేదా ఖాళీ"
-
-#: src/lint/i18n_check.py:105
-#, python-format
-msgid ""
-"Create po/LINGUAS listing at least:\n"
-"%(locales)s\n"
-"(English/%(source)s is the msgid source and is not listed.)"
-msgstr ""
-"కనీసం వీటిని జాబితా చేసే po/LINGUAS సృష్టించండి:\n"
-"%(locales)s\n"
-"(ఆంగ్లం/%(source)s msgid మూలం; జాబితాలో ఉండదు.)"
-
-#: src/lint/i18n_check.py:124
-#, python-format
-msgid "po/LINGUAS missing %(level)s locale(s): %(locales)s"
-msgstr "po/LINGUASలో %(level)s లొకేల్(లు) లేవు: %(locales)s"
-
-#: src/lint/i18n_check.py:127
-#, python-format
-msgid "Level %(level)s requires primaries: %(locales)s (source %(source)s; legacy es→es_MX, pt→pt_BR). Run `zfr i18n -b` to auto-generate child locales."
-msgstr "స్థాయి %(level)sకు కావాలి: %(locales)s (మూలం %(source)s; zh-cn→zh_CN, zh-tw→zh_TW). లేని పంక్తులను LINGUASకు జోడించి సరిపోలే po/<locale>.po జోడించండి."
-
-#: src/lint/i18n_check.py:142
-#, python-format
-msgid "po/LINGUAS covers %s primary locale set"
-msgstr "po/LINGUAS %s లొకేల్ సమితిని కవర్ చేస్తుంది"
-
-#: src/lint/i18n_check.py:159
-#, python-format
-msgid "LINGUAS entries without po/<locale>.po: %s"
-msgstr "po/<locale>.po లేని LINGUAS ఎంట్రీలు: %s"
-
-#: src/lint/i18n_check.py:161
-msgid "For each locale: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U --no-wrap po/<locale>.po <domain>.pot"
-msgstr "ప్రతి లొకేల్‌కు: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U po/<locale>.po <domain>.pot"
-
-#: src/lint/i18n_check.py:177
-#, python-format
-msgid "%(level)s locale .po files present (%(count)d)"
-msgstr "%(level)s లొకేల్ .po ఫైళ్లు ఉన్నాయి (%(count)d)"
-
-#: src/lint/i18n_check.py:198
+#: src/lint/i18n_check.py:58
 msgid ""
 "Prefer `poedit` for catalog updates (no custom patch scripts). Translate new msgids yourself, then batch-apply:\n"
 "  poedit -l ab,de,fg <<EOT\n"
@@ -1254,436 +1039,15 @@ msgid ""
 "For whole-document README/man (adoc), `googletranslator` with http-proxy http://localhost:8118 can help; do not use it for gettext."
 msgstr "క్యాటలాగ్ నవీకరణలకు `poedit`ను మించిపెట్టండి (ఇచ్చిన ప్యాచ్ స్క్రిప్టులు ఉపయోగించవద్దు). కొత్త msgidలను మీరు స్వయంగా అనువదించండి, అప్పుడు బ్యాచ్-అప్లై చేయండి:\\n  poedit -l ab,de,fg <<EOT\\n  <msgid>\\t<ab>\\t<de>\\t<fg>\\n  ...\\n  EOT\\nమొత్తం-డొక్యుమెంట్ README/man (adoc) కోసం, `googletranslator` ను http-proxy http://localhost:8118 తో ఉపయోగించడం సహాయకంగా ఉంటుంది; దాన్ని gettext కోసం ఉపయోగించవద్దు."
 
-#: src/lint/i18n_check.py:238
+#: src/lint/i18n_check.py:131
 #, python-format
 msgid "%d empty"
 msgstr "%d ఖాళీ"
 
-#: src/lint/i18n_check.py:240
+#: src/lint/i18n_check.py:133
 #, python-format
 msgid "%d omitted msgid-copy"
 msgstr "%d తొలగించబడిన msgid-కాపీ"
-
-#: src/lint/i18n_check.py:254
-#, python-format
-msgid "gettext catalogs use line wrapping: %s"
-msgstr "gettext క్యాటోగ్స్ వరుస వైపును వుపయోగించుము: %s"
-
-#: src/lint/i18n_check.py:256
-msgid "Run `zfr ize` (ZI0016) or `msgcat --no-wrap -o file.po file.po` on each catalog; use msgmerge --no-wrap when updating from .pot."
-msgstr "ప్రతి క్యాటాల్గోగ్ `zfr ize` నడుపుము (ZI0016) లేదా `msgcat --no-wrap -o file.po file.po`; .pot నుండి అప్రదింపునప్పుడు msgmerge --no-wrapను వుపయోగించుము."
-
-#: src/lint/i18n_check.py:265
-msgid "gettext catalogs use --no-wrap (no line wrapping)"
-msgstr "gettext క్యాటాల్గోల్స్ --no-wrap (వరుస వేరు లేవు)"
-
-#: src/lint/i18n_check.py:274
-#, python-format
-msgid " (%d packaging field/snippet msgids are keep-English and not counted)"
-msgstr "(%d ప్యాకేజింగ్ ఫీల్డ్/స్నిపెట్ msgids ఇంగ్లీష్‌లో ఉంచబడతాయి మరియు లెక్కించబడవు)"
-
-#: src/lint/i18n_check.py:284
-#, python-format
-msgid "gettext catalog(s) have empty msgstr or omitted translations: %s"
-msgstr "gettext క్యాటలాగ్(లు) ఖాళీ msgstr లేదా మోసివేసిన అనువాదాలను కలిగి ఉన్నాయి: %s"
-
-#: src/lint/i18n_check.py:293
-#, python-format
-msgid "Empty msgstr and msgstr identical to msgid are omissions when a primary locale (zh_CN) translated the same msgid. Packaging field literals and code snippets that zh_CN also leaves in English do not need translation. %(poedit)s"
-msgstr "ప్రాథమిక లోకాల్ (zh_CN) అదే msgid ను అనువదించినప్పుడు ఖాళీ msgstr మరియు msgid కి సమానమైన msgstrలు అనవసరాలు. ప్యాకేజింగ్ ఫీల్డ్ లిటరల్స్ మరియు కోడ్ స్నిప్పెట్స్‌ను zh_CN కూడా ఆంగ్లంలోనే ఉంచితే వాటి అనువాదం అవసరం లేదు. %(poedit)s"
-
-#: src/lint/i18n_check.py:306
-#, python-format
-msgid "gettext catalog(s) effectively untranslated (≤20%%): %s"
-msgstr "gettext క్యాటలాగ్(లు) ప్రభావవంతంగా అనువదించబడలేదు (≤20%%): %s"
-
-#: src/lint/i18n_check.py:309
-#, python-format
-msgid "Empty msgstr and msgid→msgstr copies count as untranslated (English variants en_AU/en_GB/… are exempt when msgid is English). At ≤20%% completion, rewrite the whole .po by hand — do not write patch/sed scripts. %(poedit)s"
-msgstr "ఖాళీ msgstr మరియు msgid→msgstr నకలులు అనువదించబడని వంటివిగా పరిగణించబడతాయి (msgid ఆంగ్లంలో ఉన్నపుడు ఆంగ్ల వేరియంట్లు en_AU/en_GB/… మినహితంగా ఉంటాయి). ≤20%% పూర్తి స్థాయిలో, మొత్తం .po ఫైల్‌ని చేతితో తిరిగి రాయండి — patch/sed స్క్రిప్టులు రాయవద్దు. %(poedit)s"
-
-#: src/lint/i18n_check.py:321
-#, python-format
-msgid "gettext catalogs have usable translation coverage (%s)"
-msgstr "gettext క్యాటోగ్స్ వరుస వైపును వుపయోగించుము: %s"
-
-#: src/lint/i18n_check.py:339
-#, python-format
-msgid "gettext catalogs above 20%% completion (%s)"
-msgstr "gettext క్యాటోగ్స్ వరుస వైపును వుపయోగించుము: %s"
-
-#: src/lint/i18n_check.py:382
-#, python-format
-msgid "missing whole-document man translations for %(level)s: %(files)s"
-msgstr "%(level)sకు పూర్తి పత్రం man అనువాదాలు లేవు: %(files)s"
-
-#: src/lint/i18n_check.py:385
-#, python-format
-msgid "Hand-translate man/<locale>/<name>.adoc (full document, not po4a). %(level)s requires: %(locales)s."
-msgstr "docs/<locale>/<name>.adocను చేతితో అనువదించండి (పూర్తి పత్రం, po4a కాదు). %(level)sకు కావాలి: %(locales)s."
-
-#: src/lint/i18n_check.py:395
-#, python-format
-msgid "%s whole-document man translations present"
-msgstr "%s పూర్తి పత్రం man అనువాదాలు ఉన్నాయి"
-
-#: src/lint/i18n_check.py:404
-#, python-format
-msgid "man translation still contains the English Name line: %s"
-msgstr "man అనువాదంలో ఇంకా ఆంగ్ల Name పంక్తి ఉంది: %s"
-
-#: src/lint/i18n_check.py:407
-msgid "Translate the Name line; do not leave the English wording. For long adoc, googletranslator with http-proxy http://localhost:8118 can help (not for gettext)."
-msgstr "పేరు లైన్‌ను అనువదించండి; ఆంగ్ల పదజాలాన్ని విడిచిపెట్టకండి. పొడవైన adoc కోసం, googletranslator తో http-proxy http://localhost:8118 సహాయం చేయవచ్చు (gettext కోసం కాదు)."
-
-#: src/lint/i18n_check.py:417
-msgid "no po/: man locale translations not required"
-msgstr "po/ లేదు: మాన్ లోకెల్ అనువాదములు అవసరం లేదు"
-
-#: src/lint/identity.py:57
-#, python-format
-msgid "%(label)s is %(val)r, expected %(expected)r (directory name)"
-msgstr "%(label)s విలువ %(val)r, ఆశించినది %(expected)r (డైరెక్టరీ పేరు)"
-
-#: src/lint/identity.py:60
-#, python-format
-msgid "Set %(label)s to %(expected)r, or rename the directory. Use `zfr rename %(expected)s` if leftover template names remain."
-msgstr "%(label)sను %(expected)rకు సెట్ చేయండి, లేదా డైరెక్టరీని పేరు మార్చండి. టెంప్లేట్ పేర్లు మిగిలితే `zfr rename %(expected)s` వాడండి."
-
-#: src/lint/identity.py:66
-#, python-format
-msgid "%(label)s=%(val)s"
-msgstr "%(label)s=%(val)s"
-
-#: src/lint/identity.py:69
-#, python-format
-msgid "meson project name=%s"
-msgstr "meson ప్రాజెక్ట్ పేరు=%s"
-
-#: src/lint/identity.py:75
-#, python-format
-msgid "debian Source=%(source)r != meson project=%(meson)r"
-msgstr "debian Source=%(source)r != meson ప్రాజెక్ట్=%(meson)r"
-
-#: src/lint/identity.py:78
-msgid "Keep Source, Package, and meson project() name identical."
-msgstr "Source, Package మరియు meson project() పేరును ఒకేలా ఉంచండి."
-
-#: src/lint/identity.py:82
-#, python-format
-msgid "Source=%s"
-msgstr "Source=%s"
-
-#: src/lint/identity.py:95
-#, python-format
-msgid "spec Name=%(spec)r != debian/meson name %(want)r"
-msgstr "spec Name=%(spec)r != debian/meson పేరు %(want)r"
-
-#: src/lint/identity.py:99
-#, python-format
-msgid "Set Name: %s in the spec (same as debian Source)."
-msgstr "specలో Name: %s సెట్ చేయండి (debian Source లాగా)."
-
-#: src/lint/identity.py:103
-#, python-format
-msgid "spec Name=%s"
-msgstr "spec Name=%s"
-
-#: src/lint/lang_bits.py:31
-#, python-format
-msgid "legacy example module %s; use commons or a specific name"
-msgstr "పాత ఉదాహరణ మాడ్యూల్ %s; commons లేదా నిర్దిష్ట పేరు వాడండి"
-
-#: src/lint/lang_bits.py:33
-msgid "Rename to src/commons.* (template convention) or a project-specific module name."
-msgstr "src/commons.* (టెంప్లేట్ సంప్రదాయం) లేదా ప్రాజెక్ట్-నిర్దిష్ట మాడ్యూల్ పేరుకు మార్చండి."
-
-#: src/lint/lang_bits.py:44
-#, python-format
-msgid "%s is only a template example; can be removed if unnecessary"
-msgstr "%s భాగస్వామ్య సహాయకుల కోసం కేవలం టెంప్లేట్ ఉదాహరణ"
-
-#: src/lint/lang_bits.py:46
-msgid "commons.* is only a template example for shared helpers and can be removed if unnecessary. Prefer a concrete module name in real projects (e.g. stream_copy.py, bulk.h). clib/cpplib keep lib.c/lib.cpp as their shared library entry."
-msgstr "common_lib / commons అంటే “పునర్వినియోగ భాగాలను వేరు చేయడం”, కానీ ఫైల్ పేర్లు నిర్దిష్టంగా ఉండాలి. నిజమైన ప్రాజెక్టుల్లో నిర్దిష్ట మాడ్యూల్‌కు మార్చండి (ఉదా. stream_copy.py, bulk.h). clib/cpplib భాగస్వామ్య లైబ్రరీ ప్రవేశంగా lib.c/lib.cpp ఉంచుతాయి."
-
-#: src/lint/layout.py:35
-msgid "Add a top-level meson.build with project(...)."
-msgstr "project(...)తో టాప్-లెవల్ meson.build జోడించండి."
-
-#: src/lint/layout.py:36
-msgid "Run `zfr ize` (or `zfr create`) to install the standard AGPL-3.0 LICENSE."
-msgstr "ప్రామాణిక AGPL-3.0 లైసెన్స్‌ను ఇన్‌స్టాల్ చేయడానికి `zfr ize` (లేదా `zfr create`) నడపండి."
-
-#: src/lint/layout.py:37
-msgid "Add README.md describing this project."
-msgstr "ఈ ప్రాజెక్ట్‌ను వివరించే README.md జోడించండి."
-
-#: src/lint/layout.py:38
-msgid "Add debian/ packaging (copy debian/ from the language template)."
-msgstr "debian/ ప్యాకేజింగ్ జోడించండి (భాషా టెంప్లేట్ నుండి debian/ కాపీ చేయండి)."
-
-#: src/lint/layout.py:39
-msgid "Add debian/changelog (zfr create writes one; or use dch)."
-msgstr "debian/changelog జోడించండి (zfr create రాస్తుంది; లేదా dch వాడండి)."
-
-#: src/lint/layout.py:40
-msgid "Add debian/copyright in machine-readable format, License: AGPL-3+."
-msgstr "యంత్రం చదవగల ఆకృతిలో debian/copyright జోడించండి, License: AGPL-3+."
-
-#: src/lint/layout.py:41
-msgid "Add debian/rules using dh --buildsystem=meson --builddirectory=debian/build."
-msgstr "dh --buildsystem=meson --builddirectory=debian/build ఉపయోగించి debian/rules జోడించండి."
-
-#: src/lint/layout.py:42
-msgid "Add debian/source/format (typically '3.0 (native)')."
-msgstr "debian/source/format జోడించండి (సాధారణంగా '3.0 (native)')."
-
-#: src/lint/layout.py:46 src/lint/layout.py:55
-#, python-format
-msgid "present: %s"
-msgstr "ఉంది: %s"
-
-#: src/lint/layout.py:49 src/lint/layout.py:62
-#, python-format
-msgid "missing %s"
-msgstr "%s లేదు"
-
-#: src/lint/layout.py:65
-msgid "Add README-zh_CN.md (Simplified Chinese summary), matching other zephyr templates (legacy README-zh.md was renamed)."
-msgstr "ఇతర zephyr టెంప్లేట్ల మాదిరిగా README-zh.md (చైనీస్ సారాంశం) జోడించండి."
-
-#: src/lint/layout.py:74
-#, python-format
-msgid "AsciiDoc man sources: %s"
-msgstr "AsciiDoc man మూలాలు: %s"
-
-#: src/lint/layout.py:81
-msgid "no man/*.adoc man page source"
-msgstr "docs/*.adoc man పేజీ మూలం లేదు"
-
-#: src/lint/layout.py:83
-msgid "Add man/<puff>.adoc and a meson custom_target with asciidoctor -b manpage (see any language template)."
-msgstr "docs/<puff>.adoc మరియు asciidoctor -b manpage తో meson custom_target జోడించండి (ఏ భాషా టెంప్లేట్ అయినా చూడండి)."
-
-#: src/lint/layout.py:108
-#, python-format
-msgid "bash completion: %s"
-msgstr "bash పూర్తి: %s"
-
-#: src/lint/layout.py:119
-msgid "no *.bash bash-completion script at project root"
-msgstr "ప్రాజెక్ట్ మూలంలో *.bash bash-completion స్క్రిప్ట్ లేదు"
-
-#: src/lint/layout.py:121
-msgid "Add <puff>.bash (or completions/<puff>.in) and install it to datadir/bash-completion/completions renamed to the command name (see meson.build in the template)."
-msgstr "<puff>.bash జోడించి ఆదేశ పేరుకు పేరు మార్చి datadir/bash-completion/completions లో ఇన్‌స్టాల్ చేయండి (టెంప్లేట్‌లోని meson.build చూడండి)."
-
-#: src/lint/layout.py:129
-msgid "VERSION file present"
-msgstr "VERSION ఫైల్ ఉంది"
-
-#: src/lint/layout.py:135
-msgid "no VERSION file (changelog snapshot for tarball builds)"
-msgstr "VERSION ఫైల్ లేదు (tarball నిర్మాణాల కోసం changelog స్నాప్‌షాట్)"
-
-#: src/lint/layout.py:137
-msgid "Create VERSION with the latest debian/changelog version (one line). Run `zfr ize` for `.githooks/pre-commit`, then `git config core.hooksPath .githooks`."
-msgstr "తాజా debian/changelog వెర్షన్‌తో VERSION సృష్టించండి (ఒక పంక్తి). .githooks/pre-commit ప్రారంభించండి: git config core.hooksPath .githooks"
-
-#: src/lint/layout.py:232
-msgid "no .githooks/pre-commit to sync VERSION from debian/changelog"
-msgstr "debian/changelog నుండి VERSION సమకాలీకరించడానికి .githooks/pre-commit లేదు"
-
-#: src/lint/layout.py:234
-msgid "Run `zfr ize` (or `zfr create`) to install `.githooks/pre-commit` and set `git config core.hooksPath .githooks`. The hook syncs VERSION from debian/changelog."
-msgstr "`.githooks/pre-commit` ను ఇన్‌స్టాల్ చేయడానికి మరియు `git config core.hooksPath .githooks` ను సెట్ చేయడానికి `zfr ize` (లేదా `zfr create`) ను 실행ించండి. హుక్ debian/changelog నుండి VERSION ను సమకాలీకరించుతుంది."
-
-#: src/lint/layout.py:246
-#, python-format
-msgid "pre-commit syncs VERSION from debian/changelog (%s)"
-msgstr "pre-commit debian/changelog నుండి VERSION ను సమకాలీకరిస్తుంది (%s)"
-
-#: src/lint/layout.py:254
-#, python-format
-msgid "%s exists but does not sync VERSION from debian/changelog"
-msgstr "%s ఉంది కానీ debian/changelog నుండి VERSION ను సమకాలీకరించదు"
-
-#: src/lint/layout.py:256
-msgid "Run `zfr ize` to reset the standard pre-commit hook (reads debian/changelog, writes VERSION)."
-msgstr "స్టాండర్డ్ ప్రీ-కమిట్ హుక్‌ను రీసెట్ చేయడానికి `zfr ize` ను నడపండి (debian/changelogను చదివి, VERSION ను రాస్తుంది)."
-
-#: src/lint/leftovers.py:49
-#, python-format
-msgid "%s keeps the template placeholder banner (apps must rewrite it)"
-msgstr "%s టెంప్లేట్ ప్లేస్‌హోల్డర్ బ్యానర్‌ను ఉంచుతుంది (యాప్‌లు దాన్ని తిరిగి రాయాలి)"
-
-#: src/lint/leftovers.py:52
-msgid "After `zfr create`/`zfr rename`, rewrite this README and remove the generated-from-template banner. Templates should keep this banner."
-msgstr "`zfr create`/`zfr rename` తర్వాత ఈ README ను తిరిగి రాసి generated-from-template బ్యానర్ తొలగించండి. టెంప్లేట్లు ఈ బ్యానర్‌ను ఉంచాలి."
-
-#: src/lint/leftovers.py:61
-#, python-format
-msgid "%s still has the template placeholder banner"
-msgstr "%s లో ఇంకా టెంప్లేట్ ప్లేస్‌హోల్డర్ బ్యానర్ ఉంది"
-
-#: src/lint/leftovers.py:64
-#, python-format
-msgid "Rewrite %s for this project. Remove the generated-from-template banner and describe the real commands, build, and license."
-msgstr "ఈ ప్రాజెక్ట్ కోసం %s ను తిరిగి రాయండి. generated-from-template బ్యానర్ తొలగించి నిజమైన ఆదేశాలు, నిర్మాణం మరియు లైసెన్స్ వివరించండి."
-
-#: src/lint/leftovers.py:69
-#, python-format
-msgid "%s has no template banner"
-msgstr "%s లో టెంప్లేట్ బ్యానర్ లేదు"
-
-#: src/lint/leftovers.py:101
-#, python-format
-msgid "%s tree may contain zephyr/some_puff1 placeholders (expected)"
-msgstr "%s ట్రీలో zephyr/some_puff1 ప్లేస్‌హోల్డర్‌లు ఉండవచ్చు (ఆశించినది)"
-
-#: src/lint/leftovers.py:132
-#, python-format
-msgid "found %(hits)d leftover template token(s) (zephyr/%(token)s): %(preview)s%(more)s"
-msgstr "%(hits)d మిగిలిన టెంప్లేట్ టోకెన్‌లు కనుగొనబడ్డాయి (zephyr/%(token)s): %(preview)s%(more)s"
-
-#: src/lint/leftovers.py:134
-msgid "Run `zfr rename <project> [puff ...]` or replace remaining zephyr/some_puff1 identifiers. After create, leftover tokens mean instantiation failed."
-msgstr "`zfr rename <project> [puff ...]` నడపండి లేదా మిగిలిన zephyr/some_puff1 గుర్తింపులను భర్తీ చేయండి. create తర్వాత మిగిలిన టోకెన్‌లు ఉదాహరణీకరణ విఫలమైందని అర్థం."
-
-#: src/lint/leftovers.py:138
-msgid "no leftover zephyr/some_puff1 tokens"
-msgstr "మిగిలిన zephyr/some_puff1 టోకెన్‌లు లేవు"
-
-#: src/lint/meson.py:41
-msgid "project() present"
-msgstr "project() ఉంది"
-
-#: src/lint/meson.py:47
-msgid "meson.build has no project() call"
-msgstr "meson.build లో project() పిలుపు లేదు"
-
-#: src/lint/meson.py:49
-msgid "project() must be the first Meson call. Copy the header from the language template."
-msgstr "project() మొదటి Meson పిలుపు అయి ఉండాలి. భాషా టెంప్లేట్ నుండి శీర్షికను కాపీ చేయండి."
-
-#: src/lint/meson.py:54
-#, python-format
-msgid "license %s"
-msgstr "లైసెన్స్ %s"
-
-#: src/lint/meson.py:60
-msgid "meson license is not AGPL-3.0-or-later"
-msgstr "meson లైసెన్స్ AGPL-3.0-or-later కాదు"
-
-#: src/lint/meson.py:63
-#, python-format
-msgid "Set license: '%s' in project()."
-msgstr "project() లో license: '%s' సెట్ చేయండి."
-
-#: src/lint/meson.py:69
-#, python-format
-msgid "%s set"
-msgstr "%s సెట్ చేయబడింది"
-
-#: src/lint/meson.py:75
-#, python-format
-msgid "missing %s (used for man pages)"
-msgstr "%s లేదు (man పేజీలకు ఉపయోగిస్తారు)"
-
-#: src/lint/meson.py:77
-#, python-format
-msgid "Set %s next to project(), then pass -a project-author/email/year to asciidoctor."
-msgstr "project() పక్కన %s సెట్ చేసి, తర్వాత asciidoctor కు -a project-author/email/year పంపండి."
-
-#: src/lint/meson.py:82
-msgid "version uses `zfr version`"
-msgstr "వెర్షన్ `zfr version` ను ఉపయోగిస్తుంది"
-
-#: src/lint/meson.py:88
-msgid "version still uses inline git describe; zephyr style is `zfr version`"
-msgstr "వెర్షన్ ఇంకా ఇన్‌లైన్ git describe ఉపయోగిస్తోంది; zephyr శైలి `zfr version`"
-
-#: src/lint/meson.py:91
-msgid ""
-"In project(version: run_command(...)), prefer:\n"
-"  v=$(zfr version 2>/dev/null || true)\n"
-"  with fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
-"See bash/meson.build in the zephyr tree."
-msgstr ""
-"project(version: run_command(...))లో ఇష్టపడండి:\n"
-"  v=$(zfr version 2>/dev/null || true)\n"
-"  ఫాల్‌బ్యాక్‌తో v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
-"zephyr ట్రీలో bash/meson.build చూడండి."
-
-#: src/lint/meson.py:102
-msgid "could not find `zfr version` or git describe in project version"
-msgstr "ప్రాజెక్ట్ వెర్షన్‌లో `zfr version` లేదా git describe కనుగొనబడలేదు"
-
-#: src/lint/meson.py:104
-msgid "Use `zfr version` for project() version (see bash/meson.build)."
-msgstr "project() వెర్షన్ కోసం `zfr version` ఉపయోగించండి (bash/meson.build చూడండి)."
-
-#: src/lint/meson.py:109
-msgid "0.0.0 fallback present"
-msgstr "0.0.0 ఫాల్‌బ్యాక్ ఉంది"
-
-#: src/lint/meson.py:115
-msgid "no explicit 0.0.0 fallback for missing git/VERSION"
-msgstr "లేని git/VERSION కోసం స్పష్టమైన 0.0.0 ఫాల్‌బ్యాక్ లేదు"
-
-#: src/lint/meson.py:117
-msgid "Keep fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
-msgstr "ఫాల్‌బ్యాక్ ఉంచండి v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
-
-#: src/lint/meson.py:122
-msgid "asciidoctor man pages"
-msgstr "asciidoctor man పేజీలు"
-
-#: src/lint/meson.py:128
-msgid "meson.build does not invoke asciidoctor"
-msgstr "meson.build asciidoctor ను పిలవదు"
-
-#: src/lint/meson.py:130
-msgid "find_program('asciidoctor') and custom_target(..., '-b', 'manpage', ...)."
-msgstr "find_program('asciidoctor') మరియు custom_target(..., '-b', 'manpage', ...)."
-
-#: src/lint/meson.py:135
-msgid "run_target look present"
-msgstr "run_target look ఉంది"
-
-#: src/lint/meson.py:141
-msgid "no run_target('look') DESTDIR preview"
-msgstr "run_target('look') DESTDIR ముందస్తు వీక్షణ లేదు"
-
-#: src/lint/meson.py:143
-msgid "Add run_target look that meson install's into a tempdir and runs tree (see templates)."
-msgstr "tempdir లో meson install చేసి tree నడిపే run_target look జోడించండి (టెంప్లేట్లు చూడండి)."
-
-#: src/lint/meson.py:148
-msgid "installs bash-completion"
-msgstr "bash-completion ను ఇన్‌స్టాల్ చేస్తుంది"
-
-#: src/lint/meson.py:154
-msgid "does not install bash-completion"
-msgstr "bash-completion ను ఇన్‌స్టాల్ చేయదు"
-
-#: src/lint/meson.py:156
-msgid "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
-msgstr "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command). ఉపయోగించండి."
-
-#: src/lint/meson.py:168
-#, python-format
-msgid "meson.build has %s foreach puff man loops; keep exactly one"
-msgstr "meson.build %s కోవ్ ఫ్ ఫ్ ఫ్ మనిషి లూప్స్ ఉంది; సరిగ్గా ఒకను ఉంచండి"
-
-#: src/lint/meson.py:170
-msgid "Merge into a single `foreach puff : puffs` (or apps.keys()) loop. `zfr ize` consolidates duplicate puffs foreach blocks (legacy man_puffs is rewritten to puffs)."
-msgstr "ఒక్క `foreach puff : man_puffs` (లేదా apps.keys()) లూప్ లోకి చేర్చుము. `zfr ize` ప్రతి బ్లాక్స్ కొరకు డిప్లిట్ man_puffs ను సూచిస్తుంది."
-
-#: src/lint/meson.py:180
-msgid "single foreach puff man loop"
-msgstr "ఏదీ పుఫ్ మనిషి లూప్"
 
 #: src/lint/report.py:111
 msgid "FAIL"
@@ -1789,19 +1153,423 @@ msgstr "సూచన: సవరణల తర్వాత ప్రాజెక�
 msgid "AI hint: if the user requested this lint, also update debian/changelog and create verbose commits for the dirty working tree."
 msgstr "AI సూచన: యూజర్ ఈ లింట్ అడిగిన యెడల, మరియు debian/changelogను అప్రదింపునొచ్చి సృష్టించు వర్బోషు ముందు చేస్తుంది."
 
-#: src/lint/rpm.py:26
+#: src/lint/rules/ZL0001/rule.py:62
+#, python-format
+msgid "Split or extract cohesive sections (a package subdirectory %(subdir)s with a thin %(rel)s entry point is one option, e.g. %(example)s; externalizing helpers without a subdirectory is also fine when that fits)."
+msgstr "సంశ్లిష్ట భాగాలను విభజించండి లేదా వెలికితీయండి (సన్నని ప్రవేశం %(rel)sతో ప్యాకేజీ ఉప డైరెక్టరీ %(subdir)s ఒక మార్గం, ఉదా. %(example)s; సరిపోతే ఉప డైరెక్టరీ లేకుండా సహాయకాలను బయటకు తీయడం కూడా సరే)."
+
+#: src/lint/rules/ZL0001/rule.py:117
+#, python-format
+msgid "%(rel)s is %(lines)d lines (>%(limit)d); file is very long"
+msgstr "%(rel)s %(lines)d పంక్తులు (>%(limit)d); ఫైల్ చాలా పొడవు"
+
+#: src/lint/rules/ZL0001/rule.py:129
+#, python-format
+msgid "%(rel)s is %(lines)d lines (>%(limit)d); consider splitting soon"
+msgstr "%(rel)s %(lines)d పంక్తులు (>%(limit)d); త్వరలో మాడ్యూలైజ్ చేయడం పరిగణించండి"
+
+#: src/lint/rules/ZL0001/rule.py:141
+msgid "no source files exceed length thresholds"
+msgstr "ఏ మూల ఫైల్‌లు పొడవు పరిమితులను మించవు"
+
+#: src/lint/rules/ZL0002/rule.py:36
+msgid "no oversized source files"
+msgstr "అతిపెద్ద సోర్స్ ఫైల్స్ లేవు"
+
+#: src/lint/rules/ZL0003/rule.py:37
+msgid "Add a top-level meson.build with project(...)."
+msgstr "project(...)తో టాప్-లెవల్ meson.build జోడించండి."
+
+#: src/lint/rules/ZL0003/rule.py:38
+msgid "Run `zfr ize` (or `zfr create`) to install the standard AGPL-3.0 LICENSE."
+msgstr "ప్రామాణిక AGPL-3.0 లైసెన్స్‌ను ఇన్‌స్టాల్ చేయడానికి `zfr ize` (లేదా `zfr create`) నడపండి."
+
+#: src/lint/rules/ZL0003/rule.py:39
+msgid "Add README.md describing this project."
+msgstr "ఈ ప్రాజెక్ట్‌ను వివరించే README.md జోడించండి."
+
+#: src/lint/rules/ZL0003/rule.py:40
+msgid "Add debian/ packaging (copy debian/ from the language template)."
+msgstr "debian/ ప్యాకేజింగ్ జోడించండి (భాషా టెంప్లేట్ నుండి debian/ కాపీ చేయండి)."
+
+#: src/lint/rules/ZL0003/rule.py:41
+msgid "Add debian/changelog (zfr create writes one; or use dch)."
+msgstr "debian/changelog జోడించండి (zfr create రాస్తుంది; లేదా dch వాడండి)."
+
+#: src/lint/rules/ZL0003/rule.py:42
+msgid "Add debian/copyright in machine-readable format, License: AGPL-3+."
+msgstr "యంత్రం చదవగల ఆకృతిలో debian/copyright జోడించండి, License: AGPL-3+."
+
+#: src/lint/rules/ZL0003/rule.py:43
+msgid "Add debian/rules using dh --buildsystem=meson --builddirectory=debian/build."
+msgstr "dh --buildsystem=meson --builddirectory=debian/build ఉపయోగించి debian/rules జోడించండి."
+
+#: src/lint/rules/ZL0003/rule.py:44
+msgid "Add debian/source/format (typically '3.0 (native)')."
+msgstr "debian/source/format జోడించండి (సాధారణంగా '3.0 (native)')."
+
+#: src/lint/rules/ZL0003/rule.py:49 src/lint/rules/ZL0003/rule.py:58
+#, python-format
+msgid "present: %s"
+msgstr "ఉంది: %s"
+
+#: src/lint/rules/ZL0003/rule.py:52 src/lint/rules/ZL0003/rule.py:65
+#, python-format
+msgid "missing %s"
+msgstr "%s లేదు"
+
+#: src/lint/rules/ZL0003/rule.py:68
+msgid "Add README-zh_CN.md (Simplified Chinese summary), matching other zephyr templates (legacy README-zh.md was renamed)."
+msgstr "ఇతర zephyr టెంప్లేట్ల మాదిరిగా README-zh.md (చైనీస్ సారాంశం) జోడించండి."
+
+#: src/lint/rules/ZL0004/rule.py:41
+#, python-format
+msgid "AsciiDoc man sources: %s"
+msgstr "AsciiDoc man మూలాలు: %s"
+
+#: src/lint/rules/ZL0004/rule.py:49
+msgid "no man/*.adoc man page source"
+msgstr "docs/*.adoc man పేజీ మూలం లేదు"
+
+#: src/lint/rules/ZL0004/rule.py:52
+msgid "Add man/<puff>.adoc and a meson custom_target with asciidoctor -b manpage (see any language template)."
+msgstr "docs/<puff>.adoc మరియు asciidoctor -b manpage తో meson custom_target జోడించండి (ఏ భాషా టెంప్లేట్ అయినా చూడండి)."
+
+#: src/lint/rules/ZL0005/rule.py:56
+#, python-format
+msgid "bash completion: %s"
+msgstr "bash పూర్తి: %s"
+
+#: src/lint/rules/ZL0005/rule.py:69
+msgid "no *.bash bash-completion script at project root"
+msgstr "ప్రాజెక్ట్ మూలంలో *.bash bash-completion స్క్రిప్ట్ లేదు"
+
+#: src/lint/rules/ZL0005/rule.py:71
+msgid "Add <puff>.bash (or completions/<puff>.in) and install it to datadir/bash-completion/completions renamed to the command name (see meson.build in the template)."
+msgstr "<puff>.bash జోడించి ఆదేశ పేరుకు పేరు మార్చి datadir/bash-completion/completions లో ఇన్‌స్టాల్ చేయండి (టెంప్లేట్‌లోని meson.build చూడండి)."
+
+#: src/lint/rules/ZL0006/rule.py:36
+msgid "VERSION file present"
+msgstr "VERSION ఫైల్ ఉంది"
+
+#: src/lint/rules/ZL0006/rule.py:41
+msgid "no VERSION file (changelog snapshot for tarball builds)"
+msgstr "VERSION ఫైల్ లేదు (tarball నిర్మాణాల కోసం changelog స్నాప్‌షాట్)"
+
+#: src/lint/rules/ZL0006/rule.py:44
+msgid "Create VERSION with the latest debian/changelog version (one line). Run `zfr ize` for `.githooks/pre-commit`, then `git config core.hooksPath .githooks`."
+msgstr "తాజా debian/changelog వెర్షన్‌తో VERSION సృష్టించండి (ఒక పంక్తి). .githooks/pre-commit ప్రారంభించండి: git config core.hooksPath .githooks"
+
+#: src/lint/rules/ZL0007/rule.py:74
+msgid "no .githooks/pre-commit to sync VERSION from debian/changelog"
+msgstr "debian/changelog నుండి VERSION సమకాలీకరించడానికి .githooks/pre-commit లేదు"
+
+#: src/lint/rules/ZL0007/rule.py:77
+msgid "Run `zfr ize` (or `zfr create`) to install `.githooks/pre-commit` and set `git config core.hooksPath .githooks`. The hook syncs VERSION from debian/changelog."
+msgstr "`.githooks/pre-commit` ను ఇన్‌స్టాల్ చేయడానికి మరియు `git config core.hooksPath .githooks` ను సెట్ చేయడానికి `zfr ize` (లేదా `zfr create`) ను 실행ించండి. హుక్ debian/changelog నుండి VERSION ను సమకాలీకరించుతుంది."
+
+#: src/lint/rules/ZL0007/rule.py:90
+#, python-format
+msgid "pre-commit syncs VERSION from debian/changelog (%s)"
+msgstr "pre-commit debian/changelog నుండి VERSION ను సమకాలీకరిస్తుంది (%s)"
+
+#: src/lint/rules/ZL0007/rule.py:98
+#, python-format
+msgid "%s exists but does not sync VERSION from debian/changelog"
+msgstr "%s ఉంది కానీ debian/changelog నుండి VERSION ను సమకాలీకరించదు"
+
+#: src/lint/rules/ZL0007/rule.py:101
+msgid "Run `zfr ize` to reset the standard pre-commit hook (reads debian/changelog, writes VERSION)."
+msgstr "స్టాండర్డ్ ప్రీ-కమిట్ హుక్‌ను రీసెట్ చేయడానికి `zfr ize` ను నడపండి (debian/changelogను చదివి, VERSION ను రాస్తుంది)."
+
+#: src/lint/rules/ZL0008/rule.py:43
+#, python-format
+msgid "Build-Depends has %s"
+msgstr "Build-Dependsలో %s ఉంది"
+
+#: src/lint/rules/ZL0008/rule.py:49
+#, python-format
+msgid "Build-Depends missing %s"
+msgstr "Build-Dependsలో %s లేదు"
+
+#: src/lint/rules/ZL0008/rule.py:51
+#, python-format
+msgid "Add %s to Build-Depends (zephyr packages build with Meson + AsciiDoc man pages)."
+msgstr "Build-Dependsకు %s జోడించండి (zephyr ప్యాకేజీలు Meson + AsciiDoc man పేజీలతో నిర్మితమవుతాయి)."
+
+#: src/lint/rules/ZL0009/rule.py:39
+msgid "debhelper-compat present"
+msgstr "debhelper-compat ఉంది"
+
+#: src/lint/rules/ZL0009/rule.py:44
+msgid "Build-Depends missing debhelper-compat (= 13)"
+msgstr "Build-Dependsలో debhelper-compat (= 13) లేదు"
+
+#: src/lint/rules/ZL0009/rule.py:46
+msgid "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
+msgstr "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
+
+#: src/lint/rules/ZL0010/rule.py:47
+msgid "Package stanza missing Architecture"
+msgstr "Package స్టాన్జాలో Architecture లేదు"
+
+#: src/lint/rules/ZL0010/rule.py:49
+msgid "Architecture: all  (scripts) or any (compiled)."
+msgstr "Architecture: all  (స్క్రిప్ట్‌లు) లేదా any (కంపైల్ చేసినవి)."
+
+#: src/lint/rules/ZL0010/rule.py:58
+#, python-format
+msgid "Architecture: %s (bash + Meson executable)"
+msgstr "Architecture: %s (బష్ + Meson క్రియాశీల)"
+
+#: src/lint/rules/ZL0010/rule.py:66
+#, python-format
+msgid "bash packages should be Architecture: all (got %s)"
+msgstr "bash ప్యాకేజీలు Architecture: all అయి ఉండాలి (వచ్చింది %s)"
+
+#: src/lint/rules/ZL0010/rule.py:68
+msgid "Architecture: all"
+msgstr "Architecture: all"
+
+#: src/lint/rules/ZL0010/rule.py:76
+#, python-format
+msgid "%s packages are usually Architecture: any (got all)"
+msgstr "%s ప్యాకేజీలు సాధారణంగా Architecture: any (వచ్చింది all)"
+
+#: src/lint/rules/ZL0010/rule.py:78 src/lint/rules/ZL0011/rule.py:53
+msgid "Architecture: any"
+msgstr "Architecture: any"
+
+#: src/lint/rules/ZL0010/rule.py:84
+#, python-format
+msgid "Architecture: %s"
+msgstr "ఫీల్డ్ Architecture: %s"
+
+#: src/lint/rules/ZL0011/rule.py:48
+msgid "Architecture: all but Meson has executable(); ELF binaries need Architecture: any (same class of bug as RPM BuildArch: noarch)"
+msgstr "Architecture: అన్ని లేక Mesonను కలిగినది (); ELF బనరీలు అవసరం Architecture: ఏదైనా (RPM BuildArch వరకు బాగ్ యొక్క ఒకే క్లాస్: noarch)"
+
+#: src/lint/rules/ZL0012/rule.py:39
+#, python-format
+msgid "Homepage: %s"
+msgstr "ఫీల్డ్ Homepage: %s"
+
+#: src/lint/rules/ZL0012/rule.py:44
+msgid "no Homepage"
+msgstr "Homepage లేదు"
+
+#: src/lint/rules/ZL0012/rule.py:46
+msgid "Set Homepage: to the project URL."
+msgstr "Homepage:ను ప్రాజెక్ట్ URLకు సెట్ చేయండి."
+
+#: src/lint/rules/ZL0013/rule.py:36
+msgid "dh meson debian/build"
+msgstr "dh meson debian/build వాడుతోంది"
+
+#: src/lint/rules/ZL0013/rule.py:41
+msgid "debian/rules is not dh --buildsystem=meson --builddirectory=debian/build"
+msgstr "debian/rules dh --buildsystem=meson --builddirectory=debian/build కాదు"
+
+#: src/lint/rules/ZL0013/rule.py:45
+msgid ""
+"Use:\n"
+"#!/usr/bin/make -f\n"
+"\n"
+"%:\n"
+"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
+msgstr ""
+"ఉపయోగించండి:\n"
+"#!/usr/bin/make -f\n"
+"\n"
+"%:\n"
+"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
+
+#: src/lint/rules/ZL0014/rule.py:36
+msgid "copyright mentions AGPL"
+msgstr "కాపీరైట్ AGPLను పేర్కొంటుంది"
+
+#: src/lint/rules/ZL0014/rule.py:41
+msgid "debian/copyright does not mention AGPL"
+msgstr "debian/copyright AGPLను పేర్కొనడం లేదు"
+
+#: src/lint/rules/ZL0014/rule.py:43
+msgid "Use the template debian/copyright (License: AGPL-3+)."
+msgstr "టెంప్లేట్ debian/copyrightను ఉపయోగించండి (License: AGPL-3+)."
+
+#: src/lint/rules/ZL0015/rule.py:35
+#, python-format
+msgid "source format %s"
+msgstr "మూల ఆకృతి %s"
+
+#: src/lint/rules/ZL0016/rule.py:58
+#, fuzzy, python-format
+msgid "VERSION=%(file)r differs from changelog %(changelog)r; githook will sync on next commit"
+msgstr "VERSION=%(file)r != చేంజ్‌లాగ్ %(changelog)r"
+
+#: src/lint/rules/ZL0016/rule.py:69
+#, python-format
+msgid "VERSION=%(file)r != changelog %(changelog)r"
+msgstr "VERSION=%(file)r != చేంజ్‌లాగ్ %(changelog)r"
+
+#: src/lint/rules/ZL0016/rule.py:73
+msgid "VERSION should match the latest debian/changelog entry (pre-commit hook updates it). Git describe may still differ."
+msgstr "VERSION తాజా debian/changelog ఎంట్రీతో సరిపోలాలి (pre-commit హుక్ దాన్ని నవీకరిస్తుంది). Git describe ఇంకా భిన్నంగా ఉండవచ్చు."
+
+#: src/lint/rules/ZL0016/rule.py:79
+#, python-format
+msgid "VERSION matches changelog %s"
+msgstr "VERSION చేంజ్‌లాగ్ %sతో సరిపోలుతుంది"
+
+#: src/lint/rules/ZL0017/rule.py:48
+msgid "bash-shlib used in sources but missing from Depends"
+msgstr "bash-shlib మూలాల్లో వుపయోగించబడింది కానీ Depends నుండి లేదు"
+
+#: src/lint/rules/ZL0017/rule.py:50
+msgid "Depends: bash, bash-shlib, ${misc:Depends}"
+msgstr "Depends: bash, bash-shlib, ${misc:Depends}"
+
+#: src/lint/rules/ZL0017/rule.py:54
+msgid "Depends includes bash-shlib"
+msgstr "Dependsలో bash-shlib ఉంది"
+
+#: src/lint/rules/ZL0017/rule.py:60
+msgid "Depends lists bash-shlib but sources do not use it"
+msgstr "Depends bash-shlib జాబితాలుగానీ మూలములను దానిని వుపయోగించరు"
+
+#: src/lint/rules/ZL0017/rule.py:62
+msgid "Drop bash-shlib from Depends unless scripts `. shlib` / shlib-import."
+msgstr "డ్రాప్bash-shlibనుండిDependsస్క్రిప్ట్లు కాదు`. shlib`/shlib-import."
+
+#: src/lint/rules/ZL0018/rule.py:39
+msgid "project() present"
+msgstr "project() ఉంది"
+
+#: src/lint/rules/ZL0018/rule.py:44
+msgid "meson.build has no project() call"
+msgstr "meson.build లో project() పిలుపు లేదు"
+
+#: src/lint/rules/ZL0018/rule.py:46
+msgid "project() must be the first Meson call. Copy the header from the language template."
+msgstr "project() మొదటి Meson పిలుపు అయి ఉండాలి. భాషా టెంప్లేట్ నుండి శీర్షికను కాపీ చేయండి."
+
+#: src/lint/rules/ZL0019/rule.py:43
+#, python-format
+msgid "license %s"
+msgstr "లైసెన్స్ %s"
+
+#: src/lint/rules/ZL0019/rule.py:48
+msgid "meson license is not AGPL-3.0-or-later"
+msgstr "meson లైసెన్స్ AGPL-3.0-or-later కాదు"
+
+#: src/lint/rules/ZL0019/rule.py:51
+#, python-format
+msgid "Set license: '%s' in project()."
+msgstr "project() లో license: '%s' సెట్ చేయండి."
+
+#: src/lint/rules/ZL0020/rule.py:41
+#, python-format
+msgid "%s set"
+msgstr "%s సెట్ చేయబడింది"
+
+#: src/lint/rules/ZL0020/rule.py:47
+#, python-format
+msgid "missing %s (used for man pages)"
+msgstr "%s లేదు (man పేజీలకు ఉపయోగిస్తారు)"
+
+#: src/lint/rules/ZL0020/rule.py:50
+#, python-format
+msgid "Set %s next to project(), then pass -a project-author/email/year to asciidoctor."
+msgstr "project() పక్కన %s సెట్ చేసి, తర్వాత asciidoctor కు -a project-author/email/year పంపండి."
+
+#: src/lint/rules/ZL0021/rule.py:42
+msgid "version uses `zfr version`"
+msgstr "వెర్షన్ `zfr version` ను ఉపయోగిస్తుంది"
+
+#: src/lint/rules/ZL0021/rule.py:48
+msgid "version still uses inline git describe; zephyr style is `zfr version`"
+msgstr "వెర్షన్ ఇంకా ఇన్‌లైన్ git describe ఉపయోగిస్తోంది; zephyr శైలి `zfr version`"
+
+#: src/lint/rules/ZL0021/rule.py:52
+msgid ""
+"In project(version: run_command(...)), prefer:\n"
+"  v=$(zfr version 2>/dev/null || true)\n"
+"  with fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
+"See bash/meson.build in the zephyr tree."
+msgstr ""
+"project(version: run_command(...))లో ఇష్టపడండి:\n"
+"  v=$(zfr version 2>/dev/null || true)\n"
+"  ఫాల్‌బ్యాక్‌తో v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
+"zephyr ట్రీలో bash/meson.build చూడండి."
+
+#: src/lint/rules/ZL0021/rule.py:63
+msgid "could not find `zfr version` or git describe in project version"
+msgstr "ప్రాజెక్ట్ వెర్షన్‌లో `zfr version` లేదా git describe కనుగొనబడలేదు"
+
+#: src/lint/rules/ZL0021/rule.py:65
+msgid "Use `zfr version` for project() version (see bash/meson.build)."
+msgstr "project() వెర్షన్ కోసం `zfr version` ఉపయోగించండి (bash/meson.build చూడండి)."
+
+#: src/lint/rules/ZL0022/rule.py:40
+msgid "0.0.0 fallback present"
+msgstr "0.0.0 ఫాల్‌బ్యాక్ ఉంది"
+
+#: src/lint/rules/ZL0022/rule.py:45
+msgid "no explicit 0.0.0 fallback for missing git/VERSION"
+msgstr "లేని git/VERSION కోసం స్పష్టమైన 0.0.0 ఫాల్‌బ్యాక్ లేదు"
+
+#: src/lint/rules/ZL0022/rule.py:47
+msgid "Keep fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
+msgstr "ఫాల్‌బ్యాక్ ఉంచండి v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
+
+#: src/lint/rules/ZL0023/rule.py:39
+msgid "asciidoctor man pages"
+msgstr "asciidoctor man పేజీలు"
+
+#: src/lint/rules/ZL0023/rule.py:44
+msgid "meson.build does not invoke asciidoctor"
+msgstr "meson.build asciidoctor ను పిలవదు"
+
+#: src/lint/rules/ZL0023/rule.py:46
+msgid "find_program('asciidoctor') and custom_target(..., '-b', 'manpage', ...)."
+msgstr "find_program('asciidoctor') మరియు custom_target(..., '-b', 'manpage', ...)."
+
+#: src/lint/rules/ZL0024/rule.py:39
+msgid "run_target look present"
+msgstr "run_target look ఉంది"
+
+#: src/lint/rules/ZL0024/rule.py:44
+msgid "no run_target('look') DESTDIR preview"
+msgstr "run_target('look') DESTDIR ముందస్తు వీక్షణ లేదు"
+
+#: src/lint/rules/ZL0024/rule.py:46
+msgid "Add run_target look that meson install's into a tempdir and runs tree (see templates)."
+msgstr "tempdir లో meson install చేసి tree నడిపే run_target look జోడించండి (టెంప్లేట్లు చూడండి)."
+
+#: src/lint/rules/ZL0025/rule.py:39
+msgid "installs bash-completion"
+msgstr "bash-completion ను ఇన్‌స్టాల్ చేస్తుంది"
+
+#: src/lint/rules/ZL0025/rule.py:44
+msgid "does not install bash-completion"
+msgstr "bash-completion ను ఇన్‌స్టాల్ చేయదు"
+
+#: src/lint/rules/ZL0025/rule.py:47
+msgid "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
+msgstr "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command). ఉపయోగించండి."
+
+#: src/lint/rules/ZL0026/rule.py:41
 msgid "no packaging/rpm/*.spec (optional, but zephyr style includes RPM next to debian/)"
 msgstr "rpm/*.spec లేదు (ఐచ్ఛికం, కానీ zephyr శైలి debian/ పక్కన RPM ఉంచుతుంది)"
 
-#: src/lint/rpm.py:31
+#: src/lint/rules/ZL0026/rule.py:45
 msgid "Copy packaging/rpm/ from a language template; name the spec after the package (packaging/rpm/<Source>.spec, not zephyr.spec) and keep a Makefile using `zfr version`. Align Name/Summary/Requires/URL with debian/control. Or run `zfr ize`."
 msgstr "భాషా టెంప్లేట్ నుండి rpm/ కాపీ చేయండి; spec పేరు ప్యాకేజీ ప్రకారం పెట్టండి (rpm/<Source>.spec, zephyr.spec కాదు) మరియు `zfr version` వాడే Makefile ఉంచండి. Name/Summary/Requires/URLని debian/controlతో సరిపెట్టండి. లేదా `zfr ize` నడపండి."
 
-#: src/lint/rpm.py:72
+#: src/lint/rules/ZL0027/rule.py:46
 msgid "packaging/rpm/Makefile uses project-local <project>/rpmbuild; zephyr style uses %_topdir ($HOME/rpmbuild, override via ~/.rpmmacros)"
 msgstr "packaging/rpm/Makefile ప్రోజెక్టు -local <project>/rpmbuild; zephyr శైలి %_topdir ($HOME/rpmbuild) ఉపయోగించుతుంది, ~/.rpmmacros ద్వారా ఓర్వర్డ్ చేయుము)"
 
-#: src/lint/rpm.py:80
+#: src/lint/rules/ZL0027/rule.py:53
 #, python-brace-format
 msgid ""
 "TOPDIR ?= $(shell rpm --eval '%{_topdir}' 2>/dev/null)\n"
@@ -1811,77 +1579,76 @@ msgid ""
 "And make clean remove only this package's artifacts (not rm -rf $(TOPDIR)). Or run `zfr ize`."
 msgstr "TOPDIR ?= $(shell rpm --eval '%{_topdir}' 2>/dev/null) ఇప్పుడు ఎక్ ($(strip $(TOPDIR)), TOPDIR := $(HOME)/rpmbuild ఎండఫ్ మరియు ఈ ప్యాకేజీ యొక్క ఆర్టిఫెక్టాపులు మాత్రమే శుభ్రంగా తీసివేయుము (rm -rf $(TOPDIR) కాదు). లేదా `zfr ize` నడుచుము."
 
-#: src/lint/rpm.py:95
-#, no-python-format
+#: src/lint/rules/ZL0028/rule.py:45
 msgid "packaging/rpm/Makefile TOPDIR uses %_topdir / $HOME/rpmbuild"
 msgstr "packaging/rpm/Makefile TOPDIR %_topdir / $HOME/rpmbuildను ఉపయోగించు"
 
-#: src/lint/rpm.py:105
+#: src/lint/rules/ZL0029/rule.py:46
 msgid "packaging/rpm/Makefile `clean` does rm -rf $(TOPDIR); unsafe when TOPDIR is $HOME/rpmbuild"
 msgstr "packaging/rpm/Makefile `clean` rm -rf $(TOPDIR) చేస్తుంది; TOPDIR $HOME/rpmbuild భద్రతతో ఉంటుంది"
 
-#: src/lint/rpm.py:111
+#: src/lint/rules/ZL0029/rule.py:52
 msgid "Remove only this package's SPECS/SOURCES/RPMS/SRPMS/BUILD/BUILDROOT entries under $(TOPDIR). Or run `zfr ize`."
 msgstr "ఈ ప్యాకేజీ SPECS/SOURCES/RPMS/SRPMS/BUILD/BUILDROOT యొక్క $(TOPDIR) క్రింద మాత్రమే తీసివేయుము. లేదా `zfr ize` నడుచుము."
 
-#: src/lint/rpm.py:124
+#: src/lint/rules/ZL0030/rule.py:48
 msgid "project-local rpmbuild/ directory present; builds should use %_topdir ($HOME/rpmbuild)"
 msgstr "ప్రోజెక్టు -local rpmbuild/ డైరెక్టరీను ముందుకు ఉన్నది; బయటలు %_topdir ($HOME/rpmbuild) వుపయోగించాలి"
 
-#: src/lint/rpm.py:128
+#: src/lint/rules/ZL0030/rule.py:52
 msgid "Remove rpmbuild/ after migrating; safe to delete."
 msgstr "మిగిలివేసిన తర్వాత rpmbuild/ తీసివేయుము; తొలగించుటకు సురక్షితమైన."
 
-#: src/lint/rpm.py:139
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0031/rule.py:50
+#, python-brace-format
 msgid "spec Version is dynamic %{version}"
 msgstr "spec Version డైనమిక్ %{version}"
 
-#: src/lint/rpm.py:148
+#: src/lint/rules/ZL0031/rule.py:60
 msgid "spec Version is hardcoded; zephyr style injects `zfr version`"
 msgstr "spec Version హార్డ్‌కోడ్; zephyr శైలి `zfr version` చొప్పిస్తుంది"
 
-#: src/lint/rpm.py:153
+#: src/lint/rules/ZL0031/rule.py:64
 msgid "Use Version: %{version} with %{!?version:%global version 0.0.0} and freeze via packaging/rpm/Makefile (`zfr version` / `zfr version -r`)."
 msgstr "Version: %{version}ని %{!?version:%global version 0.0.0}తో వాడి rpm/Makefile ద్వారా స్థిరపరచండి (`zfr version` / `zfr version -r`)."
 
-#: src/lint/rpm.py:161
+#: src/lint/rules/ZL0032/rule.py:39 src/lint/rules/ZL0032/rule.py:52
 msgid "License {}"
 msgstr "లైసెన్స్ %s"
 
-#: src/lint/rpm.py:168
+#: src/lint/rules/ZL0032/rule.py:45 src/lint/rules/ZL0032/rule.py:58
 msgid "spec License is not AGPL-3.0-or-later"
 msgstr "spec License AGPL-3.0-or-later కాదు"
 
-#: src/lint/rpm.py:171
+#: src/lint/rules/ZL0032/rule.py:48 src/lint/rules/ZL0032/rule.py:60
 msgid "License:        {}"
 msgstr "License:        %s"
 
-#: src/lint/rpm.py:182
+#: src/lint/rules/ZL0033/rule.py:46
 msgid "spec URL={!r} != debian Homepage={!r}"
 msgstr "spec URL=%(url)r != debian Homepage=%(homepage)r"
 
-#: src/lint/rpm.py:186
+#: src/lint/rules/ZL0033/rule.py:49
 msgid "Set URL: to the same Homepage as debian/control."
 msgstr "URL:ని debian/control యొక్క Homepageతో సమానంగా పెట్టండి."
 
-#: src/lint/rpm.py:198
+#: src/lint/rules/ZL0034/rule.py:45
 msgid "spec Summary does not match debian Description first line"
 msgstr "spec Summary debian Description మొదటి పంక్తితో సరిపోలడం లేదు"
 
-#: src/lint/rpm.py:201
+#: src/lint/rules/ZL0034/rule.py:48
 msgid "Summary:        {}"
 msgstr "Summary:        %s"
 
-#: src/lint/rpm.py:207
+#: src/lint/rules/ZL0035/rule.py:38
 msgid "spec uses Meson (not autotools)"
 msgstr "spec Meson వాడుతుంది (autotools కాదు)"
 
-#: src/lint/rpm.py:214
+#: src/lint/rules/ZL0035/rule.py:44
 msgid "spec still uses autotools; zephyr packages build with Meson"
 msgstr "spec ఇంకా autotools వాడుతోంది; zephyr ప్యాకేజీలు Mesonతో బిల్డ్ అవుతాయి"
 
-#: src/lint/rpm.py:218
+#: src/lint/rules/ZL0035/rule.py:47
 #, python-brace-format
 msgid ""
 "%build: meson setup build --prefix=%{_prefix} ... && meson compile -C build\n"
@@ -1890,15 +1657,15 @@ msgstr ""
 "%build: meson setup build --prefix=%{_prefix} ... && meson compile -C build\n"
 "%install: meson install -C build --destdir=%{buildroot}"
 
-#: src/lint/rpm.py:231
+#: src/lint/rules/ZL0036/rule.py:45
 msgid "Makefile uses `zfr version`"
 msgstr "Makefile `zfr version` వాడుతుంది"
 
-#: src/lint/rpm.py:240
+#: src/lint/rules/ZL0036/rule.py:53
 msgid "packaging/rpm/Makefile does not call `zfr version`"
 msgstr "rpm/Makefile `zfr version`ని పిలవడం లేదు"
 
-#: src/lint/rpm.py:244
+#: src/lint/rules/ZL0036/rule.py:56
 msgid ""
 "VERSION := $(shell cd \"$(SRCDIR)\" && zfr version)\n"
 "RPM_VERSION := $(shell cd \"$(SRCDIR)\" && zfr version -r)"
@@ -1906,307 +1673,1076 @@ msgstr ""
 "VERSION := $(shell cd \"$(SRCDIR)\" && zfr version)\n"
 "RPM_VERSION := $(shell cd \"$(SRCDIR)\" && zfr version -r)"
 
-#: src/lint/rpm.py:254
+#: src/lint/rules/ZL0037/rule.py:44
 msgid "no packaging/rpm/Makefile convenience targets"
 msgstr "rpm/Makefileలో సౌకర్య లక్ష్యాలు లేవు"
 
-#: src/lint/rpm.py:256
+#: src/lint/rules/ZL0037/rule.py:46
 msgid "Copy bash/packaging/rpm/Makefile (srpm/rpm via zfr version)."
 msgstr "bash/rpm/Makefile కాపీ చేయండి (srpm/rpm zfr version ద్వారా)."
 
-#: src/lint/rpm.py:268
+#: src/lint/rules/ZL0038/rule.py:48
 msgid "bash-shlib used in sources but missing from Requires"
 msgstr "bash-shlib మూలాల్లో వుపయోగించబడింది కానీ Requires నుండి లేదు"
 
-#: src/lint/rpm.py:270
+#: src/lint/rules/ZL0038/rule.py:50
 msgid "Requires:       bash-shlib  (same as debian Depends)"
 msgstr "Requires:       bash-shlib  (debian Depends లాగా)"
 
-#: src/lint/rpm.py:284
+#: src/lint/rules/ZL0039/rule.py:45
 msgid "{} still contains Debian ${{…}} substvars (rpmbuild treats them as literal deps)"
 msgstr "{} ఇప్పటికీ డెబీయన్ ${{…}} స్పస్ట్వార్లు ఉంది (rpmbuild వాటిని అక్షరరూపక డెప్స్ అని భావిస్తాయి)"
 
-#: src/lint/rpm.py:290
+#: src/lint/rules/ZL0039/rule.py:51
 msgid "Strip ${misc:Depends} / ${shlibs:Depends} etc. (or run `zfr ize`)."
 msgstr "${misc:Depends} / ${shlibs:Depends} మరియు స్ట్రిప్ (లేదా `zfr ize` నడుపుము)."
 
-#: src/lint/rpm.py:305
+#: src/lint/rules/ZL0040/rule.py:47
 msgid "BuildArch: noarch but Meson has executable(); rpmbuild rejects arch-dependent binaries in a noarch package"
 msgstr "BuildArch: noarch కానీ Meson కలిగిన executable(); rpmbuild noarch ప్యాకేజీలో హార్కు-dependent బనరీలను తిరస్కరించుము"
 
-#: src/lint/rpm.py:312
+#: src/lint/rules/ZL0040/rule.py:53
 #, python-brace-format
 msgid "Remove BuildArch: noarch (and %global debug_package %{nil} if present). Or run `zfr ize`."
 msgstr "BuildArch తీసివేయుము: noarch (మరియు %global debug_package %{nil} ఇవ్వబడినయెడల) లేదా `zfr ize` నడుచుము."
 
-#: src/lint/rpm.py:326
+#: src/lint/rules/ZL0041/rule.py:57
 #, python-brace-format
 msgid "%global debug_package %{nil} on a package with Meson executable() — debuginfo would be useful"
 msgstr "%global debug_package %{nil}ఒక ప్యాకేజీతోMesonప్రచురించు () -debuginfoఉపయోగించబడుతుంది"
 
-#: src/lint/rpm.py:331
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0041/rule.py:62
+#, python-brace-format
 msgid "Drop %global debug_package %{nil} for ELF packages."
 msgstr "ELF ప్యాకేజీల కొరకు %global debug_package %{nil} డ్లాప్ చేయుము."
 
-#: src/lint/rpm.py:344
+#: src/lint/rules/ZL0042/rule.py:52
 #, python-format
 msgid "script-only package lacks BuildArch: noarch; rpmbuild then builds an empty debuginfo and fails (Empty %files file debugfiles.list)"
 msgstr "స్క్రిప్ట్-only ప్యాకేజీ BuildArch లేదు: noarch; rpmbuild తరువాత ఖాళీ debuginfoను కట్టించి విఫలమైంది (ఖాళీ %files ఫైలు డీబగ్‌ఫైలు.list)"
 
-#: src/lint/rpm.py:352
+#: src/lint/rules/ZL0042/rule.py:59
 #, python-brace-format
 msgid "Add `BuildArch: noarch` and `%global debug_package %{nil}` (or run `zfr ize`)."
 msgstr "`BuildArch: noarch` మరియు `%global debug_package %{nil}`ను జతచేయుము (లేదా `zfr ize` నడుపుము)."
 
-#: src/lint/rpm.py:364
+#: src/lint/rules/ZL0043/rule.py:44
 #, python-format
 msgid "RPM %files still lists template puff {}"
 msgstr "RPM %files ఇప్పటికీ పుఫ్ {} జాబితాలు జాబితాలు"
 
-#: src/lint/rpm.py:370
+#: src/lint/rules/ZL0043/rule.py:48
 msgid "Replace {} with real command names (or run `zfr ize`)."
 msgstr "{} పునఃస్థాపించు నిజమైన ఆదేశ పేరులతో (లేదా `zfr ize` నడుపుము)."
 
-#: src/lint/rpm.py:383
-#, no-python-format
+#: src/lint/rules/ZL0044/rule.py:46
+#, python-format
 msgid "%files covers gettext .mo catalogs Meson installs"
 msgstr "%files gettext .mo క్యాటాల్గల్ Meson స్థాపించబడుతుంది"
 
-#: src/lint/rpm.py:394
+#: src/lint/rules/ZL0044/rule.py:57
 #, python-format
 msgid "%files omits gettext .mo; rpmbuild will reject unpackaged locale/*/LC_MESSAGES/*.mo after meson install"
 msgstr "%files gettext .mo .rpmbuild meson స్థాపించిన తర్వాత పాకెక్కిగెడ్ locale/*/LC_MESSAGES/*.moను తిరిగి తీసుకుంటుంది"
 
-#: src/lint/rpm.py:401
+#: src/lint/rules/ZL0044/rule.py:63
 #, python-brace-format
 msgid "%{_datadir}/locale/*/LC_MESSAGES/<domain>.mo  (i18n.gettext domain, not always the project name). Or run `zfr ize`."
 msgstr "%{_datadir}/locale/*/LC_MESSAGES/<domain>.mo (i18n.gettext డొమైన్, ఎల్లప్పుడూ ప్రోజెక్టు పేరు కాదు). లేదా `zfr ize` నడుపుము."
 
-#: src/lint/rpm.py:417
-#, no-python-format
+#: src/lint/rules/ZL0045/rule.py:47
+#, python-format
 msgid "%files covers locale man pages Meson installs"
 msgstr "%files లోకె మాన్ పేజీలు Meson స్థాపించబడుతుంది"
 
-#: src/lint/rpm.py:428
+#: src/lint/rules/ZL0045/rule.py:58
 #, python-format
 msgid "%files omits locale mans; rpmbuild will reject unpackaged $mandir/<locale>/manN pages after meson install"
 msgstr "%files లోకెల్ మాన్స్ ను విడిచిపెట్టుము; rpmbuild పాపద్రోయబడిన $mandir/<locale>/manN పేజీలు meson స్థాపించబడిన తర్వాత తిరిగి తీసుకుంటుంది"
 
-#: src/lint/rpm.py:435
+#: src/lint/rules/ZL0045/rule.py:64
 #, python-brace-format
 msgid "%{_mandir}/*/man1/<cmd>.1*  (man/<lang>/*.adoc). Or run `zfr ize`."
 msgstr "%{_mandir}/*/man1/<cmd>.1* (docs/<lang>/*.adoc) లేదా `zfr ize` నడుపుము."
 
-#: src/lint/rpm.py:457
-#, no-python-format
+#: src/lint/rules/ZL0046/rule.py:53
+#, python-format
 msgid "%files covers datadir/setup scripts Meson installs"
 msgstr "%files datadir/setup స్క్రిప్ట్లు Meson స్థాపించబడుతుంది"
 
-#: src/lint/rpm.py:468
+#: src/lint/rules/ZL0046/rule.py:64
 #, python-format
 msgid "%files omits datadir/setup/*; rpmbuild will reject unpackaged postinst/prerm after meson install"
 msgstr "%files datadir/setup/* దాయబడుతుంది; rpmbuild meson స్థాపించిన తరువాత పాకెక్కిన postinst/prermను తిరిగివేయుతుంది"
 
-#: src/lint/rpm.py:474
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0046/rule.py:69
+#, python-brace-format
 msgid "%{_datadir}/setup/%{name}/  (or run `zfr ize`)."
 msgstr "%{_datadir}/setup/%{name}/(లేదా `zfr ize` నడుపుము)."
 
-#: src/lint/rpm.py:509
+#: src/lint/rules/ZL0047/rule.py:71
 #, python-format, python-brace-format
 msgid "%files is missing paths Meson installs: {preview}{more} (rpmbuild will fail with unpackaged or File not found)"
 msgstr "%files పాత్సులు కోల్పోయినవి Meson స్థాపించబడుతున్నాయి: {preview}{more} (rpmbuild పాకకెక్కెడ్ లేదా ఫైలు కనపడలేదు)"
 
-#: src/lint/rpm.py:516
+#: src/lint/rules/ZL0047/rule.py:77
 #, python-format
 msgid "Rewrite %files from Meson install rules (bindir, completions, manN, pkgdata, perl5, includedir, sysconfdir, shlib.d, setup/). Or run `zfr ize`."
 msgstr "Meson నుండి %files నియమాలను స్థాపించుము (bindir, పూర్తికాలు, manN, pkgdata, perl5, includedir, sysconfdir, shlib.d, setup/ నుండి తిరిగి వ్రాయండి. లేదా `zfr ize` నడుపుము."
 
-#: src/lint/rpm.py:530
+#: src/lint/rules/ZL0047/rule.py:89
 #, python-format
 msgid "%files covers Meson install set ({} entries)"
 msgstr "%files Meson అమరికను కవర్చుతుంది ({} ప్రవేశములు)"
 
-#: src/lint/rpm.py:548
+#: src/lint/rules/ZL0048/rule.py:59
 #, python-brace-format
 msgid "%files lists %{_datadir}/%{name}/ but Meson does not install package data there (Directory not found)"
 msgstr "%files %{_datadir}/%{name} / జాబితాలు లక్ష్యముచేయుచున్నవి కానీ Meson ప్యాకేజీ డాటా అక్కడ స్థాపించలేదు (డిరెక్టరీ కనుగొనబడలేదు)"
 
-#: src/lint/rpm.py:554
+#: src/lint/rules/ZL0048/rule.py:65
 msgid "Remove the empty pkgdata line (Java template leftover). Or run `zfr ize`."
 msgstr "ఖాళీ pkgdata వరుసను (Java టాంప్టెంట్ మిగిలివున్నది) తీసివేయుము. లేదా `zfr ize` నడుచుము."
 
-#: src/lint/rpm.py:580
+#: src/lint/rules/ZL0049/rule.py:68
 #, python-format
 msgid "%files lists completion {listed!r} but Meson installs {want!r} (File not found)"
 msgstr "%files పూర్తితనమును {listed!r} కానీ Meson స్థాపించబడుతుంది {want!r} (ఫైలు కనుగొనబడలేదు)"
 
-#: src/lint/rpm.py:586
+#: src/lint/rules/ZL0049/rule.py:74
 msgid "Use the installed basename ({}). Or run `zfr ize`."
 msgstr "స్థాపించబడిన బేస్‌నామమును ({}) వుపయోగించుము. లేదా `zfr ize` నడుచుము."
 
-#: src/lint/scripts_check.py:171
+#: src/lint/rules/ZL0050/rule.py:42
+#, python-format
+msgid "l10n level %s: no locale coverage required"
+msgstr "l10n స్థాయి %s: లొకేల్ కవరేజ్ అవసరం లేదు"
+
+#: src/lint/rules/ZL0050/rule.py:49
+#, python-format
+msgid "l10n level %(level)s (%(count)d locales)"
+msgstr "l10n స్థాయి %(level)s (%(count)d లొకేల్‌లు)"
+
+#: src/lint/rules/ZL0051/rule.py:48
+msgid "no po/ directory (optional unless the project uses gettext)"
+msgstr "po/ డైరెక్టరీ లేదు (ప్రాజెక్ట్ gettext వాడకపోతే ఐచ్ఛికం)"
+
+#: src/lint/rules/ZL0051/rule.py:50
+#, python-format
+msgid "If the app is translated, add po/ with LINGUAS + *.po and i18n.gettext() in meson.build. Required locales at %(level)s: %(locales)s (source language %(source)s)."
+msgstr "యాప్ అనువదించబడితే, meson.buildలో i18n.gettext()తో po/లో LINGUAS + *.po జోడించండి. %(level)s వద్ద అవసరమైన లొకేల్‌లు: %(locales)s (మూల భాష %(source)s)."
+
+#: src/lint/rules/ZL0052/rule.py:49
+msgid "po/ exists but po/LINGUAS is missing or empty"
+msgstr "po/ ఉంది కానీ po/LINGUAS లేదు లేదా ఖాళీ"
+
+#: src/lint/rules/ZL0052/rule.py:52
+#, python-format
+msgid ""
+"Create po/LINGUAS listing at least:\n"
+"%(locales)s\n"
+"(English/%(source)s is the msgid source and is not listed.)"
+msgstr ""
+"కనీసం వీటిని జాబితా చేసే po/LINGUAS సృష్టించండి:\n"
+"%(locales)s\n"
+"(ఆంగ్లం/%(source)s msgid మూలం; జాబితాలో ఉండదు.)"
+
+#: src/lint/rules/ZL0053/rule.py:54
+#, python-format
+msgid "po/LINGUAS missing %(level)s locale(s): %(locales)s"
+msgstr "po/LINGUASలో %(level)s లొకేల్(లు) లేవు: %(locales)s"
+
+#: src/lint/rules/ZL0053/rule.py:58
+#, python-format
+msgid "Level %(level)s requires primaries: %(locales)s (source %(source)s; legacy es→es_MX, pt→pt_BR). Run `zfr i18n -b` to auto-generate child locales."
+msgstr "స్థాయి %(level)sకు కావాలి: %(locales)s (మూలం %(source)s; zh-cn→zh_CN, zh-tw→zh_TW). లేని పంక్తులను LINGUASకు జోడించి సరిపోలే po/<locale>.po జోడించండి."
+
+#: src/lint/rules/ZL0053/rule.py:73
+#, python-format
+msgid "po/LINGUAS covers %s primary locale set"
+msgstr "po/LINGUAS %s లొకేల్ సమితిని కవర్ చేస్తుంది"
+
+#: src/lint/rules/ZL0054/rule.py:59
+#, python-format
+msgid "LINGUAS entries without po/<locale>.po: %s"
+msgstr "po/<locale>.po లేని LINGUAS ఎంట్రీలు: %s"
+
+#: src/lint/rules/ZL0054/rule.py:62
+msgid "For each locale: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U --no-wrap po/<locale>.po <domain>.pot"
+msgstr "ప్రతి లొకేల్‌కు: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U po/<locale>.po <domain>.pot"
+
+#: src/lint/rules/ZL0054/rule.py:79
+#, python-format
+msgid "%(level)s locale .po files present (%(count)d)"
+msgstr "%(level)s లొకేల్ .po ఫైళ్లు ఉన్నాయి (%(count)d)"
+
+#: src/lint/rules/ZL0055/rule.py:60
+msgid "no po/: man locale translations not required"
+msgstr "po/ లేదు: మాన్ లోకెల్ అనువాదములు అవసరం లేదు"
+
+#: src/lint/rules/ZL0055/rule.py:80
+#, python-format
+msgid "missing whole-document man translations for %(level)s: %(files)s"
+msgstr "%(level)sకు పూర్తి పత్రం man అనువాదాలు లేవు: %(files)s"
+
+#: src/lint/rules/ZL0055/rule.py:84
+#, python-format
+msgid "Hand-translate man/<locale>/<name>.adoc (full document, not po4a). %(level)s requires: %(locales)s."
+msgstr "docs/<locale>/<name>.adocను చేతితో అనువదించండి (పూర్తి పత్రం, po4a కాదు). %(level)sకు కావాలి: %(locales)s."
+
+#: src/lint/rules/ZL0055/rule.py:94
+#, python-format
+msgid "%s whole-document man translations present"
+msgstr "%s పూర్తి పత్రం man అనువాదాలు ఉన్నాయి"
+
+#: src/lint/rules/ZL0056/rule.py:73
+#, python-format
+msgid "man translation still contains the English Name line: %s"
+msgstr "man అనువాదంలో ఇంకా ఆంగ్ల Name పంక్తి ఉంది: %s"
+
+#: src/lint/rules/ZL0056/rule.py:77
+msgid "Translate the Name line; do not leave the English wording. For long adoc, googletranslator with http-proxy http://localhost:8118 can help (not for gettext)."
+msgstr "పేరు లైన్‌ను అనువదించండి; ఆంగ్ల పదజాలాన్ని విడిచిపెట్టకండి. పొడవైన adoc కోసం, googletranslator తో http-proxy http://localhost:8118 సహాయం చేయవచ్చు (gettext కోసం కాదు)."
+
+#: src/lint/rules/ZL0057/rule.py:68 src/lint/rules/ZL0058/rule.py:46
+#: src/lint/rules/ZL0060/rule.py:49
+#, python-format
+msgid "%(label)s is %(val)r, expected %(expected)r (directory name)"
+msgstr "%(label)s విలువ %(val)r, ఆశించినది %(expected)r (డైరెక్టరీ పేరు)"
+
+#: src/lint/rules/ZL0057/rule.py:72 src/lint/rules/ZL0058/rule.py:54
+#: src/lint/rules/ZL0060/rule.py:57
+#, python-format
+msgid "Set %(label)s to %(expected)r, or rename the directory. Use `zfr rename %(expected)s` if leftover template names remain."
+msgstr "%(label)sను %(expected)rకు సెట్ చేయండి, లేదా డైరెక్టరీని పేరు మార్చండి. టెంప్లేట్ పేర్లు మిగిలితే `zfr rename %(expected)s` వాడండి."
+
+#: src/lint/rules/ZL0057/rule.py:80 src/lint/rules/ZL0058/rule.py:64
+#: src/lint/rules/ZL0060/rule.py:67
+#, python-format
+msgid "%(label)s=%(val)s"
+msgstr "%(label)s=%(val)s"
+
+#: src/lint/rules/ZL0058/rule.py:72
+#, python-format
+msgid "meson project name=%s"
+msgstr "meson ప్రాజెక్ట్ పేరు=%s"
+
+#: src/lint/rules/ZL0059/rule.py:46
+#, python-format
+msgid "debian Source=%(source)r != meson project=%(meson)r"
+msgstr "debian Source=%(source)r != meson ప్రాజెక్ట్=%(meson)r"
+
+#: src/lint/rules/ZL0059/rule.py:49
+msgid "Keep Source, Package, and meson project() name identical."
+msgstr "Source, Package మరియు meson project() పేరును ఒకేలా ఉంచండి."
+
+#: src/lint/rules/ZL0060/rule.py:72
+#, python-format
+msgid "Source=%s"
+msgstr "Source=%s"
+
+#: src/lint/rules/ZL0061/rule.py:51
+#, python-format
+msgid "spec Name=%(spec)r != debian/meson name %(want)r"
+msgstr "spec Name=%(spec)r != debian/meson పేరు %(want)r"
+
+#: src/lint/rules/ZL0061/rule.py:55
+#, python-format
+msgid "Set Name: %s in the spec (same as debian Source)."
+msgstr "specలో Name: %s సెట్ చేయండి (debian Source లాగా)."
+
+#: src/lint/rules/ZL0061/rule.py:63
+#, python-format
+msgid "spec Name=%s"
+msgstr "spec Name=%s"
+
+#: src/lint/rules/ZL0062/rule.py:43
+#, python-format
+msgid "legacy example module %s; use commons or a specific name"
+msgstr "పాత ఉదాహరణ మాడ్యూల్ %s; commons లేదా నిర్దిష్ట పేరు వాడండి"
+
+#: src/lint/rules/ZL0062/rule.py:46
+msgid "Rename to src/commons.* (template convention) or a project-specific module name."
+msgstr "src/commons.* (టెంప్లేట్ సంప్రదాయం) లేదా ప్రాజెక్ట్-నిర్దిష్ట మాడ్యూల్ పేరుకు మార్చండి."
+
+#: src/lint/rules/ZL0063/rule.py:50
+#, python-format
+msgid "%s is only a template example; can be removed if unnecessary"
+msgstr "%s భాగస్వామ్య సహాయకుల కోసం కేవలం టెంప్లేట్ ఉదాహరణ"
+
+#: src/lint/rules/ZL0063/rule.py:53
+msgid "commons.* is only a template example for shared helpers and can be removed if unnecessary. Prefer a concrete module name in real projects (e.g. stream_copy.py, bulk.h). clib/cpplib keep lib.c/lib.cpp as their shared library entry."
+msgstr "common_lib / commons అంటే “పునర్వినియోగ భాగాలను వేరు చేయడం”, కానీ ఫైల్ పేర్లు నిర్దిష్టంగా ఉండాలి. నిజమైన ప్రాజెక్టుల్లో నిర్దిష్ట మాడ్యూల్‌కు మార్చండి (ఉదా. stream_copy.py, bulk.h). clib/cpplib భాగస్వామ్య లైబ్రరీ ప్రవేశంగా lib.c/lib.cpp ఉంచుతాయి."
+
+#: src/lint/rules/ZL0064/rule.py:41
+#, python-format
+msgid "src scripts: %s"
+msgstr "src స్క్రిప్ట్‌లు: %s"
+
+#: src/lint/rules/ZL0064/rule.py:53
+#, python-format
+msgid "root scripts: %s"
+msgstr "src స్క్రిప్ట్‌లు: %s"
+
+#: src/lint/rules/ZL0064/rule.py:64
+#, python-format
+msgid "setup-only package (%s); no bindir script puffs"
+msgstr "-only ప్యాకేజీ (%s); bindir స్క్రిప్ట్ పుఫ్స్ లేదు"
+
+#: src/lint/rules/ZL0064/rule.py:76
+msgid "Meson executable + .c present; script .in not required"
+msgstr "Meson క్రియాశీలము + .c ప్రస్తుతము; స్క్రిప్ట్ .in అవసరం లేదు"
+
+#: src/lint/rules/ZL0064/rule.py:84
+msgid "no configure_file/executable; script .in not required"
+msgstr "configure_file/executable; స్క్రిప్ట్ .in అవసరం లేదు"
+
+#: src/lint/rules/ZL0064/rule.py:91
+msgid "no src/*.in or root *.in scripts"
+msgstr "src/*.in స్క్రిప్ట్‌లు లేవు"
+
+#: src/lint/rules/ZL0064/rule.py:94
+msgid "Keep configured scripts as src/<puff>.in (preferred) or <puff>.in with @PACKAGE@/@VERSION@ and meson configure_file + install_mode rwxr-xr-x."
+msgstr "కాన్ఫిగర్ చేసిన స్క్రిప్ట్‌లను src/<puff>.inగా @PACKAGE@/@VERSION@తో ఉంచి meson configure_file + install_mode rwxr-xr-x వాడండి."
+
+#: src/lint/rules/ZL0065/rule.py:33 src/lint/rules/ZL0066/rule.py:34
+#: src/lint/rules/ZL0067/rule.py:34 src/lint/rules/ZL0068/rule.py:34
+#: src/lint/rules/ZL0069/rule.py:34 src/lint/rules/ZL0070/rule.py:34
+#: src/lint/rules/ZL0071/rule.py:34 src/lint/rules/ZL0072/rule.py:34
+#: src/lint/rules/ZL0073/rule.py:34
+msgid "tests/ present"
+msgstr "tests/ ఉంది"
+
+#: src/lint/rules/ZL0065/rule.py:38
+msgid "no tests/ directory"
+msgstr "tests/ డైరెక్టరీ లేదు"
+
+#: src/lint/rules/ZL0065/rule.py:40
+msgid "Add tests/ and meson test() entries like the C family templates."
+msgstr "C కుటుంబ టెంప్లేట్ల మాదిరిగా tests/ మరియు meson test() ఎంట్రీలు జోడించండి."
+
+#: src/lint/rules/ZL0066/rule.py:39
+msgid "no tests/ (cobol template uses cobc + meson test)"
+msgstr "tests/ లేదు (cobol టెంప్లేట్ cobc + meson test వాడుతుంది)"
+
+#: src/lint/rules/ZL0066/rule.py:41
+msgid "Add tests/test_commons.sh or similar smoke test for cobc."
+msgstr "cobc కోసం tests/test_commons.sh లేదా ఇలాంటి స్మోక్ పరీక్ష జోడించండి."
+
+#: src/lint/rules/ZL0067/rule.py:39
+msgid "no tests/ (fortran template uses gfortran + meson test)"
+msgstr "tests/ లేదు (fortran టెంప్లేట్ gfortran + meson test వాడుతుంది)"
+
+#: src/lint/rules/ZL0067/rule.py:41
+msgid "Add tests/test_commons.f90 and meson test() executable."
+msgstr "tests/test_commons.f90 మరియు meson test() ఎగ్జిక్యూటబుల్ జోడించండి."
+
+#: src/lint/rules/ZL0068/rule.py:39
+msgid "no tests/ (pascal template uses fpc + meson test)"
+msgstr "tests/ లేదు (pascal టెంప్లేట్ fpc + meson test వాడుతుంది)"
+
+#: src/lint/rules/ZL0068/rule.py:41
+msgid "Add tests/test_commons.pas and meson test() with fpc."
+msgstr "fpcతో tests/test_commons.pas మరియు meson test() జోడించండి."
+
+#: src/lint/rules/ZL0069/rule.py:39
+msgid "no tests/ (D template uses ldc/dmd + meson test)"
+msgstr "tests/ లేదు (D టెంప్లేట్ ldc/dmd + meson test వాడుతుంది)"
+
+#: src/lint/rules/ZL0069/rule.py:41
+msgid "Add tests/test_commons.d and meson test() executable."
+msgstr "tests/test_commons.d మరియు meson test() ఎగ్జిక్యూటబుల్ జోడించండి."
+
+#: src/lint/rules/ZL0070/rule.py:39
+msgid "no tests/ (kotlin template uses kotlinc + meson test)"
+msgstr "tests/ లేదు (kotlin టెంప్లేట్ kotlinc + meson test వాడుతుంది)"
+
+#: src/lint/rules/ZL0070/rule.py:41
+msgid "Add tests/Test*.kt and meson test() compiling with kotlinc."
+msgstr "kotlincతో కంపైల్ చేసే tests/Test*.kt మరియు meson test() జోడించండి."
+
+#: src/lint/rules/ZL0071/rule.py:39
+msgid "no tests/ (nim template uses unittest + meson test)"
+msgstr "tests/ లేదు (nim టెంప్లేట్ unittest + meson test వాడుతుంది)"
+
+#: src/lint/rules/ZL0071/rule.py:41
+msgid "Add tests/test_*.nim and meson test() with nim r."
+msgstr "nim rతో tests/test_*.nim మరియు meson test() జోడించండి."
+
+#: src/lint/rules/ZL0072/rule.py:39
+msgid "no tests/ (lua template uses lua tests + meson test)"
+msgstr "tests/ లేదు (lua టెంప్లేట్ lua పరీక్షలు + meson test వాడుతుంది)"
+
+#: src/lint/rules/ZL0072/rule.py:41
+msgid "Add tests/test_*.lua and meson test() invoking lua with LUA_PATH=src/?.lua."
+msgstr "LUA_PATH=src/?.luaతో luaను నడిపే tests/test_*.lua మరియు meson test() జోడించండి."
+
+#: src/lint/rules/ZL0073/rule.py:39
+msgid "no tests/ (python template uses unittest + meson test)"
+msgstr "tests/ లేదు (python టెంప్లేట్ unittest + meson test వాడుతుంది)"
+
+#: src/lint/rules/ZL0073/rule.py:41
+msgid "Add tests/test_*.py and meson test() with PYTHONPATH=src."
+msgstr "PYTHONPATH=srcతో tests/test_*.py మరియు meson test() జోడించండి."
+
+#: src/lint/rules/ZL0074/rule.py:38
+msgid "missing build.zig"
+msgstr "build.zig లేదు"
+
+#: src/lint/rules/ZL0074/rule.py:40
+msgid "Add build.zig; meson should invoke `zig build -Doptimize=ReleaseFast`."
+msgstr "build.zig జోడించండి; meson `zig build -Doptimize=ReleaseFast`ను నడపాలి."
+
+#: src/lint/rules/ZL0075/rule.py:38
+msgid "missing Cargo.toml"
+msgstr "Cargo.toml లేదు"
+
+#: src/lint/rules/ZL0075/rule.py:40
+msgid "Rust zephyr projects keep Cargo.toml plus meson custom_target for the binary."
+msgstr "Rust zephyr ప్రాజెక్టులు బైనరీ కోసం Cargo.tomlతో పాటు meson custom_target ఉంచుతాయి."
+
+#: src/lint/rules/ZL0076/rule.py:38
+msgid "missing go.mod"
+msgstr "go.mod లేదు"
+
+#: src/lint/rules/ZL0076/rule.py:40
+msgid "Add go.mod; meson should `go build` with -X main.buildVersion from meson.project_version()."
+msgstr "go.mod జోడించండి; meson meson.project_version() నుండి -X main.buildVersionతో `go build` నడపాలి."
+
+#: src/lint/rules/ZL0077/rule.py:40
+#, python-format
+msgid "%s tree may contain zephyr/some_puff1 placeholders (expected)"
+msgstr "%s ట్రీలో zephyr/some_puff1 ప్లేస్‌హోల్డర్‌లు ఉండవచ్చు (ఆశించినది)"
+
+#: src/lint/rules/ZL0078/rule.py:67 src/lint/rules/ZL0079/rule.py:114
+#: src/lint/rules/ZL0079/rule.py:130 src/lint/rules/ZL0079/rule.py:136
+#: src/lint/rules/ZL0089/rule.py:76 src/lint/rules/ZL0089/rule.py:93
+#: src/lint/rules/ZL0090/rule.py:71 src/lint/rules/ZL0093/rule.py:68
+#, python-format
+msgid " (+%d more)"
+msgstr " (+%d మరిన్ని)"
+
+#: src/lint/rules/ZL0078/rule.py:72
+#, python-format
+msgid "found %(hits)d leftover template token(s) (zephyr/%(token)s): %(preview)s%(more)s"
+msgstr "%(hits)d మిగిలిన టెంప్లేట్ టోకెన్‌లు కనుగొనబడ్డాయి (zephyr/%(token)s): %(preview)s%(more)s"
+
+#: src/lint/rules/ZL0078/rule.py:75
+msgid "Run `zfr rename <project> [puff ...]` or replace remaining zephyr/some_puff1 identifiers. After create, leftover tokens mean instantiation failed."
+msgstr "`zfr rename <project> [puff ...]` నడపండి లేదా మిగిలిన zephyr/some_puff1 గుర్తింపులను భర్తీ చేయండి. create తర్వాత మిగిలిన టోకెన్‌లు ఉదాహరణీకరణ విఫలమైందని అర్థం."
+
+#: src/lint/rules/ZL0078/rule.py:80
+msgid "no leftover zephyr/some_puff1 tokens"
+msgstr "మిగిలిన zephyr/some_puff1 టోకెన్‌లు లేవు"
+
+#: src/lint/rules/ZL0079/rule.py:53
+msgid "zfr CLI package is not a language template"
+msgstr "zfr CLI ప్యాకేజీ భాషా టెంప్లేట్ కాదు"
+
+#: src/lint/rules/ZL0079/rule.py:110
+msgid "structural files from the language template are present"
+msgstr "భాషా టెంప్లేట్ నిర్మాణ ఫైల్స్ ఉన్నాయి"
+
+#: src/lint/rules/ZL0079/rule.py:119
+#, python-format
+msgid "language template %(lang)s optional scaffolding not in this tree: %(preview)s%(more)s"
+msgstr "భాషా టెంప్లేట్ %(lang)sలో ఈ ట్రీలో లేని అదనపు స్కాఫోల్డింగ్ ఉంది: %(preview)s%(more)s"
+
+#: src/lint/rules/ZL0079/rule.py:122
+msgid "Optional only (safe to omit): non-rpm packaging/*, src/Makefile, and language helpers such as clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Do not copy build/ or debian leftover stamp files."
+msgstr "ఐచ్ఛికంగా మాత్రమే (వ్లువేయడం సురక్షితం): non-rpm ప్యాకేజింగ్/*, src/Makefile, మరియు clib src/{bulk.h,c_pch.h,lib.c,lib.h} వంటి భాషా సహాయకారులు. build/ లేదా debian మిగిలిన స్టాంప్ ఫైళ్లను కాపీ చేయవద్దు."
+
+#: src/lint/rules/ZL0079/rule.py:134
+#, python-format
+msgid " Also absent (optional, not required): %(opts)s."
+msgstr "అలాగే లావు (ఆప్షనల్, అవసరం లేదు): %(opts)s."
+
+#: src/lint/rules/ZL0079/rule.py:142
+#, python-format
+msgid "language template %(lang)s has extra scaffolding not in this tree: %(preview)s%(more)s"
+msgstr "భాషా టెంప్లేట్ %(lang)sలో ఈ ట్రీలో లేని అదనపు స్కాఫోల్డింగ్ ఉంది: %(preview)s%(more)s"
+
+#: src/lint/rules/ZL0079/rule.py:146
+#, python-format
+msgid "Compare with the %(lang)s template under pkgdatadir. Copy missing [required] debian/man/docs/src/tests/packaging/rpm files (packaging/rpm/ uses %(name)s.spec, not zephyr.spec; debian/%(name)s.substvars not zephyr.substvars), or `zfr add` puffs. [optional] items (non-rpm packaging/*, src/Makefile, clib/cpplib bulk/pch/lib helpers, …) may be omitted. Do not copy build/ or debian leftover stamp files. Example commons modules are optional."
+msgstr "pkgdatadir కింద %(lang)s టెంప్లేట్‌తో పోల్చండి. లేని debian/docs/src/rpm ఫైల్స్ కాపీ చేయండి (rpm/ %(name)s.spec వాడుతుంది, zephyr.spec కాదు), లేదా `zfr add` puffs. build/ లేదా debian మిగిలిన స్టాంప్ ఫైల్స్ కాపీ చేయవద్దు. ఉదాహరణ commons మాడ్యూల్స్ ఐచ్ఛికం."
+
+#: src/lint/rules/ZL0080/rule.py:62
+#, python-format
+msgid "%s keeps the template placeholder banner (apps must rewrite it)"
+msgstr "%s టెంప్లేట్ ప్లేస్‌హోల్డర్ బ్యానర్‌ను ఉంచుతుంది (యాప్‌లు దాన్ని తిరిగి రాయాలి)"
+
+#: src/lint/rules/ZL0080/rule.py:66
+msgid "After `zfr create`/`zfr rename`, rewrite this README and remove the generated-from-template banner. Templates should keep this banner."
+msgstr "`zfr create`/`zfr rename` తర్వాత ఈ README ను తిరిగి రాసి generated-from-template బ్యానర్ తొలగించండి. టెంప్లేట్లు ఈ బ్యానర్‌ను ఉంచాలి."
+
+#: src/lint/rules/ZL0080/rule.py:76
+#, python-format
+msgid "%s still has the template placeholder banner"
+msgstr "%s లో ఇంకా టెంప్లేట్ ప్లేస్‌హోల్డర్ బ్యానర్ ఉంది"
+
+#: src/lint/rules/ZL0080/rule.py:80
+#, python-format
+msgid "Rewrite %s for this project. Remove the generated-from-template banner and describe the real commands, build, and license."
+msgstr "ఈ ప్రాజెక్ట్ కోసం %s ను తిరిగి రాయండి. generated-from-template బ్యానర్ తొలగించి నిజమైన ఆదేశాలు, నిర్మాణం మరియు లైసెన్స్ వివరించండి."
+
+#: src/lint/rules/ZL0081/rule.py:56
+#, python-format
+msgid "%s has no template banner"
+msgstr "%s లో టెంప్లేట్ బ్యానర్ లేదు"
+
+#: src/lint/rules/ZL0082/rule.py:47
+#, python-format
+msgid "gettext catalogs use line wrapping: %s"
+msgstr "gettext క్యాటోగ్స్ వరుస వైపును వుపయోగించుము: %s"
+
+#: src/lint/rules/ZL0082/rule.py:50
+msgid "Run `zfr ize` (ZI0016) or `msgcat --no-wrap -o file.po file.po` on each catalog; use msgmerge --no-wrap when updating from .pot."
+msgstr "ప్రతి క్యాటాల్గోగ్ `zfr ize` నడుపుము (ZI0016) లేదా `msgcat --no-wrap -o file.po file.po`; .pot నుండి అప్రదింపునప్పుడు msgmerge --no-wrapను వుపయోగించుము."
+
+#: src/lint/rules/ZL0082/rule.py:60
+msgid "gettext catalogs use --no-wrap (no line wrapping)"
+msgstr "gettext క్యాటాల్గోల్స్ --no-wrap (వరుస వేరు లేవు)"
+
+#: src/lint/rules/ZL0083/rule.py:56
+msgid "missing root .gitignore"
+msgstr "Cargo.toml లేదు"
+
+#: src/lint/rules/ZL0083/rule.py:59
+msgid "Add a root .gitignore covering node_modules/, dist/, and other build artifacts. Component dirs (backend/, web/, …) should get their own .gitignore too."
+msgstr "ఒక మూలం.gitignore కలిగి node_modules/, dist/, మరియు ఇతర కట్టడ భాగములను కలిగిన మూలాన్ని జతచేయుము. భాగం డైరెక్టర్లు (backend/, web/, ...) వారి సొంత .gitignoreను కూడా పొందాలి."
+
+#: src/lint/rules/ZL0083/rule.py:68
+msgid "root .gitignore present"
+msgstr "మూలం.gitignore ప్రస్తుతం"
+
+#: src/lint/rules/ZL0083/rule.py:77
+#, python-format
+msgid "root .gitignore missing common patterns: %s"
+msgstr "రూట్ .gitignore సాధారణ రూట్లు లేదు: %s"
+
+#: src/lint/rules/ZL0083/rule.py:79
+#, python-format
+msgid "Add %s to the project-root .gitignore."
+msgstr "ప్రోజెక్టుకు %s జతచేయుము-root .gitignore."
+
+#: src/lint/rules/ZL0083/rule.py:87
+msgid "root .gitignore covers node_modules/ and dist/"
+msgstr "మూలం.gitignore node_modules/ మరియు dist/ కవర్స్"
+
+#: src/lint/rules/ZL0083/rule.py:97
+#, python-format
+msgid "root .gitignore could also ignore: %s"
+msgstr "మూట్.gitignore కూడా అలవర్చుకోవచ్చు: %s"
+
+#: src/lint/rules/ZL0083/rule.py:114
+#, python-format
+msgid "missing %s (component directory exists)"
+msgstr "లేదు %s (సూచిక డైరెక్టరీ అవుతుంది)"
+
+#: src/lint/rules/ZL0083/rule.py:116
+#, python-format
+msgid "Add %s covering: %s"
+msgstr "%s కప్పు: %s"
+
+#: src/lint/rules/ZL0083/rule.py:127
+#, fuzzy, python-format
+msgid "%s missing patterns: %s"
+msgstr "%s లేదు"
+
+#: src/lint/rules/ZL0083/rule.py:129
+#, python-format
+msgid "Add to %s: %s"
+msgstr "%s కు జతచేయుము: %s"
+
+#: src/lint/rules/ZL0083/rule.py:137
+#, python-format
+msgid "%s covers required patterns"
+msgstr "%s అవసరమైన పొడవులను కవర్చుతుంది"
+
+#: src/lint/rules/ZL0084/rule.py:44
+#, python-format
+msgid "meson.build has %s foreach puff man loops; keep exactly one"
+msgstr "meson.build %s కోవ్ ఫ్ ఫ్ ఫ్ మనిషి లూప్స్ ఉంది; సరిగ్గా ఒకను ఉంచండి"
+
+#: src/lint/rules/ZL0084/rule.py:47
+msgid "Merge into a single `foreach puff : puffs` (or apps.keys()) loop. `zfr ize` consolidates duplicate puffs foreach blocks (legacy man_puffs is rewritten to puffs)."
+msgstr "ఒక్క `foreach puff : man_puffs` (లేదా apps.keys()) లూప్ లోకి చేర్చుము. `zfr ize` ప్రతి బ్లాక్స్ కొరకు డిప్లిట్ man_puffs ను సూచిస్తుంది."
+
+#: src/lint/rules/ZL0084/rule.py:58
+msgid "single foreach puff man loop"
+msgstr "ఏదీ పుఫ్ మనిషి లూప్"
+
+#: src/lint/rules/ZL0089/rule.py:53
+#, python-format
+msgid "gettext catalog(s) effectively untranslated (≤20%%): %s"
+msgstr "gettext క్యాటలాగ్(లు) ప్రభావవంతంగా అనువదించబడలేదు (≤20%%): %s"
+
+#: src/lint/rules/ZL0089/rule.py:57
+#, python-format
+msgid "Empty msgstr and msgid→msgstr copies count as untranslated (English variants en_AU/en_GB/… are exempt when msgid is English). At ≤20%% completion, rewrite the whole .po by hand — do not write patch/sed scripts. %(poedit)s"
+msgstr "ఖాళీ msgstr మరియు msgid→msgstr నకలులు అనువదించబడని వంటివిగా పరిగణించబడతాయి (msgid ఆంగ్లంలో ఉన్నపుడు ఆంగ్ల వేరియంట్లు en_AU/en_GB/… మినహితంగా ఉంటాయి). ≤20%% పూర్తి స్థాయిలో, మొత్తం .po ఫైల్‌ని చేతితో తిరిగి రాయండి — patch/sed స్క్రిప్టులు రాయవద్దు. %(poedit)s"
+
+#: src/lint/rules/ZL0089/rule.py:70
+#, python-format
+msgid "gettext catalogs have usable translation coverage (%s)"
+msgstr "gettext క్యాటోగ్స్ వరుస వైపును వుపయోగించుము: %s"
+
+#: src/lint/rules/ZL0089/rule.py:87
+#, python-format
+msgid "gettext catalogs above 20%% completion (%s)"
+msgstr "gettext క్యాటోగ్స్ వరుస వైపును వుపయోగించుము: %s"
+
+#: src/lint/rules/ZL0090/rule.py:66
+#, python-format
+msgid "hardcoded install path %(sample)s in %(rel)s"
+msgstr "హార్డ్కోడెడ్ ఇన్‌స్టాల్ పథం %(sample)s లో %(rel)s"
+
+#: src/lint/rules/ZL0090/rule.py:80
+msgid "Replace with meson configure_file placeholders (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): rename to *.in and run `zfr ize`."
+msgstr "మెసన్ configure_file ప్లేస్‌హోల్డర్లతో (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@) భర్తీ చేయండి: *.in గా పేరు మార్చి `zfr ize` నడపండి."
+
+#: src/lint/rules/ZL0091/rule.py:61
+#, python-format
+msgid "hardcoded version %(sample)s in %(rel)s"
+msgstr "హార్డ్‌కోడ్ చేసిన వెర్షన్ %(sample)s లో %(rel)s"
+
+#: src/lint/rules/ZL0091/rule.py:66
+msgid "Use @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h (C/C++). Run `zfr ize`."
+msgstr "config.h (C/C++) నుండి @VERSION@ (scripts → *.in + configure_file) లేదా PROJECT_VERSION ఉపయోగించండి. `zfr ize` నడపండి."
+
+#: src/lint/rules/ZL0092/rule.py:51
+msgid "zfr CLI package uses configure_file wrappers for install paths"
+msgstr "zfr CLI ప్యాకేజ్ ఇన్‌స్టాల్ మార్గాల కోసం configure_file ర్యాపర్స్‌ను ఉపయోగిస్తుంది"
+
+#: src/lint/rules/ZL0092/rule.py:88
+msgid "no hardcoded install paths or project version strings in sources"
+msgstr "సోర్స్‌లో ఎలాంటి హార్డ్‌కోడ్ చేయబడిన ఇన్‌స్టాల్ పథాలు లేదా ప్రాజెక్ట్ వెర్షన్ స్ట్రింగ్‌లు లేవు"
+
+#: src/lint/rules/ZL0093/rule.py:53
+#, python-format
+msgid " (%d packaging field/snippet msgids are keep-English and not counted)"
+msgstr "(%d ప్యాకేజింగ్ ఫీల్డ్/స్నిపెట్ msgids ఇంగ్లీష్‌లో ఉంచబడతాయి మరియు లెక్కించబడవు)"
+
+#: src/lint/rules/ZL0093/rule.py:63
+#, python-format
+msgid "gettext catalog(s) have empty msgstr or omitted translations: %s"
+msgstr "gettext క్యాటలాగ్(లు) ఖాళీ msgstr లేదా మోసివేసిన అనువాదాలను కలిగి ఉన్నాయి: %s"
+
+#: src/lint/rules/ZL0093/rule.py:73
+#, python-format
+msgid "Empty msgstr and msgstr identical to msgid are omissions when a primary locale (zh_CN) translated the same msgid. Packaging field literals and code snippets that zh_CN also leaves in English do not need translation. %(poedit)s"
+msgstr "ప్రాథమిక లోకాల్ (zh_CN) అదే msgid ను అనువదించినప్పుడు ఖాళీ msgstr మరియు msgid కి సమానమైన msgstrలు అనవసరాలు. ప్యాకేజింగ్ ఫీల్డ్ లిటరల్స్ మరియు కోడ్ స్నిప్పెట్స్‌ను zh_CN కూడా ఆంగ్లంలోనే ఉంచితే వాటి అనువాదం అవసరం లేదు. %(poedit)s"
+
+#: src/lint/rules/ZL0094/rule.py:51
 #, python-format
 msgid "VERSION/PROJECT_VERSION substituted and used in %s"
 msgstr "సంక్షణం/PROJECT_VERSION భర్తీ చేయబడింది మరియు %sలో ఉపయోగించబడింది"
 
-#: src/lint/scripts_check.py:180
+#: src/lint/rules/ZL0094/rule.py:60
 msgid "meson configures VERSION/PROJECT_VERSION but no source uses it"
 msgstr "meson VERSION/PROJECT_VERSION‌ని కాన్ఫిగర్ చేస్తుంది కానీ దాన్ని ఏ మూలం ఉపయోగించదు"
 
-#: src/lint/scripts_check.py:183
+#: src/lint/rules/ZL0094/rule.py:63
 msgid "Reference @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h in at least one source. Or run `zfr ize`."
 msgstr "రెఫరెన్స్ @VERSION@ (స్క్రిప్ట్లు → *.in + configure_file) లేదా కనీసం ఒక సోర్స్‌లో config.h నుండి PROJECT_VERSION. లేదా `zfr ize` నడపండి."
 
-#: src/lint/scripts_check.py:194
+#: src/lint/rules/ZL0094/rule.py:74
 msgid "sources use @VERSION@/PROJECT_VERSION but meson does not substitute it"
 msgstr "స्रोतాలు @VERSION@/PROJECT_VERSION ఉపయోగిస్తాయి కానీ మేసన్ దీన్ని ప్రతిస్థాపించదు"
 
-#: src/lint/scripts_check.py:197
+#: src/lint/rules/ZL0094/rule.py:77
 msgid "Add configuration_data set('VERSION', …) / set_quoted('PROJECT_VERSION', …) and configure_file. Or run `zfr ize`."
 msgstr "configuration_data set('VERSION', …) / set_quoted('PROJECT_VERSION', …) మరియు configure_file ను జోడించండి. లేదా `zfr ize` ను నడపండి."
 
-#: src/lint/scripts_check.py:208
+#: src/lint/rules/ZL0094/rule.py:87
 msgid "no Meson VERSION/PROJECT_VERSION substitution found"
 msgstr "యేమైనా Meson VERSION/PROJECT_VERSION మార్పిడి కనుకలేదు"
 
-#: src/lint/scripts_check.py:211
+#: src/lint/rules/ZL0094/rule.py:90
 msgid "Wire meson configuration_data for VERSION and use it in a source. Or run `zfr ize`."
 msgstr "VERSION కోసం వైర్ మెసాన్ configuration_dataని ఉపయోగించండి మరియు దాన్ని సోర్స్‌లో ఉపయోగించండి. లేదా `zfr ize` నడపండి."
 
-#: src/lint/scripts_check.py:243
+#: src/lint/rules/ZL0095/rule.py:56
 msgid "po/ present but no run_target('posync')"
 msgstr "po/ ఉవర్తిస్తుంది కాని run_target('posync') లేదు"
 
-#: src/lint/scripts_check.py:246
+#: src/lint/rules/ZL0095/rule.py:59
 msgid "Add run_target posync calling `zfr translate --sync` (or scripts/posync.sh). Or run `zfr ize`."
 msgstr "రన్_target posync కాల్ scripts/posync.sh. లేదా రన్ `zfr ize`."
 
-#: src/lint/scripts_check.py:257
+#: src/lint/rules/ZL0095/rule.py:71
 msgid "posync uses zfr translate --sync"
 msgstr "posync zfr translate --sync ఉపయోగిస్తుంది"
 
-#: src/lint/scripts_check.py:267
+#: src/lint/rules/ZL0095/rule.py:81
 msgid "posync externalized as scripts/posync.sh"
 msgstr "posync ను scripts/posync.sh గా బయటి స్థాయిలోకి విడుదల చేశారు"
 
-#: src/lint/scripts_check.py:276
+#: src/lint/rules/ZL0095/rule.py:90
 msgid "scripts/posync.sh exists but meson posync does not call it"
 msgstr "scripts/posync.sh ఉంది కానీ meson posync అది పిలవలేదు"
 
-#: src/lint/scripts_check.py:279
+#: src/lint/rules/ZL0095/rule.py:93
 msgid "Point run_target('posync') at `zfr translate --sync` or scripts/posync.sh. Or run `zfr ize`."
 msgstr "పాయింట్ run_target('posync') వద్ద scripts/posync.sh. లేదా `zfr ize` పరుగెత్తండి."
 
-#: src/lint/scripts_check.py:288
+#: src/lint/rules/ZL0095/rule.py:102
 msgid "posync is inline in meson.build; use zfr translate --sync"
 msgstr "posync meson.buildలో ఇన్‌లైన్‌లో ఉంది; scripts/posync.shలో బాహ్యంగా మార్చండి"
 
-#: src/lint/scripts_check.py:291
+#: src/lint/rules/ZL0095/rule.py:105
 msgid "Replace the inline posync body with `zfr translate --sync` (Python import inside zfr). Or run `zfr ize`."
 msgstr "ఇన్‌లైన్ posync బాడీని `zfr translate --sync` తో భర్తీ చేయండి (zfr లోపల Python దిగుమతి). లేదా `zfr ize` నడపండి."
 
-#: src/lint/scripts_check.py:318
+#: src/lint/rules/ZL0096/rule.py:66
 #, python-format
 msgid "maintenance script %s should live under scripts/"
 msgstr "నిర్వాహణ స్క్రిప్ట్ %s scripts/ కింద ఉండాలి"
 
-#: src/lint/scripts_check.py:320
+#: src/lint/rules/ZL0096/rule.py:68
+#, fuzzy, python-format
 msgid "Move to scripts/%s and update callers. Or run `zfr ize`."
 msgstr "ఖాళీ pkgdata వరుసను (Java టాంప్టెంట్ మిగిలివున్నది) తీసివేయుము. లేదా `zfr ize` నడుచుము."
 
-#: src/lint/scripts_check.py:347
+#: src/lint/rules/ZL0096/rule.py:93
 msgid "run_target('look') should use zfr build --look"
 msgstr "run_target('look') zfr build --look ఉపయోగించాలి"
 
-#: src/lint/scripts_check.py:350
+#: src/lint/rules/ZL0096/rule.py:96
 msgid "Replace the inline look body with `zfr build --look`. Or run `zfr ize`."
 msgstr "ఇన్‌లైన్ look బాడీని `zfr build --look` తో భర్తీ చేయండి. లేదా `zfr ize` నడపండి."
 
-#: src/lint/scripts_check.py:360
+#: src/lint/rules/ZL0096/rule.py:106
 #, python-format
 msgid "run_target('%s') should call scripts/%s.sh"
 msgstr "run_target('%s') scripts/%s.shని పిలవాలి"
 
-#: src/lint/scripts_check.py:363
+#: src/lint/rules/ZL0096/rule.py:109
 #, python-format
 msgid "Extract the inline script to scripts/%s.sh and reference it from meson. Or run `zfr ize`."
 msgstr "ఇన్‌లైన్ స్క్రిప్ట్‌ను scripts/%s.sh కు ఎంచి, దానిని మెసాన్ నుండి సూచించండి. లేకపోతే `zfr ize` ను నడపండి."
 
-#: src/lint/scripts_check.py:377
+#: src/lint/rules/ZL0096/rule.py:123
 msgid "build/deploy/maintenance scripts under scripts/ (or none)"
 msgstr "scripts/ (లేదా ఏదైనా కాకుండా) కింద నిర్మాణం/ప్రవేశపెట్టడం/నిర్వహణ స్క్రిప్ట్‌లు"
+
+#: src/lint/rules/ZL0097/rule.py:42
+msgid "extended Description present"
+msgstr "విస్తరించిన Description వుంది"
+
+#: src/lint/rules/ZL0097/rule.py:47
+msgid "Description missing extended paragraph"
+msgstr "Description విస్తరించిన పేరా లేదు"
+
+#: src/lint/rules/ZL0097/rule.py:49
+msgid "Add an indented continuation line after the synopsis (run `zfr ize`)."
+msgstr "సైనోప్సుస్ తర్వాత ఇన్‌పీంటెడ్ కొనసాగించు వరుస జతచేయుము (`zfr ize` నడుపుము)."
+
+#: src/lint/rules/ZL0098/rule.py:43
+msgid "Priority: extra is deprecated"
+msgstr "Priority: అదనపు ముఖ్యమైనది"
+
+#: src/lint/rules/ZL0098/rule.py:45
+msgid "Priority: optional (run `zfr ize` to fix)."
+msgstr "Priority: ఐచ్చికమైనది (సరిచేయుటకు `zfr ize` నడుపుము)."
+
+#: src/lint/rules/ZL0098/rule.py:49
+#, python-format
+msgid "Priority: %s"
+msgstr "పాత్ర: %s"
+
+#: src/lint/rules/ZL0099/rule.py:38
+msgid "release workflow verifies matrix packages on the GitHub Release"
+msgstr "రిలీజ్ వర్క్‌ఫ్లో GitHub Releaseపై మ్యాట్రిక్స్ ప్యాకేజీలను ధృవీకరిస్తుంది"
+
+#: src/lint/rules/ZL0099/rule.py:46
+msgid "release workflow does not run verify-release-assets.sh"
+msgstr "రిలీజ్ వర్క్‌ఫ్లో verify-release-assets.shను అమలు చేయదు"
+
+#: src/lint/rules/ZL0099/rule.py:48
+msgid "After downloading release assets (before private publish), run `./scripts/ci/verify-release-assets.sh \"$TAG\"` so a green matrix job that failed to upload still fails the release."
+msgstr "రిలీజ్ ఆస్తులు డౌన్‌లోడ్ చేసిన తర్వాత (ప్రైవేట్ ప్రచురణకు ముందు) `./scripts/ci/verify-release-assets.sh \"$TAG\"` అమలు చేయండి, అప్‌లోడ్ విఫలమైన ఆకుపచ్చ మ్యాట్రిక్స్ జాబ్ కూడా రిలీజ్‌ను విఫలం చేయాలి."
+
+#: src/lint/rules/ZL0099/rule.py:62
+msgid "release workflow overlays scripts/ci from the workflow commit"
+msgstr "రిలీజ్ వర్క్‌ఫ్లో వర్క్‌ఫ్లో కమిట్ నుండి scripts/ciను ఓవర్‌లే చేస్తుంది"
+
+#: src/lint/rules/ZL0099/rule.py:70
+msgid "release workflow does not overlay scripts/ci onto the release tag"
+msgstr "రిలీజ్ వర్క్‌ఫ్లో రిలీజ్ ట్యాగ్‌పై scripts/ciను ఓవర్‌లే చేయదు"
+
+#: src/lint/rules/ZL0099/rule.py:72
+msgid "When packaging `github.event.release.tag_name` / `inputs.tag`, sparse-checkout scripts/ci from github.sha and copy onto the tag tree so older tags still get current build-script fixes."
+msgstr "`github.event.release.tag_name` / `inputs.tag` ప్యాకేజ్ చేసేటప్పుడు github.sha నుండి scripts/ciను sparse-checkout చేసి ట్యాగ్ చెట్టుపై కాపీ చేయండి, పాత ట్యాగ్‌లు కూడా ప్రస్తుత బిల్డ్ స్క్రిప్ట్ సవరణలు పొందాలి."
+
+#: src/lint/rules/ZL0099/rule.py:84
+msgid "release upload steps skip empty artifact dirs (nullglob)"
+msgstr "రిలీజ్ అప్‌లోడ్ దశలు ఖాళీ కళాఖండ డైరెక్టరీలను దాటవేస్తాయి (nullglob)"
+
+#: src/lint/rules/ZL0099/rule.py:92
+msgid "release upload should use nullglob and skip when no zips exist"
+msgstr "రిలీజ్ అప్‌లోడ్ nullglob వాడాలి మరియు zip లేనప్పుడు దాటవేయాలి"
+
+#: src/lint/rules/ZL0099/rule.py:94
+msgid "Use `shopt -s nullglob` and exit 0 when the dist/* glob is empty so skipped arches do not fail `gh release upload`."
+msgstr "`shopt -s nullglob` వాడి dist/* గ్లాబ్ ఖాళీగా ఉన్నప్పుడు 0తో నిష్క్రమించండి, దాటవేసిన ఆర్క్‌లు `gh release upload`ను విఫలం చేయకుండా."
+
+#: src/lint/rules/ZL0099/rule.py:120
+#, python-format
+msgid "missing %(path)s (multi-distro release package builds)"
+msgstr "%(path)s లేదు (బహుళ డిస్ట్రో రిలీజ్ ప్యాకేజీ బిల్డ్‌లు)"
+
+#: src/lint/rules/ZL0099/rule.py:123
+msgid "Run `zfr ize` or `zfr create` to install the shared CI scaffold from zfr share/ci (ubuntu-latest + Docker; no build4/zfr in YAML). In a monorepo the workflow is installed at the git root with working-directory set to the package."
+msgstr "`zfr ize` లేదా `zfr create` అమలు చేసి zfr share/ci నుండి భాగస్వామ్య CI పరంజా ఇన్‌స్టాల్ చేయండి (ubuntu-latest + Docker; YAMLలో build4/zfr లేదు). మోనోరెపోలో వర్క్‌ఫ్లో git మూలంలో ఇన్‌స్టాల్ అవుతుంది, working-directory ప్యాకేజీకి సెట్ అవుతుంది."
+
+#: src/lint/rules/ZL0099/rule.py:138
+#, python-format
+msgid "%(path)s should trigger on release published"
+msgstr "%(path)s release publishedపై ప్రారంభం కావాలి"
+
+#: src/lint/rules/ZL0099/rule.py:140
+msgid "Keep `on: release: types: [published]` in the workflow."
+msgstr "వర్క్‌ఫ్లోలో `on: release: types: [published]` ఉంచండి."
+
+#: src/lint/rules/ZL0099/rule.py:150
+#, python-format
+msgid "%(path)s should not reference %(token)s"
+msgstr "%(path)s %(token)sను సూచించకూడదు"
+
+#: src/lint/rules/ZL0099/rule.py:152
+msgid "Build with stock Docker images and dpkg-buildpackage/rpmbuild only."
+msgstr "స్టాక్ Docker ఇమేజ్‌లు మరియు dpkg-buildpackage/rpmbuildతో మాత్రమే బిల్డ్ చేయండి."
+
+#: src/lint/rules/ZL0099/rule.py:161
+msgid "release workflow still uses apt component contrib"
+msgstr "రిలీజ్ వర్క్‌ఫ్లో ఇంకా apt భాగం contrib వాడుతుంది"
+
+#: src/lint/rules/ZL0099/rule.py:162
+msgid "Use REPODEB_COMPONENT: main (repodeb_aptly default component)."
+msgstr "REPODEB_COMPONENT: main వాడండి (repodeb_aptly డిఫాల్ట్ భాగం)."
+
+#: src/lint/rules/ZL0099/rule.py:170
+msgid "release workflow uses apt component main"
+msgstr "రిలీజ్ వర్క్‌ఫ్లో apt భాగం main వాడుతుంది"
+
+#: src/lint/rules/ZL0099/rule.py:181
+msgid "release-packages GitHub Actions workflow is present"
+msgstr "release-packages GitHub Actions వర్క్‌ఫ్లో ఉంది"
+
+#: src/lint/rules/ZL0100/rule.py:44
+msgid "verify-release-assets.sh resolves package name from debian/control"
+msgstr "verify-release-assets.sh debian/control నుండి ప్యాకేజీ పేరును నిర్ధారిస్తుంది"
+
+#: src/lint/rules/ZL0100/rule.py:52
+msgid "verify-release-assets.sh should use debian Source name, not dirname"
+msgstr "verify-release-assets.sh డైరెక్టరీ పేరు కాకుండా debian Source పేరు వాడాలి"
+
+#: src/lint/rules/ZL0100/rule.py:54
+msgid "Match build-deb.sh: read `Source:` from debian/control so monorepo dirs (e.g. zfr/) still expect zephyr-debian-*.zip assets."
+msgstr "build-deb.sh వలె: debian/control నుండి `Source:` చదవండి, మోనోరెపో డైరెక్టరీలు (ఉదా. zfr/) ఇంకా zephyr-debian-*.zip ఆస్తులను ఆశించాలి."
+
+#: src/lint/rules/ZL0100/rule.py:85
+#, python-format
+msgid "build-deb.sh missing CI hardenings: %(items)s"
+msgstr "build-deb.shలో CI గట్టిపరచడాలు లేవు: %(items)s"
+
+#: src/lint/rules/ZL0100/rule.py:88
+msgid "Sync from zfr share/ci: bullseye uses snapshot + allow-downgrades + apt retry; loong64 remaps sources to deb.debian.org sid."
+msgstr "zfr share/ci నుండి సింక్ చేయండి: bullseye snapshot + allow-downgrades + apt మళ్లీ ప్రయత్నం వాడుతుంది; loong64 మూలాలను deb.debian.org sidకు మళ్లిస్తుంది."
+
+#: src/lint/rules/ZL0100/rule.py:99
+msgid "build-deb.sh has bullseye snapshot/retry and loong64 official mirrors"
+msgstr "build-deb.shలో bullseye snapshot/మళ్లీ ప్రయత్నం మరియు loong64 అధికారిక అద్దాలు ఉన్నాయి"
+
+#: src/lint/rules/ZL0100/rule.py:109
+msgid "build-deb.sh may embed apostrophes inside bash -lc '…'"
+msgstr "build-deb.sh bash -lc '…' లోపల అపాస్ట్రఫీలను పొందుపరచవచ్చు"
+
+#: src/lint/rules/ZL0100/rule.py:111
+msgid "Avoid `'` inside the docker `bash -lc '…'` block (use double quotes or rephrase); a truncated remote script fails obscurely."
+msgstr "docker `bash -lc '…'` బ్లాక్‌లో `'`ను నివారించండి (డబుల్ కోట్‌లు లేదా మళ్లీ రాయండి); కత్తిరించిన రిమోట్ స్క్రిప్ట్ అస్పష్టంగా విఫలమవుతుంది."
+
+#: src/lint/rules/ZL0100/rule.py:134
+msgid "build-rpm.sh falls back to gem asciidoctor when needed"
+msgstr "అవసరమైతే build-rpm.sh gem asciidoctorకు మారుతుంది"
+
+#: src/lint/rules/ZL0100/rule.py:142
+msgid "build-rpm.sh should gem-install asciidoctor when the RPM lacks it"
+msgstr "RPMలో asciidoctor లేనప్పుడు build-rpm.sh gemతో ఇన్‌స్టాల్ చేయాలి"
+
+#: src/lint/rules/ZL0100/rule.py:144
+msgid "On el9/arm64 and similar, `dnf install asciidoctor` may be absent — `gem install --no-document asciidoctor || true`."
+msgstr "el9/arm64 వంటి వాటిలో `dnf install asciidoctor` లేకపోవచ్చు — `gem install --no-document asciidoctor || true`."
+
+#: src/lint/rules/ZL0100/rule.py:166
+msgid "build-mingw.sh sets PYTHONUTF8 for Windows console encoding"
+msgstr "build-mingw.sh విండోస్ కన్సోల్ ఎన్‌కోడింగ్ కోసం PYTHONUTF8 సెట్ చేస్తుంది"
+
+#: src/lint/rules/ZL0100/rule.py:174
+msgid "build-mingw.sh should export PYTHONUTF8=1"
+msgstr "build-mingw.sh PYTHONUTF8=1 ఎగుమతి చేయాలి"
+
+#: src/lint/rules/ZL0100/rule.py:176
+msgid "MinGW/MSYS Python defaults to a legacy code page; set PYTHONUTF8=1 (and prefer UTF-8 locale) before meson/ninja."
+msgstr "MinGW/MSYS పైథాన్ డిఫాల్ట్‌గా పాత కోడ్ పేజీ వాడుతుంది; meson/ninjaకు ముందు PYTHONUTF8=1 సెట్ చేయండి (మరియు UTF-8 లొకేల్ ఇష్టపడండి)."
+
+#: src/lint/rules/ZL0100/rule.py:205
+#, python-format
+msgid "missing CI helper scripts: %(paths)s"
+msgstr "CI సహాయక స్క్రిప్ట్‌లు లేవు: %(paths)s"
+
+#: src/lint/rules/ZL0100/rule.py:207
+msgid "Install scripts/ci/* from zfr share/ci via `zfr ize`."
+msgstr "`zfr ize` ద్వారా zfr share/ci నుండి scripts/ci/* ఇన్‌స్టాల్ చేయండి."
+
+#: src/lint/rules/ZL0100/rule.py:216
+msgid "release CI helper scripts under scripts/ci/ are present"
+msgstr "scripts/ci/ కింద రిలీజ్ CI సహాయక స్క్రిప్ట్‌లు ఉన్నాయి"
+
+#: src/lint/rules/ZL0101/rule.py:54
+#, python-format
+msgid "scripts/ci/matrix.json is not valid JSON: %(err)s"
+msgstr "scripts/ci/matrix.json చెల్లుబాటు JSON కాదు: %(err)s"
+
+#: src/lint/rules/ZL0101/rule.py:55
+msgid "Fix JSON syntax in scripts/ci/matrix.json."
+msgstr "scripts/ci/matrix.jsonలో JSON వాక్యనిర్మాణం సరిచేయండి."
+
+#: src/lint/rules/ZL0101/rule.py:80
+#, python-format
+msgid "raspi cell %(label)s should use platform linux/arm/v6 (ARMv6+VFPv2)"
+msgstr "raspi సెల్ %(label)s ప్లాట్‌ఫామ్ linux/arm/v6 వాడాలి (ARMv6+VFPv2)"
+
+#: src/lint/rules/ZL0101/rule.py:85
+msgid "Set platform to linux/arm/v6 for raspi_* (not linux/arm/v7 Debian armhf)."
+msgstr "raspi_* కోసం platformను linux/arm/v6గా సెట్ చేయండి (Debian armhf యొక్క linux/arm/v7 కాదు)."
+
+#: src/lint/rules/ZL0101/rule.py:97
+#, python-format
+msgid "debian armhf cell %(label)s should use linux/arm/v7"
+msgstr "debian armhf సెల్ %(label)s linux/arm/v7 వాడాలి"
+
+#: src/lint/rules/ZL0101/rule.py:101
+msgid "Set platform to linux/arm/v7 for Debian armhf."
+msgstr "Debian armhf కోసం platformను linux/arm/v7గా సెట్ చేయండి."
+
+#: src/lint/rules/ZL0101/rule.py:124
+#, python-format
+msgid "armhf is debian or raspi only; unexpected cells: %(cells)s"
+msgstr "armhf debian లేదా raspiకి మాత్రమే; ఊహించని సెల్‌లు: %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:127
+msgid "Debian armhf uses linux/arm/v7; raspi_bookworm uses linux/arm/v6. Do not add armhf to ubuntu/uos/kylin."
+msgstr "Debian armhf linux/arm/v7 వాడుతుంది; raspi_bookworm linux/arm/v6 వాడుతుంది. ubuntu/uos/kylinకు armhf జోడించవద్దు."
+
+#: src/lint/rules/ZL0101/rule.py:137
+#, python-format
+msgid "loong64 is uos/kylin-only; unexpected cells: %(cells)s"
+msgstr "loong64 uos/kylinకి మాత్రమే; ఊహించని సెల్‌లు: %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:140
+msgid "Keep loong64 only for uos_* / kylin_* (and those families should be loong64-only)."
+msgstr "uos_* / kylin_* కోసం మాత్రమే loong64 ఉంచండి (మరియు ఆ కుటుంబాలు loong64 మాత్రమే ఉండాలి)."
+
+#: src/lint/rules/ZL0101/rule.py:150
+#, python-format
+msgid "EL8 cells are unsupported (Python 3.6): %(cells)s"
+msgstr "EL8 సెల్‌లు మద్దతు లేవు (Python 3.6): %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:153
+msgid "Drop el8 from matrix.json; use el9+ (and install asciidoctor via gem when the distro package is missing)."
+msgstr "matrix.json నుండి el8 తీసివేయండి; el9+ వాడండి (మరియు డిస్ట్రో ప్యాకేజీ లేనప్పుడు gemతో asciidoctor ఇన్‌స్టాల్ చేయండి)."
+
+#: src/lint/rules/ZL0101/rule.py:163
+#, python-format
+msgid "Ubuntu i386 cells have no Docker images: %(cells)s"
+msgstr "Ubuntu i386 సెల్‌లకు Docker ఇమేజ్‌లు లేవు: %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:165
+msgid "Drop Ubuntu i386 from matrix.json (use Debian i386 instead)."
+msgstr "matrix.json నుండి Ubuntu i386 తీసివేయండి (బదులుగా Debian i386 వాడండి)."
+
+#: src/lint/rules/ZL0101/rule.py:174
+msgid "matrix.json arch policy: debian armhf/v7, raspi armhf/v6, uos/kylin=loong64; no el8 / Ubuntu i386"
+msgstr "matrix.json ఆర్క్ విధానం: debian armhf/v7, raspi armhf/v6, uos/kylin=loong64; el8 / Ubuntu i386 లేదు"
+
+#: src/lint/rules/ZL0102/rule.py:64
+#, python-format
+msgid "build-rpm.sh mutates bash-builtins.pc; use packaging/rpm/*.patch + %%patch / %%autosetup instead"
+msgstr "build-rpm.sh bash-builtins.pcను మారుస్తుంది; బదులుగా packaging/rpm/*.patch + %%patch / %%autosetup వాడండి"
+
+#: src/lint/rules/ZL0102/rule.py:68
+msgid "Ship an RPM-only patch under packaging/rpm/ (PatchN + %autosetup -p1). Copy *.patch into SOURCES; do not sed/cp system .pc files in the container."
+msgstr "packaging/rpm/ కింద RPM-మాత్రమే ప్యాచ్ ఉంచండి (PatchN + %autosetup -p1). *.patchను SOURCESకు కాపీ చేయండి; కంటైనర్‌లో సిస్టమ్ .pc ఫైళ్లపై sed/cp చేయవద్దు."
+
+#: src/lint/rules/ZL0102/rule.py:80
+#, python-format
+msgid "build-rpm.sh maps bash-builtins→bash and copies packaging/rpm/*.patch for %%patch"
+msgstr "build-rpm.sh bash-builtins→bashగా మ్యాప్ చేసి %%patch కోసం packaging/rpm/*.patch కాపీ చేస్తుంది"
+
+#: src/lint/rules/ZL0102/rule.py:90
+msgid "build-rpm.sh maps bash-builtins→bash but does not copy *.patch"
+msgstr "build-rpm.sh bash-builtins→bashగా మ్యాప్ చేస్తుంది కానీ *.patch కాపీ చేయదు"
+
+#: src/lint/rules/ZL0102/rule.py:92
+msgid "Copy packaging/rpm/*.patch into rpmbuild SOURCES so the spec can apply them with %autosetup / %patch."
+msgstr "packaging/rpm/*.patchను rpmbuild SOURCESకు కాపీ చేయండి, spec %autosetup / %patchతో వర్తింపజేయగలదు."
+
+#: src/lint/rules/ZL0102/rule.py:103
+#, python-format
+msgid "build-rpm.sh should map Debian bash-builtins → bash and apply RPM-only patches via %%patch"
+msgstr "build-rpm.sh Debian bash-builtins → bashగా మ్యాప్ చేసి %%patch ద్వారా RPM-మాత్రమే ప్యాచ్‌లు వర్తింపజేయాలి"
+
+#: src/lint/rules/ZL0102/rule.py:107
+msgid "Map bash-builtins to the bash package; put Meson/pkg-config tweaks in packaging/rpm/*.patch and %autosetup -p1. See zfr share/ci/scripts/ci/build-rpm.sh."
+msgstr "bash-builtinsను bash ప్యాకేజీకి మ్యాప్ చేయండి; Meson/pkg-config సర్దుబాట్లను packaging/rpm/*.patch మరియు %autosetup -p1లో ఉంచండి. చూడండి zfr share/ci/scripts/ci/build-rpm.sh."
+
+#: src/lint/rules/ZL0103/rule.py:44
+#, fuzzy
+msgid "no packaging/rpm/*.patch (optional RPM-only diffs)"
+msgstr "rpm/*.spec లేదు (ఐచ్ఛికం, కానీ zephyr శైలి debian/ పక్కన RPM ఉంచుతుంది)"
+
+#: src/lint/rules/ZL0103/rule.py:69
+#, python-format
+msgid "RPM-only patches %(names)s need PatchN: + %%autosetup/%%patch in %(spec)s"
+msgstr "RPM-మాత్రమే ప్యాచ్‌లు %(names)sకు %(spec)sలో PatchN: + %%autosetup/%%patch కావాలి"
+
+#: src/lint/rules/ZL0103/rule.py:75
+#, python-brace-format
+msgid "List each packaging/rpm/*.patch as PatchN: after Source0, and use `%autosetup -n %{name}-%{srcversion} -p1` in %prep (or `%patch -PN -p1`). Run `zfr ize`."
+msgstr "Source0 తర్వాత ప్రతి packaging/rpm/*.patchను PatchN:గా జాబితా చేసి, %prepలో `%autosetup -n %{name}-%{srcversion} -p1` (లేదా `%patch -PN -p1`) వాడండి. `zfr ize` అమలు చేయండి."
+
+#: src/lint/rules/ZL0103/rule.py:87
+#, fuzzy, python-format
+msgid "packaging/rpm/Makefile should copy *.patch into %%_topdir/SOURCES for rpmbuild"
+msgstr "packaging/rpm/Makefile TOPDIR %_topdir / $HOME/rpmbuildను ఉపయోగించు"
+
+#: src/lint/rules/ZL0103/rule.py:92
+msgid "In the dist target, `cp -a *.patch $(TOPDIR)/SOURCES/` so PatchN: files are present beside the tarball."
+msgstr "dist లక్ష్యంలో `cp -a *.patch $(TOPDIR)/SOURCES/` అమలు చేయండి, PatchN: ఫైళ్లు tarball పక్కన ఉండాలి."
+
+#: src/lint/rules/ZL0103/rule.py:103
+#, python-format
+msgid "RPM-only patches wired via PatchN + %%autosetup (%(n)d)"
+msgstr "PatchN + %%autosetup ద్వారా అనుసంధానించిన RPM-మాత్రమే ప్యాచ్‌లు (%(n)d)"
 
 #: src/lint/severity.py:27
 #, python-format
 msgid "invalid severity level %r (want note, warn, or error)"
 msgstr "చావు తీవ్రత స్థాయి %r చెల్లదు (గమనిక, హెచ్చరిక, లేదా లోపం కావాలి)"
 
-#: src/lint/source_size.py:85
-#, python-format
-msgid "Extract cohesive sections into package subdirectory %(subdir)s (e.g. %(example)s) and keep a thin %(rel)s entry point."
-msgstr "ప్యాకేజీ సబ్డైరెక్టరీలో కొహెసివ్ భాగములు %(subdir)s (వీద. %(example)s) మరియు తిన్న %(rel)s ప్రవేశ పాయింట్ను ఉంచండి."
-
-#: src/lint/source_size.py:105
-#, python-format
-msgid "%(rel)s is %(lines)d lines (>%(limit)d); file is very long"
-msgstr "%(rel)s %(lines)d పంక్తులు (>%(limit)d); ఫైల్ చాలా పొడవు"
-
-#: src/lint/source_size.py:117
-#, python-format
-msgid "%(rel)s is %(lines)d lines (>%(limit)d); consider splitting soon"
-msgstr "%(rel)s %(lines)d పంక్తులు (>%(limit)d); త్వరలో మాడ్యూలైజ్ చేయడం పరిగణించండి"
-
-#: src/lint/source_size.py:129
-msgid "no source files exceed length thresholds"
-msgstr "ఏ మూల ఫైల్‌లు పొడవు పరిమితులను మించవు"
-
-#: src/lint/source_size.py:133
-msgid "no oversized source files"
-msgstr "అతిపెద్ద సోర్స్ ఫైల్స్ లేవు"
-
-#: src/lint/template.py:129
-msgid "zfr CLI package is not a language template"
-msgstr "zfr CLI ప్యాకేజీ భాషా టెంప్లేట్ కాదు"
-
-#: src/lint/template.py:189
-msgid "structural files from the language template are present"
-msgstr "భాషా టెంప్లేట్ నిర్మాణ ఫైల్స్ ఉన్నాయి"
-
-#: src/lint/template.py:199
-#, python-format
-msgid "language template %(lang)s optional scaffolding not in this tree: %(preview)s%(more)s"
-msgstr "భాషా టెంప్లేట్ %(lang)sలో ఈ ట్రీలో లేని అదనపు స్కాఫోల్డింగ్ ఉంది: %(preview)s%(more)s"
-
-#: src/lint/template.py:201
-msgid "Optional only (safe to omit): non-rpm packaging/*, src/Makefile, and language helpers such as clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Do not copy build/ or debian leftover stamp files."
-msgstr "ఐచ్ఛికంగా మాత్రమే (వ్లువేయడం సురక్షితం): non-rpm ప్యాకేజింగ్/*, src/Makefile, మరియు clib src/{bulk.h,c_pch.h,lib.c,lib.h} వంటి భాషా సహాయకారులు. build/ లేదా debian మిగిలిన స్టాంప్ ఫైళ్లను కాపీ చేయవద్దు."
-
-#: src/lint/template.py:213
-#, python-format
-msgid " Also absent (optional, not required): %(opts)s."
-msgstr "అలాగే లావు (ఆప్షనల్, అవసరం లేదు): %(opts)s."
-
-#: src/lint/template.py:221
-#, python-format
-msgid "language template %(lang)s has extra scaffolding not in this tree: %(preview)s%(more)s"
-msgstr "భాషా టెంప్లేట్ %(lang)sలో ఈ ట్రీలో లేని అదనపు స్కాఫోల్డింగ్ ఉంది: %(preview)s%(more)s"
-
-#: src/lint/template.py:224
-#, python-format
-msgid "Compare with the %(lang)s template under pkgdatadir. Copy missing [required] debian/man/docs/src/tests/packaging/rpm files (packaging/rpm/ uses %(name)s.spec, not zephyr.spec; debian/%(name)s.substvars not zephyr.substvars), or `zfr add` puffs. [optional] items (non-rpm packaging/*, src/Makefile, clib/cpplib bulk/pch/lib helpers, …) may be omitted. Do not copy build/ or debian leftover stamp files. Example commons modules are optional."
-msgstr "pkgdatadir కింద %(lang)s టెంప్లేట్‌తో పోల్చండి. లేని debian/docs/src/rpm ఫైల్స్ కాపీ చేయండి (rpm/ %(name)s.spec వాడుతుంది, zephyr.spec కాదు), లేదా `zfr add` puffs. build/ లేదా debian మిగిలిన స్టాంప్ ఫైల్స్ కాపీ చేయవద్దు. ఉదాహరణ commons మాడ్యూల్స్ ఐచ్ఛికం."
-
 #: src/lintsel.py:22
 msgid "interactively select lint rules to ignore or force"
 msgstr "మరచిపేయవలసిన లేదా రావలసిన లింట్ రూల్స్‌ని పరస్పరంగా ఎంచుకోండి"
 
 #: src/lintsel.py:24
-msgid "Open a TUI to toggle lint rule overrides for this project (.config/zfr/lint.options). Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
+#, fuzzy
+msgid "Open a TUI to toggle lint rule overrides for this project (.config/zfr/lint.options). Lists only rules that match this tree (plus any already overridden). Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
 msgstr "ఈ ప్రాజెక్ట్ కోసం లింట్ రూల్ ఓవర్‌రైడ్లను టోగుల్ చేయడానికి TUIని తెరవండి (.config/zfr/lint.options). స్పేస్=డిఫాల్ట్/మరియు నిర్లక్ష్యం, Y=ఎల్లప్పుడూ, N/-=నిర్లక్ష్యం, ~=invert, Ctrl+S సేవ్ చేయండి, Ctrl+D సేవ్ & క్విట్, Ctrl+Q క్విట్."
 
-#: src/lintsel.py:153
+#: src/lintsel.py:180
 msgid "zfr-lintsel requires an interactive TTY"
 msgstr "zfr-lintsel ఇంటరాక్టివ్ TTYని అవసరం పడుతుంది"
 
@@ -2230,9 +2766,9 @@ msgstr "బిల్డ్ చేసిన తర్వాత ప్యాకే
 msgid "do not upload (skip dput / registry publish)"
 msgstr "అప్లోడ్ చేయవద్దు (చెల్లించకుండానే dput / రిజిస్ట్రీ ప్రచురణ)"
 
-#: src/package.py:59 src/release/__init__.py:72
-msgid "dput upload host for .changes (debian)"
-msgstr ".changes కోసం dput పంపే హోస్టు (debian)"
+#: src/package.py:59
+msgid "deprecated: configure ~/.config/zfr/scripts/upload_deb instead"
+msgstr "వాడుకలో లేనిది: బదులుగా ~/.config/zfr/scripts/upload_debను కాన్ఫిగర్ చేయండి"
 
 #: src/package.py:65
 msgid "skip Debian debuild"
@@ -2276,11 +2812,13 @@ msgid "print detected packaging kinds and exit"
 msgstr "గుర్తించిన ప్యాకేజింగ్ రకాలని ప్రింట్ చేసి బయటకు వెళ్లండి"
 
 #: src/publish.py:23
-msgid "release then publish to marketplaces (npm / VSIX)"
+#, fuzzy
+msgid "release then publish to marketplaces (npm / VSIX / PyPI)"
 msgstr "విడుదల చేసి ఆపై మార్కెట్‌ప్లేస్‌లకు (npm / VSIX) ప్రచురించండి"
 
 #: src/publish.py:25
-msgid "Run the full zfr release pipeline, then publish to public marketplaces when defined for this project (currently npm and VSIX). Also available as the zfr-publish wrapper."
+#, fuzzy
+msgid "Run the full zfr release pipeline, then publish to public marketplaces when defined for this project (currently npm, VSIX, and PyPI). Also available as the zfr-publish wrapper."
 msgstr "పూర్తి zfr రిలీజ్ పైప్‌లైన్‌ను నడపండి, ఆపై ఈ ప్రాజెక్ట్ కొరకు నిర్వచించబడినప్పుడు పబ్లిక్ మార్కెట్‌ప్లేస్‌లలో ప్రచురించండి (ప్రస్తుతం npm మరియు VSIX). ఇది zfr-publish ర్యాపర్‌గా కూడా అందుబాటులో ఉంది."
 
 #: src/release/__init__.py:25
@@ -2306,6 +2844,10 @@ msgstr "ఉన్న నిర్మాణ ఫలితాలను మళ్ల
 #: src/release/__init__.py:65
 msgid "Build unsigned packages"
 msgstr "సంతకం లేని ప్యాకేజీలు నిర్మించు"
+
+#: src/release/__init__.py:72
+msgid "dput upload host for .changes (debian)"
+msgstr ".changes కోసం dput పంపే హోస్టు (debian)"
 
 #: src/release/__init__.py:78
 msgid "Build debian package with build4 (Docker)"
@@ -2407,497 +2949,6 @@ msgstr "packagedir/repodir/roleను stderrపై చూపించు"
 #, python-format
 msgid "bool threshold 0-100 (default: %s)"
 msgstr "బూలియన్ గడువు 0–100 (అప్రమేయం: %s)"
-
-#: src/std/ize_rules.py:11
-msgid "Convert Autotools/CMake with 2meson"
-msgstr "2mesonతో Autotools/CMakeను మార్చండి"
-
-#: src/std/ize_rules.py:12
-msgid "Add missing language-template scaffold files"
-msgstr "లేని భాషా-టెంప్లేట్ అస్థిపంజర ఫైళ్లను జోడించండి"
-
-#: src/std/ize_rules.py:13
-msgid "Patch debian/control for zephyr style"
-msgstr "zephyr శైలికి debian/controlను సవరించండి"
-
-#: src/std/ize_rules.py:14
-msgid "Align debian/rules with Meson dh helper"
-msgstr "Meson dh సహాయకంతో debian/rulesను సరిపోల్చండి"
-
-#: src/std/ize_rules.py:15
-msgid "Sync debian/docs with installed mans"
-msgstr "ఇన్‌స్టాల్ చేసిన man పేజీలతో debian/docsను సమకాలీకరించండి"
-
-#: src/std/ize_rules.py:16
-msgid "Ensure debian/changelog and VERSION file"
-msgstr "debian/changelog మరియు VERSION ఫైలును నిర్ధారించండి"
-
-#: src/std/ize_rules.py:17
-msgid "Refresh LICENSE, .githooks, .cursor/rules from shipped zfr copies"
-msgstr "అందించిన zfr నకళ్ల నుంచి LICENSE, .githooks, .cursor/rules నవీకరించండి"
-
-#: src/std/ize_rules.py:18
-msgid "Patch meson.build (version, license, docs, completion)"
-msgstr "meson.buildను సవరించండి (సంచిక, లైసెన్స్, పత్రాలు, పూర్తీకరణ)"
-
-#: src/std/ize_rules.py:19
-msgid "Convert groff man pages to man/*.adoc"
-msgstr "groff .1 మాన్యువల్ పేజీలను docs/*.adocగా మార్చవద్దు"
-
-#: src/std/ize_rules.py:20
-msgid "Create AsciiDoc man page stubs"
-msgstr "asciidoctor man పేజీలు"
-
-#: src/std/ize_rules.py:21
-msgid "Add Meson asciidoctor man page targets"
-msgstr "asciidoctor man పేజీలు"
-
-#: src/std/ize_rules.py:22
-msgid "Add bash-completion stubs for command puffs"
-msgstr "కమాండ్ puffల కోసం bash-completion అస్థిపంజరాలు జోడించండి"
-
-#: src/std/ize_rules.py:23
-msgid "Align packaging/rpm/Makefile and RPM spec with debian/Meson"
-msgstr "rpm/Makefileలో సౌకర్య లక్ష్యాలు లేవు"
-
-#: src/std/ize_rules.py:24
-msgid "Replace hardcoded versions/paths with @VERSION@/@PREFIX@ / config.h"
-msgstr "కఠినంగా రాసిన సంస్కరణలను @VERSION@ / config.hగా మార్చవద్దు"
-
-#: src/std/ize_rules.py:25
-msgid "Meson build+install derived locale catalogs"
-msgstr "%d పొందిన లోకెల్ ఫైలు(లు)ను కట్టెతుంది"
-
-#: src/std/ize_rules.py:26
-msgid "Rewrite source .po catalogs without line wrapping"
-msgstr "gettext క్యాటోగ్స్ వరుస వైపును వుపయోగించుము: %s"
-
-#: src/std/ize_rules.py:27
-msgid "Bump patch version and git commit (--commit)"
-msgstr "ప్యాచ్ సంచిక పెంచి git commit చేయండి (--commit)"
-
-#: src/std/ize_rules.py:28
-msgid "Ensure LINGUAS + .po for lint l10n level"
-msgstr "lint l10n స్థాయికి LINGUAS మరియు .po నిర్ధారించండి"
-
-#: src/std/ize_rules.py:32
-msgid "Do not scaffold man/<locale>/*.adoc (missing man translations are lint-only)"
-msgstr "man/<locale>/*.adoc సృష్టించవద్దు (లేని man అనువాదాలు lint మాత్రమే)"
-
-#: src/std/ize_rules.py:34
-msgid "Remove project-local rpmbuild/ leftover tree"
-msgstr "మిగిలిన ప్రాజెక్ట్-స్థానిక rpmbuild/ చెట్టును తొలగించండి"
-
-#: src/std/ize_rules.py:38
-msgid "C-family bas i18n/logger/LOCALEDIR and gettext spacing"
-msgstr "C-family bas i18n/logger/LOCALEDIR మరియు gettext ఖాళీలు"
-
-#: src/std/ize_rules.py:43
-msgid "Externalize posync run_target to scripts/posync.sh"
-msgstr "posync ను scripts/posync.sh గా బయటి స్థాయిలోకి విడుదల చేశారు"
-
-#: src/std/ize_rules.py:48
-msgid "Move build/deploy/maintenance scripts under scripts/"
-msgstr "scripts/ (లేదా ఏదైనా కాకుండా) కింద నిర్మాణం/ప్రవేశపెట్టడం/నిర్వహణ స్క్రిప్ట్‌లు"
-
-#: src/std/lint_rules.py:12
-msgid "Source file length; extract to package subdirectory"
-msgstr "మూల ఫైలు పొడవు; ప్యాకేజీ ఉపడైరెక్టరీకి విడదీయండి"
-
-#: src/std/lint_rules.py:13
-msgid "No oversized source files"
-msgstr "అతిపెద్ద సోర్స్ ఫైల్స్ లేవు"
-
-#: src/std/lint_rules.py:14
-msgid "Required layout file present or missing"
-msgstr "అవసరమైన లేఅవుట్ ఫైలు ఉంది లేదా లేదు"
-
-#: src/std/lint_rules.py:15
-msgid "AsciiDoc man page sources under man/"
-msgstr "AsciiDoc man మూలాలు: %s"
-
-#: src/std/lint_rules.py:16
-msgid "Bash completion script at project root"
-msgstr "ప్రాజెక్ట్ మూలంలో *.bash bash-completion స్క్రిప్ట్ లేదు"
-
-#: src/std/lint_rules.py:17
-msgid "VERSION file synced with changelog"
-msgstr "VERSION చేంజ్‌లాగ్ %sతో సరిపోలుతుంది"
-
-#: src/std/lint_rules.py:18
-msgid "Git pre-commit hook syncs VERSION"
-msgstr "Git pre-commit హుక్ VERSIONను సమకాలీకరిస్తుంది"
-
-#: src/std/lint_rules.py:19
-msgid "debian/control Build-Depends entry"
-msgstr "debian/control Build-Depends నమోదు"
-
-#: src/std/lint_rules.py:20
-msgid "debhelper-compat in Build-Depends"
-msgstr "debhelper-compat ఉంది"
-
-#: src/std/lint_rules.py:21
-msgid "debian/control Architecture field"
-msgstr "debian/control Architecture ఫీల్డ్"
-
-#: src/std/lint_rules.py:22
-msgid "ELF binary vs Architecture: all"
-msgstr "Architecture: all"
-
-#: src/std/lint_rules.py:23
-msgid "debian/control Homepage field"
-msgstr "debian/control Homepage ఫీల్డ్"
-
-#: src/std/lint_rules.py:24
-msgid "debian/rules uses dh meson debian/build"
-msgstr "dh meson debian/build వాడుతోంది"
-
-#: src/std/lint_rules.py:25
-msgid "debian/copyright mentions AGPL"
-msgstr "కాపీరైట్ AGPLను పేర్కొంటుంది"
-
-#: src/std/lint_rules.py:26
-msgid "debian/source/format native 3.0"
-msgstr "debian/source/format జోడించండి (సాధారణంగా '3.0 (native)')."
-
-#: src/std/lint_rules.py:27
-msgid "VERSION matches debian/changelog"
-msgstr "VERSION చేంజ్‌లాగ్ %sతో సరిపోలుతుంది"
-
-#: src/std/lint_rules.py:28
-msgid "bash package Depends includes bash-shlib"
-msgstr "Dependsలో bash-shlib ఉంది"
-
-#: src/std/lint_rules.py:29
-msgid "meson.build project() call"
-msgstr "meson.build లో project() పిలుపు లేదు"
-
-#: src/std/lint_rules.py:30
-msgid "meson license AGPL-3.0-or-later"
-msgstr "meson లైసెన్స్ AGPL-3.0-or-later కాదు"
-
-#: src/std/lint_rules.py:31
-msgid "meson project_author/email/year"
-msgstr "meson ప్రాజెక్ట్ పేరు=%s"
-
-#: src/std/lint_rules.py:32
-msgid "Meson version from zfr version"
-msgstr "వెర్షన్ `zfr version` ను ఉపయోగిస్తుంది"
-
-#: src/std/lint_rules.py:33
-msgid "Meson 0.0.0 version fallback"
-msgstr "Meson 0.0.0 ప్రత్యామ్నాయ సంచిక"
-
-#: src/std/lint_rules.py:34
-msgid "Meson invokes asciidoctor for man pages"
-msgstr "asciidoctor man పేజీలు"
-
-#: src/std/lint_rules.py:35
-msgid "Meson run_target look DESTDIR preview"
-msgstr "run_target('look') DESTDIR ముందస్తు వీక్షణ లేదు"
-
-#: src/std/lint_rules.py:36
-msgid "Meson installs bash-completion"
-msgstr "bash-completion ను ఇన్‌స్టాల్ చేస్తుంది"
-
-#: src/std/lint_rules.py:37
-msgid "Optional packaging/rpm/*.spec next to debian/"
-msgstr "rpm/*.spec లేదు (ఐచ్ఛికం, కానీ zephyr శైలి debian/ పక్కన RPM ఉంచుతుంది)"
-
-#: src/std/lint_rules.py:38
-msgid "packaging/rpm/Makefile uses project-local rpmbuild"
-msgstr "packaging/rpm/Makefile TOPDIR %_topdir / $HOME/rpmbuildను ఉపయోగించు"
-
-#: src/std/lint_rules.py:39
-msgid "packaging/rpm/Makefile TOPDIR uses %_topdir"
-msgstr "packaging/rpm/Makefile TOPDIR %_topdir / $HOME/rpmbuildను ఉపయోగించు"
-
-#: src/std/lint_rules.py:40
-msgid "packaging/rpm/Makefile clean removes entire TOPDIR"
-msgstr "rpm/Makefileలో సౌకర్య లక్ష్యాలు లేవు"
-
-#: src/std/lint_rules.py:41
-msgid "Project-local rpmbuild/ directory"
-msgstr "ప్రాజెక్ట్-స్థానిక rpmbuild/ డైరెక్టరీ"
-
-#: src/std/lint_rules.py:42
-msgid "RPM spec Version from zfr version"
-msgstr "spec Version డైనమిక్ %{version}"
-
-#: src/std/lint_rules.py:43
-msgid "RPM spec License AGPL-3.0-or-later"
-msgstr "spec License AGPL-3.0-or-later కాదు"
-
-#: src/std/lint_rules.py:44
-msgid "RPM spec URL matches debian Homepage"
-msgstr "spec URL=%(url)r != debian Homepage=%(homepage)r"
-
-#: src/std/lint_rules.py:45
-msgid "RPM spec Summary matches debian Description"
-msgstr "spec Summary debian Description మొదటి పంక్తితో సరిపోలడం లేదు"
-
-#: src/std/lint_rules.py:46
-msgid "RPM spec builds with Meson not autotools"
-msgstr "spec Meson వాడుతుంది (autotools కాదు)"
-
-#: src/std/lint_rules.py:47
-msgid "packaging/rpm/Makefile calls zfr version"
-msgstr "rpm/Makefile `zfr version`ని పిలవడం లేదు"
-
-#: src/std/lint_rules.py:48
-msgid "packaging/rpm/Makefile convenience targets"
-msgstr "rpm/Makefileలో సౌకర్య లక్ష్యాలు లేవు"
-
-#: src/std/lint_rules.py:49
-msgid "bash RPM spec Requires bash-shlib"
-msgstr "bash RPM spec Requiresలో bash-shlib"
-
-#: src/std/lint_rules.py:50
-msgid "RPM Requires without Debian substvars"
-msgstr "Debian substvars లేని RPM Requires"
-
-#: src/std/lint_rules.py:51
-msgid "noarch RPM with Meson executable()"
-msgstr "Architecture: %s (బష్ + Meson క్రియాశీల)"
-
-#: src/std/lint_rules.py:52
-#, python-brace-format
-msgid "debug_package %{nil} on ELF package"
-msgstr "ELF ప్యాకేజీల కొరకు %global debug_package %{nil} డ్లాప్ చేయుము."
-
-#: src/std/lint_rules.py:53
-msgid "Script-only RPM needs BuildArch: noarch"
-msgstr "స్క్రిప్ట్-మాత్రమే RPMకు BuildArch: noarch అవసరం"
-
-#: src/std/lint_rules.py:54
-#, python-format
-msgid "RPM %files lists template puff placeholder"
-msgstr "RPM %files ఇప్పటికీ పుఫ్ {} జాబితాలు జాబితాలు"
-
-#: src/std/lint_rules.py:55
-#, python-format
-msgid "RPM %files covers gettext .mo catalogs"
-msgstr "%files gettext .mo క్యాటాల్గల్ Meson స్థాపించబడుతుంది"
-
-#: src/std/lint_rules.py:56
-#, python-format
-msgid "RPM %files covers locale man pages"
-msgstr "%files లోకె మాన్ పేజీలు Meson స్థాపించబడుతుంది"
-
-#: src/std/lint_rules.py:57
-#, python-format
-msgid "RPM %files covers datadir/setup scripts"
-msgstr "%files datadir/setup స్క్రిప్ట్లు Meson స్థాపించబడుతుంది"
-
-#: src/std/lint_rules.py:58
-#, python-format
-msgid "RPM %files covers Meson install paths"
-msgstr "%files Meson అమరికను కవర్చుతుంది ({} ప్రవేశములు)"
-
-#: src/std/lint_rules.py:59
-#, python-format
-msgid "RPM %files spurious package data path"
-msgstr "RPM %filesలో అనవసర ప్యాకేజీ డేటా మార్గం"
-
-#: src/std/lint_rules.py:60
-msgid "RPM completion basename matches Meson"
-msgstr "RPM పూర్తీకరణ మూలపేరు Mesonతో సరిపోతుంది"
-
-#: src/std/lint_rules.py:61
-msgid "Configured l10n coverage level"
-msgstr "అమర్చిన l10n కవరేజ్ స్థాయి"
-
-#: src/std/lint_rules.py:62
-msgid "Optional po/ gettext directory"
-msgstr "tests/ డైరెక్టరీ లేదు"
-
-#: src/std/lint_rules.py:63
-msgid "po/LINGUAS present when po/ exists"
-msgstr "po/ ఉంటే po/LINGUAS ఉంది"
-
-#: src/std/lint_rules.py:64
-msgid "LINGUAS covers required locales"
-msgstr "po/LINGUAS %s లొకేల్ సమితిని కవర్ చేస్తుంది"
-
-#: src/std/lint_rules.py:65
-msgid "LINGUAS entries have matching .po files"
-msgstr "LINGUAS నమోదులకు సరిపోలే .po ఫైళ్లు"
-
-#: src/std/lint_rules.py:66
-msgid "Whole-document man translations for level"
-msgstr "%s పూర్తి పత్రం man అనువాదాలు ఉన్నాయి"
-
-#: src/std/lint_rules.py:67
-msgid "Translated man still has English Name line"
-msgstr "man అనువాదంలో ఇంకా ఆంగ్ల Name పంక్తి ఉంది: %s"
-
-#: src/std/lint_rules.py:68
-msgid "Directory name matches packaging identity"
-msgstr "డైరెక్టరీ పేరు ప్యాకేజింగ్ గుర్తింపుతో సరిపోతుంది"
-
-#: src/std/lint_rules.py:69
-msgid "meson project name"
-msgstr "meson ప్రాజెక్ట్ పేరు=%s"
-
-#: src/std/lint_rules.py:70
-msgid "debian Source matches meson project name"
-msgstr "debian Source=%(source)r != meson ప్రాజెక్ట్=%(meson)r"
-
-#: src/std/lint_rules.py:71
-msgid "debian Source field"
-msgstr "Debian Source ఫీల్డ్"
-
-#: src/std/lint_rules.py:72
-msgid "RPM spec Name matches package name"
-msgstr "RPM spec Name ప్యాకేజీ పేరుతో సరిపోతుంది"
-
-#: src/std/lint_rules.py:73
-msgid "Legacy example shared module name"
-msgstr "పాత ఉదాహరణ భాగస్వామ్య మాడ్యూల్ పేరు"
-
-#: src/std/lint_rules.py:74
-msgid "Template-only shared example module"
-msgstr "టెంప్లేట్‌లో మాత్రమే ఉన్న భాగస్వామ్య ఉదాహరణ మాడ్యూల్"
-
-#: src/std/lint_rules.py:75
-msgid "Bash src/*.in scripts"
-msgstr "src/*.in స్క్రిప్ట్‌లు లేవు"
-
-#: src/std/lint_rules.py:76
-msgid "tests/ directory for C/C++ templates"
-msgstr "C/C++ టెంప్లేట్ల కోసం tests/ డైరెక్టరీ"
-
-#: src/std/lint_rules.py:77
-msgid "COBOL tests/ directory"
-msgstr "tests/ డైరెక్టరీ లేదు"
-
-#: src/std/lint_rules.py:78
-msgid "Fortran tests/ directory"
-msgstr "tests/ డైరెక్టరీ లేదు"
-
-#: src/std/lint_rules.py:79
-msgid "Pascal tests/ directory"
-msgstr "tests/ డైరెక్టరీ లేదు"
-
-#: src/std/lint_rules.py:80
-msgid "D tests/ directory"
-msgstr "tests/ డైరెక్టరీ లేదు"
-
-#: src/std/lint_rules.py:81
-msgid "Kotlin tests/ directory"
-msgstr "tests/ డైరెక్టరీ లేదు"
-
-#: src/std/lint_rules.py:82
-msgid "Nim tests/ directory"
-msgstr "tests/ డైరెక్టరీ లేదు"
-
-#: src/std/lint_rules.py:83
-msgid "Lua tests/ directory"
-msgstr "tests/ డైరెక్టరీ లేదు"
-
-#: src/std/lint_rules.py:84
-msgid "Python tests/ directory"
-msgstr "tests/ డైరెక్టరీ లేదు"
-
-#: src/std/lint_rules.py:85
-msgid "Zig build.zig present"
-msgstr "build.zig లేదు"
-
-#: src/std/lint_rules.py:86
-msgid "Rust Cargo.toml present"
-msgstr "run_target look ఉంది"
-
-#: src/std/lint_rules.py:87
-msgid "Go go.mod present"
-msgstr "మూలం.gitignore ప్రస్తుతం"
-
-#: src/std/lint_rules.py:88
-msgid "Template puff tokens expected in meta/template"
-msgstr "meta/templateలో ఊహించిన puff టెంప్లేట్ టోకెన్లు"
-
-#: src/std/lint_rules.py:89
-msgid "No leftover zephyr/some_puff1 tokens in apps"
-msgstr "మిగిలిన zephyr/some_puff1 టోకెన్‌లు లేవు"
-
-#: src/std/lint_rules.py:90
-msgid "Language template structural files present"
-msgstr "భాషా-టెంప్లేట్ అంచనాలు"
-
-#: src/std/lint_rules.py:91
-msgid "README still has template placeholder banner"
-msgstr "%s లో ఇంకా టెంప్లేట్ ప్లేస్‌హోల్డర్ బ్యానర్ ఉంది"
-
-#: src/std/lint_rules.py:92
-msgid "README has no template banner"
-msgstr "%s లో టెంప్లేట్ బ్యానర్ లేదు"
-
-#: src/std/lint_rules.py:96
-msgid "gettext .po catalogs use --no-wrap (no line wrapping)"
-msgstr "gettext క్యాటాల్గోల్స్ --no-wrap (వరుస వేరు లేవు)"
-
-#: src/std/lint_rules.py:103
-msgid "Root and component .gitignore coverage (node_modules/, dist/, backend/src/generated/, …)"
-msgstr "మూలం.gitignore node_modules/ మరియు dist/ కవర్స్"
-
-#: src/std/lint_rules.py:109
-msgid "At most one foreach puff man-page loop in meson.build"
-msgstr "ఏదీ పుఫ్ మనిషి లూప్"
-
-#: src/std/lint_rules.py:116
-msgid "C-family main uses bas i18n.h/env.h, self_exe, init_i18n(LOCALEDIR)"
-msgstr "C-family main bas i18n.h/env.h, self_exe, init_i18n(LOCALEDIR) వాడుతుంది"
-
-#: src/std/lint_rules.py:123
-msgid "C-family sources define_logger() via bas/log/deflog.h"
-msgstr "define_logger () #include <bas/log/deflog.h> లేకుండా"
-
-#: src/std/lint_rules.py:130
-msgid "meson config.h defines LOCALEDIR for init_i18n"
-msgstr "meson config.h init_i18n కోసం LOCALEDIR నిర్వచిస్తుంది"
-
-#: src/std/lint_rules.py:137
-msgid "gettext _() strings must not have leading/trailing spaces"
-msgstr "gettext _() స్టీంగ్లు leading/trailing స్పేస్లులేకపోయాయి"
-
-#: src/std/lint_rules.py:144
-msgid "gettext .po completion (msgid-copy counts as untranslated; ≤20% ≈ missing)"
-msgstr "gettext .po పూర్తితనం (msgid నకలు అనువదించలేదు; ≤20% లేనట్లే)"
-
-#: src/std/lint_rules.py:150
-msgid "Hardcoded FHS install paths in sources (use @DATADIR@ / configure_file)"
-msgstr "మూలంలో స్థిర FHS ఇన్‌స్టాల్ మార్గాలు (@DATADIR@ / configure_file వాడండి)"
-
-#: src/std/lint_rules.py:157
-msgid "Hardcoded project version in sources (use @VERSION@ / PROJECT_VERSION)"
-msgstr "మూలంలో స్థిర ప్రాజెక్ట్ సంచిక (@VERSION@ / PROJECT_VERSION వాడండి)"
-
-#: src/std/lint_rules.py:164
-msgid "No hardcoded install paths or project version strings"
-msgstr "సోర్స్‌లో ఎలాంటి హార్డ్‌కోడ్ చేయబడిన ఇన్‌స్టాల్ పథాలు లేదా ప్రాజెక్ట్ వెర్షన్ స్ట్రింగ్‌లు లేవు"
-
-#: src/std/lint_rules.py:170
-msgid "gettext .po empty msgstr or omitted msgid-copy (keep-English field literals exempt)"
-msgstr "gettext .poలో ఖాళీ msgstr లేదా వదిలిన msgid నకలు (ఆంగ్ల ఫీల్డులకు మినహాయింపు)"
-
-#: src/std/lint_rules.py:176
-msgid "Project version substituted by Meson config and used in at least one source"
-msgstr "Meson అమరికతో మార్చి కనీసం ఒక మూలంలో వాడిన ప్రాజెక్ట్ సంచిక"
-
-#: src/std/lint_rules.py:188
-msgid "posync run_target is externalized as scripts/posync.sh"
-msgstr "posync ను scripts/posync.sh గా బయటి స్థాయిలోకి విడుదల చేశారు"
-
-#: src/std/lint_rules.py:199
-msgid "Build/deploy/maintenance scripts live under scripts/"
-msgstr "scripts/ (లేదా ఏదైనా కాకుండా) కింద నిర్మాణం/ప్రవేశపెట్టడం/నిర్వహణ స్క్రిప్ట్‌లు"
-
-#: src/std/lint_rules.py:211
-msgid "debian/control extended Description present"
-msgstr "విస్తరించిన Description వుంది"
-
-#: src/std/lint_rules.py:218
-msgid "debian/control Priority field"
-msgstr "debian/control Priority ఫీల్డ్"
 
 #: src/terminal.py:75
 msgid "enable AI-oriented hints (default for AI terminals and non-interactive stdout)"

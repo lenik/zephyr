@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zephyr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 01:03+0800\n"
+"POT-Creation-Date: 2026-12-26 12:51+0800\n"
 "PO-Revision-Date: 2026-08-25 18:13+0800\n"
 "Last-Translator: Cursor Agent\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -96,6 +96,69 @@ msgstr "預覽 meson 將安裝的檔案（DESTDIR 樹；取代 scripts/look.sh�
 msgid "with --look, limit tree depth to N levels (implies --look; default is unlimited)"
 msgstr "配合 --look，將樹深度限制為 N 層（隱含 --look；預設不限制）"
 
+#: src/ci.py:28
+msgid "fetch GitHub Actions build outputs and errors into the project"
+msgstr "把 GitHub Actions 建置輸出與錯誤取到專案中"
+
+#: src/ci.py:30
+msgid "Fetch GitHub Actions workflow runs, job metadata, and failed logs into .config/zfr/ci/ at the repository root. Default: fetch (unless --no-fetch) and print status. ``zfr ci errors`` prints stored error excerpts. ``zfr ci check`` classifies failures: common CI script/workflow errors with a clean local build are filed with zfr report against zephyr. ``zfr ci pending`` exits 1 while unhandled CI failures remain. ``zfr ci close RUN`` marks a project-local failure handled. Use --json for structured records."
+msgstr "把 GitHub Actions 的 workflow 執行、作業中繼資料與失敗日誌存到儲存庫根目錄的 .config/zfr/ci/。預設會擷取（除非 --no-fetch）並印出狀態。``zfr ci errors`` 印出已存的錯誤摘錄。``zfr ci check`` 將失敗分類：共用 CI 腳本/workflow 錯誤且本機建置乾淨時，用 zfr report 回報給 zephyr。``zfr ci pending`` 在仍有未處理 CI 失敗時以 1 結束。``zfr ci close RUN`` 把專案本機失敗標為已處理。結構化紀錄請用 --json。"
+
+#: src/ci.py:45
+msgid "AI hint: `zfr ci fetch` stores Actions logs under .config/zfr/ci/; `zfr ci check` reports common CI script failures to zephyr when the local build is clean; `zfr ci pending` exits 1 until previous CI errors are handled; `zfr ci close RUN` marks a project-local failure."
+msgstr "AI 提示：``zfr ci fetch`` 把 Actions 日誌存到 .config/zfr/ci/；本機建置乾淨時 ``zfr ci check`` 把共用 CI 腳本失敗回報給 zephyr；上次 CI 錯誤處理完之前 ``zfr ci pending`` 以 1 結束；``zfr ci close RUN`` 標記專案本機失敗。"
+
+#: src/ci.py:52
+msgid "AI hint: handle previous CI errors before the next release. Fix project-local failures then `zfr ci close RUN`. Common CI script failures with a clean local build are reported by `zfr ci check`."
+msgstr "AI 提示：下次發布前處理上次 CI 錯誤。修好專案本機失敗後執行 ``zfr ci close RUN``。本機建置乾淨的共用 CI 腳本失敗由 ``zfr ci check`` 回報。"
+
+#: src/ci.py:64 src/comments_cmd.py:42 src/issues.py:181 src/issues.py:240
+#: src/izesel.py:309 src/lintsel.py:311
+msgid "project directory (default: walk from cwd)"
+msgstr "專案目錄（預設：從 cwd 向上尋找）"
+
+#: src/ci.py:71
+msgid "maximum workflow runs to fetch (default: 8)"
+msgstr "擷取的 workflow 執行上限（預設：8）"
+
+#: src/ci.py:76 src/issues.py:218 src/issues.py:282
+msgid "print JSON (for scripts and AI tools)"
+msgstr "輸出 JSON（供腳本和 AI 工具使用）"
+
+#: src/ci.py:82 src/comments_cmd.py:67 src/issues.py:224 src/issues.py:288
+msgid "omit the AI hint trailer"
+msgstr "省略結尾的 AI 提示"
+
+#: src/ci.py:87
+msgid "use the stored CI results; do not contact GitHub"
+msgstr "使用已儲存的 CI 結果，不連線 GitHub"
+
+#: src/ci.py:92
+msgid "with check: classify only; do not file common CI issues"
+msgstr "配合 check：只做分類，不提交共用 CI 問題"
+
+#: src/ci.py:98
+msgid "fetch|status|errors|check|pending|close RUN"
+msgstr "擷取|狀態|錯誤|檢查|待處理|關閉 RUN：fetch|status|errors|check|pending|close RUN"
+
+#: src/ci.py:170
+msgid "no stored CI errors\n"
+msgstr "沒有已儲存的 CI 錯誤\n"
+
+#: src/ci.py:214
+msgid "CI run id required"
+msgstr "需要 CI 執行編號"
+
+#: src/ci.py:221
+#, python-format
+msgid "handled CI run %(run)s"
+msgstr "已處理 CI 執行 %(run)s"
+
+#: src/ci.py:288
+#, python-format
+msgid "unknown ci action %s"
+msgstr "未知的 ci 動作 %s"
+
 #: src/comments_cmd.py:20
 msgid "print or delete project/user lint.comments with an AI work hint"
 msgstr "列印或刪除專案/使用者的 lint.comments，並附帶 AI 工作提示"
@@ -108,10 +171,6 @@ msgstr "列印來自 .config/zfr/lint.comments（專案）與 ~/.config/zfr/lint
 msgid "only these rule ids (default: all)"
 msgstr "bool 閾值 0-100（預設：%s）"
 
-#: src/comments_cmd.py:42 src/lintsel.py:284
-msgid "project directory (default: walk from cwd)"
-msgstr "專案目錄（預設：從 cwd 向上尋找）"
-
 #: src/comments_cmd.py:49
 msgid "user comments only (~/.config/zfr/lint.comments)"
 msgstr "僅使用者註解（~/.config/zfr/lint.comments）"
@@ -123,10 +182,6 @@ msgstr "僅專案註解（.config/zfr/lint.comments）"
 #: src/comments_cmd.py:61
 msgid "delete matching comments (files or selected sections)"
 msgstr "刪除相符的註解（整個檔案或選定章節）"
-
-#: src/comments_cmd.py:67
-msgid "omit the AI hint trailer"
-msgstr "省略結尾的 AI 提示"
 
 #: src/comments_cmd.py:93
 msgid "No matching lint.comments to delete."
@@ -191,6 +246,7 @@ msgid "Print the detected language of the current project and layout details on 
 msgstr "將目前專案偵測到的語言與版面詳情列印到 stderr。"
 
 #: src/dist.py:61
+#, fuzzy, python-format
 msgid "write the archive into DIR (default: meson-dist, or %%_topdir/SOURCES with --rpm; usually $HOME/rpmbuild)"
 msgstr "將封存寫入 DIR（預設：meson-dist，或使用 --rpm 時寫入 %_topdir/SOURCES ($HOME/rpmbuild)）"
 
@@ -203,6 +259,7 @@ msgid "archive format (default: xz)"
 msgstr "封存格式（預設：xz）"
 
 #: src/dist.py:87
+#, fuzzy, python-format
 msgid "name the archive NAME-VERSION.tar.xz and write it to %%_topdir/SOURCES ($HOME/rpmbuild by default; ~/.rpmmacros) unless -o is given"
 msgstr "將封存命名為 NAME-VERSION.tar.xz 並寫入 %_topdir/SOURCES ($HOME/rpmbuild)（除非指定 -o）"
 
@@ -338,310 +395,370 @@ msgstr "要檢查的語言環境"
 msgid "--install-derived requires --po-dir and --domain"
 msgstr "--install-derived 需要 --po-dir 與 --domain"
 
-#: src/ize/__init__.py:76
+#: src/issues.py:36
+msgid "query local project issues; -r/--repo talks to GitHub"
+msgstr "查詢本機專案 issue；-r/--repo 存取 GitHub"
+
+#: src/issues.py:38
+msgid "Query issues for the current project (walks parents from cwd). By default this is the SQLite file .config/zfr/issues.sqlite at the repository root. GitHub issues are not merged unless you run ``zfr issues pull`` (GitHub → SQLite) or ``zfr issues push`` (SQLite → GitHub). -r / --repo selects another project's GitHub issues (``zephyr`` or ``owner/name``). Default: list open issues. A numeric argument shows one issue. Remaining words search titles and bodies. ``zfr issues report`` files a local issue. ``zfr report`` is ``zfr issues --repo zephyr report``. ``zfr issues close N`` marks an issue processed. ``zfr issues pending`` exits 1 while any open issue remains. Output is tab-separated when stdout is not a TTY so AI tools can parse it. Use --json for structured records."
+msgstr "查詢目前專案的 issue（從 cwd 向父目錄遍歷）。預設使用倉庫根目錄的 SQLite 檔 .config/zfr/issues.sqlite。除非執行 ``zfr issues pull``（GitHub 到 SQLite）或 ``zfr issues push``（SQLite 到 GitHub），否則不會合併 GitHub issue。-r / --repo 選擇其他專案的 GitHub issue（``zephyr`` 或 ``owner/name``）。預設列出未關閉 issue。數字參數顯示一條 issue。其餘詞語搜尋標題和正文。``zfr issues report`` 提交本機 issue。``zfr report`` 等同於 ``zfr issues --repo zephyr report``。``zfr issues close N`` 將 issue 標為已處理。``zfr issues pending`` 在仍有未關閉項時以 1 結束。stdout 不是 TTY 時輸出以定位字元分隔，便於 AI 工具解析。結構化記錄請使用 --json。"
+
+#: src/issues.py:55
+msgid "report an issue to zephyr (issues --repo zephyr report)"
+msgstr "向 zephyr 回報 issue（issues --repo zephyr report）"
+
+#: src/issues.py:57
+msgid "File an issue on the zephyr project. Same as ``zfr issues --repo zephyr report``. Title from -t or remaining arguments. Body from -b, --body-file, or stdin when stdin is not a TTY (AI-friendly). Zephyr-related reports (CI scripts, lint/ize rule suggestions) use this command. ``zfr issues report`` without --repo files on the current project's SQLite store."
+msgstr "向 zephyr 專案提交 issue。等同於 ``zfr issues --repo zephyr report``。標題來自 -t 或其餘參數。正文來自 -b、--body-file，或 stdin 不是 TTY 時的標準輸入（便於 AI）。CI 腳本、lint/ize 規則建議等 zephyr 相關回報使用本命令。不帶 --repo 的 ``zfr issues report`` 提交到目前專案的 SQLite 庫。"
+
+#: src/issues.py:137
+msgid "AI hint: `zfr issues` lists local open issues; `-r/--repo zephyr` queries GitHub. `zfr issues pull` / `push` sync with GitHub when you ask. `zfr issues report` files a local issue; `zfr report` files on zephyr. `zfr issues close N` marks it processed. Pass --json for structured output."
+msgstr "AI 提示：``zfr issues`` 列出本機未關閉 issue；``-r/--repo zephyr`` 查詢 GitHub。``zfr issues pull`` / ``push`` 在你要求時與 GitHub 同步。``zfr issues report`` 提交本機 issue；``zfr report`` 報到 zephyr。``zfr issues close N`` 將其標為已處理。結構化輸出請加 --json。"
+
+#: src/issues.py:144
+msgid "AI hint: process every open local issue, then `zfr issues close N`. Do not release while `zfr issues pending` still fails. Publish also requires GitHub issues processed (`zfr issues -r REPO pending`)."
+msgstr "AI 提示：處理每一條未關閉的本機 issue，然後 ``zfr issues close N``。``zfr issues pending`` 仍失敗時不要發布。publish 還須處理完 GitHub issue（``zfr issues -r REPO pending``）。"
+
+#: src/issues.py:187
+msgid "GitHub repo: zephyr or owner/name (default: local SQLite)"
+msgstr "GitHub 倉庫：zephyr 或 owner/name（預設：本機 SQLite）"
+
+#: src/issues.py:193
+msgid "issue state filter (default: open)"
+msgstr "issue 狀態過濾（預設：open）"
+
+#: src/issues.py:200
+msgid "maximum issues to list (default: 30)"
+msgstr "列出的 issue 上限（預設：30）"
+
+#: src/issues.py:207
+msgid "filter by label (repeatable)"
+msgstr "按標籤過濾（可重複）"
+
+#: src/issues.py:213
+msgid "search query (also: remaining arguments)"
+msgstr "搜尋查詢（也可：其餘參數）"
+
+#: src/issues.py:229 src/issues.py:293
+msgid "ignored; GitHub sync is explicit via push/pull"
+msgstr "已忽略；GitHub 同步須透過 push/pull 顯式執行"
+
+#: src/issues.py:246
+msgid "GitHub repo: zephyr or owner/name (zfr report defaults to zephyr)"
+msgstr "GitHub 倉庫：zephyr 或 owner/name（zfr report 預設 zephyr）"
+
+#: src/issues.py:252
+msgid "issue title (default: remaining arguments)"
+msgstr "issue 標題（預設：其餘參數）"
+
+#: src/issues.py:258
+msgid "issue body (default: stdin when not a TTY)"
+msgstr "issue 正文（預設：非 TTY 時用 stdin）"
+
+#: src/issues.py:264
+msgid "read issue body from FILE (- for stdin)"
+msgstr "從 FILE 讀取 issue 正文（- 表示 stdin）"
+
+#: src/issues.py:271
+msgid "add label (repeatable)"
+msgstr "新增標籤（可重複）"
+
+#: src/issues.py:277
+msgid "print the issue that would be filed, do not create it"
+msgstr "列印將要提交的 issue，但不建立"
+
+#: src/issues.py:296
+msgid "issue title words"
+msgstr "issue 標題詞語"
+
+#: src/issues.py:305
+msgid "with report: issue title (default: remaining arguments)"
+msgstr "配合 report：issue 標題（預設：其餘參數）"
+
+#: src/issues.py:311
+msgid "with report: issue body (default: stdin when not a TTY)"
+msgstr "配合 report：issue 正文（預設：非 TTY 時用 stdin）"
+
+#: src/issues.py:317
+msgid "with report: read issue body from FILE (- for stdin)"
+msgstr "配合 report：從 FILE 讀取 issue 正文（- 表示 stdin）"
+
+#: src/issues.py:323
+msgid "with report: print the issue, do not create it"
+msgstr "配合 report：列印 issue，但不建立"
+
+#: src/issues.py:328
+msgid "issue number, search words, or: report|close|comment|pending|push|pull …"
+msgstr "issue 編號、搜尋詞，或：report|close|comment|pending|push|pull …"
+
+#: src/issues.py:346
+#, python-format
+msgid "invalid issue number %r"
+msgstr "無效的 issue 編號 %r"
+
+#: src/issues.py:365
+#, python-format
+msgid "pulled %(n)s GitHub issue(s)"
+msgstr "已拉取 %(n)s 條 GitHub issue"
+
+#: src/issues.py:373
+#, python-format
+msgid "pushed GitHub issues (created %(created)s, closed %(closed)s)"
+msgstr "已推送 GitHub issue（新建 %(created)s，關閉 %(closed)s）"
+
+#: src/issues.py:391 src/issues.py:399 src/issues.py:412
+#: src/issues_report.py:103 src/issues_report.py:111 src/issues_report.py:126
+msgid "issue number required"
+msgstr "需要 issue 編號"
+
+#: src/issues.py:408 src/issues_report.py:122
+#, python-format
+msgid "closed #%(num)s"
+msgstr "已關閉 #%(num)s"
+
+#: src/issues.py:452
+#, python-format
+msgid "issue %s not found"
+msgstr "找不到 issue %s"
+
+#: src/issues.py:454 src/issues_report.py:133
+msgid "comment body required"
+msgstr "需要評論正文"
+
+#: src/issues_fmt.py:41
+msgid "(no matching issues)"
+msgstr "（沒有符合的 issue）"
+
+#: src/issues_fmt.py:84 src/issues_report.py:236 src/issues_report.py:256
+msgid "(no description)"
+msgstr "（無描述）"
+
+#: src/issues_fmt.py:88
+msgid "comments:"
+msgstr "評論："
+
+#: src/issues_fmt.py:113
+#, python-format
+msgid "cannot read body file %(path)s: %(err)s"
+msgstr "無法讀取正文檔 %(path)s：%(err)s"
+
+#: src/issues_report.py:36
+#, python-format
+msgid "created %(url)s"
+msgstr "已建立 %(url)s"
+
+#: src/issues_report.py:38
+#, python-format
+msgid "created #%(num)s"
+msgstr "已建立 #%(num)s"
+
+#: src/issues_report.py:71
+msgid "cannot resolve the zephyr GitHub repository"
+msgstr "無法解析 zephyr 的 GitHub 倉庫"
+
+#: src/issues_report.py:82
+msgid "cannot file on zephyr: gh unavailable and no local zephyr source"
+msgstr "無法報到 zephyr：gh 不可用且沒有本機 zephyr 原始碼"
+
+#: src/issues_report.py:186
+msgid "issue title required (-t or arguments)"
+msgstr "需要 issue 標題（-t 或參數）"
+
+#: src/ize/__init__.py:13
 msgid "refactor this project to current zephyr style"
 msgstr "將此專案重構為目前 zephyr 風格"
 
-#: src/ize/__init__.py:77
+#: src/ize/__init__.py:15
 msgid "Refactor the current project to match current zephyr style: missing debian/rpm files, meson targets, AsciiDoc man pages, Meson version substitutions, and lint-level gettext coverage (LINGUAS + .po). Does not scaffold man/<locale> man translations. Walks from cwd toward parents."
 msgstr "重構目前專案以符合目前 zephyr 風格：缺失的 debian/rpm 檔案、meson 目標、AsciiDoc man 頁面與 Meson 版本替換。從 cwd 向父目錄遍歷。"
 
-#: src/ize/__init__.py:81
+#: src/ize/__init__.py:34
 #, python-format
 msgid "language template to align with (default: detect; one of: %s)"
 msgstr "要對齊的語言範本（預設：detect；可選：%s）"
 
-#: src/ize/__init__.py:82
+#: src/ize/__init__.py:38
 msgid "print planned changes without writing files"
 msgstr "列印計畫變更而不寫入檔案"
 
-#: src/ize/__init__.py:87
+#: src/ize/__init__.py:44
 msgid "list numbered ize standards (ZI*) as a table and exit"
 msgstr "以表格列出編號 ize 標準（ZI*）並退出"
 
-#: src/ize/__init__.py:93
+#: src/ize/__init__.py:50
 msgid "show details for ize standard NUM (e.g. ZI0015, 15) and exit"
 msgstr "顯示 ize 標準 NUM 的詳情（如 ZI0015、15）並退出"
 
-#: src/ize/__init__.py:100
+#: src/ize/__init__.py:57
 msgid "bump patch version (debian/changelog + VERSION), git add -A, and commit ize changes with a verbose message"
 msgstr "遞增補丁版本（debian/changelog + VERSION），git add -A，並以詳細說明提交 ize 更改"
 
-#: src/ize/__init__.py:109
+#: src/ize/__init__.py:66
 msgid "changelog author for --commit (Name or 'Name <email>'); default: reuse the previous debian/changelog trailer"
 msgstr "--commit 的 changelog 作者（Name 或 'Name <email>'）；默認沿用上一版 debian/changelog 簽名行"
 
-#: src/ize/__init__.py:113
+#: src/ize/__init__.py:70
 msgid "also print skipped files"
 msgstr "同時列印略過的檔案"
 
-#: src/ize/__init__.py:119
+#: src/ize/__init__.py:75
+msgid "suppress the progress bar and 'No changes' tip"
+msgstr "隱藏進度列和「無變更」提示"
+
+#: src/ize/__init__.py:82
 msgid "run 2meson to convert Autotools/CMake to Meson when present (default: on)"
 msgstr "存在 Autotools/CMake 時執行 2meson 轉換為 Meson（預設：開啟）"
 
-#: src/ize/__init__.py:121
+#: src/ize/__init__.py:87
 msgid "do not convert groff .1 man pages to man/*.adoc"
 msgstr "不要將 groff .1 man 頁面轉換為 docs/*.adoc"
 
-#: src/ize/__init__.py:122
+#: src/ize/__init__.py:92
 msgid "do not turn hardcoded versions/paths into @VERSION@/@PREFIX@ / config.h"
 msgstr "不要將硬編碼版本轉換為 @VERSION@ / config.h"
 
-#: src/ize/__init__.py:129
+#: src/ize/__init__.py:98
+msgid "open a local browser UI for matching ize rules and EditList diffs"
+msgstr "為符合的 ize 規則和 EditList 差異開啟本機瀏覽器介面"
+
+#: src/ize/__init__.py:106
 msgid "suppress ize rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "抑制規則 ID 或代碼，逗號分隔（可重複）"
 
-#: src/ize/__init__.py:137
+#: src/ize/__init__.py:113
+#, fuzzy
+msgid "force-enable ize rule ID(s) or code(s) even if unchecked (repeatable)"
+msgstr "抑制規則 ID 或代碼，逗號分隔（可重複）"
+
+#: src/ize/__init__.py:121
 msgid "run only these ize rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "抑制規則 ID 或代碼，逗號分隔（可重複）"
 
-#: src/ize/__init__.py:139 src/lint/__init__.py:248
+#: src/ize/__init__.py:127 src/lint/__init__.py:151
 #: src/translate/__init__.py:223
 msgid "CSR (console SGR) highlighting (default: auto)"
 msgstr "CSR (console SGR) 醒目顯示（預設：auto）"
 
-#: src/ize/__init__.py:151
+#: src/ize/__init__.py:142
 #, python-format
 msgid "unknown ize standard: %s"
 msgstr "未知 ize 標準：%s"
 
-#: src/ize/engine/__init__.py:86
+#: src/ize/_cmd.py:254
+msgid "No changes."
+msgstr "無變更。"
+
+#: src/ize/browse.py:389
+#, fuzzy, python-format
+msgid "zfr ize browse: %s"
+msgstr "zfr lint 瀏覽：%s"
+
+#: src/ize/browse.py:390 src/lint/browse.py:568
+msgid "Press Ctrl+C to stop."
+msgstr "按 Ctrl+C 停止。"
+
+#: src/ize/engine/__init__.py:77
 msgid "not selected via --only"
 msgstr "未透過 --only 選取"
 
-#: src/ize/engine/__init__.py:90
+#: src/ize/engine/__init__.py:81
 msgid "suppressed via -u/--uncheck"
 msgstr "已通過 -u/--uncheck 抑制"
 
-#: src/ize/engine/scripts.py:178
+#: src/ize/engine/scripts.py:179
 #, python-format
 msgid "run_target('%s') → %s"
 msgstr "run_target('%s') → scripts/%s.sh"
 
-#: src/ize/engine/scripts.py:212
+#: src/ize/engine/scripts.py:213
 #, python-format
 msgid "run_target('%s') → scripts/%s.sh"
 msgstr "run_target('%s') → scripts/%s.sh"
+
+#: src/izesel.py:21
+#, fuzzy
+msgid "interactively select ize rules to ignore or force"
+msgstr "以互動方式選擇要忽略或強制的 lint 規則"
+
+#: src/izesel.py:23
+#, fuzzy
+msgid "Open a TUI to toggle ize rule overrides for this project (.config/zfr/ize.options). Lists only rules that match this tree (plus any already overridden). States: default / always(enable override) / ignored. Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
+msgstr "開啟 TUI 以切換本專案的 lint 規則覆寫（.config/zfr/lint.options）。Space=預設/忽略，Y=始終，N/-=忽略，~=反轉，Ctrl+S 儲存，Ctrl+D 儲存並結束，Ctrl+Q 結束。"
+
+#: src/izesel.py:179
+#, fuzzy
+msgid "zfr-izesel requires an interactive TTY"
+msgstr "zfr-lintsel 需要互動式 TTY"
 
 #: src/jobs.py:30
 msgid "job budget: omit or pass -j alone for auto (debuild/dpkg-buildpackage get bare -j); -j N pins a total budget split across concurrent planned workers"
 msgstr "作業預算：省略或單獨傳 -j 表示自動（debuild/dpkg-buildpackage 使用裸 -j）；-j N 固定總預算並在並行規劃的 worker 間分配"
 
-#: src/lang/_c_bas.py:187
+#: src/lang/_c_bas.py:187 src/lint/rules/ZL0085/rule.py:49
 msgid "no int main() in src/; skip bas i18n main checks"
 msgstr "src/ 中無 int main()；跳過 bas i18n main 檢查"
 
-#: src/lang/_c_bas.py:208
+#: src/lang/_c_bas.py:208 src/lint/rules/ZL0085/rule.py:69
 #, python-format
 msgid "main missing bas i18n setup: %s"
 msgstr "main 缺少 bas i18n 設置：%s"
 
-#: src/lang/_c_bas.py:211
+#: src/lang/_c_bas.py:211 src/lint/rules/ZL0085/rule.py:72
 msgid "In main: #include <bas/locale/i18n.h> and <bas/proc/env.h>; const char *exe = self_exe(); init_i18n(LOCALEDIR); (LOCALEDIR from meson config.h). Run `zfr ize`."
 msgstr "在 main 中：#include <bas/locale/i18n.h> 與 <bas/proc/env.h>；const char *exe = self_exe(); init_i18n(LOCALEDIR);（LOCALEDIR 來自 meson config.h）。運行 `zfr ize`。"
 
-#: src/lang/_c_bas.py:222
+#: src/lang/_c_bas.py:222 src/lint/rules/ZL0085/rule.py:83
 msgid "bas i18n main setup (self_exe + init_i18n)"
 msgstr "bas i18n main 設置（self_exe + init_i18n）"
 
-#: src/lang/_c_bas.py:233
+#: src/lang/_c_bas.py:233 src/lint/rules/ZL0086/rule.py:43
 msgid "no define_logger() in src/"
 msgstr "src/ 中無 define_logger()"
 
-#: src/lang/_c_bas.py:236
+#: src/lang/_c_bas.py:236 src/lint/rules/ZL0086/rule.py:46
 msgid "In one .c/.cpp: #include <bas/log/deflog.h> then define_logger(); libraries may use __attribute__((weak)) define_logger(); Run `zfr ize`."
 msgstr "在某個 .c/.cpp 中：#include <bas/log/deflog.h> 然後 define_logger(); 庫可用 __attribute__((weak)) define_logger(); 運行 `zfr ize`。"
 
-#: src/lang/_c_bas.py:250
+#: src/lang/_c_bas.py:250 src/lint/rules/ZL0086/rule.py:59
 msgid "define_logger() present"
 msgstr "已存在 project()"
 
-#: src/lang/_c_bas.py:252
+#: src/lang/_c_bas.py:252 src/lint/rules/ZL0086/rule.py:61
 msgid "weak define_logger() present (library)"
 msgstr "存在 weak define_logger()（庫）"
 
-#: src/lang/_c_bas.py:258
+#: src/lang/_c_bas.py:258 src/lint/rules/ZL0086/rule.py:67
 msgid "define_logger() without #include <bas/log/deflog.h>"
 msgstr "有 define_logger() 但缺少 #include <bas/log/deflog.h>"
 
-#: src/lang/_c_bas.py:260
+#: src/lang/_c_bas.py:260 src/lint/rules/ZL0086/rule.py:69
 msgid "Add #include <bas/log/deflog.h> before define_logger();"
 msgstr "在 define_logger(); 之前加入 #include <bas/log/deflog.h>"
 
-#: src/lang/_c_bas.py:276
+#: src/lang/_c_bas.py:276 src/lint/rules/ZL0087/rule.py:45
 msgid "meson.build missing LOCALEDIR in config.h"
 msgstr "meson.build 的 config.h 缺少 LOCALEDIR"
 
-#: src/lang/_c_bas.py:279
+#: src/lang/_c_bas.py:279 src/lint/rules/ZL0087/rule.py:48
 msgid "localedir = prefix / get_option('localedir'); config_h.set_quoted('LOCALEDIR', localedir); Run `zfr ize`."
 msgstr "localedir = prefix / get_option('localedir'); config_h.set_quoted('LOCALEDIR', localedir); 運行 `zfr ize`。"
 
-#: src/lang/_c_bas.py:289
+#: src/lang/_c_bas.py:289 src/lint/rules/ZL0087/rule.py:57
 msgid "meson LOCALEDIR present"
 msgstr "meson 已提供 LOCALEDIR"
 
-#: src/lang/_c_bas.py:306
+#: src/lang/_c_bas.py:306 src/lint/rules/ZL0088/rule.py:58
 #, python-format
 msgid "gettext string has leading/trailing spaces: %r"
 msgstr "gettext 字串首尾有空白：%r"
 
-#: src/lang/_c_bas.py:310
+#: src/lang/_c_bas.py:310 src/lint/rules/ZL0088/rule.py:62
 msgid "Keep padding outside _(): e.g. fputs(\"  -v, --verbose      \", out); fputs(_(\"repeat for more verbose loggings\\n\"), out);"
 msgstr "將填補留在 _() 外：例如 fputs(\"  -v, --verbose      \", out); fputs(_(\"repeat for more verbose loggings\\n\"), out);"
 
-#: src/lang/_c_bas.py:320
+#: src/lang/_c_bas.py:320 src/lint/rules/ZL0088/rule.py:72
 msgid "gettext _() strings have no leading/trailing spaces"
 msgstr "gettext _() 字符串首尾無空格"
-
-#: src/lang/antlr.py:42 src/lang/as.py:30 src/lang/bison.py:38 src/lang/c.py:24
-#: src/lang/clib.py:37 src/lang/cobol.py:32 src/lang/cpp.py:24
-#: src/lang/cpplib.py:37 src/lang/d.py:32 src/lang/fortran.py:32
-#: src/lang/gcc.py:48 src/lang/kotlin.py:22 src/lang/lua.py:22
-#: src/lang/nim.py:24 src/lang/pascal.py:32 src/lang/python.py:21
-msgid "tests/ present"
-msgstr "已存在 tests/"
-
-#: src/lang/antlr.py:47 src/lang/as.py:35 src/lang/bison.py:43 src/lang/c.py:30
-#: src/lang/clib.py:43 src/lang/cpp.py:30 src/lang/cpplib.py:43
-#: src/lang/gcc.py:53
-msgid "no tests/ directory"
-msgstr "缺少 tests/ 目錄"
-
-#: src/lang/antlr.py:49
-msgid "Add tests/TestCommons.java or fixture checks for parser output."
-msgstr "請新增 tests/TestCommons.java，或針對剖析器輸出加入測試夾具檢查。"
-
-#: src/lang/as.py:37
-msgid "Add tests/smoke.sh and meson test() for stdin/stdout copy."
-msgstr "請新增 tests/smoke.sh，並以 meson test() 檢查 stdin/stdout 複製。"
-
-#: src/lang/bash.py:65
-#, python-format
-msgid "src scripts: %s"
-msgstr "src 指令稿：%s"
-
-#: src/lang/bash.py:78
-#, python-format
-msgid "root scripts: %s"
-msgstr "src 指令稿：%s"
-
-#: src/lang/bash.py:89
-#, python-format
-msgid "setup-only package (%s); no bindir script puffs"
-msgstr "僅 setup 的包（%s）；無 bindir 腳本 puff"
-
-#: src/lang/bash.py:105
-msgid "Meson executable + .c present; script .in not required"
-msgstr "存在 Meson executable + .c；不需要腳本 .in"
-
-#: src/lang/bash.py:114
-msgid "no configure_file/executable; script .in not required"
-msgstr "無 configure_file/executable；不需要腳本 .in"
-
-#: src/lang/bash.py:121
-msgid "no src/*.in or root *.in scripts"
-msgstr "缺少 src/*.in 指令稿"
-
-#: src/lang/bash.py:124
-msgid "Keep configured scripts as src/<puff>.in (preferred) or <puff>.in with @PACKAGE@/@VERSION@ and meson configure_file + install_mode rwxr-xr-x."
-msgstr "請把需設定的指令稿維持為含 @PACKAGE@/@VERSION@ 的 src/<puff>.in，並搭配 meson configure_file + install_mode rwxr-xr-x。"
-
-#: src/lang/bison.py:45
-msgid "Add tests/ with fixture checks for parser dump/format output."
-msgstr "請新增 tests/，並以測試夾具核對剖析器的 dump/format 輸出。"
-
-#: src/lang/c.py:32 src/lang/clib.py:45 src/lang/cpp.py:32
-#: src/lang/cpplib.py:45 src/lang/gcc.py:55
-msgid "Add tests/ and meson test() entries like the C family templates."
-msgstr "請比照 C 家族範本新增 tests/ 與 meson test() 項目。"
-
-#: src/lang/cobol.py:37
-msgid "no tests/ (cobol template uses cobc + meson test)"
-msgstr "缺少 tests/（cobol 範本使用 cobc + meson test）"
-
-#: src/lang/cobol.py:39
-msgid "Add tests/test_commons.sh or similar smoke test for cobc."
-msgstr "請為 cobc 新增 tests/test_commons.sh 或同等的煙霧測試。"
-
-#: src/lang/d.py:37
-msgid "no tests/ (D template uses ldc/dmd + meson test)"
-msgstr "缺少 tests/（D 範本使用 ldc/dmd + meson test）"
-
-#: src/lang/d.py:39
-msgid "Add tests/test_commons.d and meson test() executable."
-msgstr "請新增 tests/test_commons.d 與 meson test() 可執行檔。"
-
-#: src/lang/fortran.py:37
-msgid "no tests/ (fortran template uses gfortran + meson test)"
-msgstr "缺少 tests/（fortran 範本使用 gfortran + meson test）"
-
-#: src/lang/fortran.py:39
-msgid "Add tests/test_commons.f90 and meson test() executable."
-msgstr "請新增 tests/test_commons.f90 與 meson test() 可執行檔。"
-
-#: src/lang/go.py:22
-msgid "missing go.mod"
-msgstr "找不到 go.mod"
-
-#: src/lang/go.py:23
-msgid "Add go.mod; meson should `go build` with -X main.buildVersion from meson.project_version()."
-msgstr "請新增 go.mod；meson 應以 meson.project_version() 提供的 -X main.buildVersion 執行 `go build`。"
-
-#: src/lang/kotlin.py:23
-msgid "no tests/ (kotlin template uses kotlinc + meson test)"
-msgstr "缺少 tests/（kotlin 範本使用 kotlinc + meson test）"
-
-#: src/lang/kotlin.py:24
-msgid "Add tests/Test*.kt and meson test() compiling with kotlinc."
-msgstr "請新增 tests/Test*.kt，並以 kotlinc 編譯 meson test()。"
-
-#: src/lang/lua.py:23
-msgid "no tests/ (lua template uses lua tests + meson test)"
-msgstr "缺少 tests/（lua 範本使用 lua 測試 + meson test）"
-
-#: src/lang/lua.py:24
-msgid "Add tests/test_*.lua and meson test() invoking lua with LUA_PATH=src/?.lua."
-msgstr "請新增 tests/test_*.lua，並以 LUA_PATH=src/?.lua 呼叫 lua 的 meson test()。"
-
-#: src/lang/nim.py:25
-msgid "no tests/ (nim template uses unittest + meson test)"
-msgstr "缺少 tests/（nim 範本使用 unittest + meson test）"
-
-#: src/lang/nim.py:26
-msgid "Add tests/test_*.nim and meson test() with nim r."
-msgstr "請新增 tests/test_*.nim，並以 nim r 搭配 meson test()。"
-
-#: src/lang/pascal.py:37
-msgid "no tests/ (pascal template uses fpc + meson test)"
-msgstr "缺少 tests/（pascal 範本使用 fpc + meson test）"
-
-#: src/lang/pascal.py:39
-msgid "Add tests/test_commons.pas and meson test() with fpc."
-msgstr "請新增 tests/test_commons.pas，並以 fpc 搭配 meson test()。"
-
-#: src/lang/python.py:22
-msgid "no tests/ (python template uses unittest + meson test)"
-msgstr "缺少 tests/（python 範本使用 unittest + meson test）"
-
-#: src/lang/python.py:23
-msgid "Add tests/test_*.py and meson test() with PYTHONPATH=src."
-msgstr "請新增 tests/test_*.py，並以 PYTHONPATH=src 搭配 meson test()。"
-
-#: src/lang/rust.py:22
-msgid "missing Cargo.toml"
-msgstr "找不到 Cargo.toml"
-
-#: src/lang/rust.py:23
-msgid "Rust zephyr projects keep Cargo.toml plus meson custom_target for the binary."
-msgstr "Rust 的 zephyr 專案會保留 Cargo.toml，並以 meson custom_target 產出二進位檔。"
-
-#: src/lang/zig.py:23
-msgid "missing build.zig"
-msgstr "找不到 build.zig"
-
-#: src/lang/zig.py:24
-msgid "Add build.zig; meson should invoke `zig build -Doptimize=ReleaseFast`."
-msgstr "請新增 build.zig；meson 應執行 `zig build -Doptimize=ReleaseFast`。"
 
 #: src/lasterror.py:16
 msgid "browse the last zfr package output interactively"
@@ -667,67 +784,67 @@ msgstr "用 fdmpager 檢視擷取的日誌（需要 fdmux）"
 msgid "non-interactively replay KIND (deb, rpm, …) to stdout/stderr"
 msgstr "非互動地將 KIND（deb、rpm、…）重放到 stdout/stderr"
 
-#: src/lint/__init__.py:136
+#: src/lint/__init__.py:14
 msgid "validate project packaging and zephyr layout (walks parents from cwd)"
 msgstr "驗證專案打包與 zephyr 版面（從 cwd 向上遍歷父目錄）"
 
-#: src/lint/__init__.py:138
+#: src/lint/__init__.py:16
 msgid "Check the current zephyr project for missing files and packaging/style mistakes. Walks from cwd toward parent directories. CSR colors when stdout is a TTY. Style-contract blurbs default on for non-interactive stdout and AI-integrated terminals (Cursor, VS Code, Windsurf, …); off for a plain interactive shell. Override with -i/-I."
 msgstr "檢查目前 zephyr 專案的缺失檔案與打包/風格錯誤。從 cwd 向父目錄遍歷。stdout 為 TTY 時使用 CSR 顏色。"
 
-#: src/lint/__init__.py:149
+#: src/lint/__init__.py:40
 msgid "show passing checks too"
 msgstr "同時顯示通過的檢查"
 
-#: src/lint/__init__.py:150
-msgid "only print errors"
-msgstr "僅列印錯誤"
+#: src/lint/__init__.py:45
+msgid "only print errors; suppress the progress bar"
+msgstr "只列印錯誤；隱藏進度列"
 
-#: src/lint/__init__.py:156
+#: src/lint/__init__.py:52
 msgid "open a local web UI with maximum-verbosity lint results, locale switcher, and per-finding [ize] actions"
 msgstr "開啟本機 Web UI，顯示最高詳細度的 lint 結果、語言切換器，以及每條發現的 [ize] 操作"
 
-#: src/lint/__init__.py:170
+#: src/lint/__init__.py:66
 msgid "treat LEVEL as warning (LEVEL=note|warn|error; default note: note→warn; warn=no-op; error→warn)"
 msgstr "將 LEVEL 視為警告（LEVEL=note|warn|error；預設 note：note→warn；warn=無操作；error→warn）"
 
-#: src/lint/__init__.py:184
+#: src/lint/__init__.py:80
 msgid "treat LEVEL as error (LEVEL=note|warn|error; default warn: warn→error; note→note+warn→error; error=no-op)"
 msgstr "將 LEVEL 視為錯誤（LEVEL=note|warn|error；預設 warn：warn→error；note→note+warn→error；error=無操作）"
 
-#: src/lint/__init__.py:193
+#: src/lint/__init__.py:89
 msgid "alias for -e/--error=warn (treat warnings as errors)"
 msgstr "-e/--error=warn 的別名（將警告視為錯誤）"
 
-#: src/lint/__init__.py:199
+#: src/lint/__init__.py:95
 msgid "list numbered lint standards (ZL*) as a table and exit"
 msgstr "以表格列出編號 lint 標準（ZL*）並退出"
 
-#: src/lint/__init__.py:205
+#: src/lint/__init__.py:101
 msgid "show details for lint standard NUM (e.g. ZL0026, 26) and exit"
 msgstr "顯示 lint 標準 NUM 的詳情（如 ZL0026、26）並退出"
 
-#: src/lint/__init__.py:213
+#: src/lint/__init__.py:110
 msgid "required gettext/manpage locale coverage L0–L3 (default: L1; project file may override)"
 msgstr "要求的 gettext/手冊 locale 覆蓋 L0–L3（預設 L1；可由專案檔覆寫）"
 
-#: src/lint/__init__.py:221
+#: src/lint/__init__.py:120
 msgid "show zephyr style-contract / next-steps blurbs (default for pipes and AI terminals)"
 msgstr "顯示 zephyr 風格約定/後續步驟說明（管道與 AI 終端默認開啓）"
 
-#: src/lint/__init__.py:228
+#: src/lint/__init__.py:127
 msgid "hide zephyr style-contract / next-steps blurbs (default for plain interactive shell)"
 msgstr "隱藏 zephyr 風格約定/後續步驟說明（普通交互式 shell 默認關閉）"
 
-#: src/lint/__init__.py:238
+#: src/lint/__init__.py:137
 msgid "suppress rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "抑制規則 ID 或代碼，逗號分隔（可重複）"
 
-#: src/lint/__init__.py:246
+#: src/lint/__init__.py:145
 msgid "force-enable rule ID(s) or code(s) even if unchecked (repeatable)"
 msgstr "抑制規則 ID 或代碼，逗號分隔（可重複）"
 
-#: src/lint/__init__.py:260
+#: src/lint/__init__.py:167
 #, python-format
 msgid "unknown lint standard: %s"
 msgstr "未知 lint 標準：%s"
@@ -796,7 +913,7 @@ msgstr "執行中…"
 msgid "fdmux is required (install the fdmux package)."
 msgstr "需要 fdmux（請安裝 fdmux 套件）。"
 
-#: src/lint/browse.py:61 src/lint/docs.py:101
+#: src/lint/browse.py:61 src/lint/docs.py:103
 msgid "Documentation"
 msgstr "文件"
 
@@ -804,293 +921,109 @@ msgstr "文件"
 msgid "Add Comment"
 msgstr "新增留言"
 
-#: src/lint/browse.py
+#: src/lint/browse.py:63
 msgid "View source"
 msgstr "查看原始碼"
 
-#: src/lint/browse.py
+#: src/lint/browse.py:64
 msgid "(no source files)"
 msgstr "（無原始碼檔案）"
 
-#: src/lint/browse.py:63
+#: src/lint/browse.py:65
 msgid "Enter comments…"
 msgstr "（無原始碼檔案）"
 
-#: src/lint/browse.py:64
+#: src/lint/browse.py:66
 msgid "This project only"
 msgstr "僅本專案"
 
-#: src/lint/browse.py:65
+#: src/lint/browse.py:67
 msgid "Submit"
 msgstr "提交"
 
-#: src/lint/browse.py:66
+#: src/lint/browse.py:68
 msgid "Rule"
 msgstr "規則"
 
-#: src/lint/browse.py:67
+#: src/lint/browse.py:69
 msgid "Saved"
 msgstr "已儲存"
 
-#: src/lint/browse.py:68
+#: src/lint/browse.py:70
 msgid "Close"
 msgstr "關閉"
 
-#: src/lint/browse.py:69
+#: src/lint/browse.py:71
 msgid "pass"
 msgstr "通過"
 
-#: src/lint/browse.py:70
+#: src/lint/browse.py:72
 msgid "Light"
 msgstr "淺色"
 
-#: src/lint/browse.py:71
+#: src/lint/browse.py:73
 msgid "Dark"
 msgstr "深色"
 
-#: src/lint/browse.py:72
+#: src/lint/browse.py:74
+msgid "Theme"
+msgstr "主題"
+
+#: src/lint/browse.py:75
 msgid "Sort"
 msgstr "排序"
 
-#: src/lint/browse.py:73
+#: src/lint/browse.py:76
 msgid "ID"
 msgstr "ID"
 
-#: src/lint/browse.py:74
+#: src/lint/browse.py:77
 msgid "Status"
 msgstr "狀態"
 
-#: src/lint/browse.py:75
+#: src/lint/browse.py:78
 msgid "Name"
 msgstr "名稱"
 
-#: src/lint/browse.py:76
+#: src/lint/browse.py:79
 msgid "Request for new"
 msgstr "申請新增規則"
 
-#: src/lint/browse.py:78
+#: src/lint/browse.py:81
 msgid "Suggest a new lint rule (what to check, why, how)…"
 msgstr "建議新增 lint 規則（查什麼、為何、如何檢）…"
 
-#: src/lint/browse.py:80
+#: src/lint/browse.py:83
 #, python-format
 msgid "First file: %s …"
 msgstr "首個檔案：%s …"
 
-#: src/lint/browse.py:81
+#: src/lint/browse.py:84
 msgid "Related files"
 msgstr "相關檔案"
 
-#: src/lint/browse.py:554
+#: src/lint/browse.py:567
 #, python-format
 msgid "zfr lint browse: %s"
 msgstr "zfr lint 瀏覽：%s"
 
-#: src/lint/browse.py:555
-msgid "Press Ctrl+C to stop."
-msgstr "按 Ctrl+C 停止。"
+#: src/lint/docs.py:120 src/lint/docs.py:132
+msgid "Overview"
+msgstr "概覽"
 
-#: src/lint/debian.py:42
-#, python-format
-msgid "Build-Depends has %s"
-msgstr "Build-Depends 已列入 %s"
-
-#: src/lint/debian.py:48
-#, python-format
-msgid "Build-Depends missing %s"
-msgstr "Build-Depends 未列出 %s"
-
-#: src/lint/debian.py:50
-#, python-format
-msgid "Add %s to Build-Depends (zephyr packages build with Meson + AsciiDoc man pages)."
-msgstr "請將 %s 列入 Build-Depends（zephyr 套件以 Meson 建置，並用 AsciiDoc 產出手冊頁）。"
-
-#: src/lint/debian.py:54
-msgid "debhelper-compat present"
-msgstr "已包含 debhelper-compat"
-
-#: src/lint/debian.py:60
-msgid "Build-Depends missing debhelper-compat (= 13)"
-msgstr "Build-Depends 未列出 debhelper-compat (= 13)"
-
-#: src/lint/debian.py:62
-msgid "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
-msgstr "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
-
-#: src/lint/debian.py:80
-msgid "Package stanza missing Architecture"
-msgstr "Package 段落未標 Architecture"
-
-#: src/lint/debian.py:82
-msgid "Architecture: all  (scripts) or any (compiled)."
-msgstr "Architecture: all  （指令稿）或 any（編譯程式）。"
-
-#: src/lint/debian.py:91
-#, python-format
-msgid "Architecture: %s (bash + Meson executable)"
-msgstr "Architecture: %s（bash + Meson executable）"
-
-#: src/lint/debian.py:100
-#, python-format
-msgid "bash packages should be Architecture: all (got %s)"
-msgstr "bash 套件應為 Architecture: all（實際得到 %s）"
-
-#: src/lint/debian.py:102
-msgid "Architecture: all"
-msgstr "Architecture: all"
-
-#: src/lint/debian.py:110
-#, python-format
-msgid "%s packages are usually Architecture: any (got all)"
-msgstr "%s 套件一般應為 Architecture: any（實際得到 all）"
-
-#: src/lint/debian.py:112 src/lint/debian.py:128
-msgid "Architecture: any"
-msgstr "Architecture: any"
-
-#: src/lint/debian.py:123
-msgid "Architecture: all but Meson has executable(); ELF binaries need Architecture: any (same class of bug as RPM BuildArch: noarch)"
-msgstr "Architecture: all 但 Meson 有 executable()；ELF 二進制需要 Architecture: any（與 RPM BuildArch: noarch 同類問題）"
-
-#: src/lint/debian.py:133
-#, python-format
-msgid "Architecture: %s"
-msgstr "欄位 Architecture: %s"
-
-#: src/lint/debian.py:138
-#, python-format
-msgid "Homepage: %s"
-msgstr "欄位 Homepage: %s"
-
-#: src/lint/debian.py:144
-msgid "no Homepage"
-msgstr "缺少 Homepage"
-
-#: src/lint/debian.py:146
-msgid "Set Homepage: to the project URL."
-msgstr "請將 Homepage: 設成專案網址。"
-
-#: src/lint/debian.py:152
-msgid "dh meson debian/build"
-msgstr "已採用 dh meson debian/build"
-
-#: src/lint/debian.py:158
-msgid "debian/rules is not dh --buildsystem=meson --builddirectory=debian/build"
-msgstr "debian/rules 並非 dh --buildsystem=meson --builddirectory=debian/build"
-
-#: src/lint/debian.py:161
-#, no-python-format
-msgid ""
-"Use:\n"
-"#!/usr/bin/make -f\n"
-"\n"
-"%:\n"
-"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
-msgstr ""
-"請使用：\n"
-"#!/usr/bin/make -f\n"
-"\n"
-"%:\n"
-"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
-
-#: src/lint/debian.py:167
-msgid "copyright mentions AGPL"
-msgstr "版權聲明提及 AGPL"
-
-#: src/lint/debian.py:173
-msgid "debian/copyright does not mention AGPL"
-msgstr "debian/copyright 並未提及 AGPL"
-
-#: src/lint/debian.py:175
-msgid "Use the template debian/copyright (License: AGPL-3+)."
-msgstr "使用範本 debian/copyright（License: AGPL-3+）。"
-
-#: src/lint/debian.py:181
-#, python-format
-msgid "source format %s"
-msgstr "原始碼格式 %s"
-
-#: src/lint/debian.py:190
-#, python-format
-msgid "VERSION=%(file)r != changelog %(changelog)r"
-msgstr "VERSION=%(file)r != 變更紀錄 %(changelog)r"
-
-#: src/lint/debian.py:192
-msgid "VERSION should match the latest debian/changelog entry (pre-commit hook updates it). Git describe may still differ."
-msgstr "VERSION 應與 debian/changelog 的最新條目一致（pre-commit 掛鉤會更新它）。Git describe 仍可能不同。"
-
-#: src/lint/debian.py:198
-#, python-format
-msgid "VERSION matches changelog %s"
-msgstr "VERSION 與變更紀錄 %s 一致"
-
-#: src/lint/debian.py:211
-msgid "bash-shlib used in sources but missing from Depends"
-msgstr "源碼使用了 bash-shlib 但 Depends 中缺失"
-
-#: src/lint/debian.py:213
-msgid "Depends: bash, bash-shlib, ${misc:Depends}"
-msgstr "Depends: bash, bash-shlib, ${misc:Depends}"
-
-#: src/lint/debian.py:218
-msgid "Depends includes bash-shlib"
-msgstr "Depends 含有 bash-shlib"
-
-#: src/lint/debian.py:225
-msgid "Depends lists bash-shlib but sources do not use it"
-msgstr "Depends 列出了 bash-shlib 但源碼未使用"
-
-#: src/lint/debian.py:227
-msgid "Drop bash-shlib from Depends unless scripts `. shlib` / shlib-import."
-msgstr "除非腳本 `. shlib` / shlib-import，否則從 Depends 去掉 bash-shlib。"
-
-#: src/lint/debian.py:237
-msgid "Priority: extra is deprecated"
-msgstr "Priority: extra 已棄用"
-
-#: src/lint/debian.py:239
-msgid "Priority: optional (run `zfr ize` to fix)."
-msgstr "Priority: optional（運行 `zfr ize` 修復）。"
-
-#: src/lint/debian.py:243
-#, python-format
-msgid "Priority: %s"
-msgstr "優先級: %s"
-
-#: src/lint/debian.py:250
-msgid "extended Description present"
-msgstr "已有擴展 Description"
-
-#: src/lint/debian.py:257
-msgid "Description missing extended paragraph"
-msgstr "Description 缺少擴展段落"
-
-#: src/lint/debian.py:259
-msgid "Add an indented continuation line after the synopsis (run `zfr ize`)."
-msgstr "在簡介後添加縮進續行（運行 `zfr ize`）。"
-
-#: src/lint/docs.py:236
-#, python-format
-msgid "Checker `%s` in `zfr lint`."
-msgstr "`zfr lint` 中的檢查器 `%s`。"
-
-#: src/lint/docs.py:237
-msgid "varies"
-msgstr "視情況而定"
-
-#: src/lint/docs.py:259
+#: src/lint/docs.py:165
 msgid "No Solve mapping"
 msgstr "沒有 Solve 對應"
 
-#: src/lint/docs.py:261
+#: src/lint/docs.py:167
 msgid "This finding has no `zfr ize --only …` shortcut. Follow the fix text (or a broader `zfr ize` if several related gaps exist), then re-lint."
 msgstr "此發現沒有 `zfr ize --only …` 快捷方式。請依修復說明操作（或在相關缺口較多時執行更廣的 `zfr ize`），然後重新 lint。"
 
-#: src/lint/docs.py:272
+#: src/lint/docs.py:176
 msgid "Solve / ize"
 msgstr "修復 / ize"
 
-#: src/lint/docs.py:274
+#: src/lint/docs.py:178
 #, python-format
 msgid ""
 "Clicking Solve runs only: %(targets)s.\n"
@@ -1101,159 +1034,11 @@ msgstr ""
 "等價 CLI：`%(cmd)s`\n"
 "用 `-n` 做乾跑計畫。輸出由 fdmux 擷取（有序的 stdout/stderr）。"
 
-#: src/lint/gitignore.py:94
-msgid "missing root .gitignore"
-msgstr "找不到 Cargo.toml"
+#: src/lint/docs.py:196
+msgid "Detail"
+msgstr "詳情"
 
-#: src/lint/gitignore.py:97
-msgid "Add a root .gitignore covering node_modules/, dist/, and other build artifacts. Component dirs (backend/, web/, …) should get their own .gitignore too."
-msgstr "添加覆蓋 node_modules/、dist/ 及其他構建產物的根 .gitignore。組件目錄（backend/、web/、…）也應有各自的 .gitignore。"
-
-#: src/lint/gitignore.py:107
-msgid "root .gitignore present"
-msgstr "根目錄 .gitignore 存在"
-
-#: src/lint/gitignore.py:116
-#, python-format
-msgid "root .gitignore missing common patterns: %s"
-msgstr "根 .gitignore 缺少常見模式：%s"
-
-#: src/lint/gitignore.py:118
-#, python-format
-msgid "Add %s to the project-root .gitignore."
-msgstr "將 %s 加入項目根 .gitignore。"
-
-#: src/lint/gitignore.py:126
-msgid "root .gitignore covers node_modules/ and dist/"
-msgstr "根 .gitignore 已覆蓋 node_modules/ 與 dist/"
-
-#: src/lint/gitignore.py:136
-#, python-format
-msgid "root .gitignore could also ignore: %s"
-msgstr "根目錄 .gitignore 也可忽略：%s"
-
-#: src/lint/gitignore.py:153
-#, python-format
-msgid "missing %s (component directory exists)"
-msgstr "缺少 %s（組件目錄存在）"
-
-#: src/lint/gitignore.py:155
-#, python-format
-msgid "Add %s covering: %s"
-msgstr "添加覆蓋以下內容的 %s：%s"
-
-#: src/lint/gitignore.py:166
-msgid "%s missing patterns: %s"
-msgstr "找不到 %s"
-
-#: src/lint/gitignore.py:168
-#, python-format
-msgid "Add to %s: %s"
-msgstr "向 %s 加入：%s"
-
-#: src/lint/gitignore.py:176
-#, python-format
-msgid "%s covers required patterns"
-msgstr "%s 已覆蓋所需模式"
-
-#: src/lint/hardcoded.py:161
-msgid "zfr CLI package uses configure_file wrappers for install paths"
-msgstr "zfr CLI 套件使用 configure_file 包裝器處理安裝路徑"
-
-#: src/lint/hardcoded.py:191
-#, python-format
-msgid "hardcoded install path %(sample)s in %(rel)s"
-msgstr "%(rel)s 中硬編碼了安裝路徑 %(sample)s"
-
-#: src/lint/hardcoded.py:196 src/lint/i18n_check.py:289
-#: src/lint/i18n_check.py:327 src/lint/i18n_check.py:345
-#: src/lint/leftovers.py:127 src/lint/template.py:194 src/lint/template.py:209
-#: src/lint/template.py:215
-#, python-format
-msgid " (+%d more)"
-msgstr " （另 +%d 則）"
-
-#: src/lint/hardcoded.py:205
-msgid "Replace with meson configure_file placeholders (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): rename to *.in and run `zfr ize`."
-msgstr "替換為 meson configure_file 佔位符（@PREFIX@、@DATADIR@、@BINDIR@、@LIBDIR@、@LOCALEDIR@、@PKGDATADIR@）：重新命名為 *.in 並執行 `zfr ize`。"
-
-#: src/lint/hardcoded.py:219
-#, python-format
-msgid "hardcoded version %(sample)s in %(rel)s"
-msgstr "%(rel)s 中硬編碼了版本 %(sample)s"
-
-#: src/lint/hardcoded.py:224
-msgid "Use @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h (C/C++). Run `zfr ize`."
-msgstr "使用 @VERSION@（指令碼 → *.in + configure_file）或 config.h 中的 PROJECT_VERSION（C/C++）。執行 `zfr ize`。"
-
-#: src/lint/hardcoded.py:236
-msgid "no hardcoded install paths or project version strings in sources"
-msgstr "原始碼中無硬編碼的安裝路徑或專案版本字串"
-
-#: src/lint/i18n_check.py:62
-#, python-format
-msgid "l10n level %s: no locale coverage required"
-msgstr "l10n 級別 %s：不要求語系涵蓋"
-
-#: src/lint/i18n_check.py:71
-#, python-format
-msgid "l10n level %(level)s (%(count)d locales)"
-msgstr "l10n 級別 %(level)s（%(count)d 個語系）"
-
-#: src/lint/i18n_check.py:84
-msgid "no po/ directory (optional unless the project uses gettext)"
-msgstr "沒有 po/ 目錄（除非專案使用 gettext，否則可選）"
-
-#: src/lint/i18n_check.py:85
-#, python-format
-msgid "If the app is translated, add po/ with LINGUAS + *.po and i18n.gettext() in meson.build. Required locales at %(level)s: %(locales)s (source language %(source)s)."
-msgstr "若應用程式已翻譯，請新增含 LINGUAS + *.po 的 po/，並在 meson.build 中呼叫 i18n.gettext()。%(level)s 所需語系：%(locales)s（來源語言 %(source)s）。"
-
-#: src/lint/i18n_check.py:103
-msgid "po/ exists but po/LINGUAS is missing or empty"
-msgstr "已有 po/ 但 po/LINGUAS 缺失或為空"
-
-#: src/lint/i18n_check.py:105
-#, python-format
-msgid ""
-"Create po/LINGUAS listing at least:\n"
-"%(locales)s\n"
-"(English/%(source)s is the msgid source and is not listed.)"
-msgstr ""
-"建立 po/LINGUAS，至少列出：\n"
-"%(locales)s\n"
-"（英語/%(source)s 是 msgid 來源語言，不列入清單。）"
-
-#: src/lint/i18n_check.py:124
-#, python-format
-msgid "po/LINGUAS missing %(level)s locale(s): %(locales)s"
-msgstr "po/LINGUAS 缺少 %(level)s 語系：%(locales)s"
-
-#: src/lint/i18n_check.py:127
-#, python-format
-msgid "Level %(level)s requires primaries: %(locales)s (source %(source)s; legacy es→es_MX, pt→pt_BR). Run `zfr i18n -b` to auto-generate child locales."
-msgstr "級別 %(level)s 需要：%(locales)s（來源語言 %(source)s；zh-cn→zh_CN, zh-tw→zh_TW）。將缺失列附加到 LINGUAS，並新增對應的 po/<locale>.po。"
-
-#: src/lint/i18n_check.py:142
-#, python-format
-msgid "po/LINGUAS covers %s primary locale set"
-msgstr "po/LINGUAS 涵蓋 %s 語系集合"
-
-#: src/lint/i18n_check.py:159
-#, python-format
-msgid "LINGUAS entries without po/<locale>.po: %s"
-msgstr "沒有 po/<locale>.po 的 LINGUAS 條目：%s"
-
-#: src/lint/i18n_check.py:161
-msgid "For each locale: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U --no-wrap po/<locale>.po <domain>.pot"
-msgstr "對每個語系執行：msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U po/<locale>.po <domain>.pot"
-
-#: src/lint/i18n_check.py:177
-#, python-format
-msgid "%(level)s locale .po files present (%(count)d)"
-msgstr "已有 %(level)s 語系 .po 檔（%(count)d）"
-
-#: src/lint/i18n_check.py:198
+#: src/lint/i18n_check.py:58
 msgid ""
 "Prefer `poedit` for catalog updates (no custom patch scripts). Translate new msgids yourself, then batch-apply:\n"
 "  poedit -l ab,de,fg <<EOT\n"
@@ -1269,436 +1054,15 @@ msgstr ""
 "  EOT\n"
 "整篇 README/man（adoc）可用帶 http-proxy http://localhost:8118 的 `googletranslator`；不要用於 gettext。"
 
-#: src/lint/i18n_check.py:238
+#: src/lint/i18n_check.py:131
 #, python-format
 msgid "%d empty"
 msgstr "%d 條為空"
 
-#: src/lint/i18n_check.py:240
+#: src/lint/i18n_check.py:133
 #, python-format
 msgid "%d omitted msgid-copy"
 msgstr "%d 條為省略的 msgid 副本"
-
-#: src/lint/i18n_check.py:254
-#, python-format
-msgid "gettext catalogs use line wrapping: %s"
-msgstr "gettext 目錄使用了換行摺疊：%s"
-
-#: src/lint/i18n_check.py:256
-msgid "Run `zfr ize` (ZI0016) or `msgcat --no-wrap -o file.po file.po` on each catalog; use msgmerge --no-wrap when updating from .pot."
-msgstr "對每個目錄運行 `zfr ize`（ZI0016）或 `msgcat --no-wrap -o file.po file.po`；從 .pot 更新時使用 msgmerge --no-wrap。"
-
-#: src/lint/i18n_check.py:265
-msgid "gettext catalogs use --no-wrap (no line wrapping)"
-msgstr "gettext 目錄使用 --no-wrap（不換行摺疊）"
-
-#: src/lint/i18n_check.py:274
-#, python-format
-msgid " (%d packaging field/snippet msgids are keep-English and not counted)"
-msgstr "（%d 條打包欄位/片段 msgid 保持英文且不計入）"
-
-#: src/lint/i18n_check.py:284
-#, python-format
-msgid "gettext catalog(s) have empty msgstr or omitted translations: %s"
-msgstr "gettext 目錄存在空 msgstr 或省略的翻譯：%s"
-
-#: src/lint/i18n_check.py:293
-#, python-format
-msgid "Empty msgstr and msgstr identical to msgid are omissions when a primary locale (zh_CN) translated the same msgid. Packaging field literals and code snippets that zh_CN also leaves in English do not need translation. %(poedit)s"
-msgstr "當主語言（zh_CN）已翻譯同一 msgid 時，空 msgstr 以及與 msgid 完全相同的 msgstr 視為省略。zh_CN 也保持英文的打包欄位字面量與程式碼片段無需翻譯。%(poedit)s"
-
-#: src/lint/i18n_check.py:306
-#, python-format
-msgid "gettext catalog(s) effectively untranslated (≤20%%): %s"
-msgstr "gettext 目錄實質上未翻譯（≤20%%）：%s"
-
-#: src/lint/i18n_check.py:309
-#, python-format
-msgid "Empty msgstr and msgid→msgstr copies count as untranslated (English variants en_AU/en_GB/… are exempt when msgid is English). At ≤20%% completion, rewrite the whole .po by hand — do not write patch/sed scripts. %(poedit)s"
-msgstr "空 msgstr 以及 msgid→msgstr 的照抄計為未翻譯（當 msgid 為英文時，英語變體 en_AU/en_GB/… 可豁免）。完成度 ≤20%% 時，請手工重寫整個 .po —— 不要寫修補/sed 指令碼。%(poedit)s"
-
-#: src/lint/i18n_check.py:321
-#, python-format
-msgid "gettext catalogs have usable translation coverage (%s)"
-msgstr "gettext 目錄使用了換行摺疊：%s"
-
-#: src/lint/i18n_check.py:339
-#, python-format
-msgid "gettext catalogs above 20%% completion (%s)"
-msgstr "gettext 目錄使用了換行摺疊：%s"
-
-#: src/lint/i18n_check.py:382
-#, python-format
-msgid "missing whole-document man translations for %(level)s: %(files)s"
-msgstr "缺少 %(level)s 的整篇手冊翻譯：%(files)s"
-
-#: src/lint/i18n_check.py:385
-#, python-format
-msgid "Hand-translate man/<locale>/<name>.adoc (full document, not po4a). %(level)s requires: %(locales)s."
-msgstr "手動翻譯 docs/<locale>/<name>.adoc（整篇文件，不要用 po4a）。%(level)s 需要：%(locales)s。"
-
-#: src/lint/i18n_check.py:395
-#, python-format
-msgid "%s whole-document man translations present"
-msgstr "已有 %s 整篇手冊翻譯"
-
-#: src/lint/i18n_check.py:404
-#, python-format
-msgid "man translation still contains the English Name line: %s"
-msgstr "手冊譯文仍含英文 Name 列：%s"
-
-#: src/lint/i18n_check.py:407
-msgid "Translate the Name line; do not leave the English wording. For long adoc, googletranslator with http-proxy http://localhost:8118 can help (not for gettext)."
-msgstr "請翻譯 Name 行；不要保留英文原文。長篇 adoc 可用帶 http-proxy http://localhost:8118 的 googletranslator（不適用於 gettext）。"
-
-#: src/lint/i18n_check.py:417
-msgid "no po/: man locale translations not required"
-msgstr "無 po/：不要求 man 語言環境譯文"
-
-#: src/lint/identity.py:57
-#, python-format
-msgid "%(label)s is %(val)r, expected %(expected)r (directory name)"
-msgstr "%(label)s 為 %(val)r，期望 %(expected)r（目錄名）"
-
-#: src/lint/identity.py:60
-#, python-format
-msgid "Set %(label)s to %(expected)r, or rename the directory. Use `zfr rename %(expected)s` if leftover template names remain."
-msgstr "將 %(label)s 設為 %(expected)r，或重新命名目錄。若仍有範本殘留名稱，請使用 `zfr rename %(expected)s`。"
-
-#: src/lint/identity.py:66
-#, python-format
-msgid "%(label)s=%(val)s"
-msgstr "%(label)s=%(val)s"
-
-#: src/lint/identity.py:69
-#, python-format
-msgid "meson project name=%s"
-msgstr "meson 專案名=%s"
-
-#: src/lint/identity.py:75
-#, python-format
-msgid "debian Source=%(source)r != meson project=%(meson)r"
-msgstr "debian Source=%(source)r != meson 專案=%(meson)r"
-
-#: src/lint/identity.py:78
-msgid "Keep Source, Package, and meson project() name identical."
-msgstr "保持 Source、Package 與 meson project() 名稱一致。"
-
-#: src/lint/identity.py:82
-#, python-format
-msgid "Source=%s"
-msgstr "Source=%s"
-
-#: src/lint/identity.py:95
-#, python-format
-msgid "spec Name=%(spec)r != debian/meson name %(want)r"
-msgstr "spec Name=%(spec)r != debian/meson 名稱 %(want)r"
-
-#: src/lint/identity.py:99
-#, python-format
-msgid "Set Name: %s in the spec (same as debian Source)."
-msgstr "在 spec 中設定 Name: %s（與 debian Source 相同）。"
-
-#: src/lint/identity.py:103
-#, python-format
-msgid "spec Name=%s"
-msgstr "spec Name=%s"
-
-#: src/lint/lang_bits.py:31
-#, python-format
-msgid "legacy example module %s; use commons or a specific name"
-msgstr "過時的範例模組 %s；請改用 commons 或具體名稱"
-
-#: src/lint/lang_bits.py:33
-msgid "Rename to src/commons.* (template convention) or a project-specific module name."
-msgstr "重新命名為 src/commons.*（範本慣例）或專案專用模組名。"
-
-#: src/lint/lang_bits.py:44
-#, python-format
-msgid "%s is only a template example; can be removed if unnecessary"
-msgstr "%s 只是共用輔助程式的範本示例"
-
-#: src/lint/lang_bits.py:46
-msgid "commons.* is only a template example for shared helpers and can be removed if unnecessary. Prefer a concrete module name in real projects (e.g. stream_copy.py, bulk.h). clib/cpplib keep lib.c/lib.cpp as their shared library entry."
-msgstr "common_lib / commons 表示「提取可重用部分」，但檔名應當具體。在實際專案中請重新命名為明確的模組（例如 stream_copy.py、bulk.h）。clib/cpplib 仍以 lib.c/lib.cpp 作為共享函式庫入口。"
-
-#: src/lint/layout.py:35
-msgid "Add a top-level meson.build with project(...)."
-msgstr "在頂層新增含 project(...) 的 meson.build。"
-
-#: src/lint/layout.py:36
-msgid "Run `zfr ize` (or `zfr create`) to install the standard AGPL-3.0 LICENSE."
-msgstr "執行 `zfr ize`（或 `zfr create`）以安裝標準 AGPL-3.0 LICENSE。"
-
-#: src/lint/layout.py:37
-msgid "Add README.md describing this project."
-msgstr "新增描述本專案的 README.md。"
-
-#: src/lint/layout.py:38
-msgid "Add debian/ packaging (copy debian/ from the language template)."
-msgstr "新增 debian/ 打包（從該語言範本複製 debian/）。"
-
-#: src/lint/layout.py:39
-msgid "Add debian/changelog (zfr create writes one; or use dch)."
-msgstr "新增 debian/changelog（zfr create 會寫入一份；也可用 dch）。"
-
-#: src/lint/layout.py:40
-msgid "Add debian/copyright in machine-readable format, License: AGPL-3+."
-msgstr "新增機器可讀格式的 debian/copyright，License: AGPL-3+。"
-
-#: src/lint/layout.py:41
-msgid "Add debian/rules using dh --buildsystem=meson --builddirectory=debian/build."
-msgstr "新增使用 dh --buildsystem=meson --builddirectory=debian/build 的 debian/rules。"
-
-#: src/lint/layout.py:42
-msgid "Add debian/source/format (typically '3.0 (native)')."
-msgstr "新增 debian/source/format（通常為 '3.0 (native)'）。"
-
-#: src/lint/layout.py:46 src/lint/layout.py:55
-#, python-format
-msgid "present: %s"
-msgstr "已存在: %s"
-
-#: src/lint/layout.py:49 src/lint/layout.py:62
-#, python-format
-msgid "missing %s"
-msgstr "找不到 %s"
-
-#: src/lint/layout.py:65
-msgid "Add README-zh_CN.md (Simplified Chinese summary), matching other zephyr templates (legacy README-zh.md was renamed)."
-msgstr "新增 README-zh.md（中文摘要），與其他 zephyr 範本一致。"
-
-#: src/lint/layout.py:74
-#, python-format
-msgid "AsciiDoc man sources: %s"
-msgstr "AsciiDoc 手冊原始檔: %s"
-
-#: src/lint/layout.py:81
-msgid "no man/*.adoc man page source"
-msgstr "沒有 docs/*.adoc 手冊頁原始檔"
-
-#: src/lint/layout.py:83
-msgid "Add man/<puff>.adoc and a meson custom_target with asciidoctor -b manpage (see any language template)."
-msgstr "新增 docs/<puff>.adoc，並以 asciidoctor -b manpage 建立 meson custom_target（請參考任一語言範本）。"
-
-#: src/lint/layout.py:108
-#, python-format
-msgid "bash completion: %s"
-msgstr "bash 補全: %s"
-
-#: src/lint/layout.py:119
-msgid "no *.bash bash-completion script at project root"
-msgstr "專案根目錄沒有 *.bash 的 bash-completion 指令稿"
-
-#: src/lint/layout.py:121
-msgid "Add <puff>.bash (or completions/<puff>.in) and install it to datadir/bash-completion/completions renamed to the command name (see meson.build in the template)."
-msgstr "新增 <puff>.bash，安裝到 datadir/bash-completion/completions 並重新命名為命令名稱（見範本中的 meson.build）。"
-
-#: src/lint/layout.py:129
-msgid "VERSION file present"
-msgstr "已有 VERSION 檔案"
-
-#: src/lint/layout.py:135
-msgid "no VERSION file (changelog snapshot for tarball builds)"
-msgstr "沒有 VERSION 檔案（供 tarball 建置使用的 changelog 快照）"
-
-#: src/lint/layout.py:137
-msgid "Create VERSION with the latest debian/changelog version (one line). Run `zfr ize` for `.githooks/pre-commit`, then `git config core.hooksPath .githooks`."
-msgstr "以最新的 debian/changelog 版本建立 VERSION（一行）。啟用 .githooks/pre-commit：git config core.hooksPath .githooks"
-
-#: src/lint/layout.py:232
-msgid "no .githooks/pre-commit to sync VERSION from debian/changelog"
-msgstr "沒有用來從 debian/changelog 同步 VERSION 的 .githooks/pre-commit"
-
-#: src/lint/layout.py:234
-msgid "Run `zfr ize` (or `zfr create`) to install `.githooks/pre-commit` and set `git config core.hooksPath .githooks`. The hook syncs VERSION from debian/changelog."
-msgstr "執行 `zfr ize`（或 `zfr create`）以安裝 `.githooks/pre-commit` 並設定 `git config core.hooksPath .githooks`。該掛鉤會從 debian/changelog 同步 VERSION。"
-
-#: src/lint/layout.py:246
-#, python-format
-msgid "pre-commit syncs VERSION from debian/changelog (%s)"
-msgstr "pre-commit 已從 debian/changelog 同步 VERSION（%s）"
-
-#: src/lint/layout.py:254
-#, python-format
-msgid "%s exists but does not sync VERSION from debian/changelog"
-msgstr "%s 存在，但未從 debian/changelog 同步 VERSION"
-
-#: src/lint/layout.py:256
-msgid "Run `zfr ize` to reset the standard pre-commit hook (reads debian/changelog, writes VERSION)."
-msgstr "執行 `zfr ize` 以重設標準 pre-commit 掛鉤（讀取 debian/changelog，寫入 VERSION）。"
-
-#: src/lint/leftovers.py:49
-#, python-format
-msgid "%s keeps the template placeholder banner (apps must rewrite it)"
-msgstr "%s 仍保留範本佔位橫幅（應用程式必須改寫）"
-
-#: src/lint/leftovers.py:52
-msgid "After `zfr create`/`zfr rename`, rewrite this README and remove the generated-from-template banner. Templates should keep this banner."
-msgstr "在 `zfr create`/`zfr rename` 之後，改寫此 README 並移除 generated-from-template 橫幅。範本應保留該橫幅。"
-
-#: src/lint/leftovers.py:61
-#, python-format
-msgid "%s still has the template placeholder banner"
-msgstr "%s 仍帶有範本佔位橫幅"
-
-#: src/lint/leftovers.py:64
-#, python-format
-msgid "Rewrite %s for this project. Remove the generated-from-template banner and describe the real commands, build, and license."
-msgstr "為本專案改寫 %s。移除 generated-from-template 橫幅，並說明實際命令、建置與授權。"
-
-#: src/lint/leftovers.py:69
-#, python-format
-msgid "%s has no template banner"
-msgstr "%s 沒有範本橫幅"
-
-#: src/lint/leftovers.py:101
-#, python-format
-msgid "%s tree may contain zephyr/some_puff1 placeholders (expected)"
-msgstr "%s 樹中可能含有 zephyr/some_puff1 佔位符（符合預期）"
-
-#: src/lint/leftovers.py:132
-#, python-format
-msgid "found %(hits)d leftover template token(s) (zephyr/%(token)s): %(preview)s%(more)s"
-msgstr "發現 %(hits)d 個殘留範本標記（zephyr/%(token)s）：%(preview)s%(more)s"
-
-#: src/lint/leftovers.py:134
-msgid "Run `zfr rename <project> [puff ...]` or replace remaining zephyr/some_puff1 identifiers. After create, leftover tokens mean instantiation failed."
-msgstr "執行 `zfr rename <project> [puff ...]`，或取代剩餘的 zephyr/some_puff1 識別符。建立之後若仍有殘留標記，代表實體化失敗。"
-
-#: src/lint/leftovers.py:138
-msgid "no leftover zephyr/some_puff1 tokens"
-msgstr "沒有殘留的 zephyr/some_puff1 標記"
-
-#: src/lint/meson.py:41
-msgid "project() present"
-msgstr "已存在 project()"
-
-#: src/lint/meson.py:47
-msgid "meson.build has no project() call"
-msgstr "meson.build 中沒有 project() 呼叫"
-
-#: src/lint/meson.py:49
-msgid "project() must be the first Meson call. Copy the header from the language template."
-msgstr "project() 必須是第一個 Meson 呼叫。請從語言範本複製檔頭。"
-
-#: src/lint/meson.py:54
-#, python-format
-msgid "license %s"
-msgstr "授權 %s"
-
-#: src/lint/meson.py:60
-msgid "meson license is not AGPL-3.0-or-later"
-msgstr "meson 授權不是 AGPL-3.0-or-later"
-
-#: src/lint/meson.py:63
-#, python-format
-msgid "Set license: '%s' in project()."
-msgstr "在 project() 中設定 license: '%s'。"
-
-#: src/lint/meson.py:69
-#, python-format
-msgid "%s set"
-msgstr "已設定 %s"
-
-#: src/lint/meson.py:75
-#, python-format
-msgid "missing %s (used for man pages)"
-msgstr "缺少 %s（用於手冊頁）"
-
-#: src/lint/meson.py:77
-#, python-format
-msgid "Set %s next to project(), then pass -a project-author/email/year to asciidoctor."
-msgstr "在 project() 旁邊設定 %s，再把 -a project-author/email/year 傳給 asciidoctor。"
-
-#: src/lint/meson.py:82
-msgid "version uses `zfr version`"
-msgstr "版本採用 `zfr version`"
-
-#: src/lint/meson.py:88
-msgid "version still uses inline git describe; zephyr style is `zfr version`"
-msgstr "版本仍使用內嵌 git describe；zephyr 風格是 `zfr version`"
-
-#: src/lint/meson.py:91
-msgid ""
-"In project(version: run_command(...)), prefer:\n"
-"  v=$(zfr version 2>/dev/null || true)\n"
-"  with fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
-"See bash/meson.build in the zephyr tree."
-msgstr ""
-"在 project(version: run_command(...)) 中優先使用：\n"
-"  v=$(zfr version 2>/dev/null || true)\n"
-"  並保留後援 v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
-"請見 zephyr 樹中的 bash/meson.build。"
-
-#: src/lint/meson.py:102
-msgid "could not find `zfr version` or git describe in project version"
-msgstr "在專案版本中找不到 `zfr version` 或 git describe"
-
-#: src/lint/meson.py:104
-msgid "Use `zfr version` for project() version (see bash/meson.build)."
-msgstr "以 `zfr version` 作為 project() 的版本（見 bash/meson.build）。"
-
-#: src/lint/meson.py:109
-msgid "0.0.0 fallback present"
-msgstr "已有 0.0.0 後援"
-
-#: src/lint/meson.py:115
-msgid "no explicit 0.0.0 fallback for missing git/VERSION"
-msgstr "缺少 git/VERSION 時沒有明確的 0.0.0 後援"
-
-#: src/lint/meson.py:117
-msgid "Keep fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
-msgstr "保留後援 v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
-
-#: src/lint/meson.py:122
-msgid "asciidoctor man pages"
-msgstr "asciidoctor 手冊頁"
-
-#: src/lint/meson.py:128
-msgid "meson.build does not invoke asciidoctor"
-msgstr "meson.build 未呼叫 asciidoctor"
-
-#: src/lint/meson.py:130
-msgid "find_program('asciidoctor') and custom_target(..., '-b', 'manpage', ...)."
-msgstr "使用 find_program('asciidoctor') 與 custom_target(..., '-b', 'manpage', ...)。"
-
-#: src/lint/meson.py:135
-msgid "run_target look present"
-msgstr "已存在 run_target look"
-
-#: src/lint/meson.py:141
-msgid "no run_target('look') DESTDIR preview"
-msgstr "沒有 run_target('look') 的 DESTDIR 預覽"
-
-#: src/lint/meson.py:143
-msgid "Add run_target look that meson install's into a tempdir and runs tree (see templates)."
-msgstr "新增 run_target look：將 meson install 裝進暫存目錄並執行 tree（見範本）。"
-
-#: src/lint/meson.py:148
-msgid "installs bash-completion"
-msgstr "會安裝 bash-completion"
-
-#: src/lint/meson.py:154
-msgid "does not install bash-completion"
-msgstr "未安裝 bash-completion"
-
-#: src/lint/meson.py:156
-msgid "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
-msgstr "請使用 install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
-
-#: src/lint/meson.py:168
-#, python-format
-msgid "meson.build has %s foreach puff man loops; keep exactly one"
-msgstr "meson.build 有 %s 個 foreach puff man 循環；應只保留一個"
-
-#: src/lint/meson.py:170
-msgid "Merge into a single `foreach puff : puffs` (or apps.keys()) loop. `zfr ize` consolidates duplicate puffs foreach blocks (legacy man_puffs is rewritten to puffs)."
-msgstr "合併爲單個 `foreach puff : man_puffs`（或 apps.keys()）循環。`zfr ize` 會合並重復的 man_puffs foreach 塊。"
-
-#: src/lint/meson.py:180
-msgid "single foreach puff man loop"
-msgstr "單個 foreach puff man 循環"
 
 #: src/lint/report.py:111
 msgid "FAIL"
@@ -1804,19 +1168,423 @@ msgstr "提示：修改後請在專案（或其子目錄）中重新執行 `zfr 
 msgid "AI hint: if the user requested this lint, also update debian/changelog and create verbose commits for the dirty working tree."
 msgstr "AI 提示：若用戶要求執行此 lint，請同時更新 debian/changelog，並對髒工作樹創建詳細說明的提交。"
 
-#: src/lint/rpm.py:26
+#: src/lint/rules/ZL0001/rule.py:62
+#, python-format
+msgid "Split or extract cohesive sections (a package subdirectory %(subdir)s with a thin %(rel)s entry point is one option, e.g. %(example)s; externalizing helpers without a subdirectory is also fine when that fits)."
+msgstr "拆分或抽出內聚部分（一種做法是建立套件子目錄 %(subdir)s，並保留較薄的 %(rel)s 入口，例如 %(example)s；若合適，不建子目錄而把輔助函式外置也可以）。"
+
+#: src/lint/rules/ZL0001/rule.py:117
+#, python-format
+msgid "%(rel)s is %(lines)d lines (>%(limit)d); file is very long"
+msgstr "%(rel)s 有 %(lines)d 行（>%(limit)d）；檔案過長"
+
+#: src/lint/rules/ZL0001/rule.py:129
+#, python-format
+msgid "%(rel)s is %(lines)d lines (>%(limit)d); consider splitting soon"
+msgstr "%(rel)s 有 %(lines)d 行（>%(limit)d）；建議盡快模組化"
+
+#: src/lint/rules/ZL0001/rule.py:141
+msgid "no source files exceed length thresholds"
+msgstr "沒有原始檔超過長度閾值"
+
+#: src/lint/rules/ZL0002/rule.py:36
+msgid "no oversized source files"
+msgstr "沒有過長的原始檔"
+
+#: src/lint/rules/ZL0003/rule.py:37
+msgid "Add a top-level meson.build with project(...)."
+msgstr "在頂層新增含 project(...) 的 meson.build。"
+
+#: src/lint/rules/ZL0003/rule.py:38
+msgid "Run `zfr ize` (or `zfr create`) to install the standard AGPL-3.0 LICENSE."
+msgstr "執行 `zfr ize`（或 `zfr create`）以安裝標準 AGPL-3.0 LICENSE。"
+
+#: src/lint/rules/ZL0003/rule.py:39
+msgid "Add README.md describing this project."
+msgstr "新增描述本專案的 README.md。"
+
+#: src/lint/rules/ZL0003/rule.py:40
+msgid "Add debian/ packaging (copy debian/ from the language template)."
+msgstr "新增 debian/ 打包（從該語言範本複製 debian/）。"
+
+#: src/lint/rules/ZL0003/rule.py:41
+msgid "Add debian/changelog (zfr create writes one; or use dch)."
+msgstr "新增 debian/changelog（zfr create 會寫入一份；也可用 dch）。"
+
+#: src/lint/rules/ZL0003/rule.py:42
+msgid "Add debian/copyright in machine-readable format, License: AGPL-3+."
+msgstr "新增機器可讀格式的 debian/copyright，License: AGPL-3+。"
+
+#: src/lint/rules/ZL0003/rule.py:43
+msgid "Add debian/rules using dh --buildsystem=meson --builddirectory=debian/build."
+msgstr "新增使用 dh --buildsystem=meson --builddirectory=debian/build 的 debian/rules。"
+
+#: src/lint/rules/ZL0003/rule.py:44
+msgid "Add debian/source/format (typically '3.0 (native)')."
+msgstr "新增 debian/source/format（通常為 '3.0 (native)'）。"
+
+#: src/lint/rules/ZL0003/rule.py:49 src/lint/rules/ZL0003/rule.py:58
+#, python-format
+msgid "present: %s"
+msgstr "已存在: %s"
+
+#: src/lint/rules/ZL0003/rule.py:52 src/lint/rules/ZL0003/rule.py:65
+#, python-format
+msgid "missing %s"
+msgstr "找不到 %s"
+
+#: src/lint/rules/ZL0003/rule.py:68
+msgid "Add README-zh_CN.md (Simplified Chinese summary), matching other zephyr templates (legacy README-zh.md was renamed)."
+msgstr "新增 README-zh.md（中文摘要），與其他 zephyr 範本一致。"
+
+#: src/lint/rules/ZL0004/rule.py:41
+#, python-format
+msgid "AsciiDoc man sources: %s"
+msgstr "AsciiDoc 手冊原始檔: %s"
+
+#: src/lint/rules/ZL0004/rule.py:49
+msgid "no man/*.adoc man page source"
+msgstr "沒有 docs/*.adoc 手冊頁原始檔"
+
+#: src/lint/rules/ZL0004/rule.py:52
+msgid "Add man/<puff>.adoc and a meson custom_target with asciidoctor -b manpage (see any language template)."
+msgstr "新增 docs/<puff>.adoc，並以 asciidoctor -b manpage 建立 meson custom_target（請參考任一語言範本）。"
+
+#: src/lint/rules/ZL0005/rule.py:56
+#, python-format
+msgid "bash completion: %s"
+msgstr "bash 補全: %s"
+
+#: src/lint/rules/ZL0005/rule.py:69
+msgid "no *.bash bash-completion script at project root"
+msgstr "專案根目錄沒有 *.bash 的 bash-completion 指令稿"
+
+#: src/lint/rules/ZL0005/rule.py:71
+msgid "Add <puff>.bash (or completions/<puff>.in) and install it to datadir/bash-completion/completions renamed to the command name (see meson.build in the template)."
+msgstr "新增 <puff>.bash，安裝到 datadir/bash-completion/completions 並重新命名為命令名稱（見範本中的 meson.build）。"
+
+#: src/lint/rules/ZL0006/rule.py:36
+msgid "VERSION file present"
+msgstr "已有 VERSION 檔案"
+
+#: src/lint/rules/ZL0006/rule.py:41
+msgid "no VERSION file (changelog snapshot for tarball builds)"
+msgstr "沒有 VERSION 檔案（供 tarball 建置使用的 changelog 快照）"
+
+#: src/lint/rules/ZL0006/rule.py:44
+msgid "Create VERSION with the latest debian/changelog version (one line). Run `zfr ize` for `.githooks/pre-commit`, then `git config core.hooksPath .githooks`."
+msgstr "以最新的 debian/changelog 版本建立 VERSION（一行）。啟用 .githooks/pre-commit：git config core.hooksPath .githooks"
+
+#: src/lint/rules/ZL0007/rule.py:74
+msgid "no .githooks/pre-commit to sync VERSION from debian/changelog"
+msgstr "沒有用來從 debian/changelog 同步 VERSION 的 .githooks/pre-commit"
+
+#: src/lint/rules/ZL0007/rule.py:77
+msgid "Run `zfr ize` (or `zfr create`) to install `.githooks/pre-commit` and set `git config core.hooksPath .githooks`. The hook syncs VERSION from debian/changelog."
+msgstr "執行 `zfr ize`（或 `zfr create`）以安裝 `.githooks/pre-commit` 並設定 `git config core.hooksPath .githooks`。該掛鉤會從 debian/changelog 同步 VERSION。"
+
+#: src/lint/rules/ZL0007/rule.py:90
+#, python-format
+msgid "pre-commit syncs VERSION from debian/changelog (%s)"
+msgstr "pre-commit 已從 debian/changelog 同步 VERSION（%s）"
+
+#: src/lint/rules/ZL0007/rule.py:98
+#, python-format
+msgid "%s exists but does not sync VERSION from debian/changelog"
+msgstr "%s 存在，但未從 debian/changelog 同步 VERSION"
+
+#: src/lint/rules/ZL0007/rule.py:101
+msgid "Run `zfr ize` to reset the standard pre-commit hook (reads debian/changelog, writes VERSION)."
+msgstr "執行 `zfr ize` 以重設標準 pre-commit 掛鉤（讀取 debian/changelog，寫入 VERSION）。"
+
+#: src/lint/rules/ZL0008/rule.py:43
+#, python-format
+msgid "Build-Depends has %s"
+msgstr "Build-Depends 已列入 %s"
+
+#: src/lint/rules/ZL0008/rule.py:49
+#, python-format
+msgid "Build-Depends missing %s"
+msgstr "Build-Depends 未列出 %s"
+
+#: src/lint/rules/ZL0008/rule.py:51
+#, python-format
+msgid "Add %s to Build-Depends (zephyr packages build with Meson + AsciiDoc man pages)."
+msgstr "請將 %s 列入 Build-Depends（zephyr 套件以 Meson 建置，並用 AsciiDoc 產出手冊頁）。"
+
+#: src/lint/rules/ZL0009/rule.py:39
+msgid "debhelper-compat present"
+msgstr "已包含 debhelper-compat"
+
+#: src/lint/rules/ZL0009/rule.py:44
+msgid "Build-Depends missing debhelper-compat (= 13)"
+msgstr "Build-Depends 未列出 debhelper-compat (= 13)"
+
+#: src/lint/rules/ZL0009/rule.py:46
+msgid "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
+msgstr "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
+
+#: src/lint/rules/ZL0010/rule.py:47
+msgid "Package stanza missing Architecture"
+msgstr "Package 段落未標 Architecture"
+
+#: src/lint/rules/ZL0010/rule.py:49
+msgid "Architecture: all  (scripts) or any (compiled)."
+msgstr "Architecture: all  （指令稿）或 any（編譯程式）。"
+
+#: src/lint/rules/ZL0010/rule.py:58
+#, python-format
+msgid "Architecture: %s (bash + Meson executable)"
+msgstr "Architecture: %s（bash + Meson executable）"
+
+#: src/lint/rules/ZL0010/rule.py:66
+#, python-format
+msgid "bash packages should be Architecture: all (got %s)"
+msgstr "bash 套件應為 Architecture: all（實際得到 %s）"
+
+#: src/lint/rules/ZL0010/rule.py:68
+msgid "Architecture: all"
+msgstr "Architecture: all"
+
+#: src/lint/rules/ZL0010/rule.py:76
+#, python-format
+msgid "%s packages are usually Architecture: any (got all)"
+msgstr "%s 套件一般應為 Architecture: any（實際得到 all）"
+
+#: src/lint/rules/ZL0010/rule.py:78 src/lint/rules/ZL0011/rule.py:53
+msgid "Architecture: any"
+msgstr "Architecture: any"
+
+#: src/lint/rules/ZL0010/rule.py:84
+#, python-format
+msgid "Architecture: %s"
+msgstr "欄位 Architecture: %s"
+
+#: src/lint/rules/ZL0011/rule.py:48
+msgid "Architecture: all but Meson has executable(); ELF binaries need Architecture: any (same class of bug as RPM BuildArch: noarch)"
+msgstr "Architecture: all 但 Meson 有 executable()；ELF 二進制需要 Architecture: any（與 RPM BuildArch: noarch 同類問題）"
+
+#: src/lint/rules/ZL0012/rule.py:39
+#, python-format
+msgid "Homepage: %s"
+msgstr "欄位 Homepage: %s"
+
+#: src/lint/rules/ZL0012/rule.py:44
+msgid "no Homepage"
+msgstr "缺少 Homepage"
+
+#: src/lint/rules/ZL0012/rule.py:46
+msgid "Set Homepage: to the project URL."
+msgstr "請將 Homepage: 設成專案網址。"
+
+#: src/lint/rules/ZL0013/rule.py:36
+msgid "dh meson debian/build"
+msgstr "已採用 dh meson debian/build"
+
+#: src/lint/rules/ZL0013/rule.py:41
+msgid "debian/rules is not dh --buildsystem=meson --builddirectory=debian/build"
+msgstr "debian/rules 並非 dh --buildsystem=meson --builddirectory=debian/build"
+
+#: src/lint/rules/ZL0013/rule.py:45
+msgid ""
+"Use:\n"
+"#!/usr/bin/make -f\n"
+"\n"
+"%:\n"
+"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
+msgstr ""
+"請使用：\n"
+"#!/usr/bin/make -f\n"
+"\n"
+"%:\n"
+"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
+
+#: src/lint/rules/ZL0014/rule.py:36
+msgid "copyright mentions AGPL"
+msgstr "版權聲明提及 AGPL"
+
+#: src/lint/rules/ZL0014/rule.py:41
+msgid "debian/copyright does not mention AGPL"
+msgstr "debian/copyright 並未提及 AGPL"
+
+#: src/lint/rules/ZL0014/rule.py:43
+msgid "Use the template debian/copyright (License: AGPL-3+)."
+msgstr "使用範本 debian/copyright（License: AGPL-3+）。"
+
+#: src/lint/rules/ZL0015/rule.py:35
+#, python-format
+msgid "source format %s"
+msgstr "原始碼格式 %s"
+
+#: src/lint/rules/ZL0016/rule.py:58
+#, fuzzy, python-format
+msgid "VERSION=%(file)r differs from changelog %(changelog)r; githook will sync on next commit"
+msgstr "VERSION=%(file)r != 變更紀錄 %(changelog)r"
+
+#: src/lint/rules/ZL0016/rule.py:69
+#, python-format
+msgid "VERSION=%(file)r != changelog %(changelog)r"
+msgstr "VERSION=%(file)r != 變更紀錄 %(changelog)r"
+
+#: src/lint/rules/ZL0016/rule.py:73
+msgid "VERSION should match the latest debian/changelog entry (pre-commit hook updates it). Git describe may still differ."
+msgstr "VERSION 應與 debian/changelog 的最新條目一致（pre-commit 掛鉤會更新它）。Git describe 仍可能不同。"
+
+#: src/lint/rules/ZL0016/rule.py:79
+#, python-format
+msgid "VERSION matches changelog %s"
+msgstr "VERSION 與變更紀錄 %s 一致"
+
+#: src/lint/rules/ZL0017/rule.py:48
+msgid "bash-shlib used in sources but missing from Depends"
+msgstr "源碼使用了 bash-shlib 但 Depends 中缺失"
+
+#: src/lint/rules/ZL0017/rule.py:50
+msgid "Depends: bash, bash-shlib, ${misc:Depends}"
+msgstr "Depends: bash, bash-shlib, ${misc:Depends}"
+
+#: src/lint/rules/ZL0017/rule.py:54
+msgid "Depends includes bash-shlib"
+msgstr "Depends 含有 bash-shlib"
+
+#: src/lint/rules/ZL0017/rule.py:60
+msgid "Depends lists bash-shlib but sources do not use it"
+msgstr "Depends 列出了 bash-shlib 但源碼未使用"
+
+#: src/lint/rules/ZL0017/rule.py:62
+msgid "Drop bash-shlib from Depends unless scripts `. shlib` / shlib-import."
+msgstr "除非腳本 `. shlib` / shlib-import，否則從 Depends 去掉 bash-shlib。"
+
+#: src/lint/rules/ZL0018/rule.py:39
+msgid "project() present"
+msgstr "已存在 project()"
+
+#: src/lint/rules/ZL0018/rule.py:44
+msgid "meson.build has no project() call"
+msgstr "meson.build 中沒有 project() 呼叫"
+
+#: src/lint/rules/ZL0018/rule.py:46
+msgid "project() must be the first Meson call. Copy the header from the language template."
+msgstr "project() 必須是第一個 Meson 呼叫。請從語言範本複製檔頭。"
+
+#: src/lint/rules/ZL0019/rule.py:43
+#, python-format
+msgid "license %s"
+msgstr "授權 %s"
+
+#: src/lint/rules/ZL0019/rule.py:48
+msgid "meson license is not AGPL-3.0-or-later"
+msgstr "meson 授權不是 AGPL-3.0-or-later"
+
+#: src/lint/rules/ZL0019/rule.py:51
+#, python-format
+msgid "Set license: '%s' in project()."
+msgstr "在 project() 中設定 license: '%s'。"
+
+#: src/lint/rules/ZL0020/rule.py:41
+#, python-format
+msgid "%s set"
+msgstr "已設定 %s"
+
+#: src/lint/rules/ZL0020/rule.py:47
+#, python-format
+msgid "missing %s (used for man pages)"
+msgstr "缺少 %s（用於手冊頁）"
+
+#: src/lint/rules/ZL0020/rule.py:50
+#, python-format
+msgid "Set %s next to project(), then pass -a project-author/email/year to asciidoctor."
+msgstr "在 project() 旁邊設定 %s，再把 -a project-author/email/year 傳給 asciidoctor。"
+
+#: src/lint/rules/ZL0021/rule.py:42
+msgid "version uses `zfr version`"
+msgstr "版本採用 `zfr version`"
+
+#: src/lint/rules/ZL0021/rule.py:48
+msgid "version still uses inline git describe; zephyr style is `zfr version`"
+msgstr "版本仍使用內嵌 git describe；zephyr 風格是 `zfr version`"
+
+#: src/lint/rules/ZL0021/rule.py:52
+msgid ""
+"In project(version: run_command(...)), prefer:\n"
+"  v=$(zfr version 2>/dev/null || true)\n"
+"  with fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
+"See bash/meson.build in the zephyr tree."
+msgstr ""
+"在 project(version: run_command(...)) 中優先使用：\n"
+"  v=$(zfr version 2>/dev/null || true)\n"
+"  並保留後援 v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
+"請見 zephyr 樹中的 bash/meson.build。"
+
+#: src/lint/rules/ZL0021/rule.py:63
+msgid "could not find `zfr version` or git describe in project version"
+msgstr "在專案版本中找不到 `zfr version` 或 git describe"
+
+#: src/lint/rules/ZL0021/rule.py:65
+msgid "Use `zfr version` for project() version (see bash/meson.build)."
+msgstr "以 `zfr version` 作為 project() 的版本（見 bash/meson.build）。"
+
+#: src/lint/rules/ZL0022/rule.py:40
+msgid "0.0.0 fallback present"
+msgstr "已有 0.0.0 後援"
+
+#: src/lint/rules/ZL0022/rule.py:45
+msgid "no explicit 0.0.0 fallback for missing git/VERSION"
+msgstr "缺少 git/VERSION 時沒有明確的 0.0.0 後援"
+
+#: src/lint/rules/ZL0022/rule.py:47
+msgid "Keep fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
+msgstr "保留後援 v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
+
+#: src/lint/rules/ZL0023/rule.py:39
+msgid "asciidoctor man pages"
+msgstr "asciidoctor 手冊頁"
+
+#: src/lint/rules/ZL0023/rule.py:44
+msgid "meson.build does not invoke asciidoctor"
+msgstr "meson.build 未呼叫 asciidoctor"
+
+#: src/lint/rules/ZL0023/rule.py:46
+msgid "find_program('asciidoctor') and custom_target(..., '-b', 'manpage', ...)."
+msgstr "使用 find_program('asciidoctor') 與 custom_target(..., '-b', 'manpage', ...)。"
+
+#: src/lint/rules/ZL0024/rule.py:39
+msgid "run_target look present"
+msgstr "已存在 run_target look"
+
+#: src/lint/rules/ZL0024/rule.py:44
+msgid "no run_target('look') DESTDIR preview"
+msgstr "沒有 run_target('look') 的 DESTDIR 預覽"
+
+#: src/lint/rules/ZL0024/rule.py:46
+msgid "Add run_target look that meson install's into a tempdir and runs tree (see templates)."
+msgstr "新增 run_target look：將 meson install 裝進暫存目錄並執行 tree（見範本）。"
+
+#: src/lint/rules/ZL0025/rule.py:39
+msgid "installs bash-completion"
+msgstr "會安裝 bash-completion"
+
+#: src/lint/rules/ZL0025/rule.py:44
+msgid "does not install bash-completion"
+msgstr "未安裝 bash-completion"
+
+#: src/lint/rules/ZL0025/rule.py:47
+msgid "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
+msgstr "請使用 install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
+
+#: src/lint/rules/ZL0026/rule.py:41
 msgid "no packaging/rpm/*.spec (optional, but zephyr style includes RPM next to debian/)"
 msgstr "沒有 rpm/*.spec（可選，但 zephyr 風格會在 debian/ 旁放 RPM）"
 
-#: src/lint/rpm.py:31
+#: src/lint/rules/ZL0026/rule.py:45
 msgid "Copy packaging/rpm/ from a language template; name the spec after the package (packaging/rpm/<Source>.spec, not zephyr.spec) and keep a Makefile using `zfr version`. Align Name/Summary/Requires/URL with debian/control. Or run `zfr ize`."
 msgstr "從語言範本複製 rpm/；依套件命名 spec（rpm/<Source>.spec，不是 zephyr.spec），並保留使用 `zfr version` 的 Makefile。將 Name/Summary/Requires/URL 與 debian/control 對齊。或執行 `zfr ize`。"
 
-#: src/lint/rpm.py:72
+#: src/lint/rules/ZL0027/rule.py:46
 msgid "packaging/rpm/Makefile uses project-local <project>/rpmbuild; zephyr style uses %_topdir ($HOME/rpmbuild, override via ~/.rpmmacros)"
 msgstr "packaging/rpm/Makefile 使用項目本地 <project>/rpmbuild；zephyr 風格使用 %_topdir（$HOME/rpmbuild，可通過 ~/.rpmmacros 覆蓋）"
 
-#: src/lint/rpm.py:80
+#: src/lint/rules/ZL0027/rule.py:53
 #, python-brace-format
 msgid ""
 "TOPDIR ?= $(shell rpm --eval '%{_topdir}' 2>/dev/null)\n"
@@ -1831,77 +1599,76 @@ msgstr ""
 "endif\n"
 "並且 make clean 只刪除本包產物（不要 rm -rf $(TOPDIR)）。或運行 `zfr ize`。"
 
-#: src/lint/rpm.py:95
-#, no-python-format
+#: src/lint/rules/ZL0028/rule.py:45
 msgid "packaging/rpm/Makefile TOPDIR uses %_topdir / $HOME/rpmbuild"
 msgstr "packaging/rpm/Makefile 的 TOPDIR 使用 %_topdir / $HOME/rpmbuild"
 
-#: src/lint/rpm.py:105
+#: src/lint/rules/ZL0029/rule.py:46
 msgid "packaging/rpm/Makefile `clean` does rm -rf $(TOPDIR); unsafe when TOPDIR is $HOME/rpmbuild"
 msgstr "packaging/rpm/Makefile 的 `clean` 會 rm -rf $(TOPDIR)；當 TOPDIR 爲 $HOME/rpmbuild 時不安全"
 
-#: src/lint/rpm.py:111
+#: src/lint/rules/ZL0029/rule.py:52
 msgid "Remove only this package's SPECS/SOURCES/RPMS/SRPMS/BUILD/BUILDROOT entries under $(TOPDIR). Or run `zfr ize`."
 msgstr "只刪除 $(TOPDIR) 下本包的 SPECS/SOURCES/RPMS/SRPMS/BUILD/BUILDROOT 條目。或運行 `zfr ize`。"
 
-#: src/lint/rpm.py:124
+#: src/lint/rules/ZL0030/rule.py:48
 msgid "project-local rpmbuild/ directory present; builds should use %_topdir ($HOME/rpmbuild)"
 msgstr "存在項目本地 rpmbuild/ 目錄；構建應使用 %_topdir（$HOME/rpmbuild）"
 
-#: src/lint/rpm.py:128
+#: src/lint/rules/ZL0030/rule.py:52
 msgid "Remove rpmbuild/ after migrating; safe to delete."
 msgstr "遷移後刪除 rpmbuild/；可安全刪除。"
 
-#: src/lint/rpm.py:139
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0031/rule.py:50
+#, python-brace-format
 msgid "spec Version is dynamic %{version}"
 msgstr "spec 的 Version 是動態 %{version}"
 
-#: src/lint/rpm.py:148
+#: src/lint/rules/ZL0031/rule.py:60
 msgid "spec Version is hardcoded; zephyr style injects `zfr version`"
 msgstr "spec 的 Version 寫死了；zephyr 風格會注入 `zfr version`"
 
-#: src/lint/rpm.py:153
+#: src/lint/rules/ZL0031/rule.py:64
 msgid "Use Version: %{version} with %{!?version:%global version 0.0.0} and freeze via packaging/rpm/Makefile (`zfr version` / `zfr version -r`)."
 msgstr "使用 Version: %{version} 搭配 %{!?version:%global version 0.0.0}，並透過 rpm/Makefile 凍結（`zfr version` / `zfr version -r`）。"
 
-#: src/lint/rpm.py:161
+#: src/lint/rules/ZL0032/rule.py:39 src/lint/rules/ZL0032/rule.py:52
 msgid "License {}"
 msgstr "授權 %s"
 
-#: src/lint/rpm.py:168
+#: src/lint/rules/ZL0032/rule.py:45 src/lint/rules/ZL0032/rule.py:58
 msgid "spec License is not AGPL-3.0-or-later"
 msgstr "spec 的 License 不是 AGPL-3.0-or-later"
 
-#: src/lint/rpm.py:171
+#: src/lint/rules/ZL0032/rule.py:48 src/lint/rules/ZL0032/rule.py:60
 msgid "License:        {}"
 msgstr "授權：        {}"
 
-#: src/lint/rpm.py:182
+#: src/lint/rules/ZL0033/rule.py:46
 msgid "spec URL={!r} != debian Homepage={!r}"
 msgstr "spec URL={!r} != debian Homepage={!r}（網頁）"
 
-#: src/lint/rpm.py:186
+#: src/lint/rules/ZL0033/rule.py:49
 msgid "Set URL: to the same Homepage as debian/control."
 msgstr "將 URL: 設為與 debian/control 的 Homepage 相同。"
 
-#: src/lint/rpm.py:198
+#: src/lint/rules/ZL0034/rule.py:45
 msgid "spec Summary does not match debian Description first line"
 msgstr "spec 的 Summary 與 debian Description 首行不符"
 
-#: src/lint/rpm.py:201
+#: src/lint/rules/ZL0034/rule.py:48
 msgid "Summary:        {}"
 msgstr "摘要：        {}"
 
-#: src/lint/rpm.py:207
+#: src/lint/rules/ZL0035/rule.py:38
 msgid "spec uses Meson (not autotools)"
 msgstr "spec 使用 Meson（不是 autotools）"
 
-#: src/lint/rpm.py:214
+#: src/lint/rules/ZL0035/rule.py:44
 msgid "spec still uses autotools; zephyr packages build with Meson"
 msgstr "spec 仍在用 autotools；zephyr 套件以 Meson 建置"
 
-#: src/lint/rpm.py:218
+#: src/lint/rules/ZL0035/rule.py:47
 #, python-brace-format
 msgid ""
 "%build: meson setup build --prefix=%{_prefix} ... && meson compile -C build\n"
@@ -1910,15 +1677,15 @@ msgstr ""
 "%build: meson setup build --prefix=%{_prefix} ... && meson compile -C build\n"
 "%install: meson install -C build --destdir=%{buildroot}"
 
-#: src/lint/rpm.py:231
+#: src/lint/rules/ZL0036/rule.py:45
 msgid "Makefile uses `zfr version`"
 msgstr "Makefile 使用 `zfr version`"
 
-#: src/lint/rpm.py:240
+#: src/lint/rules/ZL0036/rule.py:53
 msgid "packaging/rpm/Makefile does not call `zfr version`"
 msgstr "rpm/Makefile 沒有呼叫 `zfr version`"
 
-#: src/lint/rpm.py:244
+#: src/lint/rules/ZL0036/rule.py:56
 msgid ""
 "VERSION := $(shell cd \"$(SRCDIR)\" && zfr version)\n"
 "RPM_VERSION := $(shell cd \"$(SRCDIR)\" && zfr version -r)"
@@ -1926,307 +1693,1076 @@ msgstr ""
 "VERSION := $(shell cd \"$(SRCDIR)\" && zfr version)\n"
 "RPM_VERSION := $(shell cd \"$(SRCDIR)\" && zfr version -r)"
 
-#: src/lint/rpm.py:254
+#: src/lint/rules/ZL0037/rule.py:44
 msgid "no packaging/rpm/Makefile convenience targets"
 msgstr "rpm/Makefile 沒有便捷目標"
 
-#: src/lint/rpm.py:256
+#: src/lint/rules/ZL0037/rule.py:46
 msgid "Copy bash/packaging/rpm/Makefile (srpm/rpm via zfr version)."
 msgstr "複製 bash/rpm/Makefile（srpm/rpm 透過 zfr version）。"
 
-#: src/lint/rpm.py:268
+#: src/lint/rules/ZL0038/rule.py:48
 msgid "bash-shlib used in sources but missing from Requires"
 msgstr "源碼使用了 bash-shlib 但 Requires 中缺失"
 
-#: src/lint/rpm.py:270
+#: src/lint/rules/ZL0038/rule.py:50
 msgid "Requires:       bash-shlib  (same as debian Depends)"
 msgstr "Requires:       bash-shlib  （與 debian Depends 相同）"
 
-#: src/lint/rpm.py:284
+#: src/lint/rules/ZL0039/rule.py:45
 msgid "{} still contains Debian ${{…}} substvars (rpmbuild treats them as literal deps)"
 msgstr "{} 仍含 Debian ${{…}} 替換變量（rpmbuild 會當作字面依賴）"
 
-#: src/lint/rpm.py:290
+#: src/lint/rules/ZL0039/rule.py:51
 msgid "Strip ${misc:Depends} / ${shlibs:Depends} etc. (or run `zfr ize`)."
 msgstr "去掉 ${misc:Depends} / ${shlibs:Depends} 等（或運行 `zfr ize`）。"
 
-#: src/lint/rpm.py:305
+#: src/lint/rules/ZL0040/rule.py:47
 msgid "BuildArch: noarch but Meson has executable(); rpmbuild rejects arch-dependent binaries in a noarch package"
 msgstr "BuildArch: noarch 但 Meson 有 executable()；rpmbuild 拒絕在 noarch 包中放入架構相關二進制"
 
-#: src/lint/rpm.py:312
+#: src/lint/rules/ZL0040/rule.py:53
 #, python-brace-format
 msgid "Remove BuildArch: noarch (and %global debug_package %{nil} if present). Or run `zfr ize`."
 msgstr "去掉 BuildArch: noarch（若有則同時去掉 %global debug_package %{nil}）。或運行 `zfr ize`。"
 
-#: src/lint/rpm.py:326
+#: src/lint/rules/ZL0041/rule.py:57
 #, python-brace-format
 msgid "%global debug_package %{nil} on a package with Meson executable() — debuginfo would be useful"
 msgstr "帶 Meson executable() 的包使用了 %global debug_package %{nil} — debuginfo 本應有用"
 
-#: src/lint/rpm.py:331
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0041/rule.py:62
+#, python-brace-format
 msgid "Drop %global debug_package %{nil} for ELF packages."
 msgstr "對 ELF 包去掉 %global debug_package %{nil}。"
 
-#: src/lint/rpm.py:344
+#: src/lint/rules/ZL0042/rule.py:52
 #, python-format
 msgid "script-only package lacks BuildArch: noarch; rpmbuild then builds an empty debuginfo and fails (Empty %files file debugfiles.list)"
 msgstr "純腳本包缺少 BuildArch: noarch；rpmbuild 會構建空 debuginfo 並失敗（Empty %files file debugfiles.list）"
 
-#: src/lint/rpm.py:352
+#: src/lint/rules/ZL0042/rule.py:59
 #, python-brace-format
 msgid "Add `BuildArch: noarch` and `%global debug_package %{nil}` (or run `zfr ize`)."
 msgstr "添加 `BuildArch: noarch` 與 `%global debug_package %{nil}`（或運行 `zfr ize`）。"
 
-#: src/lint/rpm.py:364
+#: src/lint/rules/ZL0043/rule.py:44
 #, python-format
 msgid "RPM %files still lists template puff {}"
 msgstr "RPM %files 仍列出範本 puff {}"
 
-#: src/lint/rpm.py:370
+#: src/lint/rules/ZL0043/rule.py:48
 msgid "Replace {} with real command names (or run `zfr ize`)."
 msgstr "將 {} 替換爲真實命令名（或運行 `zfr ize`）。"
 
-#: src/lint/rpm.py:383
-#, no-python-format
+#: src/lint/rules/ZL0044/rule.py:46
+#, python-format
 msgid "%files covers gettext .mo catalogs Meson installs"
 msgstr "%files 已覆蓋 Meson 安裝的 gettext .mo 目錄"
 
-#: src/lint/rpm.py:394
+#: src/lint/rules/ZL0044/rule.py:57
 #, python-format
 msgid "%files omits gettext .mo; rpmbuild will reject unpackaged locale/*/LC_MESSAGES/*.mo after meson install"
 msgstr "%files 遺漏 gettext .mo；meson install 後 rpmbuild 會拒絕未打包的 locale/*/LC_MESSAGES/*.mo"
 
-#: src/lint/rpm.py:401
+#: src/lint/rules/ZL0044/rule.py:63
 #, python-brace-format
 msgid "%{_datadir}/locale/*/LC_MESSAGES/<domain>.mo  (i18n.gettext domain, not always the project name). Or run `zfr ize`."
 msgstr "%{_datadir}/locale/*/LC_MESSAGES/<domain>.mo（i18n.gettext 域，不一定是項目名）。或運行 `zfr ize`。"
 
-#: src/lint/rpm.py:417
-#, no-python-format
+#: src/lint/rules/ZL0045/rule.py:47
+#, python-format
 msgid "%files covers locale man pages Meson installs"
 msgstr "%files 已覆蓋 Meson 安裝的 locale man 頁"
 
-#: src/lint/rpm.py:428
+#: src/lint/rules/ZL0045/rule.py:58
 #, python-format
 msgid "%files omits locale mans; rpmbuild will reject unpackaged $mandir/<locale>/manN pages after meson install"
 msgstr "%files 遺漏 locale man；meson install 後 rpmbuild 會拒絕未打包的 $mandir/<locale>/manN 頁"
 
-#: src/lint/rpm.py:435
+#: src/lint/rules/ZL0045/rule.py:64
 #, python-brace-format
 msgid "%{_mandir}/*/man1/<cmd>.1*  (man/<lang>/*.adoc). Or run `zfr ize`."
 msgstr "%{_mandir}/*/man1/<cmd>.1*（docs/<lang>/*.adoc）。或運行 `zfr ize`。"
 
-#: src/lint/rpm.py:457
-#, no-python-format
+#: src/lint/rules/ZL0046/rule.py:53
+#, python-format
 msgid "%files covers datadir/setup scripts Meson installs"
 msgstr "%files 已覆蓋 Meson 安裝的 datadir/setup 腳本"
 
-#: src/lint/rpm.py:468
+#: src/lint/rules/ZL0046/rule.py:64
 #, python-format
 msgid "%files omits datadir/setup/*; rpmbuild will reject unpackaged postinst/prerm after meson install"
 msgstr "%files 遺漏 datadir/setup/*；meson install 後 rpmbuild 會拒絕未打包的 postinst/prerm"
 
-#: src/lint/rpm.py:474
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0046/rule.py:69
+#, python-brace-format
 msgid "%{_datadir}/setup/%{name}/  (or run `zfr ize`)."
 msgstr "%{_datadir}/setup/%{name}/（或運行 `zfr ize`）。"
 
-#: src/lint/rpm.py:509
+#: src/lint/rules/ZL0047/rule.py:71
 #, python-format, python-brace-format
 msgid "%files is missing paths Meson installs: {preview}{more} (rpmbuild will fail with unpackaged or File not found)"
 msgstr "%files 缺少 Meson 安裝的路徑：{preview}{more}（rpmbuild 會因 unpackaged 或 File not found 失敗）"
 
-#: src/lint/rpm.py:516
+#: src/lint/rules/ZL0047/rule.py:77
 #, python-format
 msgid "Rewrite %files from Meson install rules (bindir, completions, manN, pkgdata, perl5, includedir, sysconfdir, shlib.d, setup/). Or run `zfr ize`."
 msgstr "按 Meson 安裝規則重寫 %files（bindir、completions、manN、pkgdata、perl5、includedir、sysconfdir、shlib.d、setup/）。或運行 `zfr ize`。"
 
-#: src/lint/rpm.py:530
+#: src/lint/rules/ZL0047/rule.py:89
 #, python-format
 msgid "%files covers Meson install set ({} entries)"
 msgstr "%files 已覆蓋 Meson 安裝集（{} 項）"
 
-#: src/lint/rpm.py:548
+#: src/lint/rules/ZL0048/rule.py:59
 #, python-brace-format
 msgid "%files lists %{_datadir}/%{name}/ but Meson does not install package data there (Directory not found)"
 msgstr "%files 列出 %{_datadir}/%{name}/ 但 Meson 未在該處安裝包數據（Directory not found）"
 
-#: src/lint/rpm.py:554
+#: src/lint/rules/ZL0048/rule.py:65
 msgid "Remove the empty pkgdata line (Java template leftover). Or run `zfr ize`."
 msgstr "刪除空的 pkgdata 行（Java 模板殘留）。或運行 `zfr ize`。"
 
-#: src/lint/rpm.py:580
+#: src/lint/rules/ZL0049/rule.py:68
 #, python-format
 msgid "%files lists completion {listed!r} but Meson installs {want!r} (File not found)"
 msgstr "%files 列出補全 {listed!r} 但 Meson 安裝的是 {want!r}（File not found）"
 
-#: src/lint/rpm.py:586
+#: src/lint/rules/ZL0049/rule.py:74
 msgid "Use the installed basename ({}). Or run `zfr ize`."
 msgstr "使用已安裝的基名（{}）。或運行 `zfr ize`。"
 
-#: src/lint/scripts_check.py:171
+#: src/lint/rules/ZL0050/rule.py:42
+#, python-format
+msgid "l10n level %s: no locale coverage required"
+msgstr "l10n 級別 %s：不要求語系涵蓋"
+
+#: src/lint/rules/ZL0050/rule.py:49
+#, python-format
+msgid "l10n level %(level)s (%(count)d locales)"
+msgstr "l10n 級別 %(level)s（%(count)d 個語系）"
+
+#: src/lint/rules/ZL0051/rule.py:48
+msgid "no po/ directory (optional unless the project uses gettext)"
+msgstr "沒有 po/ 目錄（除非專案使用 gettext，否則可選）"
+
+#: src/lint/rules/ZL0051/rule.py:50
+#, python-format
+msgid "If the app is translated, add po/ with LINGUAS + *.po and i18n.gettext() in meson.build. Required locales at %(level)s: %(locales)s (source language %(source)s)."
+msgstr "若應用程式已翻譯，請新增含 LINGUAS + *.po 的 po/，並在 meson.build 中呼叫 i18n.gettext()。%(level)s 所需語系：%(locales)s（來源語言 %(source)s）。"
+
+#: src/lint/rules/ZL0052/rule.py:49
+msgid "po/ exists but po/LINGUAS is missing or empty"
+msgstr "已有 po/ 但 po/LINGUAS 缺失或為空"
+
+#: src/lint/rules/ZL0052/rule.py:52
+#, python-format
+msgid ""
+"Create po/LINGUAS listing at least:\n"
+"%(locales)s\n"
+"(English/%(source)s is the msgid source and is not listed.)"
+msgstr ""
+"建立 po/LINGUAS，至少列出：\n"
+"%(locales)s\n"
+"（英語/%(source)s 是 msgid 來源語言，不列入清單。）"
+
+#: src/lint/rules/ZL0053/rule.py:54
+#, python-format
+msgid "po/LINGUAS missing %(level)s locale(s): %(locales)s"
+msgstr "po/LINGUAS 缺少 %(level)s 語系：%(locales)s"
+
+#: src/lint/rules/ZL0053/rule.py:58
+#, python-format
+msgid "Level %(level)s requires primaries: %(locales)s (source %(source)s; legacy es→es_MX, pt→pt_BR). Run `zfr i18n -b` to auto-generate child locales."
+msgstr "級別 %(level)s 需要：%(locales)s（來源語言 %(source)s；zh-cn→zh_CN, zh-tw→zh_TW）。將缺失列附加到 LINGUAS，並新增對應的 po/<locale>.po。"
+
+#: src/lint/rules/ZL0053/rule.py:73
+#, python-format
+msgid "po/LINGUAS covers %s primary locale set"
+msgstr "po/LINGUAS 涵蓋 %s 語系集合"
+
+#: src/lint/rules/ZL0054/rule.py:59
+#, python-format
+msgid "LINGUAS entries without po/<locale>.po: %s"
+msgstr "沒有 po/<locale>.po 的 LINGUAS 條目：%s"
+
+#: src/lint/rules/ZL0054/rule.py:62
+msgid "For each locale: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U --no-wrap po/<locale>.po <domain>.pot"
+msgstr "對每個語系執行：msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U po/<locale>.po <domain>.pot"
+
+#: src/lint/rules/ZL0054/rule.py:79
+#, python-format
+msgid "%(level)s locale .po files present (%(count)d)"
+msgstr "已有 %(level)s 語系 .po 檔（%(count)d）"
+
+#: src/lint/rules/ZL0055/rule.py:60
+msgid "no po/: man locale translations not required"
+msgstr "無 po/：不要求 man 語言環境譯文"
+
+#: src/lint/rules/ZL0055/rule.py:80
+#, python-format
+msgid "missing whole-document man translations for %(level)s: %(files)s"
+msgstr "缺少 %(level)s 的整篇手冊翻譯：%(files)s"
+
+#: src/lint/rules/ZL0055/rule.py:84
+#, python-format
+msgid "Hand-translate man/<locale>/<name>.adoc (full document, not po4a). %(level)s requires: %(locales)s."
+msgstr "手動翻譯 docs/<locale>/<name>.adoc（整篇文件，不要用 po4a）。%(level)s 需要：%(locales)s。"
+
+#: src/lint/rules/ZL0055/rule.py:94
+#, python-format
+msgid "%s whole-document man translations present"
+msgstr "已有 %s 整篇手冊翻譯"
+
+#: src/lint/rules/ZL0056/rule.py:73
+#, python-format
+msgid "man translation still contains the English Name line: %s"
+msgstr "手冊譯文仍含英文 Name 列：%s"
+
+#: src/lint/rules/ZL0056/rule.py:77
+msgid "Translate the Name line; do not leave the English wording. For long adoc, googletranslator with http-proxy http://localhost:8118 can help (not for gettext)."
+msgstr "請翻譯 Name 行；不要保留英文原文。長篇 adoc 可用帶 http-proxy http://localhost:8118 的 googletranslator（不適用於 gettext）。"
+
+#: src/lint/rules/ZL0057/rule.py:68 src/lint/rules/ZL0058/rule.py:46
+#: src/lint/rules/ZL0060/rule.py:49
+#, python-format
+msgid "%(label)s is %(val)r, expected %(expected)r (directory name)"
+msgstr "%(label)s 為 %(val)r，期望 %(expected)r（目錄名）"
+
+#: src/lint/rules/ZL0057/rule.py:72 src/lint/rules/ZL0058/rule.py:54
+#: src/lint/rules/ZL0060/rule.py:57
+#, python-format
+msgid "Set %(label)s to %(expected)r, or rename the directory. Use `zfr rename %(expected)s` if leftover template names remain."
+msgstr "將 %(label)s 設為 %(expected)r，或重新命名目錄。若仍有範本殘留名稱，請使用 `zfr rename %(expected)s`。"
+
+#: src/lint/rules/ZL0057/rule.py:80 src/lint/rules/ZL0058/rule.py:64
+#: src/lint/rules/ZL0060/rule.py:67
+#, python-format
+msgid "%(label)s=%(val)s"
+msgstr "%(label)s=%(val)s"
+
+#: src/lint/rules/ZL0058/rule.py:72
+#, python-format
+msgid "meson project name=%s"
+msgstr "meson 專案名=%s"
+
+#: src/lint/rules/ZL0059/rule.py:46
+#, python-format
+msgid "debian Source=%(source)r != meson project=%(meson)r"
+msgstr "debian Source=%(source)r != meson 專案=%(meson)r"
+
+#: src/lint/rules/ZL0059/rule.py:49
+msgid "Keep Source, Package, and meson project() name identical."
+msgstr "保持 Source、Package 與 meson project() 名稱一致。"
+
+#: src/lint/rules/ZL0060/rule.py:72
+#, python-format
+msgid "Source=%s"
+msgstr "Source=%s"
+
+#: src/lint/rules/ZL0061/rule.py:51
+#, python-format
+msgid "spec Name=%(spec)r != debian/meson name %(want)r"
+msgstr "spec Name=%(spec)r != debian/meson 名稱 %(want)r"
+
+#: src/lint/rules/ZL0061/rule.py:55
+#, python-format
+msgid "Set Name: %s in the spec (same as debian Source)."
+msgstr "在 spec 中設定 Name: %s（與 debian Source 相同）。"
+
+#: src/lint/rules/ZL0061/rule.py:63
+#, python-format
+msgid "spec Name=%s"
+msgstr "spec Name=%s"
+
+#: src/lint/rules/ZL0062/rule.py:43
+#, python-format
+msgid "legacy example module %s; use commons or a specific name"
+msgstr "過時的範例模組 %s；請改用 commons 或具體名稱"
+
+#: src/lint/rules/ZL0062/rule.py:46
+msgid "Rename to src/commons.* (template convention) or a project-specific module name."
+msgstr "重新命名為 src/commons.*（範本慣例）或專案專用模組名。"
+
+#: src/lint/rules/ZL0063/rule.py:50
+#, python-format
+msgid "%s is only a template example; can be removed if unnecessary"
+msgstr "%s 只是共用輔助程式的範本示例"
+
+#: src/lint/rules/ZL0063/rule.py:53
+msgid "commons.* is only a template example for shared helpers and can be removed if unnecessary. Prefer a concrete module name in real projects (e.g. stream_copy.py, bulk.h). clib/cpplib keep lib.c/lib.cpp as their shared library entry."
+msgstr "common_lib / commons 表示「提取可重用部分」，但檔名應當具體。在實際專案中請重新命名為明確的模組（例如 stream_copy.py、bulk.h）。clib/cpplib 仍以 lib.c/lib.cpp 作為共享函式庫入口。"
+
+#: src/lint/rules/ZL0064/rule.py:41
+#, python-format
+msgid "src scripts: %s"
+msgstr "src 指令稿：%s"
+
+#: src/lint/rules/ZL0064/rule.py:53
+#, python-format
+msgid "root scripts: %s"
+msgstr "src 指令稿：%s"
+
+#: src/lint/rules/ZL0064/rule.py:64
+#, python-format
+msgid "setup-only package (%s); no bindir script puffs"
+msgstr "僅 setup 的包（%s）；無 bindir 腳本 puff"
+
+#: src/lint/rules/ZL0064/rule.py:76
+msgid "Meson executable + .c present; script .in not required"
+msgstr "存在 Meson executable + .c；不需要腳本 .in"
+
+#: src/lint/rules/ZL0064/rule.py:84
+msgid "no configure_file/executable; script .in not required"
+msgstr "無 configure_file/executable；不需要腳本 .in"
+
+#: src/lint/rules/ZL0064/rule.py:91
+msgid "no src/*.in or root *.in scripts"
+msgstr "缺少 src/*.in 指令稿"
+
+#: src/lint/rules/ZL0064/rule.py:94
+msgid "Keep configured scripts as src/<puff>.in (preferred) or <puff>.in with @PACKAGE@/@VERSION@ and meson configure_file + install_mode rwxr-xr-x."
+msgstr "請把需設定的指令稿維持為含 @PACKAGE@/@VERSION@ 的 src/<puff>.in，並搭配 meson configure_file + install_mode rwxr-xr-x。"
+
+#: src/lint/rules/ZL0065/rule.py:33 src/lint/rules/ZL0066/rule.py:34
+#: src/lint/rules/ZL0067/rule.py:34 src/lint/rules/ZL0068/rule.py:34
+#: src/lint/rules/ZL0069/rule.py:34 src/lint/rules/ZL0070/rule.py:34
+#: src/lint/rules/ZL0071/rule.py:34 src/lint/rules/ZL0072/rule.py:34
+#: src/lint/rules/ZL0073/rule.py:34
+msgid "tests/ present"
+msgstr "已存在 tests/"
+
+#: src/lint/rules/ZL0065/rule.py:38
+msgid "no tests/ directory"
+msgstr "缺少 tests/ 目錄"
+
+#: src/lint/rules/ZL0065/rule.py:40
+msgid "Add tests/ and meson test() entries like the C family templates."
+msgstr "請比照 C 家族範本新增 tests/ 與 meson test() 項目。"
+
+#: src/lint/rules/ZL0066/rule.py:39
+msgid "no tests/ (cobol template uses cobc + meson test)"
+msgstr "缺少 tests/（cobol 範本使用 cobc + meson test）"
+
+#: src/lint/rules/ZL0066/rule.py:41
+msgid "Add tests/test_commons.sh or similar smoke test for cobc."
+msgstr "請為 cobc 新增 tests/test_commons.sh 或同等的煙霧測試。"
+
+#: src/lint/rules/ZL0067/rule.py:39
+msgid "no tests/ (fortran template uses gfortran + meson test)"
+msgstr "缺少 tests/（fortran 範本使用 gfortran + meson test）"
+
+#: src/lint/rules/ZL0067/rule.py:41
+msgid "Add tests/test_commons.f90 and meson test() executable."
+msgstr "請新增 tests/test_commons.f90 與 meson test() 可執行檔。"
+
+#: src/lint/rules/ZL0068/rule.py:39
+msgid "no tests/ (pascal template uses fpc + meson test)"
+msgstr "缺少 tests/（pascal 範本使用 fpc + meson test）"
+
+#: src/lint/rules/ZL0068/rule.py:41
+msgid "Add tests/test_commons.pas and meson test() with fpc."
+msgstr "請新增 tests/test_commons.pas，並以 fpc 搭配 meson test()。"
+
+#: src/lint/rules/ZL0069/rule.py:39
+msgid "no tests/ (D template uses ldc/dmd + meson test)"
+msgstr "缺少 tests/（D 範本使用 ldc/dmd + meson test）"
+
+#: src/lint/rules/ZL0069/rule.py:41
+msgid "Add tests/test_commons.d and meson test() executable."
+msgstr "請新增 tests/test_commons.d 與 meson test() 可執行檔。"
+
+#: src/lint/rules/ZL0070/rule.py:39
+msgid "no tests/ (kotlin template uses kotlinc + meson test)"
+msgstr "缺少 tests/（kotlin 範本使用 kotlinc + meson test）"
+
+#: src/lint/rules/ZL0070/rule.py:41
+msgid "Add tests/Test*.kt and meson test() compiling with kotlinc."
+msgstr "請新增 tests/Test*.kt，並以 kotlinc 編譯 meson test()。"
+
+#: src/lint/rules/ZL0071/rule.py:39
+msgid "no tests/ (nim template uses unittest + meson test)"
+msgstr "缺少 tests/（nim 範本使用 unittest + meson test）"
+
+#: src/lint/rules/ZL0071/rule.py:41
+msgid "Add tests/test_*.nim and meson test() with nim r."
+msgstr "請新增 tests/test_*.nim，並以 nim r 搭配 meson test()。"
+
+#: src/lint/rules/ZL0072/rule.py:39
+msgid "no tests/ (lua template uses lua tests + meson test)"
+msgstr "缺少 tests/（lua 範本使用 lua 測試 + meson test）"
+
+#: src/lint/rules/ZL0072/rule.py:41
+msgid "Add tests/test_*.lua and meson test() invoking lua with LUA_PATH=src/?.lua."
+msgstr "請新增 tests/test_*.lua，並以 LUA_PATH=src/?.lua 呼叫 lua 的 meson test()。"
+
+#: src/lint/rules/ZL0073/rule.py:39
+msgid "no tests/ (python template uses unittest + meson test)"
+msgstr "缺少 tests/（python 範本使用 unittest + meson test）"
+
+#: src/lint/rules/ZL0073/rule.py:41
+msgid "Add tests/test_*.py and meson test() with PYTHONPATH=src."
+msgstr "請新增 tests/test_*.py，並以 PYTHONPATH=src 搭配 meson test()。"
+
+#: src/lint/rules/ZL0074/rule.py:38
+msgid "missing build.zig"
+msgstr "找不到 build.zig"
+
+#: src/lint/rules/ZL0074/rule.py:40
+msgid "Add build.zig; meson should invoke `zig build -Doptimize=ReleaseFast`."
+msgstr "請新增 build.zig；meson 應執行 `zig build -Doptimize=ReleaseFast`。"
+
+#: src/lint/rules/ZL0075/rule.py:38
+msgid "missing Cargo.toml"
+msgstr "找不到 Cargo.toml"
+
+#: src/lint/rules/ZL0075/rule.py:40
+msgid "Rust zephyr projects keep Cargo.toml plus meson custom_target for the binary."
+msgstr "Rust 的 zephyr 專案會保留 Cargo.toml，並以 meson custom_target 產出二進位檔。"
+
+#: src/lint/rules/ZL0076/rule.py:38
+msgid "missing go.mod"
+msgstr "找不到 go.mod"
+
+#: src/lint/rules/ZL0076/rule.py:40
+msgid "Add go.mod; meson should `go build` with -X main.buildVersion from meson.project_version()."
+msgstr "請新增 go.mod；meson 應以 meson.project_version() 提供的 -X main.buildVersion 執行 `go build`。"
+
+#: src/lint/rules/ZL0077/rule.py:40
+#, python-format
+msgid "%s tree may contain zephyr/some_puff1 placeholders (expected)"
+msgstr "%s 樹中可能含有 zephyr/some_puff1 佔位符（符合預期）"
+
+#: src/lint/rules/ZL0078/rule.py:67 src/lint/rules/ZL0079/rule.py:114
+#: src/lint/rules/ZL0079/rule.py:130 src/lint/rules/ZL0079/rule.py:136
+#: src/lint/rules/ZL0089/rule.py:76 src/lint/rules/ZL0089/rule.py:93
+#: src/lint/rules/ZL0090/rule.py:71 src/lint/rules/ZL0093/rule.py:68
+#, python-format
+msgid " (+%d more)"
+msgstr " （另 +%d 則）"
+
+#: src/lint/rules/ZL0078/rule.py:72
+#, python-format
+msgid "found %(hits)d leftover template token(s) (zephyr/%(token)s): %(preview)s%(more)s"
+msgstr "發現 %(hits)d 個殘留範本標記（zephyr/%(token)s）：%(preview)s%(more)s"
+
+#: src/lint/rules/ZL0078/rule.py:75
+msgid "Run `zfr rename <project> [puff ...]` or replace remaining zephyr/some_puff1 identifiers. After create, leftover tokens mean instantiation failed."
+msgstr "執行 `zfr rename <project> [puff ...]`，或取代剩餘的 zephyr/some_puff1 識別符。建立之後若仍有殘留標記，代表實體化失敗。"
+
+#: src/lint/rules/ZL0078/rule.py:80
+msgid "no leftover zephyr/some_puff1 tokens"
+msgstr "沒有殘留的 zephyr/some_puff1 標記"
+
+#: src/lint/rules/ZL0079/rule.py:53
+msgid "zfr CLI package is not a language template"
+msgstr "zfr CLI 套件不是語言範本"
+
+#: src/lint/rules/ZL0079/rule.py:110
+msgid "structural files from the language template are present"
+msgstr "語言範本的結構檔案已齊全"
+
+#: src/lint/rules/ZL0079/rule.py:119
+#, python-format
+msgid "language template %(lang)s optional scaffolding not in this tree: %(preview)s%(more)s"
+msgstr "語言範本 %(lang)s 有本樹中沒有的額外鷹架：%(preview)s%(more)s"
+
+#: src/lint/rules/ZL0079/rule.py:122
+msgid "Optional only (safe to omit): non-rpm packaging/*, src/Makefile, and language helpers such as clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Do not copy build/ or debian leftover stamp files."
+msgstr "僅可選（可安全省略）：非 rpm 的 packaging/*、src/Makefile，以及語言輔助檔如 clib 的 src/{bulk.h,c_pch.h,lib.c,lib.h}。不要複製 build/ 或 debian 遺留 stamp 檔案。"
+
+#: src/lint/rules/ZL0079/rule.py:134
+#, python-format
+msgid " Also absent (optional, not required): %(opts)s."
+msgstr " 另外缺失（可選，非必需）：%(opts)s。"
+
+#: src/lint/rules/ZL0079/rule.py:142
+#, python-format
+msgid "language template %(lang)s has extra scaffolding not in this tree: %(preview)s%(more)s"
+msgstr "語言範本 %(lang)s 有本樹中沒有的額外鷹架：%(preview)s%(more)s"
+
+#: src/lint/rules/ZL0079/rule.py:146
+#, python-format
+msgid "Compare with the %(lang)s template under pkgdatadir. Copy missing [required] debian/man/docs/src/tests/packaging/rpm files (packaging/rpm/ uses %(name)s.spec, not zephyr.spec; debian/%(name)s.substvars not zephyr.substvars), or `zfr add` puffs. [optional] items (non-rpm packaging/*, src/Makefile, clib/cpplib bulk/pch/lib helpers, …) may be omitted. Do not copy build/ or debian leftover stamp files. Example commons modules are optional."
+msgstr "與 pkgdatadir 下的 %(lang)s 範本對照。複製缺少的 debian/docs/src/rpm 檔案（rpm/ 用 %(name)s.spec，不是 zephyr.spec），或 `zfr add` puff。不要複製 build/ 或 debian 殘留戳記檔。範例 commons 模組可選。"
+
+#: src/lint/rules/ZL0080/rule.py:62
+#, python-format
+msgid "%s keeps the template placeholder banner (apps must rewrite it)"
+msgstr "%s 仍保留範本佔位橫幅（應用程式必須改寫）"
+
+#: src/lint/rules/ZL0080/rule.py:66
+msgid "After `zfr create`/`zfr rename`, rewrite this README and remove the generated-from-template banner. Templates should keep this banner."
+msgstr "在 `zfr create`/`zfr rename` 之後，改寫此 README 並移除 generated-from-template 橫幅。範本應保留該橫幅。"
+
+#: src/lint/rules/ZL0080/rule.py:76
+#, python-format
+msgid "%s still has the template placeholder banner"
+msgstr "%s 仍帶有範本佔位橫幅"
+
+#: src/lint/rules/ZL0080/rule.py:80
+#, python-format
+msgid "Rewrite %s for this project. Remove the generated-from-template banner and describe the real commands, build, and license."
+msgstr "為本專案改寫 %s。移除 generated-from-template 橫幅，並說明實際命令、建置與授權。"
+
+#: src/lint/rules/ZL0081/rule.py:56
+#, python-format
+msgid "%s has no template banner"
+msgstr "%s 沒有範本橫幅"
+
+#: src/lint/rules/ZL0082/rule.py:47
+#, python-format
+msgid "gettext catalogs use line wrapping: %s"
+msgstr "gettext 目錄使用了換行摺疊：%s"
+
+#: src/lint/rules/ZL0082/rule.py:50
+msgid "Run `zfr ize` (ZI0016) or `msgcat --no-wrap -o file.po file.po` on each catalog; use msgmerge --no-wrap when updating from .pot."
+msgstr "對每個目錄運行 `zfr ize`（ZI0016）或 `msgcat --no-wrap -o file.po file.po`；從 .pot 更新時使用 msgmerge --no-wrap。"
+
+#: src/lint/rules/ZL0082/rule.py:60
+msgid "gettext catalogs use --no-wrap (no line wrapping)"
+msgstr "gettext 目錄使用 --no-wrap（不換行摺疊）"
+
+#: src/lint/rules/ZL0083/rule.py:56
+msgid "missing root .gitignore"
+msgstr "找不到 Cargo.toml"
+
+#: src/lint/rules/ZL0083/rule.py:59
+msgid "Add a root .gitignore covering node_modules/, dist/, and other build artifacts. Component dirs (backend/, web/, …) should get their own .gitignore too."
+msgstr "添加覆蓋 node_modules/、dist/ 及其他構建產物的根 .gitignore。組件目錄（backend/、web/、…）也應有各自的 .gitignore。"
+
+#: src/lint/rules/ZL0083/rule.py:68
+msgid "root .gitignore present"
+msgstr "根目錄 .gitignore 存在"
+
+#: src/lint/rules/ZL0083/rule.py:77
+#, python-format
+msgid "root .gitignore missing common patterns: %s"
+msgstr "根 .gitignore 缺少常見模式：%s"
+
+#: src/lint/rules/ZL0083/rule.py:79
+#, python-format
+msgid "Add %s to the project-root .gitignore."
+msgstr "將 %s 加入項目根 .gitignore。"
+
+#: src/lint/rules/ZL0083/rule.py:87
+msgid "root .gitignore covers node_modules/ and dist/"
+msgstr "根 .gitignore 已覆蓋 node_modules/ 與 dist/"
+
+#: src/lint/rules/ZL0083/rule.py:97
+#, python-format
+msgid "root .gitignore could also ignore: %s"
+msgstr "根目錄 .gitignore 也可忽略：%s"
+
+#: src/lint/rules/ZL0083/rule.py:114
+#, python-format
+msgid "missing %s (component directory exists)"
+msgstr "缺少 %s（組件目錄存在）"
+
+#: src/lint/rules/ZL0083/rule.py:116
+#, python-format
+msgid "Add %s covering: %s"
+msgstr "添加覆蓋以下內容的 %s：%s"
+
+#: src/lint/rules/ZL0083/rule.py:127
+#, fuzzy, python-format
+msgid "%s missing patterns: %s"
+msgstr "找不到 %s"
+
+#: src/lint/rules/ZL0083/rule.py:129
+#, python-format
+msgid "Add to %s: %s"
+msgstr "向 %s 加入：%s"
+
+#: src/lint/rules/ZL0083/rule.py:137
+#, python-format
+msgid "%s covers required patterns"
+msgstr "%s 已覆蓋所需模式"
+
+#: src/lint/rules/ZL0084/rule.py:44
+#, python-format
+msgid "meson.build has %s foreach puff man loops; keep exactly one"
+msgstr "meson.build 有 %s 個 foreach puff man 循環；應只保留一個"
+
+#: src/lint/rules/ZL0084/rule.py:47
+msgid "Merge into a single `foreach puff : puffs` (or apps.keys()) loop. `zfr ize` consolidates duplicate puffs foreach blocks (legacy man_puffs is rewritten to puffs)."
+msgstr "合併爲單個 `foreach puff : man_puffs`（或 apps.keys()）循環。`zfr ize` 會合並重復的 man_puffs foreach 塊。"
+
+#: src/lint/rules/ZL0084/rule.py:58
+msgid "single foreach puff man loop"
+msgstr "單個 foreach puff man 循環"
+
+#: src/lint/rules/ZL0089/rule.py:53
+#, python-format
+msgid "gettext catalog(s) effectively untranslated (≤20%%): %s"
+msgstr "gettext 目錄實質上未翻譯（≤20%%）：%s"
+
+#: src/lint/rules/ZL0089/rule.py:57
+#, python-format
+msgid "Empty msgstr and msgid→msgstr copies count as untranslated (English variants en_AU/en_GB/… are exempt when msgid is English). At ≤20%% completion, rewrite the whole .po by hand — do not write patch/sed scripts. %(poedit)s"
+msgstr "空 msgstr 以及 msgid→msgstr 的照抄計為未翻譯（當 msgid 為英文時，英語變體 en_AU/en_GB/… 可豁免）。完成度 ≤20%% 時，請手工重寫整個 .po —— 不要寫修補/sed 指令碼。%(poedit)s"
+
+#: src/lint/rules/ZL0089/rule.py:70
+#, python-format
+msgid "gettext catalogs have usable translation coverage (%s)"
+msgstr "gettext 目錄使用了換行摺疊：%s"
+
+#: src/lint/rules/ZL0089/rule.py:87
+#, python-format
+msgid "gettext catalogs above 20%% completion (%s)"
+msgstr "gettext 目錄使用了換行摺疊：%s"
+
+#: src/lint/rules/ZL0090/rule.py:66
+#, python-format
+msgid "hardcoded install path %(sample)s in %(rel)s"
+msgstr "%(rel)s 中硬編碼了安裝路徑 %(sample)s"
+
+#: src/lint/rules/ZL0090/rule.py:80
+msgid "Replace with meson configure_file placeholders (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): rename to *.in and run `zfr ize`."
+msgstr "替換為 meson configure_file 佔位符（@PREFIX@、@DATADIR@、@BINDIR@、@LIBDIR@、@LOCALEDIR@、@PKGDATADIR@）：重新命名為 *.in 並執行 `zfr ize`。"
+
+#: src/lint/rules/ZL0091/rule.py:61
+#, python-format
+msgid "hardcoded version %(sample)s in %(rel)s"
+msgstr "%(rel)s 中硬編碼了版本 %(sample)s"
+
+#: src/lint/rules/ZL0091/rule.py:66
+msgid "Use @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h (C/C++). Run `zfr ize`."
+msgstr "使用 @VERSION@（指令碼 → *.in + configure_file）或 config.h 中的 PROJECT_VERSION（C/C++）。執行 `zfr ize`。"
+
+#: src/lint/rules/ZL0092/rule.py:51
+msgid "zfr CLI package uses configure_file wrappers for install paths"
+msgstr "zfr CLI 套件使用 configure_file 包裝器處理安裝路徑"
+
+#: src/lint/rules/ZL0092/rule.py:88
+msgid "no hardcoded install paths or project version strings in sources"
+msgstr "原始碼中無硬編碼的安裝路徑或專案版本字串"
+
+#: src/lint/rules/ZL0093/rule.py:53
+#, python-format
+msgid " (%d packaging field/snippet msgids are keep-English and not counted)"
+msgstr "（%d 條打包欄位/片段 msgid 保持英文且不計入）"
+
+#: src/lint/rules/ZL0093/rule.py:63
+#, python-format
+msgid "gettext catalog(s) have empty msgstr or omitted translations: %s"
+msgstr "gettext 目錄存在空 msgstr 或省略的翻譯：%s"
+
+#: src/lint/rules/ZL0093/rule.py:73
+#, python-format
+msgid "Empty msgstr and msgstr identical to msgid are omissions when a primary locale (zh_CN) translated the same msgid. Packaging field literals and code snippets that zh_CN also leaves in English do not need translation. %(poedit)s"
+msgstr "當主語言（zh_CN）已翻譯同一 msgid 時，空 msgstr 以及與 msgid 完全相同的 msgstr 視為省略。zh_CN 也保持英文的打包欄位字面量與程式碼片段無需翻譯。%(poedit)s"
+
+#: src/lint/rules/ZL0094/rule.py:51
 #, python-format
 msgid "VERSION/PROJECT_VERSION substituted and used in %s"
 msgstr "VERSION/PROJECT_VERSION 已替換並在 %s 中使用"
 
-#: src/lint/scripts_check.py:180
+#: src/lint/rules/ZL0094/rule.py:60
 msgid "meson configures VERSION/PROJECT_VERSION but no source uses it"
 msgstr "meson 設定了 VERSION/PROJECT_VERSION，但沒有原始碼使用它"
 
-#: src/lint/scripts_check.py:183
+#: src/lint/rules/ZL0094/rule.py:63
 msgid "Reference @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h in at least one source. Or run `zfr ize`."
 msgstr "至少在一個原始檔中引用 @VERSION@（指令碼 → *.in + configure_file）或 config.h 中的 PROJECT_VERSION。或執行 `zfr ize`。"
 
-#: src/lint/scripts_check.py:194
+#: src/lint/rules/ZL0094/rule.py:74
 msgid "sources use @VERSION@/PROJECT_VERSION but meson does not substitute it"
 msgstr "原始碼使用了 @VERSION@/PROJECT_VERSION，但 meson 未進行替換"
 
-#: src/lint/scripts_check.py:197
+#: src/lint/rules/ZL0094/rule.py:77
 msgid "Add configuration_data set('VERSION', …) / set_quoted('PROJECT_VERSION', …) and configure_file. Or run `zfr ize`."
 msgstr "加入 configuration_data 的 set('VERSION', …) / set_quoted('PROJECT_VERSION', …) 以及 configure_file。或執行 `zfr ize`。"
 
-#: src/lint/scripts_check.py:208
+#: src/lint/rules/ZL0094/rule.py:87
 msgid "no Meson VERSION/PROJECT_VERSION substitution found"
 msgstr "未找到 Meson 的 VERSION/PROJECT_VERSION 替換"
 
-#: src/lint/scripts_check.py:211
+#: src/lint/rules/ZL0094/rule.py:90
 msgid "Wire meson configuration_data for VERSION and use it in a source. Or run `zfr ize`."
 msgstr "為 VERSION 設定 meson configuration_data 並在原始碼中使用。或執行 `zfr ize`。"
 
-#: src/lint/scripts_check.py:243
+#: src/lint/rules/ZL0095/rule.py:56
 msgid "po/ present but no run_target('posync')"
 msgstr "存在 po/ 但沒有 run_target('posync')"
 
-#: src/lint/scripts_check.py:246
+#: src/lint/rules/ZL0095/rule.py:59
 msgid "Add run_target posync calling `zfr translate --sync` (or scripts/posync.sh). Or run `zfr ize`."
 msgstr "加入呼叫 scripts/posync.sh 的 run_target posync。或執行 `zfr ize`。"
 
-#: src/lint/scripts_check.py:257
+#: src/lint/rules/ZL0095/rule.py:71
 msgid "posync uses zfr translate --sync"
 msgstr "posync 使用 zfr translate --sync"
 
-#: src/lint/scripts_check.py:267
+#: src/lint/rules/ZL0095/rule.py:81
 msgid "posync externalized as scripts/posync.sh"
 msgstr "posync 已外置為 scripts/posync.sh"
 
-#: src/lint/scripts_check.py:276
+#: src/lint/rules/ZL0095/rule.py:90
 msgid "scripts/posync.sh exists but meson posync does not call it"
 msgstr "存在 scripts/posync.sh，但 meson 的 posync 未呼叫它"
 
-#: src/lint/scripts_check.py:279
+#: src/lint/rules/ZL0095/rule.py:93
 msgid "Point run_target('posync') at `zfr translate --sync` or scripts/posync.sh. Or run `zfr ize`."
 msgstr "讓 run_target('posync') 指向 scripts/posync.sh。或執行 `zfr ize`。"
 
-#: src/lint/scripts_check.py:288
+#: src/lint/rules/ZL0095/rule.py:102
 msgid "posync is inline in meson.build; use zfr translate --sync"
 msgstr "posync 內嵌在 meson.build 中；請外置到 scripts/posync.sh"
 
-#: src/lint/scripts_check.py:291
+#: src/lint/rules/ZL0095/rule.py:105
 msgid "Replace the inline posync body with `zfr translate --sync` (Python import inside zfr). Or run `zfr ize`."
 msgstr "將內聯 posync 正文替換為 `zfr translate --sync`（zfr 內的 Python 匯入）。或執行 `zfr ize`。"
 
-#: src/lint/scripts_check.py:318
+#: src/lint/rules/ZL0096/rule.py:66
 #, python-format
 msgid "maintenance script %s should live under scripts/"
 msgstr "維護指令碼 %s 應放在 scripts/ 下"
 
-#: src/lint/scripts_check.py:320
+#: src/lint/rules/ZL0096/rule.py:68
+#, fuzzy, python-format
 msgid "Move to scripts/%s and update callers. Or run `zfr ize`."
 msgstr "刪除空的 pkgdata 行（Java 模板殘留）。或運行 `zfr ize`。"
 
-#: src/lint/scripts_check.py:347
+#: src/lint/rules/ZL0096/rule.py:93
 msgid "run_target('look') should use zfr build --look"
 msgstr "run_target('look') 應使用 zfr build --look"
 
-#: src/lint/scripts_check.py:350
+#: src/lint/rules/ZL0096/rule.py:96
 msgid "Replace the inline look body with `zfr build --look`. Or run `zfr ize`."
 msgstr "將內聯 look 正文替換為 `zfr build --look`。或執行 `zfr ize`。"
 
-#: src/lint/scripts_check.py:360
+#: src/lint/rules/ZL0096/rule.py:106
 #, python-format
 msgid "run_target('%s') should call scripts/%s.sh"
 msgstr "run_target('%s') 應呼叫 scripts/%s.sh"
 
-#: src/lint/scripts_check.py:363
+#: src/lint/rules/ZL0096/rule.py:109
 #, python-format
 msgid "Extract the inline script to scripts/%s.sh and reference it from meson. Or run `zfr ize`."
 msgstr "將內嵌指令碼提取到 scripts/%s.sh，並從 meson 引用。或執行 `zfr ize`。"
 
-#: src/lint/scripts_check.py:377
+#: src/lint/rules/ZL0096/rule.py:123
 msgid "build/deploy/maintenance scripts under scripts/ (or none)"
 msgstr "建置/部署/維護指令碼位於 scripts/ 下（或沒有）"
+
+#: src/lint/rules/ZL0097/rule.py:42
+msgid "extended Description present"
+msgstr "已有擴展 Description"
+
+#: src/lint/rules/ZL0097/rule.py:47
+msgid "Description missing extended paragraph"
+msgstr "Description 缺少擴展段落"
+
+#: src/lint/rules/ZL0097/rule.py:49
+msgid "Add an indented continuation line after the synopsis (run `zfr ize`)."
+msgstr "在簡介後添加縮進續行（運行 `zfr ize`）。"
+
+#: src/lint/rules/ZL0098/rule.py:43
+msgid "Priority: extra is deprecated"
+msgstr "Priority: extra 已棄用"
+
+#: src/lint/rules/ZL0098/rule.py:45
+msgid "Priority: optional (run `zfr ize` to fix)."
+msgstr "Priority: optional（運行 `zfr ize` 修復）。"
+
+#: src/lint/rules/ZL0098/rule.py:49
+#, python-format
+msgid "Priority: %s"
+msgstr "優先級: %s"
+
+#: src/lint/rules/ZL0099/rule.py:38
+msgid "release workflow verifies matrix packages on the GitHub Release"
+msgstr "發布工作流程在 GitHub Release 上核驗矩陣套件"
+
+#: src/lint/rules/ZL0099/rule.py:46
+msgid "release workflow does not run verify-release-assets.sh"
+msgstr "發布工作流程未執行 verify-release-assets.sh"
+
+#: src/lint/rules/ZL0099/rule.py:48
+msgid "After downloading release assets (before private publish), run `./scripts/ci/verify-release-assets.sh \"$TAG\"` so a green matrix job that failed to upload still fails the release."
+msgstr "下載發布產物之後（私下發布之前），執行 `./scripts/ci/verify-release-assets.sh \"$TAG\"`，這樣即使矩陣工作顯示成功但上傳失敗，發布仍會失敗。"
+
+#: src/lint/rules/ZL0099/rule.py:62
+msgid "release workflow overlays scripts/ci from the workflow commit"
+msgstr "發布工作流程以工作流程提交中的 scripts/ci 覆蓋"
+
+#: src/lint/rules/ZL0099/rule.py:70
+msgid "release workflow does not overlay scripts/ci onto the release tag"
+msgstr "發布工作流程未把 scripts/ci 覆蓋到發布標籤"
+
+#: src/lint/rules/ZL0099/rule.py:72
+msgid "When packaging `github.event.release.tag_name` / `inputs.tag`, sparse-checkout scripts/ci from github.sha and copy onto the tag tree so older tags still get current build-script fixes."
+msgstr "打包 `github.event.release.tag_name` / `inputs.tag` 時，從 github.sha 稀疏簽出 scripts/ci 並複製到標籤樹，使較舊標籤也能取得目前建置腳本修正。"
+
+#: src/lint/rules/ZL0099/rule.py:84
+msgid "release upload steps skip empty artifact dirs (nullglob)"
+msgstr "發布上傳步驟略過空的產物目錄（nullglob）"
+
+#: src/lint/rules/ZL0099/rule.py:92
+msgid "release upload should use nullglob and skip when no zips exist"
+msgstr "發布上傳應使用 nullglob，並在沒有 zip 時略過"
+
+#: src/lint/rules/ZL0099/rule.py:94
+msgid "Use `shopt -s nullglob` and exit 0 when the dist/* glob is empty so skipped arches do not fail `gh release upload`."
+msgstr "使用 `shopt -s nullglob`，並在 dist/* 通配為空時以 0 結束，避免略過的架構導致 `gh release upload` 失敗。"
+
+#: src/lint/rules/ZL0099/rule.py:120
+#, python-format
+msgid "missing %(path)s (multi-distro release package builds)"
+msgstr "缺少 %(path)s（多發行版發布包建置）"
+
+#: src/lint/rules/ZL0099/rule.py:123
+msgid "Run `zfr ize` or `zfr create` to install the shared CI scaffold from zfr share/ci (ubuntu-latest + Docker; no build4/zfr in YAML). In a monorepo the workflow is installed at the git root with working-directory set to the package."
+msgstr "執行 `zfr ize` 或 `zfr create`，從 zfr share/ci 安裝共用 CI 鷹架（ubuntu-latest + Docker；YAML 中不含 build4/zfr）。在單體倉中，工作流程安裝在 git 根目錄，並把 working-directory 設為該套件。"
+
+#: src/lint/rules/ZL0099/rule.py:138
+#, python-format
+msgid "%(path)s should trigger on release published"
+msgstr "%(path)s 應在 release published 時觸發"
+
+#: src/lint/rules/ZL0099/rule.py:140
+msgid "Keep `on: release: types: [published]` in the workflow."
+msgstr "在工作流程中保留 `on: release: types: [published]`。"
+
+#: src/lint/rules/ZL0099/rule.py:150
+#, python-format
+msgid "%(path)s should not reference %(token)s"
+msgstr "%(path)s 不應引用 %(token)s"
+
+#: src/lint/rules/ZL0099/rule.py:152
+msgid "Build with stock Docker images and dpkg-buildpackage/rpmbuild only."
+msgstr "僅使用原版 Docker 映像以及 dpkg-buildpackage/rpmbuild 建置。"
+
+#: src/lint/rules/ZL0099/rule.py:161
+msgid "release workflow still uses apt component contrib"
+msgstr "發布工作流程仍使用 apt 元件 contrib"
+
+#: src/lint/rules/ZL0099/rule.py:162
+msgid "Use REPODEB_COMPONENT: main (repodeb_aptly default component)."
+msgstr "使用 REPODEB_COMPONENT: main（repodeb_aptly 的預設元件）。"
+
+#: src/lint/rules/ZL0099/rule.py:170
+msgid "release workflow uses apt component main"
+msgstr "發布工作流程使用 apt 元件 main"
+
+#: src/lint/rules/ZL0099/rule.py:181
+msgid "release-packages GitHub Actions workflow is present"
+msgstr "已存在 release-packages GitHub Actions 工作流程"
+
+#: src/lint/rules/ZL0100/rule.py:44
+msgid "verify-release-assets.sh resolves package name from debian/control"
+msgstr "verify-release-assets.sh 從 debian/control 解析套件名"
+
+#: src/lint/rules/ZL0100/rule.py:52
+msgid "verify-release-assets.sh should use debian Source name, not dirname"
+msgstr "verify-release-assets.sh 應使用 debian Source 名，而不是目錄名"
+
+#: src/lint/rules/ZL0100/rule.py:54
+msgid "Match build-deb.sh: read `Source:` from debian/control so monorepo dirs (e.g. zfr/) still expect zephyr-debian-*.zip assets."
+msgstr "與 build-deb.sh 一致：從 debian/control 讀取 `Source:`，這樣單體倉目錄（如 zfr/）仍期望 zephyr-debian-*.zip 產物。"
+
+#: src/lint/rules/ZL0100/rule.py:85
+#, python-format
+msgid "build-deb.sh missing CI hardenings: %(items)s"
+msgstr "build-deb.sh 缺少 CI 加固：%(items)s"
+
+#: src/lint/rules/ZL0100/rule.py:88
+msgid "Sync from zfr share/ci: bullseye uses snapshot + allow-downgrades + apt retry; loong64 remaps sources to deb.debian.org sid."
+msgstr "從 zfr share/ci 同步：bullseye 使用 snapshot + allow-downgrades + apt 重試；loong64 把來源重新對應到 deb.debian.org sid。"
+
+#: src/lint/rules/ZL0100/rule.py:99
+msgid "build-deb.sh has bullseye snapshot/retry and loong64 official mirrors"
+msgstr "build-deb.sh 已包含 bullseye snapshot/重試以及 loong64 官方鏡像"
+
+#: src/lint/rules/ZL0100/rule.py:109
+msgid "build-deb.sh may embed apostrophes inside bash -lc '…'"
+msgstr "build-deb.sh 可能在 bash -lc '…' 內嵌入撇號"
+
+#: src/lint/rules/ZL0100/rule.py:111
+msgid "Avoid `'` inside the docker `bash -lc '…'` block (use double quotes or rephrase); a truncated remote script fails obscurely."
+msgstr "避免在 docker `bash -lc '…'` 區塊內使用 `'`（改用雙引號或改寫）；被截斷的遠端腳本會以難以理解的方式失敗。"
+
+#: src/lint/rules/ZL0100/rule.py:134
+msgid "build-rpm.sh falls back to gem asciidoctor when needed"
+msgstr "需要時 build-rpm.sh 回退到 gem 安裝 asciidoctor"
+
+#: src/lint/rules/ZL0100/rule.py:142
+msgid "build-rpm.sh should gem-install asciidoctor when the RPM lacks it"
+msgstr "當 RPM 缺少 asciidoctor 時，build-rpm.sh 應透過 gem 安裝"
+
+#: src/lint/rules/ZL0100/rule.py:144
+msgid "On el9/arm64 and similar, `dnf install asciidoctor` may be absent — `gem install --no-document asciidoctor || true`."
+msgstr "在 el9/arm64 等環境中，可能沒有 `dnf install asciidoctor` — 使用 `gem install --no-document asciidoctor || true`。"
+
+#: src/lint/rules/ZL0100/rule.py:166
+msgid "build-mingw.sh sets PYTHONUTF8 for Windows console encoding"
+msgstr "build-mingw.sh 為 Windows 主控台編碼設定 PYTHONUTF8"
+
+#: src/lint/rules/ZL0100/rule.py:174
+msgid "build-mingw.sh should export PYTHONUTF8=1"
+msgstr "build-mingw.sh 應匯出 PYTHONUTF8=1"
+
+#: src/lint/rules/ZL0100/rule.py:176
+msgid "MinGW/MSYS Python defaults to a legacy code page; set PYTHONUTF8=1 (and prefer UTF-8 locale) before meson/ninja."
+msgstr "MinGW/MSYS 的 Python 預設使用舊字碼頁；在 meson/ninja 之前設定 PYTHONUTF8=1（並優先 UTF-8 地區設定）。"
+
+#: src/lint/rules/ZL0100/rule.py:205
+#, python-format
+msgid "missing CI helper scripts: %(paths)s"
+msgstr "缺少 CI 輔助腳本：%(paths)s"
+
+#: src/lint/rules/ZL0100/rule.py:207
+msgid "Install scripts/ci/* from zfr share/ci via `zfr ize`."
+msgstr "透過 `zfr ize` 從 zfr share/ci 安裝 scripts/ci/*。"
+
+#: src/lint/rules/ZL0100/rule.py:216
+msgid "release CI helper scripts under scripts/ci/ are present"
+msgstr "scripts/ci/ 下的發布 CI 輔助腳本已存在"
+
+#: src/lint/rules/ZL0101/rule.py:54
+#, python-format
+msgid "scripts/ci/matrix.json is not valid JSON: %(err)s"
+msgstr "scripts/ci/matrix.json 不是有效 JSON：%(err)s"
+
+#: src/lint/rules/ZL0101/rule.py:55
+msgid "Fix JSON syntax in scripts/ci/matrix.json."
+msgstr "修正 scripts/ci/matrix.json 中的 JSON 語法。"
+
+#: src/lint/rules/ZL0101/rule.py:80
+#, python-format
+msgid "raspi cell %(label)s should use platform linux/arm/v6 (ARMv6+VFPv2)"
+msgstr "raspi 單元 %(label)s 應使用平台 linux/arm/v6（ARMv6+VFPv2）"
+
+#: src/lint/rules/ZL0101/rule.py:85
+msgid "Set platform to linux/arm/v6 for raspi_* (not linux/arm/v7 Debian armhf)."
+msgstr "將 raspi_* 的 platform 設為 linux/arm/v6（不要用 Debian armhf 的 linux/arm/v7）。"
+
+#: src/lint/rules/ZL0101/rule.py:97
+#, python-format
+msgid "debian armhf cell %(label)s should use linux/arm/v7"
+msgstr "debian armhf 單元 %(label)s 應使用 linux/arm/v7"
+
+#: src/lint/rules/ZL0101/rule.py:101
+msgid "Set platform to linux/arm/v7 for Debian armhf."
+msgstr "將 Debian armhf 的 platform 設為 linux/arm/v7。"
+
+#: src/lint/rules/ZL0101/rule.py:124
+#, python-format
+msgid "armhf is debian or raspi only; unexpected cells: %(cells)s"
+msgstr "armhf 僅用於 debian 或 raspi；非預期單元：%(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:127
+msgid "Debian armhf uses linux/arm/v7; raspi_bookworm uses linux/arm/v6. Do not add armhf to ubuntu/uos/kylin."
+msgstr "Debian armhf 使用 linux/arm/v7；raspi_bookworm 使用 linux/arm/v6。不要把 armhf 加到 ubuntu/uos/kylin。"
+
+#: src/lint/rules/ZL0101/rule.py:137
+#, python-format
+msgid "loong64 is uos/kylin-only; unexpected cells: %(cells)s"
+msgstr "loong64 僅用於 uos/kylin；非預期單元：%(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:140
+msgid "Keep loong64 only for uos_* / kylin_* (and those families should be loong64-only)."
+msgstr "loong64 僅保留給 uos_* / kylin_*（這些系列也應僅為 loong64）。"
+
+#: src/lint/rules/ZL0101/rule.py:150
+#, python-format
+msgid "EL8 cells are unsupported (Python 3.6): %(cells)s"
+msgstr "不支援 EL8 單元（Python 3.6）：%(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:153
+msgid "Drop el8 from matrix.json; use el9+ (and install asciidoctor via gem when the distro package is missing)."
+msgstr "從 matrix.json 去掉 el8；改用 el9+（發行版套件缺失時透過 gem 安裝 asciidoctor）。"
+
+#: src/lint/rules/ZL0101/rule.py:163
+#, python-format
+msgid "Ubuntu i386 cells have no Docker images: %(cells)s"
+msgstr "Ubuntu i386 單元沒有 Docker 映像：%(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:165
+msgid "Drop Ubuntu i386 from matrix.json (use Debian i386 instead)."
+msgstr "從 matrix.json 去掉 Ubuntu i386（改用 Debian i386）。"
+
+#: src/lint/rules/ZL0101/rule.py:174
+msgid "matrix.json arch policy: debian armhf/v7, raspi armhf/v6, uos/kylin=loong64; no el8 / Ubuntu i386"
+msgstr "matrix.json 架構策略：debian armhf/v7，raspi armhf/v6，uos/kylin=loong64；不含 el8 / Ubuntu i386"
+
+#: src/lint/rules/ZL0102/rule.py:64
+#, python-format
+msgid "build-rpm.sh mutates bash-builtins.pc; use packaging/rpm/*.patch + %%patch / %%autosetup instead"
+msgstr "build-rpm.sh 改寫了 bash-builtins.pc；應改用 packaging/rpm/*.patch 以及 %%patch / %%autosetup"
+
+#: src/lint/rules/ZL0102/rule.py:68
+msgid "Ship an RPM-only patch under packaging/rpm/ (PatchN + %autosetup -p1). Copy *.patch into SOURCES; do not sed/cp system .pc files in the container."
+msgstr "在 packaging/rpm/ 下提供僅用於 RPM 的修補（PatchN + %autosetup -p1）。把 *.patch 複製到 SOURCES；不要在容器裡對系統 .pc 做 sed/cp。"
+
+#: src/lint/rules/ZL0102/rule.py:80
+#, python-format
+msgid "build-rpm.sh maps bash-builtins→bash and copies packaging/rpm/*.patch for %%patch"
+msgstr "build-rpm.sh 將 bash-builtins 對應為 bash，並複製 packaging/rpm/*.patch 供 %%patch 使用"
+
+#: src/lint/rules/ZL0102/rule.py:90
+msgid "build-rpm.sh maps bash-builtins→bash but does not copy *.patch"
+msgstr "build-rpm.sh 將 bash-builtins 對應為 bash，但未複製 *.patch"
+
+#: src/lint/rules/ZL0102/rule.py:92
+msgid "Copy packaging/rpm/*.patch into rpmbuild SOURCES so the spec can apply them with %autosetup / %patch."
+msgstr "把 packaging/rpm/*.patch 複製到 rpmbuild SOURCES，以便 spec 用 %autosetup / %patch 套用它們。"
+
+#: src/lint/rules/ZL0102/rule.py:103
+#, python-format
+msgid "build-rpm.sh should map Debian bash-builtins → bash and apply RPM-only patches via %%patch"
+msgstr "build-rpm.sh 應將 Debian 的 bash-builtins 對應為 bash，並透過 %%patch 套用僅用於 RPM 的修補"
+
+#: src/lint/rules/ZL0102/rule.py:107
+msgid "Map bash-builtins to the bash package; put Meson/pkg-config tweaks in packaging/rpm/*.patch and %autosetup -p1. See zfr share/ci/scripts/ci/build-rpm.sh."
+msgstr "把 bash-builtins 對應到 bash 套件；把 Meson/pkg-config 調整放進 packaging/rpm/*.patch 並使用 %autosetup -p1。參見 zfr share/ci/scripts/ci/build-rpm.sh。"
+
+#: src/lint/rules/ZL0103/rule.py:44
+#, fuzzy
+msgid "no packaging/rpm/*.patch (optional RPM-only diffs)"
+msgstr "沒有 rpm/*.spec（可選，但 zephyr 風格會在 debian/ 旁放 RPM）"
+
+#: src/lint/rules/ZL0103/rule.py:69
+#, python-format
+msgid "RPM-only patches %(names)s need PatchN: + %%autosetup/%%patch in %(spec)s"
+msgstr "僅用於 RPM 的修補 %(names)s 需要在 %(spec)s 中寫 PatchN: 以及 %%autosetup/%%patch"
+
+#: src/lint/rules/ZL0103/rule.py:75
+#, python-brace-format
+msgid "List each packaging/rpm/*.patch as PatchN: after Source0, and use `%autosetup -n %{name}-%{srcversion} -p1` in %prep (or `%patch -PN -p1`). Run `zfr ize`."
+msgstr "在 Source0 之後把每個 packaging/rpm/*.patch 列為 PatchN:，並在 %prep 中使用 `%autosetup -n %{name}-%{srcversion} -p1`（或 `%patch -PN -p1`）。執行 `zfr ize`。"
+
+#: src/lint/rules/ZL0103/rule.py:87
+#, fuzzy, python-format
+msgid "packaging/rpm/Makefile should copy *.patch into %%_topdir/SOURCES for rpmbuild"
+msgstr "packaging/rpm/Makefile 的 TOPDIR 使用 %_topdir / $HOME/rpmbuild"
+
+#: src/lint/rules/ZL0103/rule.py:92
+msgid "In the dist target, `cp -a *.patch $(TOPDIR)/SOURCES/` so PatchN: files are present beside the tarball."
+msgstr "在 dist 目標中執行 `cp -a *.patch $(TOPDIR)/SOURCES/`，使 PatchN: 檔案與原始碼包放在一起。"
+
+#: src/lint/rules/ZL0103/rule.py:103
+#, python-format
+msgid "RPM-only patches wired via PatchN + %%autosetup (%(n)d)"
+msgstr "已透過 PatchN + %%autosetup 接入僅用於 RPM 的修補（%(n)d）"
 
 #: src/lint/severity.py:27
 #, python-format
 msgid "invalid severity level %r (want note, warn, or error)"
 msgstr "無效的嚴重等級 %r（需要 note、warn 或 error）"
 
-#: src/lint/source_size.py:85
-#, python-format
-msgid "Extract cohesive sections into package subdirectory %(subdir)s (e.g. %(example)s) and keep a thin %(rel)s entry point."
-msgstr "將內聚部分提取到包的子目錄 %(subdir)s（例如 %(example)s），並保留精簡的 %(rel)s 入口。"
-
-#: src/lint/source_size.py:105
-#, python-format
-msgid "%(rel)s is %(lines)d lines (>%(limit)d); file is very long"
-msgstr "%(rel)s 有 %(lines)d 行（>%(limit)d）；檔案過長"
-
-#: src/lint/source_size.py:117
-#, python-format
-msgid "%(rel)s is %(lines)d lines (>%(limit)d); consider splitting soon"
-msgstr "%(rel)s 有 %(lines)d 行（>%(limit)d）；建議盡快模組化"
-
-#: src/lint/source_size.py:129
-msgid "no source files exceed length thresholds"
-msgstr "沒有原始檔超過長度閾值"
-
-#: src/lint/source_size.py:133
-msgid "no oversized source files"
-msgstr "沒有過長的原始檔"
-
-#: src/lint/template.py:129
-msgid "zfr CLI package is not a language template"
-msgstr "zfr CLI 套件不是語言範本"
-
-#: src/lint/template.py:189
-msgid "structural files from the language template are present"
-msgstr "語言範本的結構檔案已齊全"
-
-#: src/lint/template.py:199
-#, python-format
-msgid "language template %(lang)s optional scaffolding not in this tree: %(preview)s%(more)s"
-msgstr "語言範本 %(lang)s 有本樹中沒有的額外鷹架：%(preview)s%(more)s"
-
-#: src/lint/template.py:201
-msgid "Optional only (safe to omit): non-rpm packaging/*, src/Makefile, and language helpers such as clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Do not copy build/ or debian leftover stamp files."
-msgstr "僅可選（可安全省略）：非 rpm 的 packaging/*、src/Makefile，以及語言輔助檔如 clib 的 src/{bulk.h,c_pch.h,lib.c,lib.h}。不要複製 build/ 或 debian 遺留 stamp 檔案。"
-
-#: src/lint/template.py:213
-#, python-format
-msgid " Also absent (optional, not required): %(opts)s."
-msgstr " 另外缺失（可選，非必需）：%(opts)s。"
-
-#: src/lint/template.py:221
-#, python-format
-msgid "language template %(lang)s has extra scaffolding not in this tree: %(preview)s%(more)s"
-msgstr "語言範本 %(lang)s 有本樹中沒有的額外鷹架：%(preview)s%(more)s"
-
-#: src/lint/template.py:224
-#, python-format
-msgid "Compare with the %(lang)s template under pkgdatadir. Copy missing [required] debian/man/docs/src/tests/packaging/rpm files (packaging/rpm/ uses %(name)s.spec, not zephyr.spec; debian/%(name)s.substvars not zephyr.substvars), or `zfr add` puffs. [optional] items (non-rpm packaging/*, src/Makefile, clib/cpplib bulk/pch/lib helpers, …) may be omitted. Do not copy build/ or debian leftover stamp files. Example commons modules are optional."
-msgstr "與 pkgdatadir 下的 %(lang)s 範本對照。複製缺少的 debian/docs/src/rpm 檔案（rpm/ 用 %(name)s.spec，不是 zephyr.spec），或 `zfr add` puff。不要複製 build/ 或 debian 殘留戳記檔。範例 commons 模組可選。"
-
 #: src/lintsel.py:22
 msgid "interactively select lint rules to ignore or force"
 msgstr "以互動方式選擇要忽略或強制的 lint 規則"
 
 #: src/lintsel.py:24
-msgid "Open a TUI to toggle lint rule overrides for this project (.config/zfr/lint.options). Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
+#, fuzzy
+msgid "Open a TUI to toggle lint rule overrides for this project (.config/zfr/lint.options). Lists only rules that match this tree (plus any already overridden). Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
 msgstr "開啟 TUI 以切換本專案的 lint 規則覆寫（.config/zfr/lint.options）。Space=預設/忽略，Y=始終，N/-=忽略，~=反轉，Ctrl+S 儲存，Ctrl+D 儲存並結束，Ctrl+Q 結束。"
 
-#: src/lintsel.py:153
+#: src/lintsel.py:180
 msgid "zfr-lintsel requires an interactive TTY"
 msgstr "zfr-lintsel 需要互動式 TTY"
 
@@ -2250,9 +2786,9 @@ msgstr "建置後上傳套件（預設）"
 msgid "do not upload (skip dput / registry publish)"
 msgstr "不上傳（略過 dput / 登錄檔發佈）"
 
-#: src/package.py:59 src/release/__init__.py:72
-msgid "dput upload host for .changes (debian)"
-msgstr ".changes 的 dput 上傳主機（debian）"
+#: src/package.py:59
+msgid "deprecated: configure ~/.config/zfr/scripts/upload_deb instead"
+msgstr "已棄用：請改為設定 ~/.config/zfr/scripts/upload_deb"
 
 #: src/package.py:65
 msgid "skip Debian debuild"
@@ -2296,11 +2832,13 @@ msgid "print detected packaging kinds and exit"
 msgstr "列印偵測到的打包類型後結束"
 
 #: src/publish.py:23
-msgid "release then publish to marketplaces (npm / VSIX)"
+#, fuzzy
+msgid "release then publish to marketplaces (npm / VSIX / PyPI)"
 msgstr "先發行再推送到市集（npm / VSIX）"
 
 #: src/publish.py:25
-msgid "Run the full zfr release pipeline, then publish to public marketplaces when defined for this project (currently npm and VSIX). Also available as the zfr-publish wrapper."
+#, fuzzy
+msgid "Run the full zfr release pipeline, then publish to public marketplaces when defined for this project (currently npm, VSIX, and PyPI). Also available as the zfr-publish wrapper."
 msgstr "執行完整的 zfr release 流水線，然後在本專案已定義時推送到公開市集（目前為 npm 與 VSIX）。也可透過 zfr-publish 包裝器使用。"
 
 #: src/release/__init__.py:25
@@ -2326,6 +2864,10 @@ msgstr "重用現有產物；僅在缺失時建置"
 #: src/release/__init__.py:65
 msgid "Build unsigned packages"
 msgstr "建置未簽章套件"
+
+#: src/release/__init__.py:72
+msgid "dput upload host for .changes (debian)"
+msgstr ".changes 的 dput 上傳主機（debian）"
 
 #: src/release/__init__.py:78
 msgid "Build debian package with build4 (Docker)"
@@ -2427,497 +2969,6 @@ msgstr "將 packagedir/repodir/role 列印到 stderr"
 #, python-format
 msgid "bool threshold 0-100 (default: %s)"
 msgstr "bool 閾值 0-100（預設：%s）"
-
-#: src/std/ize_rules.py:11
-msgid "Convert Autotools/CMake with 2meson"
-msgstr "用 2meson 轉換 Autotools/CMake"
-
-#: src/std/ize_rules.py:12
-msgid "Add missing language-template scaffold files"
-msgstr "補齊缺失的语言模板腳手架檔案"
-
-#: src/std/ize_rules.py:13
-msgid "Patch debian/control for zephyr style"
-msgstr "按 zephyr 風格修補 debian/control"
-
-#: src/std/ize_rules.py:14
-msgid "Align debian/rules with Meson dh helper"
-msgstr "將 debian/rules 對齊 Meson dh 助手"
-
-#: src/std/ize_rules.py:15
-msgid "Sync debian/docs with installed mans"
-msgstr "同步 debian/docs 與已安裝手冊"
-
-#: src/std/ize_rules.py:16
-msgid "Ensure debian/changelog and VERSION file"
-msgstr "確保 debian/changelog 與 VERSION 檔案"
-
-#: src/std/ize_rules.py:17
-msgid "Refresh LICENSE, .githooks, .cursor/rules from shipped zfr copies"
-msgstr "從隨附 zfr 副本刷新 LICENSE、.githooks、.cursor/rules"
-
-#: src/std/ize_rules.py:18
-msgid "Patch meson.build (version, license, docs, completion)"
-msgstr "修補 meson.build（版本、許可證、文檔、補全）"
-
-#: src/std/ize_rules.py:19
-msgid "Convert groff man pages to man/*.adoc"
-msgstr "將 groff 手冊轉為 man/*.adoc"
-
-#: src/std/ize_rules.py:20
-msgid "Create AsciiDoc man page stubs"
-msgstr "创建 AsciiDoc 手冊樁"
-
-#: src/std/ize_rules.py:21
-msgid "Add Meson asciidoctor man page targets"
-msgstr "添加 Meson asciidoctor 手冊目標"
-
-#: src/std/ize_rules.py:22
-msgid "Add bash-completion stubs for command puffs"
-msgstr "為命令 puff 添加 bash-completion 樁"
-
-#: src/std/ize_rules.py:23
-msgid "Align packaging/rpm/Makefile and RPM spec with debian/Meson"
-msgstr "將 packaging/rpm/Makefile 與 RPM spec 對齊 debian/Meson"
-
-#: src/std/ize_rules.py:24
-msgid "Replace hardcoded versions/paths with @VERSION@/@PREFIX@ / config.h"
-msgstr "用 @VERSION@/@PREFIX@ / config.h 替換硬編碼版本/路徑"
-
-#: src/std/ize_rules.py:25
-msgid "Meson build+install derived locale catalogs"
-msgstr "Meson 構建並安裝派生 locale 目錄"
-
-#: src/std/ize_rules.py:26
-msgid "Rewrite source .po catalogs without line wrapping"
-msgstr "重写源 .po 目錄為不換行"
-
-#: src/std/ize_rules.py:27
-msgid "Bump patch version and git commit (--commit)"
-msgstr "遞增補丁版本並 git commit（--commit）"
-
-#: src/std/ize_rules.py:28
-msgid "Ensure LINGUAS + .po for lint l10n level"
-msgstr "按 lint l10n 級別確保 LINGUAS + .po"
-
-#: src/std/ize_rules.py:32
-msgid "Do not scaffold man/<locale>/*.adoc (missing man translations are lint-only)"
-msgstr "不搭建 man/<locale>/*.adoc（缺手冊翻譯僅由 lint 報告）"
-
-#: src/std/ize_rules.py:34
-msgid "Remove project-local rpmbuild/ leftover tree"
-msgstr "刪除專案內殘留的 rpmbuild/ 樹"
-
-#: src/std/ize_rules.py:38
-msgid "C-family bas i18n/logger/LOCALEDIR and gettext spacing"
-msgstr "C 系 bas 的 i18n/logger/LOCALEDIR 與 gettext 空格"
-
-#: src/std/ize_rules.py:43
-msgid "Externalize posync run_target to scripts/posync.sh"
-msgstr "將 posync run_target 外置到 scripts/posync.sh"
-
-#: src/std/ize_rules.py:48
-msgid "Move build/deploy/maintenance scripts under scripts/"
-msgstr "將構建/部署/维护腳本移到 scripts/"
-
-#: src/std/lint_rules.py:12
-msgid "Source file length; extract to package subdirectory"
-msgstr "原始檔過長；拆到套件目錄子模組"
-
-#: src/std/lint_rules.py:13
-msgid "No oversized source files"
-msgstr "沒有過長的原始檔"
-
-#: src/std/lint_rules.py:14
-msgid "Required layout file present or missing"
-msgstr "必需的佈局檔案存在或缺失"
-
-#: src/std/lint_rules.py:15
-msgid "AsciiDoc man page sources under man/"
-msgstr "man/ 下的 AsciiDoc 手冊源"
-
-#: src/std/lint_rules.py:16
-msgid "Bash completion script at project root"
-msgstr "專案根目錄的 Bash 補全腳本"
-
-#: src/std/lint_rules.py:17
-msgid "VERSION file synced with changelog"
-msgstr "VERSION 與 changelog 同步"
-
-#: src/std/lint_rules.py:18
-msgid "Git pre-commit hook syncs VERSION"
-msgstr "Git pre-commit 鉤子同步 VERSION"
-
-#: src/std/lint_rules.py:19
-msgid "debian/control Build-Depends entry"
-msgstr "debian/control 的 Build-Depends 項"
-
-#: src/std/lint_rules.py:20
-msgid "debhelper-compat in Build-Depends"
-msgstr "Build-Depends 含 debhelper-compat"
-
-#: src/std/lint_rules.py:21
-msgid "debian/control Architecture field"
-msgstr "debian/control 的 Architecture 字段"
-
-#: src/std/lint_rules.py:22
-msgid "ELF binary vs Architecture: all"
-msgstr "ELF 二進制與 Architecture: all"
-
-#: src/std/lint_rules.py:23
-msgid "debian/control Homepage field"
-msgstr "debian/control 的 Homepage 字段"
-
-#: src/std/lint_rules.py:24
-msgid "debian/rules uses dh meson debian/build"
-msgstr "debian/rules 使用 dh meson debian/build"
-
-#: src/std/lint_rules.py:25
-msgid "debian/copyright mentions AGPL"
-msgstr "debian/copyright 提及 AGPL"
-
-#: src/std/lint_rules.py:26
-msgid "debian/source/format native 3.0"
-msgstr "debian/source/format 為 native 3.0"
-
-#: src/std/lint_rules.py:27
-msgid "VERSION matches debian/changelog"
-msgstr "VERSION 與 debian/changelog 一致"
-
-#: src/std/lint_rules.py:28
-msgid "bash package Depends includes bash-shlib"
-msgstr "bash 包 Depends 含 bash-shlib"
-
-#: src/std/lint_rules.py:29
-msgid "meson.build project() call"
-msgstr "meson.build 的 project() 調用"
-
-#: src/std/lint_rules.py:30
-msgid "meson license AGPL-3.0-or-later"
-msgstr "meson license 為 AGPL-3.0-or-later"
-
-#: src/std/lint_rules.py:31
-msgid "meson project_author/email/year"
-msgstr "meson 的 project_author/email/year"
-
-#: src/std/lint_rules.py:32
-msgid "Meson version from zfr version"
-msgstr "Meson 版本来自 zfr version"
-
-#: src/std/lint_rules.py:33
-msgid "Meson 0.0.0 version fallback"
-msgstr "Meson 的 0.0.0 版本回退"
-
-#: src/std/lint_rules.py:34
-msgid "Meson invokes asciidoctor for man pages"
-msgstr "Meson 用 asciidoctor 生成手冊"
-
-#: src/std/lint_rules.py:35
-msgid "Meson run_target look DESTDIR preview"
-msgstr "Meson run_target look 預覽 DESTDIR"
-
-#: src/std/lint_rules.py:36
-msgid "Meson installs bash-completion"
-msgstr "Meson 安裝 bash-completion"
-
-#: src/std/lint_rules.py:37
-msgid "Optional packaging/rpm/*.spec next to debian/"
-msgstr "可選 packaging/rpm/*.spec（與 debian/ 並列）"
-
-#: src/std/lint_rules.py:38
-msgid "packaging/rpm/Makefile uses project-local rpmbuild"
-msgstr "packaging/rpm/Makefile 使用專案內 rpmbuild"
-
-#: src/std/lint_rules.py:39
-msgid "packaging/rpm/Makefile TOPDIR uses %_topdir"
-msgstr "packaging/rpm/Makefile 的 TOPDIR 使用 %_topdir"
-
-#: src/std/lint_rules.py:40
-msgid "packaging/rpm/Makefile clean removes entire TOPDIR"
-msgstr "packaging/rpm/Makefile clean 刪除整個 TOPDIR"
-
-#: src/std/lint_rules.py:41
-msgid "Project-local rpmbuild/ directory"
-msgstr "專案內 rpmbuild/ 目錄"
-
-#: src/std/lint_rules.py:42
-msgid "RPM spec Version from zfr version"
-msgstr "RPM spec Version 来自 zfr version"
-
-#: src/std/lint_rules.py:43
-msgid "RPM spec License AGPL-3.0-or-later"
-msgstr "RPM spec License 為 AGPL-3.0-or-later"
-
-#: src/std/lint_rules.py:44
-msgid "RPM spec URL matches debian Homepage"
-msgstr "RPM spec URL 與 debian Homepage 一致"
-
-#: src/std/lint_rules.py:45
-msgid "RPM spec Summary matches debian Description"
-msgstr "RPM spec Summary 與 debian Description 一致"
-
-#: src/std/lint_rules.py:46
-msgid "RPM spec builds with Meson not autotools"
-msgstr "RPM spec 用 Meson 而非 autotools 構建"
-
-#: src/std/lint_rules.py:47
-msgid "packaging/rpm/Makefile calls zfr version"
-msgstr "packaging/rpm/Makefile 調用 zfr version"
-
-#: src/std/lint_rules.py:48
-msgid "packaging/rpm/Makefile convenience targets"
-msgstr "packaging/rpm/Makefile 便捷目標"
-
-#: src/std/lint_rules.py:49
-msgid "bash RPM spec Requires bash-shlib"
-msgstr "bash 的 RPM spec 要求 bash-shlib"
-
-#: src/std/lint_rules.py:50
-msgid "RPM Requires without Debian substvars"
-msgstr "RPM Requires 不含 Debian 替換变量"
-
-#: src/std/lint_rules.py:51
-msgid "noarch RPM with Meson executable()"
-msgstr "noarch RPM 卻有 Meson executable()"
-
-#: src/std/lint_rules.py:52
-#, python-brace-format
-msgid "debug_package %{nil} on ELF package"
-msgstr "ELF 包上的 debug_package %{nil}"
-
-#: src/std/lint_rules.py:53
-msgid "Script-only RPM needs BuildArch: noarch"
-msgstr "純腳本 RPM 需要 BuildArch: noarch"
-
-#: src/std/lint_rules.py:54
-#, python-format
-msgid "RPM %files lists template puff placeholder"
-msgstr "RPM %files 含模板 puff 佔位符"
-
-#: src/std/lint_rules.py:55
-#, python-format
-msgid "RPM %files covers gettext .mo catalogs"
-msgstr "RPM %files 覆蓋 gettext .mo"
-
-#: src/std/lint_rules.py:56
-#, python-format
-msgid "RPM %files covers locale man pages"
-msgstr "RPM %files 覆蓋本地化手冊"
-
-#: src/std/lint_rules.py:57
-#, python-format
-msgid "RPM %files covers datadir/setup scripts"
-msgstr "RPM %files 覆蓋 datadir/setup 腳本"
-
-#: src/std/lint_rules.py:58
-#, python-format
-msgid "RPM %files covers Meson install paths"
-msgstr "RPM %files 覆蓋 Meson 安裝路徑"
-
-#: src/std/lint_rules.py:59
-#, python-format
-msgid "RPM %files spurious package data path"
-msgstr "RPM %files 含多餘包資料路徑"
-
-#: src/std/lint_rules.py:60
-msgid "RPM completion basename matches Meson"
-msgstr "RPM 補全基名與 Meson 一致"
-
-#: src/std/lint_rules.py:61
-msgid "Configured l10n coverage level"
-msgstr "已組態的 l10n 覆蓋級別"
-
-#: src/std/lint_rules.py:62
-msgid "Optional po/ gettext directory"
-msgstr "可選的 po/ gettext 目錄"
-
-#: src/std/lint_rules.py:63
-msgid "po/LINGUAS present when po/ exists"
-msgstr "存在 po/ 時有 po/LINGUAS"
-
-#: src/std/lint_rules.py:64
-msgid "LINGUAS covers required locales"
-msgstr "LINGUAS 覆蓋所需 locale"
-
-#: src/std/lint_rules.py:65
-msgid "LINGUAS entries have matching .po files"
-msgstr "LINGUAS 項有對應 .po 檔案"
-
-#: src/std/lint_rules.py:66
-msgid "Whole-document man translations for level"
-msgstr "該級別的整篇手冊翻譯"
-
-#: src/std/lint_rules.py:67
-msgid "Translated man still has English Name line"
-msgstr "已翻譯手冊仍含英文 Name 行"
-
-#: src/std/lint_rules.py:68
-msgid "Directory name matches packaging identity"
-msgstr "目錄名與打包標識一致"
-
-#: src/std/lint_rules.py:69
-msgid "meson project name"
-msgstr "meson 專案名"
-
-#: src/std/lint_rules.py:70
-msgid "debian Source matches meson project name"
-msgstr "debian Source 與 meson 專案名一致"
-
-#: src/std/lint_rules.py:71
-msgid "debian Source field"
-msgstr "debian Source 字段"
-
-#: src/std/lint_rules.py:72
-msgid "RPM spec Name matches package name"
-msgstr "RPM spec Name 與包名一致"
-
-#: src/std/lint_rules.py:73
-msgid "Legacy example shared module name"
-msgstr "遺留示例共享模塊名"
-
-#: src/std/lint_rules.py:74
-msgid "Template-only shared example module"
-msgstr "僅模板中的共享示例模塊"
-
-#: src/std/lint_rules.py:75
-msgid "Bash src/*.in scripts"
-msgstr "Bash src/*.in 腳本"
-
-#: src/std/lint_rules.py:76
-msgid "tests/ directory for C/C++ templates"
-msgstr "C/C++ 模板的 tests/ 目錄"
-
-#: src/std/lint_rules.py:77
-msgid "COBOL tests/ directory"
-msgstr "COBOL 的 tests/ 目錄"
-
-#: src/std/lint_rules.py:78
-msgid "Fortran tests/ directory"
-msgstr "Fortran 的 tests/ 目錄"
-
-#: src/std/lint_rules.py:79
-msgid "Pascal tests/ directory"
-msgstr "Pascal 的 tests/ 目錄"
-
-#: src/std/lint_rules.py:80
-msgid "D tests/ directory"
-msgstr "D 的 tests/ 目錄"
-
-#: src/std/lint_rules.py:81
-msgid "Kotlin tests/ directory"
-msgstr "Kotlin 的 tests/ 目錄"
-
-#: src/std/lint_rules.py:82
-msgid "Nim tests/ directory"
-msgstr "Nim 的 tests/ 目錄"
-
-#: src/std/lint_rules.py:83
-msgid "Lua tests/ directory"
-msgstr "Lua 的 tests/ 目錄"
-
-#: src/std/lint_rules.py:84
-msgid "Python tests/ directory"
-msgstr "Python 的 tests/ 目錄"
-
-#: src/std/lint_rules.py:85
-msgid "Zig build.zig present"
-msgstr "存在 Zig build.zig"
-
-#: src/std/lint_rules.py:86
-msgid "Rust Cargo.toml present"
-msgstr "存在 Rust Cargo.toml"
-
-#: src/std/lint_rules.py:87
-msgid "Go go.mod present"
-msgstr "存在 Go go.mod"
-
-#: src/std/lint_rules.py:88
-msgid "Template puff tokens expected in meta/template"
-msgstr "元仓库/模板中預期的 puff 記號"
-
-#: src/std/lint_rules.py:89
-msgid "No leftover zephyr/some_puff1 tokens in apps"
-msgstr "應用中無殘留 zephyr/some_puff1 記號"
-
-#: src/std/lint_rules.py:90
-msgid "Language template structural files present"
-msgstr "语言模板结構檔案齊全"
-
-#: src/std/lint_rules.py:91
-msgid "README still has template placeholder banner"
-msgstr "README 仍有模板佔位橫幅"
-
-#: src/std/lint_rules.py:92
-msgid "README has no template banner"
-msgstr "README 無模板橫幅"
-
-#: src/std/lint_rules.py:96
-msgid "gettext .po catalogs use --no-wrap (no line wrapping)"
-msgstr "gettext .po 使用 --no-wrap（不換行）"
-
-#: src/std/lint_rules.py:103
-msgid "Root and component .gitignore coverage (node_modules/, dist/, backend/src/generated/, …)"
-msgstr "根與組件 .gitignore 覆蓋（node_modules/、dist/、backend/src/generated/ 等）"
-
-#: src/std/lint_rules.py:109
-msgid "At most one foreach puff man-page loop in meson.build"
-msgstr "meson.build 中最多一個 foreach puff 手冊循環"
-
-#: src/std/lint_rules.py:116
-msgid "C-family main uses bas i18n.h/env.h, self_exe, init_i18n(LOCALEDIR)"
-msgstr "C 系 main 使用 bas i18n.h/env.h、self_exe、init_i18n(LOCALEDIR)"
-
-#: src/std/lint_rules.py:123
-msgid "C-family sources define_logger() via bas/log/deflog.h"
-msgstr "C 系源碼經 bas/log/deflog.h 調用 define_logger()"
-
-#: src/std/lint_rules.py:130
-msgid "meson config.h defines LOCALEDIR for init_i18n"
-msgstr "meson config.h 為 init_i18n 定义 LOCALEDIR"
-
-#: src/std/lint_rules.py:137
-msgid "gettext _() strings must not have leading/trailing spaces"
-msgstr "gettext _() 字符串不得有首尾空格"
-
-#: src/std/lint_rules.py:144
-msgid "gettext .po completion (msgid-copy counts as untranslated; ≤20% ≈ missing)"
-msgstr "gettext .po 完成度（msgid 复制算未譯；≤20% ≈ 缺失）"
-
-#: src/std/lint_rules.py:150
-msgid "Hardcoded FHS install paths in sources (use @DATADIR@ / configure_file)"
-msgstr "源碼中硬編碼 FHS 安裝路徑（用 @DATADIR@ / configure_file）"
-
-#: src/std/lint_rules.py:157
-msgid "Hardcoded project version in sources (use @VERSION@ / PROJECT_VERSION)"
-msgstr "源碼中硬編碼專案版本（用 @VERSION@ / PROJECT_VERSION）"
-
-#: src/std/lint_rules.py:164
-msgid "No hardcoded install paths or project version strings"
-msgstr "無硬編碼安裝路徑或專案版本字符串"
-
-#: src/std/lint_rules.py:170
-msgid "gettext .po empty msgstr or omitted msgid-copy (keep-English field literals exempt)"
-msgstr "gettext .po 空 msgstr 或省略的 msgid 复制（保留英文字段字面量除外）"
-
-#: src/std/lint_rules.py:176
-msgid "Project version substituted by Meson config and used in at least one source"
-msgstr "專案版本由 Meson 組態替換且至少一處源碼使用"
-
-#: src/std/lint_rules.py:188
-msgid "posync run_target is externalized as scripts/posync.sh"
-msgstr "posync run_target 已外置為 scripts/posync.sh"
-
-#: src/std/lint_rules.py:199
-msgid "Build/deploy/maintenance scripts live under scripts/"
-msgstr "構建/部署/维护腳本位於 scripts/"
-
-#: src/std/lint_rules.py:211
-msgid "debian/control extended Description present"
-msgstr "debian/control 有擴展 Description"
-
-#: src/std/lint_rules.py:218
-msgid "debian/control Priority field"
-msgstr "debian/control 的 Priority 字段"
 
 #: src/terminal.py:75
 msgid "enable AI-oriented hints (default for AI terminals and non-interactive stdout)"

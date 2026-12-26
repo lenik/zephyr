@@ -165,6 +165,54 @@ Commando's die vanuit de huidige map omhoog lopen, bepalen eerst *packagedir*.
   pad en een concrete fix. Interactieve terminals gebruiken CSR-kleuren, tenzij
   *NO_COLOR* is gezet.
 
+*issues*::
+  Vraagt issues van het huidige project op (loopt van cwd naar ouders).
+  Standaard is de SQLite-opslag *.config/zfr/issues.sqlite* in de
+  repositorywortel. GitHub-issues worden niet samengevoegd tenzij u
+  *issues pull* (GitHub naar SQLite) of *issues push* (SQLite naar GitHub)
+  uitvoert. *-r* / *--repo* kiest GitHub-issues van een ander project
+  (*zephyr* of *owner/name*). Standaard: *open*-issues listen. Een numeriek argument
+  (optioneel *#*) toont één issue met tekst en commentaar. Overige woorden
+  zoeken in titels en teksten. Het eerste woord mag *list* / *query* /
+  *search* / *view* / *show* zijn. *issues report* dient een lokale issue
+  in. *zfr report* is *issues --repo zephyr report*. *issues close N* markeert issue *N* als
+  verwerkt (optionele commentaarwoorden). *issues comment N* voegt
+  commentaar toe. *issues pending* toont open issues en eindigt met *1*
+  zolang er nog zijn. Release eist verwerkte lokale issues; publish eist
+  ook GitHub-issues. *--state* is *open*, *closed* of *all* (standaard
+  *open*). *-L* / *--limit* begrenst de lijst (standaard *30*).
+  *-l* / *--label* filtert (herhaalbaar). *--json* drukt gestructureerde
+  records af voor scripts en AI-hulpmiddelen. Als stdout geen TTY is, is
+  de lijst tabgescheiden (*number*, *state*, *title*, *labels*).
+  *-q* / *--quiet* laat de AI-hint weg. Ook *zfr-issues*.
+
+*report*::
+  Dient een issue in op het zephyr-project.
+  Snelkoppeling voor *zfr issues --repo zephyr report*. Titel uit *-t* / *--title* of
+  overige argumenten. Tekst uit *-b* / *--body*, *--body-file* (*-* voor
+  stdin) of stdin als stdin geen TTY is (zodat AI-agenten tekst kunnen
+  pipen). Gebruik dit voor zephyr-gerelateerde meldingen zoals CI-scripts
+  en lint/ize-regelsuggesties.
+  *-l* / *--label* voegt labels toe (herhaalbaar).
+  *-n* / *--dry-run* toont de issue zonder die aan te maken.
+  *--json* drukt het aangemaakte record af. Ook *zfr-report*.
+
+*ci*::
+  Haalt GitHub Actions-workflowruns, jobmetadata en foutlogs op naar
+  *.config/zfr/ci/* in de repositorywortel. Standaard: ophalen (behalve
+  *--no-fetch* of *ZFR_CI_NO_FETCH*) en de status tonen.
+  *fetch* downloadt recente runs. *status* toont de opslag.
+  *errors* toont opgeslagen fragmenten. *check* classificeert fouten:
+  gemeenschappelijke CI-script/workflow-fouten (de meegeleverde Actions-
+  YAML en *scripts/ci* uit het sjabloon) bij een schone lokale *zfr build*
+  worden met *zfr report* tegen zephyr gemeld. *pending* eindigt met *1*
+  zolang onbehandelde CI-fouten blijven. *close RUN* markeert een
+  projectlokale fout als afgehandeld. Behandel eerdere CI-fouten vóór
+  de volgende release (zie *.cursor/rules/ci-errors.mdc*).
+  *-L* / *--limit* beperkt het aantal runs (standaard *8*).
+  *--json* drukt gestructureerde records af. *-q* / *--quiet* laat de
+  AI-hint weg. Ook *zfr-ci*.
+
 *shape*::
   Drukt een *zephyr shape*-score van 0–100 af voor het huidige *packagedir*
   (hoe volledig de boom overeenkomt met zephyr-pakketteringsstijl). In een
@@ -398,7 +446,7 @@ De bronboom (niet het geïnstalleerde pakket) bevat *tests/* met Python-
 *unittest*-dekking van de CLI. *meson test* (buildmap */build*) ontdekt
 *tests/test_*.py*. Tests maken tijdelijke voorbeeldprojecten en oefenen elk
 subcommando (*create*, *add*, *remove*, *rename*, *about*, *version*, *lint*,
-*shape*, *dist*, *ize*, *release*, *detect*, *help*), de *zfr-**-wrappers,
+*issues*, *report*, *shape*, *dist*, *ize*, *release*, *detect*, *help*), de *zfr-**-wrappers,
 taalvertrouwensscores, gettext-catalogi en de per-locale *man/<lang>/zfr.adoc*-
 handleidingen. Zonder Meson: zet *ZFR_PKGDATADIR* op de zephyr-checkout-
 wortel (ouder van *zfr/*) en *PYTHONPATH* op *src/*.

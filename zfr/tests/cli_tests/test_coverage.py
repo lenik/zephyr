@@ -28,6 +28,9 @@ WRAPPERS = (
     "zfr-lintsel",
     "zfr-izesel",
     "zfr-comments",
+    "zfr-issues",
+    "zfr-report",
+    "zfr-ci",
     "zfr-shape",
     "zfr-dist",
     "zfr-ize",
@@ -51,6 +54,9 @@ SUBCOMMANDS = (
     "lintsel",
     "izesel",
     "comments",
+    "issues",
+    "report",
+    "ci",
     "shape",
     "dist",
     "build",
@@ -193,6 +199,7 @@ class ZephyrDispatcherTests(unittest.TestCase):
             dest = Path(tmp) / "py_demo"
             run_zephyr("create", "-l", "python", "-1", "0.0.1", str(dest), "hello")
             self.assertTrue((dest / "meson.build").is_file())
+            self.assertTrue((dest / ".cursor" / "rules" / "ci-errors.mdc").is_file())
             det = run_zephyr("detect", cwd=dest)
             self.assertEqual(det.stdout.strip(), "python")
             about = run_zephyr("about", cwd=dest)

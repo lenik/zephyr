@@ -152,6 +152,55 @@ Perintah yang berjalan dari direktori saat ini menyelesaikan *packagedir* terleb
   Keluaran ditujukan untuk manusia dan pengode AI: setiap temuan punya kode,
   path, dan perbaikan konkret. Terminal interaktif memakai warna CSR kecuali *NO_COLOR* disetel.
 
+*issues*::
+  Mengueri issue proyek saat ini (naik dari cwd ke induk). Bawaan memakai
+  penyimpanan SQLite *.config/zfr/issues.sqlite* di akar repositori. Issue
+  GitHub tidak digabung kecuali Anda menjalankan *issues pull* (GitHub ke
+  SQLite) atau *issues push* (SQLite ke GitHub).
+  *-r* / *--repo* memilih issue GitHub proyek lain
+  (*zephyr* atau *owner/name*). Bawaan:
+  daftar issue *open*. Argumen numerik (*#* opsional) menampilkan satu
+  issue beserta isi dan komentar. Kata yang tersisa mencari judul dan isi.
+  Kata pertama boleh *list* / *query* / *search* / *view* / *show*.
+  *issues report* mengajukan issue lokal.
+  *zfr report* adalah *issues --repo zephyr report*.
+  *issues close N* menandai issue *N* sebagai diproses (kata komentar
+  opsional). *issues comment N* menambah komentar. *issues pending*
+  mendaftar issue terbuka dan keluar dengan *1* selama masih ada.
+  Release mensyaratkan issue lokal diproses; publish juga issue GitHub.
+  *--state* adalah *open*, *closed*, atau *all* (bawaan *open*).
+  *-L* / *--limit* membatasi daftar (bawaan *30*).
+  *-l* / *--label* menyaring (dapat diulang). *--json* mencetak rekaman
+  terstruktur untuk skrip dan alat AI. Jika stdout bukan TTY, daftar
+  dipisah tab (*number*, *state*, *title*, *labels*).
+  *-q* / *--quiet* menghilangkan petunjuk AI. Juga *zfr-issues*.
+
+*report*::
+  Mengajukan issue ke proyek zephyr. Pintasan untuk
+  *zfr issues --repo zephyr report*. Judul dari *-t* / *--title* atau argumen tersisa.
+  Isi dari *-b* / *--body*, *--body-file* (*-* untuk stdin), atau stdin
+  bila stdin bukan TTY (agar agen AI dapat mengalirkan isi).
+  Gunakan untuk laporan terkait zephyr (skrip CI, saran aturan lint/ize).
+  *-l* / *--label* menambah label (dapat diulang). *-n* / *--dry-run*
+  mencetak issue tanpa membuatnya. *--json* mencetak rekaman yang dibuat.
+  Juga *zfr-report*.
+
+*ci*::
+  Mengambil jalannya GitHub Actions, metadata job, dan log gagal ke
+  *.config/zfr/ci/* di akar repositori. Bawaan: ambil (kecuali
+  *--no-fetch* atau *ZFR_CI_NO_FETCH*) lalu cetak status.
+  *fetch* mengunduh jalan terbaru. *status* menampilkan simpanan.
+  *errors* mencetak cuplikan tersimpan. *check* menggolongkan kegagalan:
+  galat skrip/workflow CI bersama (YAML Actions dan *scripts/ci* dari
+  templat) dengan *zfr build* lokal yang bersih dilaporkan lewat
+  *zfr report* ke zephyr. *pending* keluar dengan *1* selama masih ada
+  kegagalan CI yang belum ditangani. *close RUN* menandai kegagalan
+  lokal proyek sebagai sudah ditangani. Tangani galat CI sebelumnya
+  sebelum rilis berikutnya (lihat *.cursor/rules/ci-errors.mdc*).
+  *-L* / *--limit* membatasi jumlah jalan (bawaan *8*).
+  *--json* mencetak rekaman terstruktur. *-q* / *--quiet* menghilangkan
+  petunjuk AI. Juga *zfr-ci*.
+
 *shape*::
   Cetak skor *zephyr shape* 0–100 untuk *packagedir* saat ini (seberapa lengkap
   pohon cocok dengan gaya pengemasan zephyr). Dalam monorepo
@@ -373,7 +422,7 @@ Pohon sumber (bukan paket terpasang) menyertakan *tests/* dengan
 cakupan *unittest* Python untuk CLI. *meson test* (direktori build
 */build*) menemukan *tests/test_*.py*. Tes membuat proyek contoh sementara
 dan menjalankan setiap subperintah (*create*, *add*, *remove*,
-*rename*, *about*, *version*, *lint*, *shape*, *dist*, *ize*, *release*,
+*rename*, *about*, *version*, *lint*, *issues*, *report*, *shape*, *dist*, *ize*, *release*,
 *detect*, *help*), wrapper *zfr-**, skor kepercayaan bahasa,
 katalog gettext, dan manual per locale *man/<lang>/zfr.adoc*.
 Saat menjalankan tanpa Meson, setel *ZFR_PKGDATADIR* ke akar checkout zephyr

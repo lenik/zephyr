@@ -35,9 +35,9 @@ zephyr ships language templates for small command-line utilities under
 /usr/share/zephyr/<lang>/ (bash, c, clib, cpp, cpplib, csharp, erlang, go,
 haskell, java, perl, python, ruby, rust, smalltalk, swift, typescript), plus
 cmdline tools (zfr, zfr-create, zfr-rename, zfr-add, zfr-remove,
-zfr-about, zfr-version, zfr-lint, zfr-lintsel, zfr-comments, zfr-shape, zfr-dist, zfr-build,
+zfr-about, zfr-version, zfr-lint, zfr-lintsel, zfr-comments, zfr-issues, zfr-report, zfr-ci, zfr-shape, zfr-dist, zfr-build,
 zfr-package, zfr-lasterror, zfr-ize, zfr-release, zfr-publish) to create projects, manage puffs
-(example apps), validate packaging against zephyr style, build source
+(example apps), query and report project issues, fetch GitHub Actions results, validate packaging against zephyr style, build source
 tarballs, compile/package projects (`zfr build` / `zfr package`), upgrade
 existing trees (`zfr ize`), and publish GitHub releases (`zfr release`).
 
@@ -78,6 +78,9 @@ meson install -C build --destdir=%{buildroot}
 %{_bindir}/zfr-lintsel
 %{_bindir}/zfr-izesel
 %{_bindir}/zfr-comments
+%{_bindir}/zfr-issues
+%{_bindir}/zfr-report
+%{_bindir}/zfr-ci
 %{_bindir}/zfr-dist
 %{_bindir}/zfr-ize
 %{_bindir}/zfr-i18n
@@ -99,6 +102,9 @@ meson install -C build --destdir=%{buildroot}
 %{_datadir}/bash-completion/completions/zfr-lintsel
 %{_datadir}/bash-completion/completions/zfr-izesel
 %{_datadir}/bash-completion/completions/zfr-comments
+%{_datadir}/bash-completion/completions/zfr-issues
+%{_datadir}/bash-completion/completions/zfr-report
+%{_datadir}/bash-completion/completions/zfr-ci
 %{_datadir}/bash-completion/completions/zfr-dist
 %{_datadir}/bash-completion/completions/zfr-ize
 %{_datadir}/bash-completion/completions/zfr-i18n

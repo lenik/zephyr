@@ -176,7 +176,13 @@ def main(argv: list[str] | None = None) -> int:
 
     # Import only the selected command module.
     parser = build_parser(commands=[cmd])
-    args = parser.parse_args([*globals_opts, *rest])
+    argv_cmd = [*globals_opts, *rest]
+    # issues/report take free-form query/title words mixed with flags.
+    if cmd in {"issues", "report"}:
+        from issues import reorder_cli_args
+
+        argv_cmd = reorder_cli_args(argv_cmd, cmd=cmd)
+    args = parser.parse_args(argv_cmd)
 
     if args.cmd == "help":
         _print_top_help()

@@ -9,7 +9,7 @@ from pathlib import Path
 from lib import pkgdatadir
 
 RULE_NAME = "version.mdc"
-RULE_NAMES = (RULE_NAME, "author.mdc", "translations.mdc", "proxy.mdc")
+RULE_NAMES = (RULE_NAME, "author.mdc", "translations.mdc", "proxy.mdc", "ci-errors.mdc")
 _OBSOLETE_RULE_NAMES = (
     "version-changelog.mdc",
     "version-control-refactor.mdc",

@@ -159,6 +159,56 @@ que sobem a partir do diretório atual resolvem *packagedir* primeiro.
   caminho e correção concreta. Terminais interativos usam cores CSR salvo se
   *NO_COLOR* estiver definido.
 
+*issues*::
+  Consulta as issues do projeto atual (sobe de cwd para os pais).
+  Por omissão usa o arquivo SQLite *.config/zfr/issues.sqlite* na raiz do
+  repositório. As issues GitHub não são misturadas a menos que execute
+  *issues pull* (GitHub para SQLite) ou *issues push* (SQLite para GitHub).
+  *-r* / *--repo* escolhe as issues GitHub de outro projeto
+  (*zephyr* ou *owner/name*). Por omissão lista issues *open*. Um argumento numérico
+  (*#* opcional) mostra uma issue com corpo e comentários. As palavras
+  restantes pesquisam títulos e corpos. A primeira palavra pode ser
+  *list* / *query* / *search* / *view* / *show*. *issues report* regista
+  uma issue local. *zfr report* é *issues --repo zephyr report*.
+  *issues close N* marca a issue
+  *N* como processada (palavras de comentário opcionais).
+  *issues comment N* acrescenta um comentário. *issues pending* lista
+  issues abertas e sai com *1* enquanto restar alguma.
+  Release exige issues locais processadas; publish exige também as do GitHub.
+  *--state* é *open*, *closed* ou *all* (omissão *open*).
+  *-L* / *--limit* limita a lista (omissão *30*).
+  *-l* / *--label* filtra (repetível). *--json* imprime registos
+  estruturados para scripts e ferramentas de IA. Se stdout não for um TTY,
+  a lista é separada por tabulações (*number*, *state*, *title*, *labels*).
+  *-q* / *--quiet* omite a dica para IA. Também *zfr-issues*.
+
+*report*::
+  Regista uma issue no projeto zephyr. Atalho de
+  *zfr issues --repo zephyr report*. Título a partir de *-t* / *--title* ou dos
+  argumentos restantes. Corpo a partir de *-b* / *--body*,
+  *--body-file* (*-* para stdin) ou stdin quando stdin não é um TTY
+  (para agentes de IA poderem enviar o corpo). Use isto para relatos
+  relacionados com o zephyr (scripts de CI, sugestões de regras lint/ize).
+  *-l* / *--label*
+  acrescenta etiquetas (repetível). *-n* / *--dry-run* imprime a issue
+  sem a criar. *--json* imprime o registo criado. Também *zfr-report*.
+
+*ci*::
+  Obtém execuções do GitHub Actions, metadados de jobs e logs de falha em
+  *.config/zfr/ci/* na raiz do repositório. Predefinição: obter (excepto
+  *--no-fetch* ou *ZFR_CI_NO_FETCH*) e imprimir o estado.
+  *fetch* descarrega as execuções recentes. *status* mostra o armazenamento.
+  *errors* imprime os extractos guardados. *check* classifica as falhas:
+  erros de scripts/workflow de CI comuns (YAML de Actions e *scripts/ci*
+  copiados do modelo) com *zfr build* local limpo são registados com
+  *zfr report* contra o zephyr. *pending* sai com *1* enquanto restarem
+  falhas de CI por tratar. *close RUN* marca uma falha local do projecto
+  como tratada. Trate os erros de CI anteriores antes do próximo
+  lançamento (veja *.cursor/rules/ci-errors.mdc*).
+  *-L* / *--limit* limita as execuções obtidas (predefinição *8*).
+  *--json* imprime registos estruturados. *-q* / *--quiet* omite a
+  dica de IA. Também *zfr-ci*.
+
 *shape*::
   Imprime uma pontuação *zephyr shape* de 0–100 para o *packagedir* atual
   (quão completamente a árvore corresponde ao estilo de empacotamento zephyr).
@@ -382,7 +432,7 @@ A árvore de fontes (não o pacote instalado) inclui *tests/* com cobertura
 *unittest* Python do CLI. *meson test* (diretório de build */build*)
 descobre *tests/test_*.py*. Os testes criam projetos de exemplo temporários e
 exercitam cada subcomando (*create*, *add*, *remove*, *rename*, *about*,
-*version*, *lint*, *shape*, *dist*, *ize*, *release*, *detect*, *help*), os
+*version*, *lint*, *issues*, *report*, *shape*, *dist*, *ize*, *release*, *detect*, *help*), os
 wrappers *zfr-**, pontuação de confiança por linguagem, catálogos gettext e
 os manuais *man/<lang>/zfr.adoc* por locale. Ao executar sem Meson, defina
 *ZFR_PKGDATADIR* para a raiz do checkout zephyr (pai de *zfr/*) e *PYTHONPATH*

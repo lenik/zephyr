@@ -160,6 +160,54 @@ Příkazy procházející z aktuálního adresáře nejprve určí *packagedir*.
   cestu a konkrétní opravu. Interaktivní terminály používají barvy CSR (console SGR),
   pokud není nastaveno *NO_COLOR*.
 
+*issues*::
+  Dotazuje se na issue aktuálního projektu (jde od cwd k rodičům).
+  Výchozí je SQLite úložiště *.config/zfr/issues.sqlite* v kořeni
+  repozitáře. GitHub issue se neslučují, dokud nespustíte
+  *issues pull* (GitHub do SQLite) nebo *issues push* (SQLite na GitHub).
+  *-r* / *--repo* vybere GitHub issue jiného projektu
+  (*zephyr* nebo *owner/name*). Výchozí: vypíše issue ve stavu *open*. Číselný argument
+  (volitelné *#*) ukáže jedno issue s tělem a komentáři. Zbývající slova
+  hledají v názvech a tělech. První slovo může být *list* / *query* /
+  *search* / *view* / *show*. *issues report* založí místní issue.
+  *zfr report* je *issues --repo zephyr report*. *issues close N* označí issue *N* jako zpracované
+  (volitelná slova komentáře). *issues comment N* přidá komentář.
+  *issues pending* vypíše otevřená issue a skončí s *1*, dokud nějaká
+  zbývají. Release vyžaduje zpracovaná místní issue; publish také
+  GitHub issue. *--state* je *open*, *closed* nebo *all* (výchozí *open*).
+  *-L* / *--limit* omezí seznam (výchozí *30*).
+  *-l* / *--label* filtruje (opakovatelné). *--json* vypíše strukturované
+  záznamy pro skripty a AI nástroje. Není-li stdout TTY, seznam je
+  oddělen tabulátory (*number*, *state*, *title*, *labels*).
+  *-q* / *--quiet* vynechá AI nápovědu. Také *zfr-issues*.
+
+*report*::
+  Založí issue v projektu zephyr. Zkratka
+  *zfr issues --repo zephyr report*. Název z *-t* / *--title* nebo zbývajících
+  argumentů. Tělo z *-b* / *--body*, *--body-file* (*-* pro stdin) nebo
+  stdin, když stdin není TTY (aby AI agenti mohli tělo poslat rourou).
+  Použijte pro hlášení související se zephyr (CI skripty, návrhy pravidel
+  lint/ize).
+  *-l* / *--label* přidá štítky (opakovatelné). *-n* / *--dry-run*
+  vypíše issue bez založení. *--json* vypíše vytvořený záznam.
+  Také *zfr-report*.
+
+*ci*::
+  Stáhne běhy GitHub Actions, metadata úloh a chybové logy do
+  *.config/zfr/ci/* v kořeni repozitáře. Výchozí: stáhnout (kromě
+  *--no-fetch* nebo *ZFR_CI_NO_FETCH*) a vypsat stav.
+  *fetch* stáhne nedávné běhy. *status* ukáže úložiště.
+  *errors* vypíše uložené výňatky. *check* klasifikuje selhání:
+  chyby společných CI skriptů/workflow (Actions YAML a *scripts/ci*
+  zkopírované ze šablony) při čistém místním *zfr build* se nahlásí
+  přes *zfr report* do zephyr. *pending* skončí s *1*, dokud zbývají
+  nevyřízená selhání CI. *close RUN* označí místní selhání projektu
+  jako vyřízené. Před dalším vydáním vyřiďte předchozí chyby CI
+  (viz *.cursor/rules/ci-errors.mdc*).
+  *-L* / *--limit* omezí počet běhů (výchozí *8*).
+  *--json* vypíše strukturované záznamy. *-q* / *--quiet* vynechá
+  nápovědu pro AI. Také *zfr-ci*.
+
 *shape*::
   Vypíše skóre *zephyr shape* 0–100 pro aktuální *packagedir* (jak
   úplně strom odpovídá stylu balení zephyr). V monorepu se
@@ -389,7 +437,7 @@ Zdrojový strom (ne nainstalovaný balíček) obsahuje *tests/* s
 Python *unittest* pokrytím CLI. *meson test* (builddir
 */build*) objeví *tests/test_*.py*. Testy vytvářejí dočasné ukázkové
 projekty a procvičují každý podpříkaz (*create*, *add*, *remove*,
-*rename*, *about*, *version*, *lint*, *shape*, *dist*, *ize*, *release*,
+*rename*, *about*, *version*, *lint*, *issues*, *report*, *shape*, *dist*, *ize*, *release*,
 *detect*, *help*), obaly *zfr-**, skóre jazykové jistoty,
 gettext katalogy a manuály *man/<lang>/zfr.adoc* pro jednotlivé jazyky.
 Bez Meson nastavte *ZFR_PKGDATADIR* na kořen zephyr checkoutu

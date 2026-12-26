@@ -165,6 +165,55 @@ résolvent *packagedir* en premier.
   code, un chemin et une correction concrète. Les terminaux interactifs
   utilisent les couleurs CSR sauf si *NO_COLOR* est défini.
 
+*issues*::
+  Interroge les issues du projet courant (remonte de cwd vers les parents).
+  Par défaut, le magasin SQLite *.config/zfr/issues.sqlite* à la
+  racine du dépôt. Les issues GitHub ne sont pas fusionnées sauf si vous
+  lancez *issues pull* (GitHub vers SQLite) ou *issues push* (SQLite vers
+  GitHub). *-r* / *--repo* choisit les issues GitHub d'un autre projet
+  (*zephyr* ou *owner/name*). Par défaut, liste les issues *open*. Un argument numérique
+  (*#* facultatif) affiche une issue avec corps et commentaires. Les mots
+  restants cherchent dans les titres et les corps. Le premier mot peut être
+  *list* / *query* / *search* / *view* / *show*. *issues report* dépose une
+  issue locale. *zfr report* est *issues --repo zephyr report*.
+  *issues close N* marque l'issue *N*
+  comme traitée (mots de commentaire facultatifs). *issues comment N* ajoute
+  un commentaire. *issues pending* liste les issues ouvertes et se termine
+  par *1* tant qu'il en reste. Release exige les issues locales traitées ;
+  publish exige aussi les issues GitHub traitées. *--state* vaut *open*, *closed* ou *all*
+  (défaut *open*). *-L* / *--limit* plafonne la liste (défaut *30*).
+  *-l* / *--label* filtre (répétable). *--json* imprime des enregistrements
+  structurés pour les scripts et les outils IA. Si stdout n'est pas un TTY,
+  la liste est séparée par des tabulations (*number*, *state*, *title*,
+  *labels*). *-q* / *--quiet* omet l'indication IA. Aussi *zfr-issues*.
+
+*report*::
+  Dépose une issue sur le projet zephyr. Raccourci de
+  *zfr issues --repo zephyr report*. Titre depuis *-t* / *--title* ou les arguments
+  restants. Corps depuis *-b* / *--body*, *--body-file* (*-* pour stdin),
+  ou stdin lorsque stdin n'est pas un TTY (pour que les agents IA puissent
+  piper un corps). Utilisez ceci pour les signalements liés à zephyr
+  (scripts CI, suggestions de règles lint/ize).
+  *-l* / *--label* ajoute des labels (répétable).
+  *-n* / *--dry-run* affiche l'issue sans la créer. *--json* imprime
+  l'enregistrement créé. Aussi *zfr-report*.
+
+*ci*::
+  Récupère les exécutions GitHub Actions, les métadonnées de jobs et les
+  journaux d'échec dans *.config/zfr/ci/* à la racine du dépôt. Par défaut :
+  récupérer (sauf *--no-fetch* ou *ZFR_CI_NO_FETCH*) et afficher l'état.
+  *fetch* télécharge les exécutions récentes. *status* montre le stockage.
+  *errors* affiche les extraits enregistrés. *check* classe les échecs :
+  les erreurs de scripts/workflow CI communs (YAML Actions et *scripts/ci*
+  copiés du modèle) avec un *zfr build* local propre sont déposées via
+  *zfr report* contre zephyr. *pending* quitte avec *1* tant qu'il reste
+  des échecs CI non traités. *close RUN* marque un échec local au projet
+  comme traité. Traiter les erreurs CI précédentes avant la prochaine
+  publication (voir *.cursor/rules/ci-errors.mdc*).
+  *-L* / *--limit* plafonne les exécutions récupérées (défaut *8*).
+  *--json* imprime des enregistrements structurés. *-q* / *--quiet* omet
+  l'indication IA. Aussi *zfr-ci*.
+
 *shape*::
   Affiche un score *zephyr shape* de 0 à 100 pour le *packagedir* courant
   (à quel point l'arborescence correspond au style d'empaquetage zephyr).
@@ -396,7 +445,7 @@ L'arborescence source (pas le paquet installé) inclut *tests/* avec une
 couverture *unittest* Python du CLI. *meson test* (répertoire de build
 */build*) découvre *tests/test_*.py*. Les tests créent des projets d'exemple
 temporaires et exercent chaque sous-commande (*create*, *add*, *remove*,
-*rename*, *about*, *version*, *lint*, *shape*, *dist*, *ize*, *release*,
+*rename*, *about*, *version*, *lint*, *issues*, *report*, *shape*, *dist*, *ize*, *release*,
 *detect*, *help*), les wrappers *zfr-**, le score de confiance par langage,
 les catalogues gettext et les manuels *man/<lang>/zfr.adoc* par locale.
 Sans Meson, définissez *ZFR_PKGDATADIR* sur la racine du checkout zephyr

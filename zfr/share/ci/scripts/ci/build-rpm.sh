@@ -86,7 +86,7 @@ mkdir -p "$STAGE/SOURCES/cursor-rules"
 if [ -d "$ROOT/../.cursor/rules" ]; then
   cp -a "$ROOT/../.cursor/rules/." "$STAGE/SOURCES/cursor-rules/" || true
 fi
-for rule in version.mdc author.mdc translations.mdc proxy.mdc; do
+for rule in version.mdc author.mdc translations.mdc proxy.mdc ci-errors.mdc; do
   [ -f "$STAGE/SOURCES/cursor-rules/$rule" ] || printf '# stub for CI packaging\n' >"$STAGE/SOURCES/cursor-rules/$rule"
 done
 mkdir -p "$STAGE/SOURCES/cursor-docs"

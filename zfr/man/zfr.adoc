@@ -38,6 +38,23 @@ zfr - multi-language CLI project templates and helper tools
 
 *zfr* [*--chat*|*--no-chat*] *comments* [*-C* _DIR_] [*-u*|*-p*] [*-d*] [*-q*] [_ZLxxxx_]…
 
+*zfr* [*--chat*|*--no-chat*] *issues* [*-C* _DIR_] [*-r* _REPO_]
+            [*--state* _STATE_] [*-L* _N_] [*-l* _LABEL_]… [*-s* _QUERY_]
+            [*--json*] [*-q*]
+            [_QUERY_…|_NUMBER_|*close* _NUMBER_|*comment* _NUMBER_|*pending*|*push*|*pull*]
+
+*zfr* [*--chat*|*--no-chat*] *issues* *report* [*-C* _DIR_] [*-r* _REPO_]
+            [*-t* _TITLE_] [*-b* _BODY_] [*--body-file* _FILE_] [*-l* _LABEL_]…
+            [*-n*] [*--json*] [_TITLE_…]
+
+*zfr* [*--chat*|*--no-chat*] *report* [*-C* _DIR_] [*-r* _REPO_]
+            [*-t* _TITLE_] [*-b* _BODY_] [*--body-file* _FILE_] [*-l* _LABEL_]…
+            [*-n*] [*--json*] [_TITLE_…]
+
+*zfr* [*--chat*|*--no-chat*] *ci* [*-C* _DIR_] [*-L* _N_] [*--json*] [*-q*]
+            [*--no-fetch*] [*--no-report*]
+            [*fetch*|*status*|*errors*|*check*|*pending*|*close* _RUN_]
+
 *zfr* [*--chat*|*--no-chat*] *shape* [*-b*] [*-v*] [*--threshold* _N_]
 
 *zfr* [*--chat*|*--no-chat*] *dist* [*-o* _DIR_] [*-b* _DIR_] [*-f* _FMT_] [*--rpm*]
@@ -61,7 +78,8 @@ zfr - multi-language CLI project templates and helper tools
 
 *zfr-create*, *zfr-rename*, *zfr-add*, *zfr-remove*,
 *zfr-about*, *zfr-version*, *zfr-lint*, *zfr-dist*, *zfr-build*, *zfr-package*,
-*zfr-lasterror*, *zfr-ize*, *zfr-shape*, *zfr-release*, and *zfr-publish* are
+*zfr-lasterror*, *zfr-ize*, *zfr-shape*, *zfr-release*, *zfr-publish*,
+*zfr-issues*, *zfr-report*, and *zfr-ci* are
 thin wrappers around the same subcommands.
 
 == Description
@@ -221,6 +239,56 @@ Commands that walk from the current directory resolve *packagedir* first.
   sections); *\-q* / *--quiet* omits the AI hint trailer.
   Typical agent prompt: “do zfr-comments work.” Also *zfr-comments*.
   Rule ids are four digits (*ZL0001*, …).
+
+*issues*::
+  Query issues for the current project (walks from the current
+  directory toward parents). By default this is the SQLite store
+  *.config/zfr/issues.sqlite* under the repository root. GitHub issues
+  are not merged unless you run *issues pull* (GitHub to SQLite) or
+  *issues push* (SQLite to GitHub). *-r* / *--repo* selects another
+  project's GitHub issues (*zephyr* or *owner/name*).
+  Default lists *open* issues. A numeric argument (optional *#*) shows
+  one issue with body and comments. Remaining words search titles and bodies.
+  *list* / *query* / *search* / *view* / *show* are accepted as the first
+  word. *issues report* files a local issue. *zfr report* is
+  *issues --repo zephyr report*.
+  *issues close N* marks issue *N* processed (optional comment words).
+  *issues comment N* adds a comment. *issues pending* lists open issues
+  and exits *1* while any remain. Release requires local issues
+  processed; publish also requires GitHub issues processed.
+  *--state* is *open*, *closed*, or *all* (default *open*).
+  *-L* / *--limit* caps the list (default *30*).
+  *-l* / *--label* filters (repeatable).
+  *--json* prints structured records for scripts and AI tools.
+  When stdout is not a TTY, list output is tab-separated
+  (*number*, *state*, *title*, *labels*).
+  *-q* / *--quiet* omits the AI hint trailer.
+  Also *zfr-issues*.
+
+*report*::
+  File an issue on the zephyr project. Shortcut for
+  *zfr issues --repo zephyr report*. Title from *-t* / *--title* or remaining
+  arguments. Body from *-b* / *--body*, *--body-file* (*-* for stdin),
+  or stdin when stdin is not a TTY (so AI agents can pipe a body).
+  Use this for zephyr-related reports such as CI scripts and lint/ize
+  rule suggestions. *-l* / *--label* adds labels (repeatable).
+  *-n* / *--dry-run* prints the issue without creating it.
+  *--json* prints the created record. Also *zfr-report*.
+
+*ci*::
+  Fetch GitHub Actions workflow runs, job metadata, and failed logs into
+  *.config/zfr/ci/* at the repository root. Default: fetch (unless
+  *--no-fetch* or *ZFR_CI_NO_FETCH*) and print status. *fetch* downloads
+  recent runs. *status* shows the store. *errors* prints stored excerpts.
+  *check* classifies failures: common CI script/workflow errors (the
+  shipped Actions YAML and *scripts/ci* copied from the template) with a
+  clean local *zfr build* are filed with *zfr report* against zephyr.
+  *pending* exits *1* while unhandled CI failures remain. *close RUN*
+  marks a project-local failure handled. Handle previous CI errors before
+  the next release (see *.cursor/rules/ci-errors.mdc*).
+  *-L* / *--limit* caps fetched runs (default *8*).
+  *--json* prints structured records. *-q* / *--quiet* omits the AI hint.
+  Also *zfr-ci*.
 
 *shape*::
   Print a 0–100 *zephyr shape* score for the current *packagedir* (how
@@ -571,7 +639,7 @@ The source tree (not the installed package) includes *tests/* with
 Python *unittest* coverage of the CLI. *meson test* (build directory
 */build*) discovers *tests/test_*.py*. Tests create temporary example
 projects and exercise every subcommand (*create*, *add*, *remove*,
-*rename*, *about*, *version*, *lint*, *shape*, *dist*, *ize*, *release*,
+*rename*, *about*, *version*, *lint*, *issues*, *report*, *ci*, *shape*, *dist*, *ize*, *release*,
 *detect*, *help*), the *zfr-** wrappers, language confidence scoring,
 gettext catalogs, and the per-locale *man/<lang>/zfr.adoc* manuals.
 When running without Meson, set *ZFR_PKGDATADIR* to the zephyr checkout

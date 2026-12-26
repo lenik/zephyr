@@ -152,6 +152,56 @@ zephyr 形式のパッケージツリー（例: *repodir/bash*）である。
   出力は人間と AI コーダー向け: 各所見にコード、パス、具体的な修正がある。
   対話端末では *NO_COLOR* が未設定なら CSR 色を使用する。
 
+*issues*::
+  カレントプロジェクトの issue を照会する（cwd から親方向にたどる）。
+  既定ではリポジトリ根の SQLite *.config/zfr/issues.sqlite* を使う。
+  *issues pull*（GitHub から SQLite）または *issues push*（SQLite から
+  GitHub）を実行しない限り、GitHub issue はマージされない。
+  *-r* / *--repo* は別プロジェクトの GitHub issue を選ぶ
+  （*zephyr* または *owner/name*）。
+  既定では *open* な issue を一覧する。数値引数（任意の *#*）は本文と
+  コメント付きで 1 件を表示する。残りの語はタイトルと本文を検索する。
+  先頭語は *list* / *query* / *search* / *view* / *show* でもよい。
+  *issues report* はローカル issue を登録する。
+  *zfr report* は *issues --repo zephyr report* である。
+  *issues close N* は issue *N* を処理済みにする（任意のコメント語）。
+  *issues comment N* はコメントを追加する。*issues pending* は未完了の
+  issue を一覧し、残っている間は *1* で終了する。
+  release はローカル issue の処理が必要。publish は GitHub issue も必要。
+  *--state* は *open*、*closed*、*all*（既定 *open*）。
+  *-L* / *--limit* は一覧件数の上限（既定 *30*）。
+  *-l* / *--label* はラベルで絞る（繰り返し可）。
+  *--json* はスクリプトと AI ツール向けの構造化レコードを出す。
+  stdout が TTY でないとき、一覧はタブ区切り
+  （*number*、*state*、*title*、*labels*）。
+  *-q* / *--quiet* は AI ヒントを省略する。*zfr-issues* も使える。
+
+*report*::
+  zephyr プロジェクトに issue を登録する。
+  *zfr issues --repo zephyr report* の短縮。タイトルは *-t* / *--title* または残りの引数。
+  本文は *-b* / *--body*、*--body-file*（*-* は stdin）、または stdin が
+  TTY でないときの標準入力（AI エージェントが本文をパイプできる）。
+  CI スクリプトや lint/ize 規則の提案など、zephyr 関連の報告に使う。
+  *-l* / *--label* はラベルを付ける（繰り返し可）。
+  *-n* / *--dry-run* は作成せず内容を表示する。*--json* は作成レコードを出す。
+  *zfr-report* も使える。
+
+*ci*::
+  GitHub Actions の workflow 実行、ジョブのメタデータ、失敗ログを
+  リポジトリ根の *.config/zfr/ci/* に保存する。既定では取得し
+  （*--no-fetch* または *ZFR_CI_NO_FETCH* を除く）、状態を表示する。
+  *fetch* は最近の実行を取得する。*status* は保存内容を示す。
+  *errors* は保存済みの抜粋を出す。*check* は失敗を分類する。
+  共通 CI スクリプト/workflow（テンプレートから複製した Actions YAML と
+  *scripts/ci*）のエラーで、かつローカルの *zfr build* に誤りがなければ、
+  *zfr report* で zephyr に報告する。*pending* は未処理の CI 失敗が残る間
+  *1* で終了する。*close RUN* はプロジェクト固有の失敗を処理済みにする。
+  次のリリース前に前回の CI エラーを処理する
+  （*.cursor/rules/ci-errors.mdc* を参照）。
+  *-L* / *--limit* は取得件数の上限（既定 *8*）。
+  *--json* は構造化レコードを出す。*-q* / *--quiet* は AI ヒントを省略する。
+  *zfr-ci* も使える。
+
 *shape*::
   カレント *packagedir* の 0–100 *zephyr shape* スコアを表示する
   （ツリーが zephyr パッケージングスタイルにどれだけ一致するか）。
@@ -375,7 +425,7 @@ zephyr 形式のパッケージツリー（例: *repodir/bash*）である。
 でカバーする *tests/* が含まれる。*meson test*（ビルドディレクトリ */build*）は
 *tests/test_*.py* を発見する。テストは一時的なサンプルプロジェクトを作成し、
 各サブコマンド（*create*、*add*、*remove*、*rename*、*about*、*version*、*lint*、
-*shape*、*dist*、*ize*、*release*、*detect*、*help*）、*zfr-** ラッパー、
+*issues*、*report*、*shape*、*dist*、*ize*、*release*、*detect*、*help*）、*zfr-** ラッパー、
 言語信頼度スコア、gettext カタログ、各 locale の *man/<lang>/zfr.adoc*
 ローカライズマニュアルを検証する。Meson なしで実行する場合、*ZFR_PKGDATADIR* を
 zephyr checkout ルート（*zfr/* の親）に、*PYTHONPATH* を *src/* に設定する。

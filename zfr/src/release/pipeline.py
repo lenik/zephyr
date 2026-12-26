@@ -37,7 +37,7 @@ def run_publish(opts: Options) -> int:
     ctx = ctx_init(opts)
     step_detect(ctx)
 
-    step_prereqs(ctx)
+    step_prereqs(ctx, publish=True)
     step_git_tag_prepare(ctx)
     step_git_tag_push(ctx)
     step_build(ctx)

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zephyr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 01:03+0800\n"
+"POT-Creation-Date: 2026-12-26 12:51+0800\n"
 "PO-Revision-Date: 2026-08-25 18:13+0800\n"
 "Last-Translator: Cursor Agent\n"
 "Language-Team: Bengali\n"
@@ -85,6 +85,69 @@ msgstr "meson যে ফাইল ইনস্টল করবে তার প�
 msgid "with --look, limit tree depth to N levels (implies --look; default is unlimited)"
 msgstr "--look সহ গাছের গভীরতা N স্তরে সীমিত করুন (--look বোঝায়; ডিফল্ট সীমাহীন)"
 
+#: src/ci.py:28
+msgid "fetch GitHub Actions build outputs and errors into the project"
+msgstr "GitHub Actions বিল্ড আউটপুট ও ত্রুটি প্রকল্পে আনা"
+
+#: src/ci.py:30
+msgid "Fetch GitHub Actions workflow runs, job metadata, and failed logs into .config/zfr/ci/ at the repository root. Default: fetch (unless --no-fetch) and print status. ``zfr ci errors`` prints stored error excerpts. ``zfr ci check`` classifies failures: common CI script/workflow errors with a clean local build are filed with zfr report against zephyr. ``zfr ci pending`` exits 1 while unhandled CI failures remain. ``zfr ci close RUN`` marks a project-local failure handled. Use --json for structured records."
+msgstr "GitHub Actions ওয়ার্কফ্লো রান, জব মেটাডেটা ও ব্যর্থ লগ রিপোজিটরির মূলের .config/zfr/ci/-এ আনে। ডিফল্ট: আনা (--no-fetch ছাড়া) এবং অবস্থা ছাপা। ``zfr ci errors`` সংরক্ষিত ত্রুটির উদ্ধৃতি ছাপে। ``zfr ci check`` ব্যর্থতা শ্রেণীবদ্ধ করে: পরিষ্কার স্থানীয় বিল্ডসহ সাধারণ CI স্ক্রিপ্ট/ওয়ার্কফ্লো ত্রুটি zfr report দিয়ে zephyr-এ জমা হয়। ``zfr ci pending`` অমীমাংসিত CI ব্যর্থতা থাকলে 1 দিয়ে বের হয়। ``zfr ci close RUN`` প্রকল্প-স্থানীয় ব্যর্থতাকে মীমাংসিত চিহ্নিত করে। কাঠামোবদ্ধ রেকর্ডের জন্য --json ব্যবহার করুন।"
+
+#: src/ci.py:45
+msgid "AI hint: `zfr ci fetch` stores Actions logs under .config/zfr/ci/; `zfr ci check` reports common CI script failures to zephyr when the local build is clean; `zfr ci pending` exits 1 until previous CI errors are handled; `zfr ci close RUN` marks a project-local failure."
+msgstr "AI ইঙ্গিত: ``zfr ci fetch`` Actions লগ .config/zfr/ci/-এ রাখে; স্থানীয় বিল্ড পরিষ্কার হলে ``zfr ci check`` সাধারণ CI স্ক্রিপ্ট ব্যর্থতা zephyr-এ জানায়; আগের CI ত্রুটি মীমাংসা না হওয়া পর্যন্ত ``zfr ci pending`` 1 দিয়ে বের হয়; ``zfr ci close RUN`` প্রকল্প-স্থানীয় ব্যর্থতা চিহ্নিত করে।"
+
+#: src/ci.py:52
+msgid "AI hint: handle previous CI errors before the next release. Fix project-local failures then `zfr ci close RUN`. Common CI script failures with a clean local build are reported by `zfr ci check`."
+msgstr "AI ইঙ্গিত: পরের রিলিজের আগে আগের CI ত্রুটি মীমাংসা করুন। প্রকল্প-স্থানীয় ব্যর্থতা ঠিক করে ``zfr ci close RUN`` চালান। পরিষ্কার স্থানীয় বিল্ডসহ সাধারণ CI স্ক্রিপ্ট ব্যর্থতা ``zfr ci check`` জানায়।"
+
+#: src/ci.py:64 src/comments_cmd.py:42 src/issues.py:181 src/issues.py:240
+#: src/izesel.py:309 src/lintsel.py:311
+msgid "project directory (default: walk from cwd)"
+msgstr "প্রকল্পের ডিরেক্টরি (ডিফল্ট: cwd থেকে চলমান)"
+
+#: src/ci.py:71
+msgid "maximum workflow runs to fetch (default: 8)"
+msgstr "আনার ওয়ার্কফ্লো রানের সর্বোচ্চ সংখ্যা (ডিফল্ট: ৮)"
+
+#: src/ci.py:76 src/issues.py:218 src/issues.py:282
+msgid "print JSON (for scripts and AI tools)"
+msgstr "JSON মুদ্রণ (স্ক্রিপ্ট ও AI সরঞ্জামের জন্য)"
+
+#: src/ci.py:82 src/comments_cmd.py:67 src/issues.py:224 src/issues.py:288
+msgid "omit the AI hint trailer"
+msgstr "এআই ইঙ্গিত ট্রেলারটি বাদ দিন"
+
+#: src/ci.py:87
+msgid "use the stored CI results; do not contact GitHub"
+msgstr "সংরক্ষিত CI ফলাফল ব্যবহার; GitHub-এ যোগাযোগ নয়"
+
+#: src/ci.py:92
+msgid "with check: classify only; do not file common CI issues"
+msgstr "check-এর সাথে: শুধু শ্রেণীবদ্ধকরণ; সাধারণ CI সমস্যা জমা নয়"
+
+#: src/ci.py:98
+msgid "fetch|status|errors|check|pending|close RUN"
+msgstr "আনা|অবস্থা|ত্রুটি|পরীক্ষা|মুলতুবি|বন্ধ RUN: fetch|status|errors|check|pending|close RUN"
+
+#: src/ci.py:170
+msgid "no stored CI errors\n"
+msgstr "কোনো সংরক্ষিত CI ত্রুটি নেই\n"
+
+#: src/ci.py:214
+msgid "CI run id required"
+msgstr "CI রান id প্রয়োজন"
+
+#: src/ci.py:221
+#, python-format
+msgid "handled CI run %(run)s"
+msgstr "CI রান %(run)s মীমাংসিত"
+
+#: src/ci.py:288
+#, python-format
+msgid "unknown ci action %s"
+msgstr "অজানা ci ক্রিয়া %s"
+
 #: src/comments_cmd.py:20
 msgid "print or delete project/user lint.comments with an AI work hint"
 msgstr "প্রকল্প/ব্যবহারকারীর লিন্ট.কমেন্ট প্রিন্ট বা মুছে দিন একটি AI কাজ সংক্রান্ত নির্দেশনা সহ"
@@ -97,10 +160,6 @@ msgstr ".config/zfr/lint.comments (প্রকল্প) এবং ~/.config/zf
 msgid "only these rule ids (default: all)"
 msgstr "বুলিয়ান সীমা ০–১০০ (ডিফল্ট: %s)"
 
-#: src/comments_cmd.py:42 src/lintsel.py:284
-msgid "project directory (default: walk from cwd)"
-msgstr "প্রকল্পের ডিরেক্টরি (ডিফল্ট: cwd থেকে চলমান)"
-
 #: src/comments_cmd.py:49
 msgid "user comments only (~/.config/zfr/lint.comments)"
 msgstr "শুধুমাত্র ব্যবহারকারীর মন্তব্য (~/.config/zfr/lint.comments)"
@@ -112,10 +171,6 @@ msgstr "শুধুমাত্র প্রকল্প মন্তব্য 
 #: src/comments_cmd.py:61
 msgid "delete matching comments (files or selected sections)"
 msgstr "মেলানো মন্তব্য (ফাইল বা নির্বাচিত অংশ) মুছে দিন"
-
-#: src/comments_cmd.py:67
-msgid "omit the AI hint trailer"
-msgstr "এআই ইঙ্গিত ট্রেলারটি বাদ দিন"
 
 #: src/comments_cmd.py:93
 msgid "No matching lint.comments to delete."
@@ -180,6 +235,7 @@ msgid "Print the detected language of the current project and layout details on 
 msgstr "বর্তমান প্রকল্পের চিহ্নিত ভাষা ও বিন্যাসের বিবরণ stderr-এ দেখাও।"
 
 #: src/dist.py:61
+#, fuzzy, python-format
 msgid "write the archive into DIR (default: meson-dist, or %%_topdir/SOURCES with --rpm; usually $HOME/rpmbuild)"
 msgstr "আর্কাইভ DIR-এ লেখো (ডিফল্ট: meson-dist, অথবা --rpm-এ %_topdir/SOURCES ($HOME/rpmbuild))"
 
@@ -192,6 +248,7 @@ msgid "archive format (default: xz)"
 msgstr "আর্কাইভ বিন্যাস (ডিফল্ট: xz)"
 
 #: src/dist.py:87
+#, fuzzy, python-format
 msgid "name the archive NAME-VERSION.tar.xz and write it to %%_topdir/SOURCES ($HOME/rpmbuild by default; ~/.rpmmacros) unless -o is given"
 msgstr "আর্কাইভের নাম NAME-VERSION.tar.xz; -o না থাকলে %_topdir/SOURCES ($HOME/rpmbuild)-এ লেখো"
 
@@ -327,312 +384,372 @@ msgstr "পরীক্ষা করার জন্য লোকেইল"
 msgid "--install-derived requires --po-dir and --domain"
 msgstr "--install-derived-র প্রয়োজন --po-dir ও --domain"
 
-#: src/ize/__init__.py:76
+#: src/issues.py:36
+msgid "query local project issues; -r/--repo talks to GitHub"
+msgstr "স্থানীয় প্রকল্প issue জিজ্ঞাসা; -r/--repo GitHub-এর সাথে কথা বলে"
+
+#: src/issues.py:38
+msgid "Query issues for the current project (walks parents from cwd). By default this is the SQLite file .config/zfr/issues.sqlite at the repository root. GitHub issues are not merged unless you run ``zfr issues pull`` (GitHub → SQLite) or ``zfr issues push`` (SQLite → GitHub). -r / --repo selects another project's GitHub issues (``zephyr`` or ``owner/name``). Default: list open issues. A numeric argument shows one issue. Remaining words search titles and bodies. ``zfr issues report`` files a local issue. ``zfr report`` is ``zfr issues --repo zephyr report``. ``zfr issues close N`` marks an issue processed. ``zfr issues pending`` exits 1 while any open issue remains. Output is tab-separated when stdout is not a TTY so AI tools can parse it. Use --json for structured records."
+msgstr "বর্তমান প্রকল্পের issue জিজ্ঞাসা করে (cwd থেকে পিতৃতে ওঠে)। ডিফল্ট সংগ্রহস্থলের মূলের SQLite ফাইল .config/zfr/issues.sqlite। ``zfr issues pull`` (GitHub থেকে SQLite) বা ``zfr issues push`` (SQLite থেকে GitHub) না চালালে GitHub issue মেশানো হয় না। -r / --repo অন্য প্রকল্পের GitHub issue বেছে নেয় (``zephyr`` বা ``owner/name``)। ডিফল্ট: খোলা issue তালিকা। সংখ্যাসূচক আর্গুমেন্ট একটি issue দেখায়। বাকি শব্দ শিরোনাম ও মূল অংশ খোঁজে। ``zfr issues report`` স্থানীয় issue জমা দেয়। ``zfr report`` হলো ``zfr issues --repo zephyr report``। ``zfr issues close N`` issue প্রক্রিয়াজাত চিহ্নিত করে। ``zfr issues pending`` খোলা থাকলে 1 দিয়ে বের হয়। stdout TTY না হলে আউটপুট ট্যাব-বিভক্ত যাতে AI সরঞ্জাম পড়তে পারে। কাঠামোবদ্ধ রেকর্ডের জন্য --json ব্যবহার করুন।"
+
+#: src/issues.py:55
+msgid "report an issue to zephyr (issues --repo zephyr report)"
+msgstr "zephyr-এ issue জানান (issues --repo zephyr report)"
+
+#: src/issues.py:57
+msgid "File an issue on the zephyr project. Same as ``zfr issues --repo zephyr report``. Title from -t or remaining arguments. Body from -b, --body-file, or stdin when stdin is not a TTY (AI-friendly). Zephyr-related reports (CI scripts, lint/ize rule suggestions) use this command. ``zfr issues report`` without --repo files on the current project's SQLite store."
+msgstr "zephyr প্রকল্পে issue জমা দেয়। ``zfr issues --repo zephyr report``-এর সমান। শিরোনাম -t বা বাকি আর্গুমেন্ট থেকে। মূল অংশ -b, --body-file, বা stdin যখন stdin TTY নয় (AI-বান্ধব)। zephyr-সম্পর্কিত প্রতিবেদন (CI স্ক্রিপ্ট, lint/ize নিয়ম প্রস্তাব) এই কমান্ড ব্যবহার করে। --repo ছাড়া ``zfr issues report`` বর্তমান প্রকল্পের SQLite ভাণ্ডারে জমা দেয়।"
+
+#: src/issues.py:137
+msgid "AI hint: `zfr issues` lists local open issues; `-r/--repo zephyr` queries GitHub. `zfr issues pull` / `push` sync with GitHub when you ask. `zfr issues report` files a local issue; `zfr report` files on zephyr. `zfr issues close N` marks it processed. Pass --json for structured output."
+msgstr "AI ইঙ্গিত: ``zfr issues`` স্থানীয় খোলা issue তালিকা করে; ``-r/--repo zephyr`` GitHub জিজ্ঞাসা করে। ``zfr issues pull`` / ``push`` চাইলে GitHub-এর সাথে সিঙ্ক করে। ``zfr issues report`` স্থানীয় issue জমা দেয়; ``zfr report`` zephyr-এ জমা দেয়। ``zfr issues close N`` প্রক্রিয়াজাত চিহ্নিত করে। কাঠামোবদ্ধ আউটপুটের জন্য --json দিন।"
+
+#: src/issues.py:144
+msgid "AI hint: process every open local issue, then `zfr issues close N`. Do not release while `zfr issues pending` still fails. Publish also requires GitHub issues processed (`zfr issues -r REPO pending`)."
+msgstr "AI ইঙ্গিত: প্রতিটি খোলা স্থানীয় issue প্রক্রিয়া করুন, তারপর ``zfr issues close N``। ``zfr issues pending`` ব্যর্থ থাকলে প্রকাশ করবেন না। Publish-এর জন্য GitHub issue-ও প্রক্রিয়াজাত হতে হবে (``zfr issues -r REPO pending``)।"
+
+#: src/issues.py:187
+msgid "GitHub repo: zephyr or owner/name (default: local SQLite)"
+msgstr "GitHub রেপো: zephyr বা owner/name (ডিফল্ট: স্থানীয় SQLite)"
+
+#: src/issues.py:193
+msgid "issue state filter (default: open)"
+msgstr "issue অবস্থা ফিল্টার (ডিফল্ট: open)"
+
+#: src/issues.py:200
+msgid "maximum issues to list (default: 30)"
+msgstr "তালিকাভুক্তির সর্বোচ্চ issues (ডিফল্ট: ৩০)"
+
+#: src/issues.py:207
+msgid "filter by label (repeatable)"
+msgstr "লেবেল দিয়ে ফিল্টার (পুনরাবৃত্তিযোগ্য)"
+
+#: src/issues.py:213
+msgid "search query (also: remaining arguments)"
+msgstr "অনুসন্ধান প্রশ্ন (এছাড়া: বাকি আর্গুমেন্ট)"
+
+#: src/issues.py:229 src/issues.py:293
+msgid "ignored; GitHub sync is explicit via push/pull"
+msgstr "উপেক্ষা করা হয়; GitHub সিঙ্ক push/pull দিয়ে স্পষ্ট"
+
+#: src/issues.py:246
+msgid "GitHub repo: zephyr or owner/name (zfr report defaults to zephyr)"
+msgstr "GitHub রেপো: zephyr বা owner/name (zfr report ডিফল্টে zephyr)"
+
+#: src/issues.py:252
+msgid "issue title (default: remaining arguments)"
+msgstr "issue শিরোনাম (ডিফল্ট: বাকি আর্গুমেন্ট)"
+
+#: src/issues.py:258
+msgid "issue body (default: stdin when not a TTY)"
+msgstr "issue মূলপাঠ (ডিফল্ট: TTY না হলে stdin)"
+
+#: src/issues.py:264
+msgid "read issue body from FILE (- for stdin)"
+msgstr "FILE থেকে issue মূলপাঠ পড়ুন (- মানে stdin)"
+
+#: src/issues.py:271
+msgid "add label (repeatable)"
+msgstr "লেবেল যোগ (পুনরাবৃত্তিযোগ্য)"
+
+#: src/issues.py:277
+msgid "print the issue that would be filed, do not create it"
+msgstr "যে issue দাখিল হতো তা মুদ্রণ করুন, তৈরি করবেন না"
+
+#: src/issues.py:296
+msgid "issue title words"
+msgstr "issue শিরোনামের শব্দ"
+
+#: src/issues.py:305
+msgid "with report: issue title (default: remaining arguments)"
+msgstr "report-এর সাথে: issue শিরোনাম (ডিফল্ট: বাকি আর্গুমেন্ট)"
+
+#: src/issues.py:311
+msgid "with report: issue body (default: stdin when not a TTY)"
+msgstr "report-এর সাথে: issue মূলপাঠ (ডিফল্ট: TTY না হলে stdin)"
+
+#: src/issues.py:317
+msgid "with report: read issue body from FILE (- for stdin)"
+msgstr "report-এর সাথে: FILE থেকে issue মূলপাঠ পড়ুন (- মানে stdin)"
+
+#: src/issues.py:323
+msgid "with report: print the issue, do not create it"
+msgstr "report-এর সাথে: issue মুদ্রণ করুন, তৈরি করবেন না"
+
+#: src/issues.py:328
+msgid "issue number, search words, or: report|close|comment|pending|push|pull …"
+msgstr "issue নম্বর, অনুসন্ধান শব্দ, অথবা: report|close|comment|pending|push|pull …"
+
+#: src/issues.py:346
+#, python-format
+msgid "invalid issue number %r"
+msgstr "অবৈধ issue নম্বর %r"
+
+#: src/issues.py:365
+#, python-format
+msgid "pulled %(n)s GitHub issue(s)"
+msgstr "%(n)sটি GitHub issue টানা হয়েছে"
+
+#: src/issues.py:373
+#, python-format
+msgid "pushed GitHub issues (created %(created)s, closed %(closed)s)"
+msgstr "GitHub issue পাঠানো হয়েছে (তৈরি %(created)s, বন্ধ %(closed)s)"
+
+#: src/issues.py:391 src/issues.py:399 src/issues.py:412
+#: src/issues_report.py:103 src/issues_report.py:111 src/issues_report.py:126
+msgid "issue number required"
+msgstr "issue নম্বর প্রয়োজন"
+
+#: src/issues.py:408 src/issues_report.py:122
+#, python-format
+msgid "closed #%(num)s"
+msgstr "বন্ধ #%(num)s"
+
+#: src/issues.py:452
+#, python-format
+msgid "issue %s not found"
+msgstr "issue %s পাওয়া যায়নি"
+
+#: src/issues.py:454 src/issues_report.py:133
+msgid "comment body required"
+msgstr "মন্তব্যের মূলপাঠ প্রয়োজন"
+
+#: src/issues_fmt.py:41
+msgid "(no matching issues)"
+msgstr "(কোনো মিল issues নেই)"
+
+#: src/issues_fmt.py:84 src/issues_report.py:236 src/issues_report.py:256
+msgid "(no description)"
+msgstr "(কোনো বিবরণ নেই)"
+
+#: src/issues_fmt.py:88
+msgid "comments:"
+msgstr "মন্তব্য:"
+
+#: src/issues_fmt.py:113
+#, python-format
+msgid "cannot read body file %(path)s: %(err)s"
+msgstr "মূলপাঠ ফাইল %(path)s পড়া যায়নি: %(err)s"
+
+#: src/issues_report.py:36
+#, python-format
+msgid "created %(url)s"
+msgstr "তৈরি হয়েছে %(url)s"
+
+#: src/issues_report.py:38
+#, python-format
+msgid "created #%(num)s"
+msgstr "তৈরি #%(num)s"
+
+#: src/issues_report.py:71
+msgid "cannot resolve the zephyr GitHub repository"
+msgstr "zephyr-এর GitHub সংগ্রহস্থল নির্ধারণ করা যায়নি"
+
+#: src/issues_report.py:82
+msgid "cannot file on zephyr: gh unavailable and no local zephyr source"
+msgstr "zephyr-এ জমা দেওয়া যায়নি: gh নেই এবং স্থানীয় zephyr উৎস নেই"
+
+#: src/issues_report.py:186
+msgid "issue title required (-t or arguments)"
+msgstr "issue শিরোনাম প্রয়োজন (-t বা আর্গুমেন্ট)"
+
+#: src/ize/__init__.py:13
 msgid "refactor this project to current zephyr style"
 msgstr "এই প্রকল্পকে বর্তমান zephyr রীতিতে মেলাতে বদলাও"
 
-#: src/ize/__init__.py:77
+#: src/ize/__init__.py:15
 msgid "Refactor the current project to match current zephyr style: missing debian/rpm files, meson targets, AsciiDoc man pages, Meson version substitutions, and lint-level gettext coverage (LINGUAS + .po). Does not scaffold man/<locale> man translations. Walks from cwd toward parents."
 msgstr "বর্তমান প্রকল্পকে zephyr রীতিতে মেলাতে বদলায়: অনুপস্থিত debian/rpm ফাইল, meson লক্ষ্য, AsciiDoc ম্যানুয়াল পাতা, Meson সংস্করণ প্রতিস্থাপন। বর্তমান ডিরেক্টরি থেকে উপরে খোঁজে।"
 
-#: src/ize/__init__.py:81
+#: src/ize/__init__.py:34
 #, python-format
 msgid "language template to align with (default: detect; one of: %s)"
 msgstr "মেলাতে ভাষা-ছাঁচ (ডিফল্ট: শনাক্ত করো; এগুলোর একটি: %s)"
 
-#: src/ize/__init__.py:82
+#: src/ize/__init__.py:38
 msgid "print planned changes without writing files"
 msgstr "ফাইল না লিখে পরিকল্পনা দেখাও"
 
-#: src/ize/__init__.py:87
+#: src/ize/__init__.py:44
 msgid "list numbered ize standards (ZI*) as a table and exit"
 msgstr "টেবিল হিসেবে সংখ্যার জিজ স্ট্যান্ডার্ড তালিকা ও প্রস্থান করুন"
 
-#: src/ize/__init__.py:93
+#: src/ize/__init__.py:50
 msgid "show details for ize standard NUM (e.g. ZI0015, 15) and exit"
 msgstr "ize স্ট্যান্ডার্ড NUM (উদাহরণস্বরূপ ZI0015, 15) এর জন্য বিবরণ প্রদর্শন করে প্রস্থান করুন"
 
-#: src/ize/__init__.py:100
+#: src/ize/__init__.py:57
 msgid "bump patch version (debian/changelog + VERSION), git add -A, and commit ize changes with a verbose message"
 msgstr "bump patch সংস্করণ (debian/changelog + VERSION), git -A যোগ করে ভার্বোস বার্তার সাথে পরিবর্তন যোগ করুন"
 
-#: src/ize/__init__.py:109
+#: src/ize/__init__.py:66
 msgid "changelog author for --commit (Name or 'Name <email>'); default: reuse the previous debian/changelog trailer"
 msgstr "--commit (নাম অথবা 'নাম <email>')-র জন্য changelog-র লেখক; ডিফল্ট: পূর্ববর্তী debian/changelog ট্রেলার পুনরায় ব্যবহার করুন"
 
-#: src/ize/__init__.py:113
+#: src/ize/__init__.py:70
 msgid "also print skipped files"
 msgstr "এড়ানো ফাইলও দেখাও"
 
-#: src/ize/__init__.py:119
+#: src/ize/__init__.py:75
+msgid "suppress the progress bar and 'No changes' tip"
+msgstr "অগ্রগতি দণ্ড ও „কোনো পরিবর্তন নেই“ ইঙ্গিত লুকান"
+
+#: src/ize/__init__.py:82
 msgid "run 2meson to convert Autotools/CMake to Meson when present (default: on)"
 msgstr "উপস্থিত থাকলে Autotools/CMake-কে Meson-এ রূপান্তর করার জন্য ২মেসন চালু করুন (ডিফল্ট: অন)"
 
-#: src/ize/__init__.py:121
+#: src/ize/__init__.py:87
 msgid "do not convert groff .1 man pages to man/*.adoc"
 msgstr "groff .1 ম্যানুয়াল পাতাকে docs/*.adoc করো না"
 
-#: src/ize/__init__.py:122
+#: src/ize/__init__.py:92
 msgid "do not turn hardcoded versions/paths into @VERSION@/@PREFIX@ / config.h"
 msgstr "হার্ডকোড সংস্করণকে @VERSION@ / config.h করো না"
 
-#: src/ize/__init__.py:129
+#: src/ize/__init__.py:98
+msgid "open a local browser UI for matching ize rules and EditList diffs"
+msgstr "মিল থাকা ize নিয়ম ও EditList পার্থক্যের জন্য স্থানীয় ব্রাউজার UI খুলুন"
+
+#: src/ize/__init__.py:106
 msgid "suppress ize rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "নিয়মের ID অথবা কোড অবস্থা, কমা -separated (পুনরায় যোগ্য)"
 
-#: src/ize/__init__.py:137
+#: src/ize/__init__.py:113
+#, fuzzy
+msgid "force-enable ize rule ID(s) or code(s) even if unchecked (repeatable)"
+msgstr "নিয়মের ID অথবা কোড নিষ্ক্রিয় করা হবে, কমা -separated (পুনরায় যোগ্য)"
+
+#: src/ize/__init__.py:121
 msgid "run only these ize rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "নিয়মের ID অথবা কোড অবস্থা, কমা -separated (পুনরায় যোগ্য)"
 
-#: src/ize/__init__.py:139 src/lint/__init__.py:248
+#: src/ize/__init__.py:127 src/lint/__init__.py:151
 #: src/translate/__init__.py:223
 msgid "CSR (console SGR) highlighting (default: auto)"
 msgstr "CSR (কনসোল SGR) রং (ডিফল্ট: auto)"
 
-#: src/ize/__init__.py:151
+#: src/ize/__init__.py:142
 #, python-format
 msgid "unknown ize standard: %s"
 msgstr "অজানা ize প্রমিত: %s"
 
-#: src/ize/engine/__init__.py:86
+#: src/ize/_cmd.py:254
+msgid "No changes."
+msgstr "কোনো পরিবর্তন নেই।"
+
+#: src/ize/browse.py:389
+#, fuzzy, python-format
+msgid "zfr ize browse: %s"
+msgstr "zfr lint ব্রাউজ: %s"
+
+#: src/ize/browse.py:390 src/lint/browse.py:568
+msgid "Press Ctrl+C to stop."
+msgstr "বন্ধ করতে Ctrl+C চাপুন।"
+
+#: src/ize/engine/__init__.py:77
 msgid "not selected via --only"
 msgstr "--only মাধ্যমে নির্বাচিত নয়"
 
-#: src/ize/engine/__init__.py:90
+#: src/ize/engine/__init__.py:81
 msgid "suppressed via -u/--uncheck"
 msgstr "-u/--uncheck-র মাধ্যমে স্থির করা হয়েছে"
 
-#: src/ize/engine/scripts.py:178
+#: src/ize/engine/scripts.py:179
 #, python-format
 msgid "run_target('%s') → %s"
 msgstr "run_target('%s') → scripts/%s.sh"
 
-#: src/ize/engine/scripts.py:212
+#: src/ize/engine/scripts.py:213
 #, python-format
 msgid "run_target('%s') → scripts/%s.sh"
 msgstr "run_target('%s') → scripts/%s.sh"
+
+#: src/izesel.py:21
+#, fuzzy
+msgid "interactively select ize rules to ignore or force"
+msgstr "অন্তঃসম্পর্কভাবে লিন্ট নিয়ম গুলি উপেক্ষা বা বাধ্য করার জন্য নির্বাচন করুন"
+
+#: src/izesel.py:23
+#, fuzzy
+msgid "Open a TUI to toggle ize rule overrides for this project (.config/zfr/ize.options). Lists only rules that match this tree (plus any already overridden). States: default / always(enable override) / ignored. Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
+msgstr "এই প্রকল্পের জন্য লিন্ট নিয়ম ওভাররাইড করতে একটি টিইউআই খুলুন (.config/zfr/lint.options)। স্থান=ডিফল্ট/উপেক্ষা করা, ওয়াই=সর্বদা, এন/-=উপেক্ষা করা, ~=invert, Ctrl+S সংরক্ষণ, Ctrl+D সংরক্ষণ করুন এবং প্রস্থান করুন, Ctrl+Q প্রস্থান করুন।"
+
+#: src/izesel.py:179
+#, fuzzy
+msgid "zfr-izesel requires an interactive TTY"
+msgstr "zfr-lintsel একটি অন্তঃক্রিয় টিটিওয়াই প্রয়োজন"
 
 #: src/jobs.py:30
 msgid "job budget: omit or pass -j alone for auto (debuild/dpkg-buildpackage get bare -j); -j N pins a total budget split across concurrent planned workers"
 msgstr "চাকরির বাজেট: অটো-এর জন্য শুধু -j উপেক্ষা করুন বা -j দিন (debuild/dpkg-buildpackage কাঁচা -j পান); -j N পিন একসাথে পরিকল্পিত কর্মীদের মধ্যে মোট বাজেট ভাগ করে"
 
-#: src/lang/_c_bas.py:187
+#: src/lang/_c_bas.py:187 src/lint/rules/ZL0085/rule.py:49
 msgid "no int main() in src/; skip bas i18n main checks"
 msgstr "src/-র মধ্যে কোনো int main() নেই; বাস i18n প্রধান পরীক্ষা উপেক্ষা করা হবে"
 
-#: src/lang/_c_bas.py:208
+#: src/lang/_c_bas.py:208 src/lint/rules/ZL0085/rule.py:69
 #, python-format
 msgid "main missing bas i18n setup: %s"
 msgstr "প্রধান অনুপস্থিত বেস i18n সেটআপ: %s"
 
-#: src/lang/_c_bas.py:211
+#: src/lang/_c_bas.py:211 src/lint/rules/ZL0085/rule.py:72
 msgid "In main: #include <bas/locale/i18n.h> and <bas/proc/env.h>; const char *exe = self_exe(); init_i18n(LOCALEDIR); (LOCALEDIR from meson config.h). Run `zfr ize`."
 msgstr "প্রধান: #include <bas/locale/i18n.h> ও <bas/proc/env.h>; কনস্ট অক্ষর *exe = self_exe(); init_i18n(LOCALEDIR); (LOCALEDIR meson কনফিগারেশন.h থেকে। `zfr ize` চালু করুন।"
 
-#: src/lang/_c_bas.py:222
+#: src/lang/_c_bas.py:222 src/lint/rules/ZL0085/rule.py:83
 msgid "bas i18n main setup (self_exe + init_i18n)"
 msgstr "বাস i18n মূল সেটআপ (self_exe + init_i18n)"
 
-#: src/lang/_c_bas.py:233
+#: src/lang/_c_bas.py:233 src/lint/rules/ZL0086/rule.py:43
 msgid "no define_logger() in src/"
 msgstr "src/-এ define_logger() উপস্থিত নেই"
 
-#: src/lang/_c_bas.py:236
+#: src/lang/_c_bas.py:236 src/lint/rules/ZL0086/rule.py:46
 msgid "In one .c/.cpp: #include <bas/log/deflog.h> then define_logger(); libraries may use __attribute__((weak)) define_logger(); Run `zfr ize`."
 msgstr "একটি .c/.cpp-র মধ্যে: #include <bas/log/deflog.h> পরে define_logger(); লাইব্রেরিরী ব্যবহার করা সম্ভবত চিহ্নিত মানের ক্ষেত্রে চিহ্নিত করা হবে (__attribute_(feak) define_logger(); `zfr ize` চালু করুন।"
 
-#: src/lang/_c_bas.py:250
+#: src/lang/_c_bas.py:250 src/lint/rules/ZL0086/rule.py:59
 msgid "define_logger() present"
 msgstr "project() উপস্থিত"
 
-#: src/lang/_c_bas.py:252
+#: src/lang/_c_bas.py:252 src/lint/rules/ZL0086/rule.py:61
 msgid "weak define_logger() present (library)"
 msgstr "দুর্বল define_logger () বর্তমানে (লাইব্রেরি)"
 
-#: src/lang/_c_bas.py:258
+#: src/lang/_c_bas.py:258 src/lint/rules/ZL0086/rule.py:67
 msgid "define_logger() without #include <bas/log/deflog.h>"
 msgstr "define_logger() #include <bas/log/deflog.h> বিনা"
 
-#: src/lang/_c_bas.py:260
+#: src/lang/_c_bas.py:260 src/lint/rules/ZL0086/rule.py:69
 msgid "Add #include <bas/log/deflog.h> before define_logger();"
 msgstr "define_logger()'র পূর্বে #include <bas/log/deflog.h> যোগ করুন;"
 
-#: src/lang/_c_bas.py:276
+#: src/lang/_c_bas.py:276 src/lint/rules/ZL0087/rule.py:45
 msgid "meson.build missing LOCALEDIR in config.h"
 msgstr "meson.build কনফিগারে LOCALEDIR অনুপস্থিত.h"
 
-#: src/lang/_c_bas.py:279
+#: src/lang/_c_bas.py:279 src/lint/rules/ZL0087/rule.py:48
 msgid "localedir = prefix / get_option('localedir'); config_h.set_quoted('LOCALEDIR', localedir); Run `zfr ize`."
 msgstr "localedir = prefix / get_ option('localedir'); config_h.set_quoted('LOCALEDIR', localedir); `zfr ize` চালু করুন।"
 
-#: src/lang/_c_bas.py:289
+#: src/lang/_c_bas.py:289 src/lint/rules/ZL0087/rule.py:57
 msgid "meson LOCALEDIR present"
 msgstr "meson LOCALEDIR উপস্থিত"
 
-#: src/lang/_c_bas.py:306
+#: src/lang/_c_bas.py:306 src/lint/rules/ZL0088/rule.py:58
 #, python-format
 msgid "gettext string has leading/trailing spaces: %r"
 msgstr "gettext পংক্তি leading/trailing স্পেস উপস্থিত রয়েছে: %r"
 
-#: src/lang/_c_bas.py:310
+#: src/lang/_c_bas.py:310 src/lint/rules/ZL0088/rule.py:62
 msgid "Keep padding outside _(): e.g. fputs(\"  -v, --verbose      \", out); fputs(_(\"repeat for more verbose loggings\\n\"), out);"
 msgstr ""
 "প্যাডিং ()-র বাহিরে থাকুন: উদাহরণস্বরূপ fputs(\"  -v, --verbose      \", out); fputs(_(\"repeat for more verbose loggings\\\n"
 "\"), out);"
 
-#: src/lang/_c_bas.py:320
+#: src/lang/_c_bas.py:320 src/lint/rules/ZL0088/rule.py:72
 msgid "gettext _() strings have no leading/trailing spaces"
 msgstr "gettext () পংক্তির leading/trailing স্পেস উপস্থিত নেই (__)"
-
-#: src/lang/antlr.py:42 src/lang/as.py:30 src/lang/bison.py:38 src/lang/c.py:24
-#: src/lang/clib.py:37 src/lang/cobol.py:32 src/lang/cpp.py:24
-#: src/lang/cpplib.py:37 src/lang/d.py:32 src/lang/fortran.py:32
-#: src/lang/gcc.py:48 src/lang/kotlin.py:22 src/lang/lua.py:22
-#: src/lang/nim.py:24 src/lang/pascal.py:32 src/lang/python.py:21
-msgid "tests/ present"
-msgstr "tests/ উপস্থিত"
-
-#: src/lang/antlr.py:47 src/lang/as.py:35 src/lang/bison.py:43 src/lang/c.py:30
-#: src/lang/clib.py:43 src/lang/cpp.py:30 src/lang/cpplib.py:43
-#: src/lang/gcc.py:53
-msgid "no tests/ directory"
-msgstr "tests/ ডিরেক্টরি নেই"
-
-#: src/lang/antlr.py:49
-msgid "Add tests/TestCommons.java or fixture checks for parser output."
-msgstr "পার্সার আউটপুটের জন্য tests/TestCommons.java বা ফিক্সচার পরীক্ষা যোগ করুন।"
-
-#: src/lang/as.py:37
-msgid "Add tests/smoke.sh and meson test() for stdin/stdout copy."
-msgstr "stdin/stdout কপির জন্য tests/smoke.sh এবং meson test() যোগ করুন।"
-
-#: src/lang/bash.py:65
-#, python-format
-msgid "src scripts: %s"
-msgstr "src স্ক্রিপ্ট: %s"
-
-#: src/lang/bash.py:78
-#, python-format
-msgid "root scripts: %s"
-msgstr "src স্ক্রিপ্ট: %s"
-
-#: src/lang/bash.py:89
-#, python-format
-msgid "setup-only package (%s); no bindir script puffs"
-msgstr "-only প্যাকেজ (%s); bindir স্ক্রিপ্ট পিফ্ নেই"
-
-#: src/lang/bash.py:105
-msgid "Meson executable + .c present; script .in not required"
-msgstr "Meson executable + .c প্রদর্শন; স্ক্রিপ্ট .in আবশ্যক নয়"
-
-#: src/lang/bash.py:114
-msgid "no configure_file/executable; script .in not required"
-msgstr "configure_file/executable; স্ক্রিপ্ট .in প্রয়োজন নেই"
-
-#: src/lang/bash.py:121
-msgid "no src/*.in or root *.in scripts"
-msgstr "src/*.in স্ক্রিপ্ট নেই"
-
-#: src/lang/bash.py:124
-msgid "Keep configured scripts as src/<puff>.in (preferred) or <puff>.in with @PACKAGE@/@VERSION@ and meson configure_file + install_mode rwxr-xr-x."
-msgstr "কনফিগার করা স্ক্রিপ্ট src/<puff>.in হিসেবে রাখুন, @PACKAGE@/@VERSION@ এবং meson configure_file + install_mode rwxr-xr-x সহ।"
-
-#: src/lang/bison.py:45
-msgid "Add tests/ with fixture checks for parser dump/format output."
-msgstr "পার্সার dump/format আউটপুটের ফিক্সচার পরীক্ষা সহ tests/ যোগ করুন।"
-
-#: src/lang/c.py:32 src/lang/clib.py:45 src/lang/cpp.py:32
-#: src/lang/cpplib.py:45 src/lang/gcc.py:55
-msgid "Add tests/ and meson test() entries like the C family templates."
-msgstr "C পরিবারের টেমপ্লেটের মতো tests/ এবং meson test() এন্ট্রি যোগ করুন।"
-
-#: src/lang/cobol.py:37
-msgid "no tests/ (cobol template uses cobc + meson test)"
-msgstr "tests/ নেই (cobol টেমপ্লেট cobc + meson test ব্যবহার করে)"
-
-#: src/lang/cobol.py:39
-msgid "Add tests/test_commons.sh or similar smoke test for cobc."
-msgstr "cobc-এর জন্য tests/test_commons.sh বা অনুরূপ স্মোক টেস্ট যোগ করুন।"
-
-#: src/lang/d.py:37
-msgid "no tests/ (D template uses ldc/dmd + meson test)"
-msgstr "tests/ নেই (D টেমপ্লেট ldc/dmd + meson test ব্যবহার করে)"
-
-#: src/lang/d.py:39
-msgid "Add tests/test_commons.d and meson test() executable."
-msgstr "tests/test_commons.d এবং meson test() এক্সিকিউটেবল যোগ করুন।"
-
-#: src/lang/fortran.py:37
-msgid "no tests/ (fortran template uses gfortran + meson test)"
-msgstr "tests/ নেই (fortran টেমপ্লেট gfortran + meson test ব্যবহার করে)"
-
-#: src/lang/fortran.py:39
-msgid "Add tests/test_commons.f90 and meson test() executable."
-msgstr "tests/test_commons.f90 এবং meson test() এক্সিকিউটেবল যোগ করুন।"
-
-#: src/lang/go.py:22
-msgid "missing go.mod"
-msgstr "go.mod অনুপস্থিত"
-
-#: src/lang/go.py:23
-msgid "Add go.mod; meson should `go build` with -X main.buildVersion from meson.project_version()."
-msgstr "go.mod যোগ করুন; meson-কে meson.project_version() থেকে -X main.buildVersion দিয়ে `go build` চালাতে হবে।"
-
-#: src/lang/kotlin.py:23
-msgid "no tests/ (kotlin template uses kotlinc + meson test)"
-msgstr "tests/ নেই (kotlin টেমপ্লেট kotlinc + meson test ব্যবহার করে)"
-
-#: src/lang/kotlin.py:24
-msgid "Add tests/Test*.kt and meson test() compiling with kotlinc."
-msgstr "kotlinc দিয়ে কম্পাইল করা tests/Test*.kt এবং meson test() যোগ করুন।"
-
-#: src/lang/lua.py:23
-msgid "no tests/ (lua template uses lua tests + meson test)"
-msgstr "tests/ নেই (lua টেমপ্লেট lua টেস্ট + meson test ব্যবহার করে)"
-
-#: src/lang/lua.py:24
-msgid "Add tests/test_*.lua and meson test() invoking lua with LUA_PATH=src/?.lua."
-msgstr "LUA_PATH=src/?.lua দিয়ে lua চালানো tests/test_*.lua এবং meson test() যোগ করুন।"
-
-#: src/lang/nim.py:25
-msgid "no tests/ (nim template uses unittest + meson test)"
-msgstr "tests/ নেই (nim টেমপ্লেট unittest + meson test ব্যবহার করে)"
-
-#: src/lang/nim.py:26
-msgid "Add tests/test_*.nim and meson test() with nim r."
-msgstr "nim r সহ tests/test_*.nim এবং meson test() যোগ করুন।"
-
-#: src/lang/pascal.py:37
-msgid "no tests/ (pascal template uses fpc + meson test)"
-msgstr "tests/ নেই (pascal টেমপ্লেট fpc + meson test ব্যবহার করে)"
-
-#: src/lang/pascal.py:39
-msgid "Add tests/test_commons.pas and meson test() with fpc."
-msgstr "fpc সহ tests/test_commons.pas এবং meson test() যোগ করুন।"
-
-#: src/lang/python.py:22
-msgid "no tests/ (python template uses unittest + meson test)"
-msgstr "tests/ নেই (python টেমপ্লেট unittest + meson test ব্যবহার করে)"
-
-#: src/lang/python.py:23
-msgid "Add tests/test_*.py and meson test() with PYTHONPATH=src."
-msgstr "PYTHONPATH=src সহ tests/test_*.py এবং meson test() যোগ করুন।"
-
-#: src/lang/rust.py:22
-msgid "missing Cargo.toml"
-msgstr "Cargo.toml অনুপস্থিত"
-
-#: src/lang/rust.py:23
-msgid "Rust zephyr projects keep Cargo.toml plus meson custom_target for the binary."
-msgstr "Rust zephyr প্রকল্পে বাইনারির জন্য Cargo.toml এবং meson custom_target রাখা হয়।"
-
-#: src/lang/zig.py:23
-msgid "missing build.zig"
-msgstr "build.zig অনুপস্থিত"
-
-#: src/lang/zig.py:24
-msgid "Add build.zig; meson should invoke `zig build -Doptimize=ReleaseFast`."
-msgstr "build.zig যোগ করুন; meson-কে `zig build -Doptimize=ReleaseFast` চালাতে হবে।"
 
 #: src/lasterror.py:16
 msgid "browse the last zfr package output interactively"
@@ -658,67 +775,67 @@ msgstr "fdmux প্রয়োজন fdmpager দিয়ে ধারণকৃ�
 msgid "non-interactively replay KIND (deb, rpm, …) to stdout/stderr"
 msgstr "নন-ইন্টারেক্টিভভাবে KIND (deb, rpm, …) stdout/stderr এ পুনঃপ্রসারণ করা"
 
-#: src/lint/__init__.py:136
+#: src/lint/__init__.py:14
 msgid "validate project packaging and zephyr layout (walks parents from cwd)"
 msgstr "প্রকল্প প্যাকেজিং ও zephyr বিন্যাস যাচাই করো (বর্তমান ডিরেক্টরি থেকে উপরে খোঁজে)"
 
-#: src/lint/__init__.py:138
+#: src/lint/__init__.py:16
 msgid "Check the current zephyr project for missing files and packaging/style mistakes. Walks from cwd toward parent directories. CSR colors when stdout is a TTY. Style-contract blurbs default on for non-interactive stdout and AI-integrated terminals (Cursor, VS Code, Windsurf, …); off for a plain interactive shell. Override with -i/-I."
 msgstr "বর্তমান zephyr প্রকল্পে অনুপস্থিত ফাইল ও প্যাকেজিং/রীতির ভুল খোঁজে। বর্তমান ডিরেক্টরি থেকে উপরে খোঁজে। stdout টার্মিনাল হলে CSR রং।"
 
-#: src/lint/__init__.py:149
+#: src/lint/__init__.py:40
 msgid "show passing checks too"
 msgstr "পাস করা পরীক্ষাও দেখাও"
 
-#: src/lint/__init__.py:150
-msgid "only print errors"
-msgstr "শুধু ত্রুটি দেখাও"
+#: src/lint/__init__.py:45
+msgid "only print errors; suppress the progress bar"
+msgstr "শুধু ত্রুটি মুদ্রণ; অগ্রগতি দণ্ড লুকান"
 
-#: src/lint/__init__.py:156
+#: src/lint/__init__.py:52
 msgid "open a local web UI with maximum-verbosity lint results, locale switcher, and per-finding [ize] actions"
 msgstr "সর্বাধিক-বিস্তারিত লিন্ট ফলাফল, লোকেল সুইচার, এবং প্রতিটি ফলাফলের জন্য [ize] অ্যাকশন সহ একটি স্থানীয় ওয়েব ইউআই খুলুন"
 
-#: src/lint/__init__.py:170
+#: src/lint/__init__.py:66
 msgid "treat LEVEL as warning (LEVEL=note|warn|error; default note: note→warn; warn=no-op; error→warn)"
 msgstr "LEVEL-কে সতর্কতা হিসেবে বিবেচনা করুন (LEVEL=note|warn|error; ডিফল্ট নোট: note→warn; warn=কোনো-অপারেশন নয়; error→warn)"
 
-#: src/lint/__init__.py:184
+#: src/lint/__init__.py:80
 msgid "treat LEVEL as error (LEVEL=note|warn|error; default warn: warn→error; note→note+warn→error; error=no-op)"
 msgstr "LEVEL-কে ত্রুটি হিসেবে বিবেচনা করুন (LEVEL=note|warn|error; ডিফল্ট warn: warn→error; note→note+warn→error; error=কোনো অপারেশন নয়)"
 
-#: src/lint/__init__.py:193
+#: src/lint/__init__.py:89
 msgid "alias for -e/--error=warn (treat warnings as errors)"
 msgstr "-e/--error=warn এর জন্য ছদ্মনাম (সতর্কবার্তাকে ত্রুটি হিসেবে বিবেচনা করুন)"
 
-#: src/lint/__init__.py:199
+#: src/lint/__init__.py:95
 msgid "list numbered lint standards (ZL*) as a table and exit"
 msgstr "টেবিল হিসেবে সংখ্যা লিন্ট স্ট্যান্ডার্ড (ZL*) তালিকা ও প্রস্থান করুন"
 
-#: src/lint/__init__.py:205
+#: src/lint/__init__.py:101
 msgid "show details for lint standard NUM (e.g. ZL0026, 26) and exit"
 msgstr "lint স্ট্যান্ডার্ড NUM (উদাহরণস্বরূপ ZL0026, 26) এবং প্রস্থান করার জন্য বিবরণ প্রদর্শন করা হবে"
 
-#: src/lint/__init__.py:213
+#: src/lint/__init__.py:110
 msgid "required gettext/manpage locale coverage L0–L3 (default: L1; project file may override)"
 msgstr "প্রয়োজনীয় gettext/ম্যানুয়াল locale কভারেজ L0–L3 (ডিফল্ট L1; প্রকল্প ফাইল ওভাররাইড করতে পারে)"
 
-#: src/lint/__init__.py:221
+#: src/lint/__init__.py:120
 msgid "show zephyr style-contract / next-steps blurbs (default for pipes and AI terminals)"
 msgstr "zephyr বিন্যাস -contract / পরবর্তী-steps স্ল্যাগব্ব প্রদর্শন করা হবে (পাইপ ও AI টার্মিনালগুলোর জন্য ডিফল্ট মান)"
 
-#: src/lint/__init__.py:228
+#: src/lint/__init__.py:127
 msgid "hide zephyr style-contract / next-steps blurbs (default for plain interactive shell)"
 msgstr "zephyr বিন্যাস -contract / পরবর্তী-steps স্ল্যাগব্ব আড়াল করা হবে (প্লেইন ইন্টারেকটরিক শেলের জন্য ডিফল্ট মান)"
 
-#: src/lint/__init__.py:238
+#: src/lint/__init__.py:137
 msgid "suppress rule ID(s) or code(s), comma-separated (repeatable)"
 msgstr "নিয়মের ID অথবা কোড নিষ্ক্রিয় করা হবে, কমা -separated (পুনরায় যোগ্য)"
 
-#: src/lint/__init__.py:246
+#: src/lint/__init__.py:145
 msgid "force-enable rule ID(s) or code(s) even if unchecked (repeatable)"
 msgstr "নিয়মের ID অথবা কোড নিষ্ক্রিয় করা হবে, কমা -separated (পুনরায় যোগ্য)"
 
-#: src/lint/__init__.py:260
+#: src/lint/__init__.py:167
 #, python-format
 msgid "unknown lint standard: %s"
 msgstr "অজানা lint প্রমিত: %s"
@@ -787,7 +904,7 @@ msgstr "চলছে…"
 msgid "fdmux is required (install the fdmux package)."
 msgstr "fdmux প্রয়োজন (fdmux প্যাকেজ ইনস্টল করুন)।"
 
-#: src/lint/browse.py:61 src/lint/docs.py:101
+#: src/lint/browse.py:61 src/lint/docs.py:103
 msgid "Documentation"
 msgstr "নথিপত্র"
 
@@ -795,293 +912,109 @@ msgstr "নথিপত্র"
 msgid "Add Comment"
 msgstr "মন্তব্য যোগ"
 
-#: src/lint/browse.py
+#: src/lint/browse.py:63
 msgid "View source"
 msgstr "সোর্স দেখুন"
 
-#: src/lint/browse.py
+#: src/lint/browse.py:64
 msgid "(no source files)"
 msgstr "(কোনো সোর্স ফাইল নেই)"
 
-#: src/lint/browse.py:63
+#: src/lint/browse.py:65
 msgid "Enter comments…"
 msgstr "(কোনো সোর্স ফাইল নেই)"
 
-#: src/lint/browse.py:64
+#: src/lint/browse.py:66
 msgid "This project only"
 msgstr "শুধু এই প্রকল্প"
 
-#: src/lint/browse.py:65
+#: src/lint/browse.py:67
 msgid "Submit"
 msgstr "জমা দিন"
 
-#: src/lint/browse.py:66
+#: src/lint/browse.py:68
 msgid "Rule"
 msgstr "নিয়ম"
 
-#: src/lint/browse.py:67
+#: src/lint/browse.py:69
 msgid "Saved"
 msgstr "সংরক্ষিত"
 
-#: src/lint/browse.py:68
+#: src/lint/browse.py:70
 msgid "Close"
 msgstr "বন্ধ"
 
-#: src/lint/browse.py:69
+#: src/lint/browse.py:71
 msgid "pass"
 msgstr "পাস"
 
-#: src/lint/browse.py:70
+#: src/lint/browse.py:72
 msgid "Light"
 msgstr "হালকা"
 
-#: src/lint/browse.py:71
+#: src/lint/browse.py:73
 msgid "Dark"
 msgstr "ডার্ক"
 
-#: src/lint/browse.py:72
+#: src/lint/browse.py:74
+msgid "Theme"
+msgstr "থিম"
+
+#: src/lint/browse.py:75
 msgid "Sort"
 msgstr "সাজান"
 
-#: src/lint/browse.py:73
+#: src/lint/browse.py:76
 msgid "ID"
 msgstr "ID"
 
-#: src/lint/browse.py:74
+#: src/lint/browse.py:77
 msgid "Status"
 msgstr "স্থিতি"
 
-#: src/lint/browse.py:75
+#: src/lint/browse.py:78
 msgid "Name"
 msgstr "নাম"
 
-#: src/lint/browse.py:76
+#: src/lint/browse.py:79
 msgid "Request for new"
 msgstr "নতুন অনুরোধ"
 
-#: src/lint/browse.py:78
+#: src/lint/browse.py:81
 msgid "Suggest a new lint rule (what to check, why, how)…"
 msgstr "নতুন লিন্ট নিয়মের পরামর্শ দিন (কী, কেন, কীভাবে)…"
 
-#: src/lint/browse.py:80
+#: src/lint/browse.py:83
 #, python-format
 msgid "First file: %s …"
 msgstr "প্রথম ফাইল: %s …"
 
-#: src/lint/browse.py:81
+#: src/lint/browse.py:84
 msgid "Related files"
 msgstr "সম্পর্কিত ফাইল"
 
-#: src/lint/browse.py:554
+#: src/lint/browse.py:567
 #, python-format
 msgid "zfr lint browse: %s"
 msgstr "zfr lint ব্রাউজ: %s"
 
-#: src/lint/browse.py:555
-msgid "Press Ctrl+C to stop."
-msgstr "বন্ধ করতে Ctrl+C চাপুন।"
+#: src/lint/docs.py:120 src/lint/docs.py:132
+msgid "Overview"
+msgstr "সংক্ষিপ্তসার"
 
-#: src/lint/debian.py:42
-#, python-format
-msgid "Build-Depends has %s"
-msgstr "Build-Depends-এ %s আছে"
-
-#: src/lint/debian.py:48
-#, python-format
-msgid "Build-Depends missing %s"
-msgstr "Build-Depends-এ %s নেই"
-
-#: src/lint/debian.py:50
-#, python-format
-msgid "Add %s to Build-Depends (zephyr packages build with Meson + AsciiDoc man pages)."
-msgstr "Build-Depends-এ %s যোগ করুন (zephyr প্যাকেজ Meson + AsciiDoc ম্যান পেজ দিয়ে তৈরি হয়)।"
-
-#: src/lint/debian.py:54
-msgid "debhelper-compat present"
-msgstr "debhelper-compat উপস্থিত"
-
-#: src/lint/debian.py:60
-msgid "Build-Depends missing debhelper-compat (= 13)"
-msgstr "Build-Depends-এ debhelper-compat (= 13) নেই"
-
-#: src/lint/debian.py:62
-msgid "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
-msgstr "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
-
-#: src/lint/debian.py:80
-msgid "Package stanza missing Architecture"
-msgstr "Package স্তবকে Architecture নেই"
-
-#: src/lint/debian.py:82
-msgid "Architecture: all  (scripts) or any (compiled)."
-msgstr "Architecture: all  (স্ক্রিপ্ট) অথবা any (কম্পাইল করা)।"
-
-#: src/lint/debian.py:91
-#, python-format
-msgid "Architecture: %s (bash + Meson executable)"
-msgstr "Architecture: %s (বাশ + Meson executable)"
-
-#: src/lint/debian.py:100
-#, python-format
-msgid "bash packages should be Architecture: all (got %s)"
-msgstr "bash প্যাকেজ Architecture: all হওয়া উচিত (পেয়েছে %s)"
-
-#: src/lint/debian.py:102
-msgid "Architecture: all"
-msgstr "Architecture: all"
-
-#: src/lint/debian.py:110
-#, python-format
-msgid "%s packages are usually Architecture: any (got all)"
-msgstr "%s প্যাকেজ সাধারণত Architecture: any হয় (পেয়েছে all)"
-
-#: src/lint/debian.py:112 src/lint/debian.py:128
-msgid "Architecture: any"
-msgstr "Architecture: any"
-
-#: src/lint/debian.py:123
-msgid "Architecture: all but Meson has executable(); ELF binaries need Architecture: any (same class of bug as RPM BuildArch: noarch)"
-msgstr "Architecture: Meson অন্তর্ভুক্ত সকলের executable() উপস্থিত রয়েছে; ELF বিনারিরীর Architecture আবশ্যক: যে কোনো (RPM BuildArch হিসেবে বাগের একই ক্লাস: noarch)"
-
-#: src/lint/debian.py:133
-#, python-format
-msgid "Architecture: %s"
-msgstr "ক্ষেত্র Architecture: %s"
-
-#: src/lint/debian.py:138
-#, python-format
-msgid "Homepage: %s"
-msgstr "ক্ষেত্র Homepage: %s"
-
-#: src/lint/debian.py:144
-msgid "no Homepage"
-msgstr "Homepage নেই"
-
-#: src/lint/debian.py:146
-msgid "Set Homepage: to the project URL."
-msgstr "প্রকল্পের URL-এ Homepage: সেট করুন।"
-
-#: src/lint/debian.py:152
-msgid "dh meson debian/build"
-msgstr "dh meson debian/build ব্যবহার করছে"
-
-#: src/lint/debian.py:158
-msgid "debian/rules is not dh --buildsystem=meson --builddirectory=debian/build"
-msgstr "debian/rules dh --buildsystem=meson --builddirectory=debian/build নয়"
-
-#: src/lint/debian.py:161
-#, no-python-format
-msgid ""
-"Use:\n"
-"#!/usr/bin/make -f\n"
-"\n"
-"%:\n"
-"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
-msgstr ""
-"ব্যবহার করুন:\n"
-"#!/usr/bin/make -f\n"
-"\n"
-"%:\n"
-"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
-
-#: src/lint/debian.py:167
-msgid "copyright mentions AGPL"
-msgstr "কপিরাইটে AGPL উল্লেখ আছে"
-
-#: src/lint/debian.py:173
-msgid "debian/copyright does not mention AGPL"
-msgstr "debian/copyright-এ AGPL উল্লেখ নেই"
-
-#: src/lint/debian.py:175
-msgid "Use the template debian/copyright (License: AGPL-3+)."
-msgstr "টেমপ্লেট debian/copyright ব্যবহার করুন (License: AGPL-3+)।"
-
-#: src/lint/debian.py:181
-#, python-format
-msgid "source format %s"
-msgstr "সোর্স ফরম্যাট %s"
-
-#: src/lint/debian.py:190
-#, python-format
-msgid "VERSION=%(file)r != changelog %(changelog)r"
-msgstr "VERSION=%(file)r != চেঞ্জলগ %(changelog)r"
-
-#: src/lint/debian.py:192
-msgid "VERSION should match the latest debian/changelog entry (pre-commit hook updates it). Git describe may still differ."
-msgstr "VERSION-এর সাথে debian/changelog-এর সর্বশেষ এন্ট্রি মিলতে হবে (pre-commit হুক এটি আপডেট করে)। Git describe এখনও ভিন্ন হতে পারে।"
-
-#: src/lint/debian.py:198
-#, python-format
-msgid "VERSION matches changelog %s"
-msgstr "VERSION চেঞ্জলগ %s-এর সাথে মিলেছে"
-
-#: src/lint/debian.py:211
-msgid "bash-shlib used in sources but missing from Depends"
-msgstr "উৎসের মধ্যে ব্যবহৃত bash-shlib কিন্তু Depends থেকে অনুপস্থিত"
-
-#: src/lint/debian.py:213
-msgid "Depends: bash, bash-shlib, ${misc:Depends}"
-msgstr "Depends: bash, bash-shlib, ${misc:Depends}"
-
-#: src/lint/debian.py:218
-msgid "Depends includes bash-shlib"
-msgstr "Depends-এ bash-shlib আছে"
-
-#: src/lint/debian.py:225
-msgid "Depends lists bash-shlib but sources do not use it"
-msgstr "Depends-র তালিকা bash-shlib কিন্তু উৎসটি ব্যবহার করা হয় না"
-
-#: src/lint/debian.py:227
-msgid "Drop bash-shlib from Depends unless scripts `. shlib` / shlib-import."
-msgstr "স্ক্রিপ্ট `. shlib` / shlib-import অথবা bash-shlib Depends থেকে ফেলুন।"
-
-#: src/lint/debian.py:237
-msgid "Priority: extra is deprecated"
-msgstr "Priority: অতিরিক্ত অবচিত"
-
-#: src/lint/debian.py:239
-msgid "Priority: optional (run `zfr ize` to fix)."
-msgstr "Priority: ব্যবকল্পিক (সংকলন করার জন্য `zfr ize` চালু করুন)।"
-
-#: src/lint/debian.py:243
-#, python-format
-msgid "Priority: %s"
-msgstr "ভূমিকা: %s"
-
-#: src/lint/debian.py:250
-msgid "extended Description present"
-msgstr "প্রসারণ করা Description উপস্থিত"
-
-#: src/lint/debian.py:257
-msgid "Description missing extended paragraph"
-msgstr "Description এক্সটেন্ডেশন অনুচ্ছেদ অনুযায়ী"
-
-#: src/lint/debian.py:259
-msgid "Add an indented continuation line after the synopsis (run `zfr ize`)."
-msgstr "সিনোপসির পরে একটি অবস্থিত অবস্থান যোগ করুন (`zfr ize` চালু করুন)।"
-
-#: src/lint/docs.py:236
-#, python-format
-msgid "Checker `%s` in `zfr lint`."
-msgstr "`zfr lint`-এ চেকার `%s`।"
-
-#: src/lint/docs.py:237
-msgid "varies"
-msgstr "ভিন্ন হয়"
-
-#: src/lint/docs.py:259
+#: src/lint/docs.py:165
 msgid "No Solve mapping"
 msgstr "কোনো Solve ম্যাপিং নেই"
 
-#: src/lint/docs.py:261
+#: src/lint/docs.py:167
 msgid "This finding has no `zfr ize --only …` shortcut. Follow the fix text (or a broader `zfr ize` if several related gaps exist), then re-lint."
 msgstr "এই ফাইন্ডিং-এর কোনো `zfr ize --only …` শর্টকাট নেই। ফিক্স টেক্সট অনুসরণ করুন (বা একাধিক সম্পর্কিত ফাঁক থাকলে বিস্তৃত `zfr ize`), তারপর আবার lint করুন।"
 
-#: src/lint/docs.py:272
+#: src/lint/docs.py:176
 msgid "Solve / ize"
 msgstr "সমাধান / ize"
 
-#: src/lint/docs.py:274
+#: src/lint/docs.py:178
 #, python-format
 msgid ""
 "Clicking Solve runs only: %(targets)s.\n"
@@ -1092,159 +1025,11 @@ msgstr ""
 "সমতুল্য CLI: `%(cmd)s`\n"
 "ড্রাই প্ল্যানের জন্য `-n` ব্যবহার করুন। আউটপুট fdmux দিয়ে ধরা হয় (ক্রমিক stdout/stderr)।"
 
-#: src/lint/gitignore.py:94
-msgid "missing root .gitignore"
-msgstr "Cargo.toml অনুপস্থিত"
+#: src/lint/docs.py:196
+msgid "Detail"
+msgstr "বিস্তারিত"
 
-#: src/lint/gitignore.py:97
-msgid "Add a root .gitignore covering node_modules/, dist/, and other build artifacts. Component dirs (backend/, web/, …) should get their own .gitignore too."
-msgstr "একটি রুট .gitignore যোগ করুন node_modules/, dist/ এবং অন্যান্য বিন্যাস ব্যবস্থা। অংশের ডিরেক্টরি (backend/, web/, ...) তাদের নিজস্ব .gitignore প্রাপ্ত করা হবে।"
-
-#: src/lint/gitignore.py:107
-msgid "root .gitignore present"
-msgstr "রুট .gitignore উপস্থিত"
-
-#: src/lint/gitignore.py:116
-#, python-format
-msgid "root .gitignore missing common patterns: %s"
-msgstr "root .gitignore সাধারণ প্যাটার্ন অনুপস্থিত: %s"
-
-#: src/lint/gitignore.py:118
-#, python-format
-msgid "Add %s to the project-root .gitignore."
-msgstr "প্রকল্পের মধ্যে %s যোগ করুন -root .gitignore।"
-
-#: src/lint/gitignore.py:126
-msgid "root .gitignore covers node_modules/ and dist/"
-msgstr "root .gitignore node_modules/ ও dist/ কোরফ করা হয়"
-
-#: src/lint/gitignore.py:136
-#, python-format
-msgid "root .gitignore could also ignore: %s"
-msgstr "root .gitignore এমনকি অগ্রাহ্য করা সম্ভব: %s"
-
-#: src/lint/gitignore.py:153
-#, python-format
-msgid "missing %s (component directory exists)"
-msgstr "অনুপস্থিত %s (সম্পন্ন ডিরেক্টরি বর্তমানে উপস্থিত)"
-
-#: src/lint/gitignore.py:155
-#, python-format
-msgid "Add %s covering: %s"
-msgstr "%s কুপার যোগ করুন: %s"
-
-#: src/lint/gitignore.py:166
-msgid "%s missing patterns: %s"
-msgstr "%s অনুপস্থিত"
-
-#: src/lint/gitignore.py:168
-#, python-format
-msgid "Add to %s: %s"
-msgstr "%s-এ যোগ করুন: %s"
-
-#: src/lint/gitignore.py:176
-#, python-format
-msgid "%s covers required patterns"
-msgstr "%s প্রয়োজনীয় প্যাটার্ন আবর্জনা"
-
-#: src/lint/hardcoded.py:161
-msgid "zfr CLI package uses configure_file wrappers for install paths"
-msgstr "zfr CLI প্যাকেজ পাথ ইনস্টল করার জন্য configure_file র ্যাপার ব্যবহার করে"
-
-#: src/lint/hardcoded.py:191
-#, python-format
-msgid "hardcoded install path %(sample)s in %(rel)s"
-msgstr "হার্ডকোড করা ইনস্টল পাথ %(sample)s এ %(rel)s"
-
-#: src/lint/hardcoded.py:196 src/lint/i18n_check.py:289
-#: src/lint/i18n_check.py:327 src/lint/i18n_check.py:345
-#: src/lint/leftovers.py:127 src/lint/template.py:194 src/lint/template.py:209
-#: src/lint/template.py:215
-#, python-format
-msgid " (+%d more)"
-msgstr " (+%d আরও)"
-
-#: src/lint/hardcoded.py:205
-msgid "Replace with meson configure_file placeholders (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): rename to *.in and run `zfr ize`."
-msgstr "মেসন configure_file প্লেসহোল্ডারগুলোর সাথে প্রতিস্থাপন করুন (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): *.in এ পুনঃনামকরণ করুন এবং `zfr ize` চালান।"
-
-#: src/lint/hardcoded.py:219
-#, python-format
-msgid "hardcoded version %(sample)s in %(rel)s"
-msgstr "হার্ডকোডেড সংস্করণ %(sample)s ইন %(rel)s"
-
-#: src/lint/hardcoded.py:224
-msgid "Use @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h (C/C++). Run `zfr ize`."
-msgstr "সিভি/সি++ এ config.h থেকে @VERSION@ (scripts → *.in + configure_file) বা PROJECT_VERSION ব্যবহার করুন। `zfr ize` চালান।"
-
-#: src/lint/hardcoded.py:236
-msgid "no hardcoded install paths or project version strings in sources"
-msgstr "সোর্সে কোনো হার্ডকোড করা ইনস্টল পাথ বা প্রকল্পের সংস্করণের স্ট্রিং নেই"
-
-#: src/lint/i18n_check.py:62
-#, python-format
-msgid "l10n level %s: no locale coverage required"
-msgstr "l10n স্তর %s: কোনো লোকেল কভারেজ প্রয়োজন নেই"
-
-#: src/lint/i18n_check.py:71
-#, python-format
-msgid "l10n level %(level)s (%(count)d locales)"
-msgstr "l10n স্তর %(level)s (%(count)d লোকেল)"
-
-#: src/lint/i18n_check.py:84
-msgid "no po/ directory (optional unless the project uses gettext)"
-msgstr "po/ ডিরেক্টরি নেই (ঐচ্ছিক, প্রকল্প gettext ব্যবহার না করলে)"
-
-#: src/lint/i18n_check.py:85
-#, python-format
-msgid "If the app is translated, add po/ with LINGUAS + *.po and i18n.gettext() in meson.build. Required locales at %(level)s: %(locales)s (source language %(source)s)."
-msgstr "অ্যাপ অনুবাদিত হলে meson.build-এ i18n.gettext() সহ po/-তে LINGUAS + *.po যোগ করুন। %(level)s-এ প্রয়োজনীয় লোকেল: %(locales)s (উৎস ভাষা %(source)s)।"
-
-#: src/lint/i18n_check.py:103
-msgid "po/ exists but po/LINGUAS is missing or empty"
-msgstr "po/ আছে কিন্তু po/LINGUAS নেই বা খালি"
-
-#: src/lint/i18n_check.py:105
-#, python-format
-msgid ""
-"Create po/LINGUAS listing at least:\n"
-"%(locales)s\n"
-"(English/%(source)s is the msgid source and is not listed.)"
-msgstr ""
-"অন্তত এগুলো তালিকাভুক্ত করে po/LINGUAS তৈরি করুন:\n"
-"%(locales)s\n"
-"(ইংরেজি/%(source)s msgid-এর উৎস, তালিকায় থাকে না।)"
-
-#: src/lint/i18n_check.py:124
-#, python-format
-msgid "po/LINGUAS missing %(level)s locale(s): %(locales)s"
-msgstr "po/LINGUAS-এ %(level)s লোকেল নেই: %(locales)s"
-
-#: src/lint/i18n_check.py:127
-#, python-format
-msgid "Level %(level)s requires primaries: %(locales)s (source %(source)s; legacy es→es_MX, pt→pt_BR). Run `zfr i18n -b` to auto-generate child locales."
-msgstr "স্তর %(level)s প্রয়োজন: %(locales)s (উৎস %(source)s; zh-cn→zh_CN, zh-tw→zh_TW)। অনুপস্থিত লাইন LINGUAS-এ যোগ করুন এবং মিলিয়ে po/<locale>.po রাখুন।"
-
-#: src/lint/i18n_check.py:142
-#, python-format
-msgid "po/LINGUAS covers %s primary locale set"
-msgstr "po/LINGUAS %s লোকেল সেট কভার করে"
-
-#: src/lint/i18n_check.py:159
-#, python-format
-msgid "LINGUAS entries without po/<locale>.po: %s"
-msgstr "po/<locale>.po ছাড়া LINGUAS এন্ট্রি: %s"
-
-#: src/lint/i18n_check.py:161
-msgid "For each locale: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U --no-wrap po/<locale>.po <domain>.pot"
-msgstr "প্রতিটি লোকেলের জন্য: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U po/<locale>.po <domain>.pot"
-
-#: src/lint/i18n_check.py:177
-#, python-format
-msgid "%(level)s locale .po files present (%(count)d)"
-msgstr "%(level)s লোকেলের .po ফাইল আছে (%(count)d)"
-
-#: src/lint/i18n_check.py:198
+#: src/lint/i18n_check.py:58
 msgid ""
 "Prefer `poedit` for catalog updates (no custom patch scripts). Translate new msgids yourself, then batch-apply:\n"
 "  poedit -l ab,de,fg <<EOT\n"
@@ -1254,436 +1039,15 @@ msgid ""
 "For whole-document README/man (adoc), `googletranslator` with http-proxy http://localhost:8118 can help; do not use it for gettext."
 msgstr "ক্যাটালগ আপডেটের জন্য `poedit` ব্যবহার করুন (কোনও কাস্টম প্যাচ স্ক্রিপ্ট নয়)। নতুন msgid নিজে অনুবাদ করুন, তারপর ব্যাচ-প্রয়োগ করুন:\\n  poedit -l ab,de,fg <<EOT\\n  <msgid>\\t<ab>\\t<de>\\t<fg>\\n  ...\\n  EOT\\nসারা ডকুমেন্টের README/man (adoc) এর জন্য, `googletranslator` http-proxy http://localhost:8118 সহ সাহায্য করতে পারে; gettext এর জন্য এটি ব্যবহার করবেন না।"
 
-#: src/lint/i18n_check.py:238
+#: src/lint/i18n_check.py:131
 #, python-format
 msgid "%d empty"
 msgstr "%d খালি"
 
-#: src/lint/i18n_check.py:240
+#: src/lint/i18n_check.py:133
 #, python-format
 msgid "%d omitted msgid-copy"
 msgstr "%d বাদ দেওয়া msgid-কপি"
-
-#: src/lint/i18n_check.py:254
-#, python-format
-msgid "gettext catalogs use line wrapping: %s"
-msgstr "gettext ক্যাটালগ লাইন বিভাজন ব্যবহার করা হবে: %s"
-
-#: src/lint/i18n_check.py:256
-msgid "Run `zfr ize` (ZI0016) or `msgcat --no-wrap -o file.po file.po` on each catalog; use msgmerge --no-wrap when updating from .pot."
-msgstr "প্রতিটি ক্যাটালগের মধ্যে `zfr ize` (ZI0016) অথবা `msgcat --no-wrap -o file.po file.po` চালু করুন; .pot থেকে --no-wrap আপডেট করার সময় msgmerge ব্যবহার করুন।"
-
-#: src/lint/i18n_check.py:265
-msgid "gettext catalogs use --no-wrap (no line wrapping)"
-msgstr "gettext ক্যাটালগ ব্যবহার করা হবে --no-wrap (লাইন বিভাজন নেই)"
-
-#: src/lint/i18n_check.py:274
-#, python-format
-msgid " (%d packaging field/snippet msgids are keep-English and not counted)"
-msgstr "(%d প্যাকেজিং ফিল্ড/স্নিপেট msgids ইংরেজিতে রাখা হয় এবং গণনা করা হয় না)"
-
-#: src/lint/i18n_check.py:284
-#, python-format
-msgid "gettext catalog(s) have empty msgstr or omitted translations: %s"
-msgstr "gettext ক্যাটালগ(গুলি) তে খালি msgstr বা বাদ দেওয়া অনুবাদ রয়েছে: %s"
-
-#: src/lint/i18n_check.py:293
-#, python-format
-msgid "Empty msgstr and msgstr identical to msgid are omissions when a primary locale (zh_CN) translated the same msgid. Packaging field literals and code snippets that zh_CN also leaves in English do not need translation. %(poedit)s"
-msgstr "খালি msgstr এবং msgstr যেগুলি msgid এর সাথে অভিন্ন, তা বাদ দেওয়া হয় যখন একটি প্রাথমিক লোকেল (zh_CN) একই msgid অনুবাদ করেছে। প্যাকেজিং ফিল্ড লিটারাল এবং কোড স্নিপেট যেগুলো zh_CN এছাড়াও ইংরেজিতে রাখে সেগুলোকে অনুবাদ করার প্রয়োজন নেই। %(poedit)s"
-
-#: src/lint/i18n_check.py:306
-#, python-format
-msgid "gettext catalog(s) effectively untranslated (≤20%%): %s"
-msgstr "gettext ক্যাটালগ(গুলি) কার্যকরভাবে অনুবাদহীন (≤20%%): %s"
-
-#: src/lint/i18n_check.py:309
-#, python-format
-msgid "Empty msgstr and msgid→msgstr copies count as untranslated (English variants en_AU/en_GB/… are exempt when msgid is English). At ≤20%% completion, rewrite the whole .po by hand — do not write patch/sed scripts. %(poedit)s"
-msgstr "খালি msgstr এবং msgid→msgstr কপি অনূদিত হিসাবে গণনা করা হয় (যখন msgid ইংরেজি হয়, ইংরেজি ভ্যারিয়েন্ট en_AU/en_GB/… অব্যাহত থাকে)। ≤20%% সম্পূর্ণতার সময় পুরো .po ফাইল হাতে লিখুন — প্যাচ/সেড স্ক্রিপ্ট ব্যবহার করবেন না। %(poedit)s"
-
-#: src/lint/i18n_check.py:321
-#, python-format
-msgid "gettext catalogs have usable translation coverage (%s)"
-msgstr "gettext ক্যাটালগ লাইন বিভাজন ব্যবহার করা হবে: %s"
-
-#: src/lint/i18n_check.py:339
-#, python-format
-msgid "gettext catalogs above 20%% completion (%s)"
-msgstr "gettext ক্যাটালগ লাইন বিভাজন ব্যবহার করা হবে: %s"
-
-#: src/lint/i18n_check.py:382
-#, python-format
-msgid "missing whole-document man translations for %(level)s: %(files)s"
-msgstr "%(level)s-এর জন্য পূর্ণ নথি man অনুবাদ নেই: %(files)s"
-
-#: src/lint/i18n_check.py:385
-#, python-format
-msgid "Hand-translate man/<locale>/<name>.adoc (full document, not po4a). %(level)s requires: %(locales)s."
-msgstr "হাতে অনুবাদ করুন docs/<locale>/<name>.adoc (সম্পূর্ণ নথি, po4a নয়)। %(level)s প্রয়োজন: %(locales)s।"
-
-#: src/lint/i18n_check.py:395
-#, python-format
-msgid "%s whole-document man translations present"
-msgstr "%s-এর পূর্ণ নথি man অনুবাদ আছে"
-
-#: src/lint/i18n_check.py:404
-#, python-format
-msgid "man translation still contains the English Name line: %s"
-msgstr "man অনুবাদে এখনও ইংরেজি Name লাইন আছে: %s"
-
-#: src/lint/i18n_check.py:407
-msgid "Translate the Name line; do not leave the English wording. For long adoc, googletranslator with http-proxy http://localhost:8118 can help (not for gettext)."
-msgstr "নেম লাইন অনুবাদ করুন; ইংরেজি শব্দগুলো না রাখবেন না। দীর্ঘ অ্যাডক-এর জন্য, googletranslator সঙ্গে http-proxy http://localhost:8118 সাহায্য করতে পারে (gettext-এর জন্য নয়)।"
-
-#: src/lint/i18n_check.py:417
-msgid "no po/: man locale translations not required"
-msgstr "po/ নেই: মান লোকেইল অনুবাদ প্রয়োজন না"
-
-#: src/lint/identity.py:57
-#, python-format
-msgid "%(label)s is %(val)r, expected %(expected)r (directory name)"
-msgstr "%(label)s হলো %(val)r, প্রত্যাশিত %(expected)r (ডিরেক্টরির নাম)"
-
-#: src/lint/identity.py:60
-#, python-format
-msgid "Set %(label)s to %(expected)r, or rename the directory. Use `zfr rename %(expected)s` if leftover template names remain."
-msgstr "%(label)s-কে %(expected)r করুন, অথবা ডিরেক্টরির নাম বদলান। টেমপ্লেট নাম বাকি থাকলে `zfr rename %(expected)s` ব্যবহার করুন।"
-
-#: src/lint/identity.py:66
-#, python-format
-msgid "%(label)s=%(val)s"
-msgstr "%(label)s=%(val)s"
-
-#: src/lint/identity.py:69
-#, python-format
-msgid "meson project name=%s"
-msgstr "meson প্রকল্পের নাম=%s"
-
-#: src/lint/identity.py:75
-#, python-format
-msgid "debian Source=%(source)r != meson project=%(meson)r"
-msgstr "debian Source=%(source)r != meson প্রকল্প=%(meson)r"
-
-#: src/lint/identity.py:78
-msgid "Keep Source, Package, and meson project() name identical."
-msgstr "Source, Package এবং meson project() নাম একই রাখুন।"
-
-#: src/lint/identity.py:82
-#, python-format
-msgid "Source=%s"
-msgstr "Source=%s"
-
-#: src/lint/identity.py:95
-#, python-format
-msgid "spec Name=%(spec)r != debian/meson name %(want)r"
-msgstr "spec Name=%(spec)r != debian/meson নাম %(want)r"
-
-#: src/lint/identity.py:99
-#, python-format
-msgid "Set Name: %s in the spec (same as debian Source)."
-msgstr "spec-এ Name: %s সেট করুন (debian Source-এর মতো)।"
-
-#: src/lint/identity.py:103
-#, python-format
-msgid "spec Name=%s"
-msgstr "spec Name=%s"
-
-#: src/lint/lang_bits.py:31
-#, python-format
-msgid "legacy example module %s; use commons or a specific name"
-msgstr "পুরনো উদাহরণ মডিউল %s; commons বা নির্দিষ্ট নাম ব্যবহার করুন"
-
-#: src/lint/lang_bits.py:33
-msgid "Rename to src/commons.* (template convention) or a project-specific module name."
-msgstr "src/commons.* (টেমপ্লেট রীতি) বা প্রকল্প-নির্দিষ্ট মডিউল নামে পাল্টান।"
-
-#: src/lint/lang_bits.py:44
-#, python-format
-msgid "%s is only a template example; can be removed if unnecessary"
-msgstr "%s শুধু ভাগ করা সহায়কের টেমপ্লেট উদাহরণ"
-
-#: src/lint/lang_bits.py:46
-msgid "commons.* is only a template example for shared helpers and can be removed if unnecessary. Prefer a concrete module name in real projects (e.g. stream_copy.py, bulk.h). clib/cpplib keep lib.c/lib.cpp as their shared library entry."
-msgstr "common_lib / commons মানে “পুনর্ব্যবহারযোগ্য অংশ আলাদা করা”, কিন্তু ফাইলনাম হতে হবে সুনির্দিষ্ট। বাস্তব প্রকল্পে নির্দিষ্ট মডিউলে নাম বদলান (যেমন stream_copy.py, bulk.h)। clib/cpplib ভাগ করা লাইব্রেরির প্রবেশ হিসেবে lib.c/lib.cpp রাখে।"
-
-#: src/lint/layout.py:35
-msgid "Add a top-level meson.build with project(...)."
-msgstr "শীর্ষে project(...)-সহ meson.build যোগ করুন।"
-
-#: src/lint/layout.py:36
-msgid "Run `zfr ize` (or `zfr create`) to install the standard AGPL-3.0 LICENSE."
-msgstr "স্ট্যান্ডার্ড AGPL-3.0 লাইসেন্স ইনস্টল করতে `zfr ize` (বা `zfr create`) চলান।"
-
-#: src/lint/layout.py:37
-msgid "Add README.md describing this project."
-msgstr "এই প্রকল্প বর্ণনা করে README.md যোগ করুন।"
-
-#: src/lint/layout.py:38
-msgid "Add debian/ packaging (copy debian/ from the language template)."
-msgstr "debian/ প্যাকেজিং যোগ করুন (ভাষার টেমপ্লেট থেকে debian/ কপি করুন)।"
-
-#: src/lint/layout.py:39
-msgid "Add debian/changelog (zfr create writes one; or use dch)."
-msgstr "debian/changelog যোগ করুন (zfr create লেখে; অথবা dch ব্যবহার করুন)।"
-
-#: src/lint/layout.py:40
-msgid "Add debian/copyright in machine-readable format, License: AGPL-3+."
-msgstr "মেশিন-পাঠযোগ্য আকারে debian/copyright যোগ করুন, License: AGPL-3+।"
-
-#: src/lint/layout.py:41
-msgid "Add debian/rules using dh --buildsystem=meson --builddirectory=debian/build."
-msgstr "dh --buildsystem=meson --builddirectory=debian/build ব্যবহার করে debian/rules যোগ করুন।"
-
-#: src/lint/layout.py:42
-msgid "Add debian/source/format (typically '3.0 (native)')."
-msgstr "debian/source/format যোগ করুন (সাধারণত '3.0 (native)')।"
-
-#: src/lint/layout.py:46 src/lint/layout.py:55
-#, python-format
-msgid "present: %s"
-msgstr "উপস্থিত: %s"
-
-#: src/lint/layout.py:49 src/lint/layout.py:62
-#, python-format
-msgid "missing %s"
-msgstr "%s অনুপস্থিত"
-
-#: src/lint/layout.py:65
-msgid "Add README-zh_CN.md (Simplified Chinese summary), matching other zephyr templates (legacy README-zh.md was renamed)."
-msgstr "অন্য zephyr টেমপ্লেটের মতো README-zh.md (চীনা সারাংশ) যোগ করুন।"
-
-#: src/lint/layout.py:74
-#, python-format
-msgid "AsciiDoc man sources: %s"
-msgstr "AsciiDoc ম্যান উৎস: %s"
-
-#: src/lint/layout.py:81
-msgid "no man/*.adoc man page source"
-msgstr "docs/*.adoc ম্যান পাতার উৎস নেই"
-
-#: src/lint/layout.py:83
-msgid "Add man/<puff>.adoc and a meson custom_target with asciidoctor -b manpage (see any language template)."
-msgstr "docs/<puff>.adoc এবং asciidoctor -b manpage সহ একটি meson custom_target যোগ করুন (যেকোনো ভাষার টেমপ্লেট দেখুন)।"
-
-#: src/lint/layout.py:108
-#, python-format
-msgid "bash completion: %s"
-msgstr "bash সমাপন: %s"
-
-#: src/lint/layout.py:119
-msgid "no *.bash bash-completion script at project root"
-msgstr "প্রকল্পের মূলতে কোনো *.bash bash-completion স্ক্রিপ্ট নেই"
-
-#: src/lint/layout.py:121
-msgid "Add <puff>.bash (or completions/<puff>.in) and install it to datadir/bash-completion/completions renamed to the command name (see meson.build in the template)."
-msgstr "<puff>.bash যোগ করুন এবং কমান্ডের নামে নাম পরিবর্তন করে datadir/bash-completion/completions-এ ইনস্টল করুন (টেমপ্লেটের meson.build দেখুন)।"
-
-#: src/lint/layout.py:129
-msgid "VERSION file present"
-msgstr "VERSION ফাইল উপস্থিত"
-
-#: src/lint/layout.py:135
-msgid "no VERSION file (changelog snapshot for tarball builds)"
-msgstr "VERSION ফাইল নেই (টারবল বিল্ডের জন্য changelog স্ন্যাপশট)"
-
-#: src/lint/layout.py:137
-msgid "Create VERSION with the latest debian/changelog version (one line). Run `zfr ize` for `.githooks/pre-commit`, then `git config core.hooksPath .githooks`."
-msgstr "সর্বশেষ debian/changelog সংস্করণ দিয়ে VERSION তৈরি করুন (এক লাইন)। .githooks/pre-commit সক্রিয় করুন: git config core.hooksPath .githooks"
-
-#: src/lint/layout.py:232
-msgid "no .githooks/pre-commit to sync VERSION from debian/changelog"
-msgstr "debian/changelog থেকে VERSION সিঙ্ক করার জন্য .githooks/pre-commit নেই"
-
-#: src/lint/layout.py:234
-msgid "Run `zfr ize` (or `zfr create`) to install `.githooks/pre-commit` and set `git config core.hooksPath .githooks`. The hook syncs VERSION from debian/changelog."
-msgstr "`.githooks/pre-commit` ইনস্টল করতে এবং `git config core.hooksPath .githooks` সেট করতে `zfr ize` (অথবা `zfr create`) চালান। হুকটি debian/changelog থেকে VERSION সিঙ্ক করে।"
-
-#: src/lint/layout.py:246
-#, python-format
-msgid "pre-commit syncs VERSION from debian/changelog (%s)"
-msgstr "pre-commit debian/changelog থেকে VERSION সিঙ্ক করে (%s)"
-
-#: src/lint/layout.py:254
-#, python-format
-msgid "%s exists but does not sync VERSION from debian/changelog"
-msgstr "%s আছে কিন্তু debian/changelog থেকে VERSION সিঙ্ক করে না"
-
-#: src/lint/layout.py:256
-msgid "Run `zfr ize` to reset the standard pre-commit hook (reads debian/changelog, writes VERSION)."
-msgstr "স্ট্যান্ডার্ড প্রি-কমিট হুক রিসেট করতে `zfr ize` চালান (পড়ে debian/changelog, VERSION লিখে)।"
-
-#: src/lint/leftovers.py:49
-#, python-format
-msgid "%s keeps the template placeholder banner (apps must rewrite it)"
-msgstr "%s টেমপ্লেটের স্থানধারক ব্যানার রাখে (অ্যাপগুলিকে এটি পুনর্লিখন করতে হবে)"
-
-#: src/lint/leftovers.py:52
-msgid "After `zfr create`/`zfr rename`, rewrite this README and remove the generated-from-template banner. Templates should keep this banner."
-msgstr "`zfr create`/`zfr rename` এর পর এই README পুনর্লিখন করুন এবং generated-from-template ব্যানার সরান। টেমপ্লেটগুলিকে এই ব্যানার রাখতে হবে।"
-
-#: src/lint/leftovers.py:61
-#, python-format
-msgid "%s still has the template placeholder banner"
-msgstr "%s-এ এখনও টেমপ্লেটের স্থানধারক ব্যানার আছে"
-
-#: src/lint/leftovers.py:64
-#, python-format
-msgid "Rewrite %s for this project. Remove the generated-from-template banner and describe the real commands, build, and license."
-msgstr "এই প্রকল্পের জন্য %s পুনর্লিখন করুন। generated-from-template ব্যানার সরান এবং প্রকৃত কমান্ড, বিল্ড ও লাইসেন্স বর্ণনা করুন।"
-
-#: src/lint/leftovers.py:69
-#, python-format
-msgid "%s has no template banner"
-msgstr "%s-এ টেমপ্লেট ব্যানার নেই"
-
-#: src/lint/leftovers.py:101
-#, python-format
-msgid "%s tree may contain zephyr/some_puff1 placeholders (expected)"
-msgstr "%s ট্রিতে zephyr/some_puff1 স্থানধারক থাকতে পারে (প্রত্যাশিত)"
-
-#: src/lint/leftovers.py:132
-#, python-format
-msgid "found %(hits)d leftover template token(s) (zephyr/%(token)s): %(preview)s%(more)s"
-msgstr "%(hits)dটি অবশিষ্ট টেমপ্লেট টোকেন পাওয়া গেছে (zephyr/%(token)s): %(preview)s%(more)s"
-
-#: src/lint/leftovers.py:134
-msgid "Run `zfr rename <project> [puff ...]` or replace remaining zephyr/some_puff1 identifiers. After create, leftover tokens mean instantiation failed."
-msgstr "`zfr rename <project> [puff ...]` চালান অথবা অবশিষ্ট zephyr/some_puff1 শনাক্তকারী প্রতিস্থাপন করুন। তৈরির পর অবশিষ্ট টোকেন মানে ইনস্ট্যান্টেশন ব্যর্থ।"
-
-#: src/lint/leftovers.py:138
-msgid "no leftover zephyr/some_puff1 tokens"
-msgstr "কোনো অবশিষ্ট zephyr/some_puff1 টোকেন নেই"
-
-#: src/lint/meson.py:41
-msgid "project() present"
-msgstr "project() উপস্থিত"
-
-#: src/lint/meson.py:47
-msgid "meson.build has no project() call"
-msgstr "meson.build-এ project() কল নেই"
-
-#: src/lint/meson.py:49
-msgid "project() must be the first Meson call. Copy the header from the language template."
-msgstr "project() অবশ্যই প্রথম Meson কল হতে হবে। ভাষার টেমপ্লেট থেকে শিরোনাম অনুলিপি করুন।"
-
-#: src/lint/meson.py:54
-#, python-format
-msgid "license %s"
-msgstr "লাইসেন্স %s"
-
-#: src/lint/meson.py:60
-msgid "meson license is not AGPL-3.0-or-later"
-msgstr "meson লাইসেন্স AGPL-3.0-or-later নয়"
-
-#: src/lint/meson.py:63
-#, python-format
-msgid "Set license: '%s' in project()."
-msgstr "project()-এ license: '%s' সেট করুন।"
-
-#: src/lint/meson.py:69
-#, python-format
-msgid "%s set"
-msgstr "%s সেট করা আছে"
-
-#: src/lint/meson.py:75
-#, python-format
-msgid "missing %s (used for man pages)"
-msgstr "%s অনুপস্থিত (ম্যান পাতার জন্য ব্যবহৃত)"
-
-#: src/lint/meson.py:77
-#, python-format
-msgid "Set %s next to project(), then pass -a project-author/email/year to asciidoctor."
-msgstr "project()-এর পাশে %s সেট করুন, তারপর asciidoctor-এ -a project-author/email/year পাস করুন।"
-
-#: src/lint/meson.py:82
-msgid "version uses `zfr version`"
-msgstr "সংস্করণ `zfr version` ব্যবহার করে"
-
-#: src/lint/meson.py:88
-msgid "version still uses inline git describe; zephyr style is `zfr version`"
-msgstr "সংস্করণ এখনও ইনলাইন git describe ব্যবহার করে; zephyr রীতি `zfr version`"
-
-#: src/lint/meson.py:91
-msgid ""
-"In project(version: run_command(...)), prefer:\n"
-"  v=$(zfr version 2>/dev/null || true)\n"
-"  with fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
-"See bash/meson.build in the zephyr tree."
-msgstr ""
-"project(version: run_command(...))-এ অগ্রাধিকার দিন:\n"
-"  v=$(zfr version 2>/dev/null || true)\n"
-"  ফলব্যাকসহ v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
-"zephyr ট্রিতে bash/meson.build দেখুন।"
-
-#: src/lint/meson.py:102
-msgid "could not find `zfr version` or git describe in project version"
-msgstr "প্রকল্প সংস্করণে `zfr version` বা git describe পাওয়া যায়নি"
-
-#: src/lint/meson.py:104
-msgid "Use `zfr version` for project() version (see bash/meson.build)."
-msgstr "project() সংস্করণের জন্য `zfr version` ব্যবহার করুন (bash/meson.build দেখুন)।"
-
-#: src/lint/meson.py:109
-msgid "0.0.0 fallback present"
-msgstr "0.0.0 ফলব্যাক উপস্থিত"
-
-#: src/lint/meson.py:115
-msgid "no explicit 0.0.0 fallback for missing git/VERSION"
-msgstr "অনুপস্থিত git/VERSION-এর জন্য স্পষ্ট 0.0.0 ফলব্যাক নেই"
-
-#: src/lint/meson.py:117
-msgid "Keep fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
-msgstr "ফলব্যাক রাখুন v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
-
-#: src/lint/meson.py:122
-msgid "asciidoctor man pages"
-msgstr "asciidoctor ম্যান পাতা"
-
-#: src/lint/meson.py:128
-msgid "meson.build does not invoke asciidoctor"
-msgstr "meson.build asciidoctor আহ্বান করে না"
-
-#: src/lint/meson.py:130
-msgid "find_program('asciidoctor') and custom_target(..., '-b', 'manpage', ...)."
-msgstr "find_program('asciidoctor') এবং custom_target(..., '-b', 'manpage', ...)."
-
-#: src/lint/meson.py:135
-msgid "run_target look present"
-msgstr "run_target look উপস্থিত"
-
-#: src/lint/meson.py:141
-msgid "no run_target('look') DESTDIR preview"
-msgstr "run_target('look') DESTDIR পূর্বরূপ নেই"
-
-#: src/lint/meson.py:143
-msgid "Add run_target look that meson install's into a tempdir and runs tree (see templates)."
-msgstr "একটি run_target look যোগ করুন যা meson install করে একটি tempdir-এ এবং tree চালায় (টেমপ্লেট দেখুন)।"
-
-#: src/lint/meson.py:148
-msgid "installs bash-completion"
-msgstr "bash-completion ইনস্টল করে"
-
-#: src/lint/meson.py:154
-msgid "does not install bash-completion"
-msgstr "bash-completion ইনস্টল করে না"
-
-#: src/lint/meson.py:156
-msgid "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
-msgstr "ব্যবহার করুন install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
-
-#: src/lint/meson.py:168
-#, python-format
-msgid "meson.build has %s foreach puff man loops; keep exactly one"
-msgstr "meson.build-র মধ্যে প্রতিটি পিফ মান লুপের জন্য %s রয়েছে; একটা রাখুন"
-
-#: src/lint/meson.py:170
-msgid "Merge into a single `foreach puff : puffs` (or apps.keys()) loop. `zfr ize` consolidates duplicate puffs foreach blocks (legacy man_puffs is rewritten to puffs)."
-msgstr "একটি `foreach puff : man_puffs` (অথবা apps.keys()) লুপের মধ্যে একত্রিত করা হবে। `zfr ize` প্রতিটি ব্লকের জন্য প্রতিনিধি man_puffs ডিপ্লিট সংরক্ষণ করা হয়।"
-
-#: src/lint/meson.py:180
-msgid "single foreach puff man loop"
-msgstr "প্রতিটি পিফ মান লুপের একক"
 
 #: src/lint/report.py:111
 msgid "FAIL"
@@ -1789,19 +1153,423 @@ msgstr "ইঙ্গিত: সম্পাদনার পর প্রকল�
 msgid "AI hint: if the user requested this lint, also update debian/changelog and create verbose commits for the dirty working tree."
 msgstr "AI ইঙ্গিত: ব্যবহারকারী এই লিন্ট অনুরোধ করে, debian/changelog আপডেট করে ঘুরুষ কর্ম ট্রির জন্য ভার্বোস ব্যবস্থা নির্মাণ করে।"
 
-#: src/lint/rpm.py:26
+#: src/lint/rules/ZL0001/rule.py:62
+#, python-format
+msgid "Split or extract cohesive sections (a package subdirectory %(subdir)s with a thin %(rel)s entry point is one option, e.g. %(example)s; externalizing helpers without a subdirectory is also fine when that fits)."
+msgstr "সংহত অংশ ভাগ বা বের করুন (পাতলা প্রবেশ %(rel)s রেখে প্যাকেজ উপডিরেক্টরি %(subdir)s একটি উপায়, যেমন %(example)s; মানানসই হলে উপডিরেক্টরি ছাড়া সহায়ক সরানোও ঠিক)।"
+
+#: src/lint/rules/ZL0001/rule.py:117
+#, python-format
+msgid "%(rel)s is %(lines)d lines (>%(limit)d); file is very long"
+msgstr "%(rel)s %(lines)d লাইন (>%(limit)d); ফাইল খুব লম্বা"
+
+#: src/lint/rules/ZL0001/rule.py:129
+#, python-format
+msgid "%(rel)s is %(lines)d lines (>%(limit)d); consider splitting soon"
+msgstr "%(rel)s %(lines)d লাইন (>%(limit)d); শিগগির মডিউল ভাঙার কথা ভাবুন"
+
+#: src/lint/rules/ZL0001/rule.py:141
+msgid "no source files exceed length thresholds"
+msgstr "কোনো উৎস ফাইল দৈর্ঘ্যের সীমা অতিক্রম করে না"
+
+#: src/lint/rules/ZL0002/rule.py:36
+msgid "no oversized source files"
+msgstr "অতিরিক্ত বড় উৎস ফাইল নেই"
+
+#: src/lint/rules/ZL0003/rule.py:37
+msgid "Add a top-level meson.build with project(...)."
+msgstr "শীর্ষে project(...)-সহ meson.build যোগ করুন।"
+
+#: src/lint/rules/ZL0003/rule.py:38
+msgid "Run `zfr ize` (or `zfr create`) to install the standard AGPL-3.0 LICENSE."
+msgstr "স্ট্যান্ডার্ড AGPL-3.0 লাইসেন্স ইনস্টল করতে `zfr ize` (বা `zfr create`) চলান।"
+
+#: src/lint/rules/ZL0003/rule.py:39
+msgid "Add README.md describing this project."
+msgstr "এই প্রকল্প বর্ণনা করে README.md যোগ করুন।"
+
+#: src/lint/rules/ZL0003/rule.py:40
+msgid "Add debian/ packaging (copy debian/ from the language template)."
+msgstr "debian/ প্যাকেজিং যোগ করুন (ভাষার টেমপ্লেট থেকে debian/ কপি করুন)।"
+
+#: src/lint/rules/ZL0003/rule.py:41
+msgid "Add debian/changelog (zfr create writes one; or use dch)."
+msgstr "debian/changelog যোগ করুন (zfr create লেখে; অথবা dch ব্যবহার করুন)।"
+
+#: src/lint/rules/ZL0003/rule.py:42
+msgid "Add debian/copyright in machine-readable format, License: AGPL-3+."
+msgstr "মেশিন-পাঠযোগ্য আকারে debian/copyright যোগ করুন, License: AGPL-3+।"
+
+#: src/lint/rules/ZL0003/rule.py:43
+msgid "Add debian/rules using dh --buildsystem=meson --builddirectory=debian/build."
+msgstr "dh --buildsystem=meson --builddirectory=debian/build ব্যবহার করে debian/rules যোগ করুন।"
+
+#: src/lint/rules/ZL0003/rule.py:44
+msgid "Add debian/source/format (typically '3.0 (native)')."
+msgstr "debian/source/format যোগ করুন (সাধারণত '3.0 (native)')।"
+
+#: src/lint/rules/ZL0003/rule.py:49 src/lint/rules/ZL0003/rule.py:58
+#, python-format
+msgid "present: %s"
+msgstr "উপস্থিত: %s"
+
+#: src/lint/rules/ZL0003/rule.py:52 src/lint/rules/ZL0003/rule.py:65
+#, python-format
+msgid "missing %s"
+msgstr "%s অনুপস্থিত"
+
+#: src/lint/rules/ZL0003/rule.py:68
+msgid "Add README-zh_CN.md (Simplified Chinese summary), matching other zephyr templates (legacy README-zh.md was renamed)."
+msgstr "অন্য zephyr টেমপ্লেটের মতো README-zh.md (চীনা সারাংশ) যোগ করুন।"
+
+#: src/lint/rules/ZL0004/rule.py:41
+#, python-format
+msgid "AsciiDoc man sources: %s"
+msgstr "AsciiDoc ম্যান উৎস: %s"
+
+#: src/lint/rules/ZL0004/rule.py:49
+msgid "no man/*.adoc man page source"
+msgstr "docs/*.adoc ম্যান পাতার উৎস নেই"
+
+#: src/lint/rules/ZL0004/rule.py:52
+msgid "Add man/<puff>.adoc and a meson custom_target with asciidoctor -b manpage (see any language template)."
+msgstr "docs/<puff>.adoc এবং asciidoctor -b manpage সহ একটি meson custom_target যোগ করুন (যেকোনো ভাষার টেমপ্লেট দেখুন)।"
+
+#: src/lint/rules/ZL0005/rule.py:56
+#, python-format
+msgid "bash completion: %s"
+msgstr "bash সমাপন: %s"
+
+#: src/lint/rules/ZL0005/rule.py:69
+msgid "no *.bash bash-completion script at project root"
+msgstr "প্রকল্পের মূলতে কোনো *.bash bash-completion স্ক্রিপ্ট নেই"
+
+#: src/lint/rules/ZL0005/rule.py:71
+msgid "Add <puff>.bash (or completions/<puff>.in) and install it to datadir/bash-completion/completions renamed to the command name (see meson.build in the template)."
+msgstr "<puff>.bash যোগ করুন এবং কমান্ডের নামে নাম পরিবর্তন করে datadir/bash-completion/completions-এ ইনস্টল করুন (টেমপ্লেটের meson.build দেখুন)।"
+
+#: src/lint/rules/ZL0006/rule.py:36
+msgid "VERSION file present"
+msgstr "VERSION ফাইল উপস্থিত"
+
+#: src/lint/rules/ZL0006/rule.py:41
+msgid "no VERSION file (changelog snapshot for tarball builds)"
+msgstr "VERSION ফাইল নেই (টারবল বিল্ডের জন্য changelog স্ন্যাপশট)"
+
+#: src/lint/rules/ZL0006/rule.py:44
+msgid "Create VERSION with the latest debian/changelog version (one line). Run `zfr ize` for `.githooks/pre-commit`, then `git config core.hooksPath .githooks`."
+msgstr "সর্বশেষ debian/changelog সংস্করণ দিয়ে VERSION তৈরি করুন (এক লাইন)। .githooks/pre-commit সক্রিয় করুন: git config core.hooksPath .githooks"
+
+#: src/lint/rules/ZL0007/rule.py:74
+msgid "no .githooks/pre-commit to sync VERSION from debian/changelog"
+msgstr "debian/changelog থেকে VERSION সিঙ্ক করার জন্য .githooks/pre-commit নেই"
+
+#: src/lint/rules/ZL0007/rule.py:77
+msgid "Run `zfr ize` (or `zfr create`) to install `.githooks/pre-commit` and set `git config core.hooksPath .githooks`. The hook syncs VERSION from debian/changelog."
+msgstr "`.githooks/pre-commit` ইনস্টল করতে এবং `git config core.hooksPath .githooks` সেট করতে `zfr ize` (অথবা `zfr create`) চালান। হুকটি debian/changelog থেকে VERSION সিঙ্ক করে।"
+
+#: src/lint/rules/ZL0007/rule.py:90
+#, python-format
+msgid "pre-commit syncs VERSION from debian/changelog (%s)"
+msgstr "pre-commit debian/changelog থেকে VERSION সিঙ্ক করে (%s)"
+
+#: src/lint/rules/ZL0007/rule.py:98
+#, python-format
+msgid "%s exists but does not sync VERSION from debian/changelog"
+msgstr "%s আছে কিন্তু debian/changelog থেকে VERSION সিঙ্ক করে না"
+
+#: src/lint/rules/ZL0007/rule.py:101
+msgid "Run `zfr ize` to reset the standard pre-commit hook (reads debian/changelog, writes VERSION)."
+msgstr "স্ট্যান্ডার্ড প্রি-কমিট হুক রিসেট করতে `zfr ize` চালান (পড়ে debian/changelog, VERSION লিখে)।"
+
+#: src/lint/rules/ZL0008/rule.py:43
+#, python-format
+msgid "Build-Depends has %s"
+msgstr "Build-Depends-এ %s আছে"
+
+#: src/lint/rules/ZL0008/rule.py:49
+#, python-format
+msgid "Build-Depends missing %s"
+msgstr "Build-Depends-এ %s নেই"
+
+#: src/lint/rules/ZL0008/rule.py:51
+#, python-format
+msgid "Add %s to Build-Depends (zephyr packages build with Meson + AsciiDoc man pages)."
+msgstr "Build-Depends-এ %s যোগ করুন (zephyr প্যাকেজ Meson + AsciiDoc ম্যান পেজ দিয়ে তৈরি হয়)।"
+
+#: src/lint/rules/ZL0009/rule.py:39
+msgid "debhelper-compat present"
+msgstr "debhelper-compat উপস্থিত"
+
+#: src/lint/rules/ZL0009/rule.py:44
+msgid "Build-Depends missing debhelper-compat (= 13)"
+msgstr "Build-Depends-এ debhelper-compat (= 13) নেই"
+
+#: src/lint/rules/ZL0009/rule.py:46
+msgid "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
+msgstr "Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor"
+
+#: src/lint/rules/ZL0010/rule.py:47
+msgid "Package stanza missing Architecture"
+msgstr "Package স্তবকে Architecture নেই"
+
+#: src/lint/rules/ZL0010/rule.py:49
+msgid "Architecture: all  (scripts) or any (compiled)."
+msgstr "Architecture: all  (স্ক্রিপ্ট) অথবা any (কম্পাইল করা)।"
+
+#: src/lint/rules/ZL0010/rule.py:58
+#, python-format
+msgid "Architecture: %s (bash + Meson executable)"
+msgstr "Architecture: %s (বাশ + Meson executable)"
+
+#: src/lint/rules/ZL0010/rule.py:66
+#, python-format
+msgid "bash packages should be Architecture: all (got %s)"
+msgstr "bash প্যাকেজ Architecture: all হওয়া উচিত (পেয়েছে %s)"
+
+#: src/lint/rules/ZL0010/rule.py:68
+msgid "Architecture: all"
+msgstr "Architecture: all"
+
+#: src/lint/rules/ZL0010/rule.py:76
+#, python-format
+msgid "%s packages are usually Architecture: any (got all)"
+msgstr "%s প্যাকেজ সাধারণত Architecture: any হয় (পেয়েছে all)"
+
+#: src/lint/rules/ZL0010/rule.py:78 src/lint/rules/ZL0011/rule.py:53
+msgid "Architecture: any"
+msgstr "Architecture: any"
+
+#: src/lint/rules/ZL0010/rule.py:84
+#, python-format
+msgid "Architecture: %s"
+msgstr "ক্ষেত্র Architecture: %s"
+
+#: src/lint/rules/ZL0011/rule.py:48
+msgid "Architecture: all but Meson has executable(); ELF binaries need Architecture: any (same class of bug as RPM BuildArch: noarch)"
+msgstr "Architecture: Meson অন্তর্ভুক্ত সকলের executable() উপস্থিত রয়েছে; ELF বিনারিরীর Architecture আবশ্যক: যে কোনো (RPM BuildArch হিসেবে বাগের একই ক্লাস: noarch)"
+
+#: src/lint/rules/ZL0012/rule.py:39
+#, python-format
+msgid "Homepage: %s"
+msgstr "ক্ষেত্র Homepage: %s"
+
+#: src/lint/rules/ZL0012/rule.py:44
+msgid "no Homepage"
+msgstr "Homepage নেই"
+
+#: src/lint/rules/ZL0012/rule.py:46
+msgid "Set Homepage: to the project URL."
+msgstr "প্রকল্পের URL-এ Homepage: সেট করুন।"
+
+#: src/lint/rules/ZL0013/rule.py:36
+msgid "dh meson debian/build"
+msgstr "dh meson debian/build ব্যবহার করছে"
+
+#: src/lint/rules/ZL0013/rule.py:41
+msgid "debian/rules is not dh --buildsystem=meson --builddirectory=debian/build"
+msgstr "debian/rules dh --buildsystem=meson --builddirectory=debian/build নয়"
+
+#: src/lint/rules/ZL0013/rule.py:45
+msgid ""
+"Use:\n"
+"#!/usr/bin/make -f\n"
+"\n"
+"%:\n"
+"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
+msgstr ""
+"ব্যবহার করুন:\n"
+"#!/usr/bin/make -f\n"
+"\n"
+"%:\n"
+"\tdh $@ --buildsystem=meson --builddirectory=debian/build"
+
+#: src/lint/rules/ZL0014/rule.py:36
+msgid "copyright mentions AGPL"
+msgstr "কপিরাইটে AGPL উল্লেখ আছে"
+
+#: src/lint/rules/ZL0014/rule.py:41
+msgid "debian/copyright does not mention AGPL"
+msgstr "debian/copyright-এ AGPL উল্লেখ নেই"
+
+#: src/lint/rules/ZL0014/rule.py:43
+msgid "Use the template debian/copyright (License: AGPL-3+)."
+msgstr "টেমপ্লেট debian/copyright ব্যবহার করুন (License: AGPL-3+)।"
+
+#: src/lint/rules/ZL0015/rule.py:35
+#, python-format
+msgid "source format %s"
+msgstr "সোর্স ফরম্যাট %s"
+
+#: src/lint/rules/ZL0016/rule.py:58
+#, fuzzy, python-format
+msgid "VERSION=%(file)r differs from changelog %(changelog)r; githook will sync on next commit"
+msgstr "VERSION=%(file)r != চেঞ্জলগ %(changelog)r"
+
+#: src/lint/rules/ZL0016/rule.py:69
+#, python-format
+msgid "VERSION=%(file)r != changelog %(changelog)r"
+msgstr "VERSION=%(file)r != চেঞ্জলগ %(changelog)r"
+
+#: src/lint/rules/ZL0016/rule.py:73
+msgid "VERSION should match the latest debian/changelog entry (pre-commit hook updates it). Git describe may still differ."
+msgstr "VERSION-এর সাথে debian/changelog-এর সর্বশেষ এন্ট্রি মিলতে হবে (pre-commit হুক এটি আপডেট করে)। Git describe এখনও ভিন্ন হতে পারে।"
+
+#: src/lint/rules/ZL0016/rule.py:79
+#, python-format
+msgid "VERSION matches changelog %s"
+msgstr "VERSION চেঞ্জলগ %s-এর সাথে মিলেছে"
+
+#: src/lint/rules/ZL0017/rule.py:48
+msgid "bash-shlib used in sources but missing from Depends"
+msgstr "উৎসের মধ্যে ব্যবহৃত bash-shlib কিন্তু Depends থেকে অনুপস্থিত"
+
+#: src/lint/rules/ZL0017/rule.py:50
+msgid "Depends: bash, bash-shlib, ${misc:Depends}"
+msgstr "Depends: bash, bash-shlib, ${misc:Depends}"
+
+#: src/lint/rules/ZL0017/rule.py:54
+msgid "Depends includes bash-shlib"
+msgstr "Depends-এ bash-shlib আছে"
+
+#: src/lint/rules/ZL0017/rule.py:60
+msgid "Depends lists bash-shlib but sources do not use it"
+msgstr "Depends-র তালিকা bash-shlib কিন্তু উৎসটি ব্যবহার করা হয় না"
+
+#: src/lint/rules/ZL0017/rule.py:62
+msgid "Drop bash-shlib from Depends unless scripts `. shlib` / shlib-import."
+msgstr "স্ক্রিপ্ট `. shlib` / shlib-import অথবা bash-shlib Depends থেকে ফেলুন।"
+
+#: src/lint/rules/ZL0018/rule.py:39
+msgid "project() present"
+msgstr "project() উপস্থিত"
+
+#: src/lint/rules/ZL0018/rule.py:44
+msgid "meson.build has no project() call"
+msgstr "meson.build-এ project() কল নেই"
+
+#: src/lint/rules/ZL0018/rule.py:46
+msgid "project() must be the first Meson call. Copy the header from the language template."
+msgstr "project() অবশ্যই প্রথম Meson কল হতে হবে। ভাষার টেমপ্লেট থেকে শিরোনাম অনুলিপি করুন।"
+
+#: src/lint/rules/ZL0019/rule.py:43
+#, python-format
+msgid "license %s"
+msgstr "লাইসেন্স %s"
+
+#: src/lint/rules/ZL0019/rule.py:48
+msgid "meson license is not AGPL-3.0-or-later"
+msgstr "meson লাইসেন্স AGPL-3.0-or-later নয়"
+
+#: src/lint/rules/ZL0019/rule.py:51
+#, python-format
+msgid "Set license: '%s' in project()."
+msgstr "project()-এ license: '%s' সেট করুন।"
+
+#: src/lint/rules/ZL0020/rule.py:41
+#, python-format
+msgid "%s set"
+msgstr "%s সেট করা আছে"
+
+#: src/lint/rules/ZL0020/rule.py:47
+#, python-format
+msgid "missing %s (used for man pages)"
+msgstr "%s অনুপস্থিত (ম্যান পাতার জন্য ব্যবহৃত)"
+
+#: src/lint/rules/ZL0020/rule.py:50
+#, python-format
+msgid "Set %s next to project(), then pass -a project-author/email/year to asciidoctor."
+msgstr "project()-এর পাশে %s সেট করুন, তারপর asciidoctor-এ -a project-author/email/year পাস করুন।"
+
+#: src/lint/rules/ZL0021/rule.py:42
+msgid "version uses `zfr version`"
+msgstr "সংস্করণ `zfr version` ব্যবহার করে"
+
+#: src/lint/rules/ZL0021/rule.py:48
+msgid "version still uses inline git describe; zephyr style is `zfr version`"
+msgstr "সংস্করণ এখনও ইনলাইন git describe ব্যবহার করে; zephyr রীতি `zfr version`"
+
+#: src/lint/rules/ZL0021/rule.py:52
+msgid ""
+"In project(version: run_command(...)), prefer:\n"
+"  v=$(zfr version 2>/dev/null || true)\n"
+"  with fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
+"See bash/meson.build in the zephyr tree."
+msgstr ""
+"project(version: run_command(...))-এ অগ্রাধিকার দিন:\n"
+"  v=$(zfr version 2>/dev/null || true)\n"
+"  ফলব্যাকসহ v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY\n"
+"zephyr ট্রিতে bash/meson.build দেখুন।"
+
+#: src/lint/rules/ZL0021/rule.py:63
+msgid "could not find `zfr version` or git describe in project version"
+msgstr "প্রকল্প সংস্করণে `zfr version` বা git describe পাওয়া যায়নি"
+
+#: src/lint/rules/ZL0021/rule.py:65
+msgid "Use `zfr version` for project() version (see bash/meson.build)."
+msgstr "project() সংস্করণের জন্য `zfr version` ব্যবহার করুন (bash/meson.build দেখুন)।"
+
+#: src/lint/rules/ZL0022/rule.py:40
+msgid "0.0.0 fallback present"
+msgstr "0.0.0 ফলব্যাক উপস্থিত"
+
+#: src/lint/rules/ZL0022/rule.py:45
+msgid "no explicit 0.0.0 fallback for missing git/VERSION"
+msgstr "অনুপস্থিত git/VERSION-এর জন্য স্পষ্ট 0.0.0 ফলব্যাক নেই"
+
+#: src/lint/rules/ZL0022/rule.py:47
+msgid "Keep fallback v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
+msgstr "ফলব্যাক রাখুন v=\"0.0.0\" # FIXED TO 0.0.0, DO NOT MODIFY"
+
+#: src/lint/rules/ZL0023/rule.py:39
+msgid "asciidoctor man pages"
+msgstr "asciidoctor ম্যান পাতা"
+
+#: src/lint/rules/ZL0023/rule.py:44
+msgid "meson.build does not invoke asciidoctor"
+msgstr "meson.build asciidoctor আহ্বান করে না"
+
+#: src/lint/rules/ZL0023/rule.py:46
+msgid "find_program('asciidoctor') and custom_target(..., '-b', 'manpage', ...)."
+msgstr "find_program('asciidoctor') এবং custom_target(..., '-b', 'manpage', ...)."
+
+#: src/lint/rules/ZL0024/rule.py:39
+msgid "run_target look present"
+msgstr "run_target look উপস্থিত"
+
+#: src/lint/rules/ZL0024/rule.py:44
+msgid "no run_target('look') DESTDIR preview"
+msgstr "run_target('look') DESTDIR পূর্বরূপ নেই"
+
+#: src/lint/rules/ZL0024/rule.py:46
+msgid "Add run_target look that meson install's into a tempdir and runs tree (see templates)."
+msgstr "একটি run_target look যোগ করুন যা meson install করে একটি tempdir-এ এবং tree চালায় (টেমপ্লেট দেখুন)।"
+
+#: src/lint/rules/ZL0025/rule.py:39
+msgid "installs bash-completion"
+msgstr "bash-completion ইনস্টল করে"
+
+#: src/lint/rules/ZL0025/rule.py:44
+msgid "does not install bash-completion"
+msgstr "bash-completion ইনস্টল করে না"
+
+#: src/lint/rules/ZL0025/rule.py:47
+msgid "install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
+msgstr "ব্যবহার করুন install_data(..., install_dir: datadir / 'bash-completion' / 'completions', rename: command)."
+
+#: src/lint/rules/ZL0026/rule.py:41
 msgid "no packaging/rpm/*.spec (optional, but zephyr style includes RPM next to debian/)"
 msgstr "rpm/*.spec নেই (ঐচ্ছিক, কিন্তু zephyr শৈলী debian/-এর পাশে RPM রাখে)"
 
-#: src/lint/rpm.py:31
+#: src/lint/rules/ZL0026/rule.py:45
 msgid "Copy packaging/rpm/ from a language template; name the spec after the package (packaging/rpm/<Source>.spec, not zephyr.spec) and keep a Makefile using `zfr version`. Align Name/Summary/Requires/URL with debian/control. Or run `zfr ize`."
 msgstr "ভাষা টেমপ্লেট থেকে rpm/ কপি করুন; স্পেকের নাম প্যাকেজ অনুসারে দিন (rpm/<Source>.spec, zephyr.spec নয়) এবং `zfr version` ব্যবহার করা Makefile রাখুন। Name/Summary/Requires/URL debian/control-এর সাথে মিলান। অথবা `zfr ize` চালান।"
 
-#: src/lint/rpm.py:72
+#: src/lint/rules/ZL0027/rule.py:46
 msgid "packaging/rpm/Makefile uses project-local <project>/rpmbuild; zephyr style uses %_topdir ($HOME/rpmbuild, override via ~/.rpmmacros)"
 msgstr "packaging/rpm/Makefile প্রকল্প -local <project>/rpmbuild; জেফাইর শৈলী %_topdir ব্যবহার করে ($HOME/rpmbuild, ~/.rpmmacros অনুযায়ী অভাররাইড)"
 
-#: src/lint/rpm.py:80
+#: src/lint/rules/ZL0027/rule.py:53
 #, python-brace-format
 msgid ""
 "TOPDIR ?= $(shell rpm --eval '%{_topdir}' 2>/dev/null)\n"
@@ -1811,77 +1579,76 @@ msgid ""
 "And make clean remove only this package's artifacts (not rm -rf $(TOPDIR)). Or run `zfr ize`."
 msgstr "TOPDIR ?= $(shell rpm --eval '%{_topdir}' 2>/dev/null) ifeq ($(strip $(TOPDIR)), TOPDIR := $(HOME)/rpmbuild endif এবং শুধুমাত্র এই প্যাকেজের প্রতিনিধিগুলো সরিয়ে ফেলা হবে (rm -rf $(TOPDIR) নয়) অথবা `zfr ize` চালু করুন।"
 
-#: src/lint/rpm.py:95
-#, no-python-format
+#: src/lint/rules/ZL0028/rule.py:45
 msgid "packaging/rpm/Makefile TOPDIR uses %_topdir / $HOME/rpmbuild"
 msgstr "packaging/rpm/Makefile TOPDIR ব্যবহৃত %_topdir / $HOME/rpmbuild"
 
-#: src/lint/rpm.py:105
+#: src/lint/rules/ZL0029/rule.py:46
 msgid "packaging/rpm/Makefile `clean` does rm -rf $(TOPDIR); unsafe when TOPDIR is $HOME/rpmbuild"
 msgstr "packaging/rpm/Makefile `clean` rm -rf $(TOPDIR); TOPDIR হলে $HOME/rpmbuild অনিরাপদ"
 
-#: src/lint/rpm.py:111
+#: src/lint/rules/ZL0029/rule.py:52
 msgid "Remove only this package's SPECS/SOURCES/RPMS/SRPMS/BUILD/BUILDROOT entries under $(TOPDIR). Or run `zfr ize`."
 msgstr "শুধুমাত্র এই প্যাকেজের মুছে ফেলুনSPECS/SOURCES/RPMS/SRPMS/BUILD/BUILDROOTএন্ট্রির নীচে$(TOPDIR). অথবা চলুন`zfr ize`."
 
-#: src/lint/rpm.py:124
+#: src/lint/rules/ZL0030/rule.py:48
 msgid "project-local rpmbuild/ directory present; builds should use %_topdir ($HOME/rpmbuild)"
 msgstr "প্রকল্প -local rpmbuild/ ডিরেক্টরি উপস্থিত; বাইন্ড করার জন্য %_topdir ($HOME/rpmbuild) ব্যবহার করা হবে"
 
-#: src/lint/rpm.py:128
+#: src/lint/rules/ZL0030/rule.py:52
 msgid "Remove rpmbuild/ after migrating; safe to delete."
 msgstr "মুছে ফেলার পরে rpmbuild/ মুছে ফেলার জন্য নিরাপদ।"
 
-#: src/lint/rpm.py:139
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0031/rule.py:50
+#, python-brace-format
 msgid "spec Version is dynamic %{version}"
 msgstr "spec-এর Version গতিশীল %{version}"
 
-#: src/lint/rpm.py:148
+#: src/lint/rules/ZL0031/rule.py:60
 msgid "spec Version is hardcoded; zephyr style injects `zfr version`"
 msgstr "spec-এর Version হার্ডকোড করা; zephyr শৈলী `zfr version` ঢোকায়"
 
-#: src/lint/rpm.py:153
+#: src/lint/rules/ZL0031/rule.py:64
 msgid "Use Version: %{version} with %{!?version:%global version 0.0.0} and freeze via packaging/rpm/Makefile (`zfr version` / `zfr version -r`)."
 msgstr "Version: %{version} ব্যবহার করুন %{!?version:%global version 0.0.0} সহ এবং rpm/Makefile দিয়ে স্থির করুন (`zfr version` / `zfr version -r`)।"
 
-#: src/lint/rpm.py:161
+#: src/lint/rules/ZL0032/rule.py:39 src/lint/rules/ZL0032/rule.py:52
 msgid "License {}"
 msgstr "লাইসেন্স %s"
 
-#: src/lint/rpm.py:168
+#: src/lint/rules/ZL0032/rule.py:45 src/lint/rules/ZL0032/rule.py:58
 msgid "spec License is not AGPL-3.0-or-later"
 msgstr "spec-এর License AGPL-3.0-or-later নয়"
 
-#: src/lint/rpm.py:171
+#: src/lint/rules/ZL0032/rule.py:48 src/lint/rules/ZL0032/rule.py:60
 msgid "License:        {}"
 msgstr "License:        %s"
 
-#: src/lint/rpm.py:182
+#: src/lint/rules/ZL0033/rule.py:46
 msgid "spec URL={!r} != debian Homepage={!r}"
 msgstr "spec URL=%(url)r != debian Homepage=%(homepage)r"
 
-#: src/lint/rpm.py:186
+#: src/lint/rules/ZL0033/rule.py:49
 msgid "Set URL: to the same Homepage as debian/control."
 msgstr "URL: কে debian/control-এর Homepage-এর সমান করুন।"
 
-#: src/lint/rpm.py:198
+#: src/lint/rules/ZL0034/rule.py:45
 msgid "spec Summary does not match debian Description first line"
 msgstr "spec-এর Summary debian Description-এর প্রথম লাইনের সাথে মেলে না"
 
-#: src/lint/rpm.py:201
+#: src/lint/rules/ZL0034/rule.py:48
 msgid "Summary:        {}"
 msgstr "Summary:        %s"
 
-#: src/lint/rpm.py:207
+#: src/lint/rules/ZL0035/rule.py:38
 msgid "spec uses Meson (not autotools)"
 msgstr "spec Meson ব্যবহার করে (autotools নয়)"
 
-#: src/lint/rpm.py:214
+#: src/lint/rules/ZL0035/rule.py:44
 msgid "spec still uses autotools; zephyr packages build with Meson"
 msgstr "spec এখনও autotools ব্যবহার করে; zephyr প্যাকেজ Meson দিয়ে বিল্ড হয়"
 
-#: src/lint/rpm.py:218
+#: src/lint/rules/ZL0035/rule.py:47
 #, python-brace-format
 msgid ""
 "%build: meson setup build --prefix=%{_prefix} ... && meson compile -C build\n"
@@ -1890,15 +1657,15 @@ msgstr ""
 "%build: meson setup build --prefix=%{_prefix} ... && meson compile -C build\n"
 "%install: meson install -C build --destdir=%{buildroot}"
 
-#: src/lint/rpm.py:231
+#: src/lint/rules/ZL0036/rule.py:45
 msgid "Makefile uses `zfr version`"
 msgstr "Makefile `zfr version` ব্যবহার করে"
 
-#: src/lint/rpm.py:240
+#: src/lint/rules/ZL0036/rule.py:53
 msgid "packaging/rpm/Makefile does not call `zfr version`"
 msgstr "rpm/Makefile `zfr version` ডাকে না"
 
-#: src/lint/rpm.py:244
+#: src/lint/rules/ZL0036/rule.py:56
 msgid ""
 "VERSION := $(shell cd \"$(SRCDIR)\" && zfr version)\n"
 "RPM_VERSION := $(shell cd \"$(SRCDIR)\" && zfr version -r)"
@@ -1906,307 +1673,1076 @@ msgstr ""
 "VERSION := $(shell cd \"$(SRCDIR)\" && zfr version)\n"
 "RPM_VERSION := $(shell cd \"$(SRCDIR)\" && zfr version -r)"
 
-#: src/lint/rpm.py:254
+#: src/lint/rules/ZL0037/rule.py:44
 msgid "no packaging/rpm/Makefile convenience targets"
 msgstr "rpm/Makefile-এ সুবিধাজনক টার্গেট নেই"
 
-#: src/lint/rpm.py:256
+#: src/lint/rules/ZL0037/rule.py:46
 msgid "Copy bash/packaging/rpm/Makefile (srpm/rpm via zfr version)."
 msgstr "bash/rpm/Makefile কপি করুন (srpm/rpm zfr version দিয়ে)।"
 
-#: src/lint/rpm.py:268
+#: src/lint/rules/ZL0038/rule.py:48
 msgid "bash-shlib used in sources but missing from Requires"
 msgstr "উৎসের মধ্যে ব্যবহৃত bash-shlib কিন্তু Requires থেকে অনুপস্থিত"
 
-#: src/lint/rpm.py:270
+#: src/lint/rules/ZL0038/rule.py:50
 msgid "Requires:       bash-shlib  (same as debian Depends)"
 msgstr "Requires:       bash-shlib  (debian Depends-এর মতো)"
 
-#: src/lint/rpm.py:284
+#: src/lint/rules/ZL0039/rule.py:45
 msgid "{} still contains Debian ${{…}} substvars (rpmbuild treats them as literal deps)"
 msgstr "{} এখনো Debian ${{…}} সাবস্টভারসহ (rpmbuild তাদেরকে অক্ষরিক ডিপ্স হিসেবে চিহ্নিত করা হয়)"
 
-#: src/lint/rpm.py:290
+#: src/lint/rules/ZL0039/rule.py:51
 msgid "Strip ${misc:Depends} / ${shlibs:Depends} etc. (or run `zfr ize`)."
 msgstr "স্ট্রিপ ${misc:Depends} / ${shlibs:Depends} ইত্যাদি (অথবা `zfr ize` চালু করুন)।"
 
-#: src/lint/rpm.py:305
+#: src/lint/rules/ZL0040/rule.py:47
 msgid "BuildArch: noarch but Meson has executable(); rpmbuild rejects arch-dependent binaries in a noarch package"
 msgstr "BuildArch: noarch কিন্তু Meson-র মধ্যে executable() উপস্থিত রয়েছে; rpmbuild-র মধ্যে noarch প্যাকেজে স্থাপন -dependent বিনারি প্রত্যাখ্যান করা হয়"
 
-#: src/lint/rpm.py:312
+#: src/lint/rules/ZL0040/rule.py:53
 #, python-brace-format
 msgid "Remove BuildArch: noarch (and %global debug_package %{nil} if present). Or run `zfr ize`."
 msgstr "BuildArch: noarch (আর %global debug_package %{nil}) মুছে ফেলুন। অথবা `zfr ize` চালান।"
 
-#: src/lint/rpm.py:326
+#: src/lint/rules/ZL0041/rule.py:57
 #, python-brace-format
 msgid "%global debug_package %{nil} on a package with Meson executable() — debuginfo would be useful"
 msgstr "%global debug_package %{nil}একটি প্যাকেজের সাথেMeson executable() —debuginfoব্যবহারকারী হলে"
 
-#: src/lint/rpm.py:331
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0041/rule.py:62
+#, python-brace-format
 msgid "Drop %global debug_package %{nil} for ELF packages."
 msgstr "ELF প্যাকেজের জন্য %global debug_package %{nil} ফেলুন।"
 
-#: src/lint/rpm.py:344
+#: src/lint/rules/ZL0042/rule.py:52
 #, python-format
 msgid "script-only package lacks BuildArch: noarch; rpmbuild then builds an empty debuginfo and fails (Empty %files file debugfiles.list)"
 msgstr "স্ক্রিপ্ট-only প্যাকেজের ক্ষেত্র BuildArch: noarch; rpmbuild এরপর একটি ফাঁকা debuginfo নির্মাণ করে বিফল (ফাঁকা %files ফাইল debugfiles.list)"
 
-#: src/lint/rpm.py:352
+#: src/lint/rules/ZL0042/rule.py:59
 #, python-brace-format
 msgid "Add `BuildArch: noarch` and `%global debug_package %{nil}` (or run `zfr ize`)."
 msgstr "`BuildArch: noarch` ও `%global debug_package %{nil}` যোগ করুন (অথবা `zfr ize` চালান)।"
 
-#: src/lint/rpm.py:364
+#: src/lint/rules/ZL0043/rule.py:44
 #, python-format
 msgid "RPM %files still lists template puff {}"
 msgstr "RPM %files এখনো টেমপ্লেট জুফ {}"
 
-#: src/lint/rpm.py:370
+#: src/lint/rules/ZL0043/rule.py:48
 msgid "Replace {} with real command names (or run `zfr ize`)."
 msgstr "{}-র প্রকৃত কমান্ডের নামের সাথে প্রতিস্থাপন করুন (অথবা `zfr ize` চালু করুন)।"
 
-#: src/lint/rpm.py:383
-#, no-python-format
+#: src/lint/rules/ZL0044/rule.py:46
+#, python-format
 msgid "%files covers gettext .mo catalogs Meson installs"
 msgstr "%files gettext .mo ক্যাটালগ Meson ইনস্টল করা হয়"
 
-#: src/lint/rpm.py:394
+#: src/lint/rules/ZL0044/rule.py:57
 #, python-format
 msgid "%files omits gettext .mo; rpmbuild will reject unpackaged locale/*/LC_MESSAGES/*.mo after meson install"
 msgstr "%files gettext .mo; rpmbuild ইনস্টল করার পরে meson ইনস্টল করার পরে স্থাপন করার জন্য locale/*/LC_MESSAGES/*.mo প্রত্যাখ্যান করা হবে"
 
-#: src/lint/rpm.py:401
+#: src/lint/rules/ZL0044/rule.py:63
 #, python-brace-format
 msgid "%{_datadir}/locale/*/LC_MESSAGES/<domain>.mo  (i18n.gettext domain, not always the project name). Or run `zfr ize`."
 msgstr "%{_datadir}/locale/*/LC_MESSAGES/<domain>.mo (i18n.gettext ডোমেইন, সর্বদা প্রজেক্টের নাম নয়) অথবা `zfr ize` চালু করুন।"
 
-#: src/lint/rpm.py:417
-#, no-python-format
+#: src/lint/rules/ZL0045/rule.py:47
+#, python-format
 msgid "%files covers locale man pages Meson installs"
 msgstr "%files লোকেইল man পৃষ্ঠা Meson ইনস্টল করা হয়"
 
-#: src/lint/rpm.py:428
+#: src/lint/rules/ZL0045/rule.py:58
 #, python-format
 msgid "%files omits locale mans; rpmbuild will reject unpackaged $mandir/<locale>/manN pages after meson install"
 msgstr "%filesস্থানীয় মানুষগুলো ছাড়া দিয়েছেন;rpmbuildডিভাইস ডিভাইস ডিভাইস খুঁজে পাওয়া যাবেmandir/<locale>/manNপৃষ্ঠা পরেmesonইনস্টল করুন"
 
-#: src/lint/rpm.py:435
+#: src/lint/rules/ZL0045/rule.py:64
 #, python-brace-format
 msgid "%{_mandir}/*/man1/<cmd>.1*  (man/<lang>/*.adoc). Or run `zfr ize`."
 msgstr "%{_mandir}/*/man1/<cmd>.1* (docs/<lang>/*.adoc) অথবা `zfr ize` চালু করুন।"
 
-#: src/lint/rpm.py:457
-#, no-python-format
+#: src/lint/rules/ZL0046/rule.py:53
+#, python-format
 msgid "%files covers datadir/setup scripts Meson installs"
 msgstr "%files datadir/setup স্ক্রিপ্ট Meson ইনস্টল করা হচ্ছে"
 
-#: src/lint/rpm.py:468
+#: src/lint/rules/ZL0046/rule.py:64
 #, python-format
 msgid "%files omits datadir/setup/*; rpmbuild will reject unpackaged postinst/prerm after meson install"
 msgstr "%files datadir/setup/* অপেক্ষা করা হবে; rpmbuild meson ইনস্টল করার পরে postinst/prerm স্থাপন করা হবে"
 
-#: src/lint/rpm.py:474
-#, no-python-format, python-brace-format
+#: src/lint/rules/ZL0046/rule.py:69
+#, python-brace-format
 msgid "%{_datadir}/setup/%{name}/  (or run `zfr ize`)."
 msgstr "%{_datadir}/setup/%{name}/ (অথবা `zfr ize` চালু করুন)।"
 
-#: src/lint/rpm.py:509
+#: src/lint/rules/ZL0047/rule.py:71
 #, python-format, python-brace-format
 msgid "%files is missing paths Meson installs: {preview}{more} (rpmbuild will fail with unpackaged or File not found)"
 msgstr "%files অনুপস্থিত পাথ Meson ইনস্টল করা হচ্ছে: {preview}{more} (rpmbuild এপ্লেক্যাকেক্যাড অথবা ফাইল পাওয়া যায়নি)"
 
-#: src/lint/rpm.py:516
+#: src/lint/rules/ZL0047/rule.py:77
 #, python-format
 msgid "Rewrite %files from Meson install rules (bindir, completions, manN, pkgdata, perl5, includedir, sysconfdir, shlib.d, setup/). Or run `zfr ize`."
 msgstr "Meson থেকে %files নিয়ম ইনস্টল করা হবে (bindir, সম্পূর্ণতা, manN, pkgdata, perl5, includedir, sysconfdir, shlib.d, setup/)। অথবা `zfr ize` চালান।"
 
-#: src/lint/rpm.py:530
+#: src/lint/rules/ZL0047/rule.py:89
 #, python-format
 msgid "%files covers Meson install set ({} entries)"
 msgstr "%filesকভারMesonইনস্টল সেট ({}এন্ট্রি)"
 
-#: src/lint/rpm.py:548
+#: src/lint/rules/ZL0048/rule.py:59
 #, python-brace-format
 msgid "%files lists %{_datadir}/%{name}/ but Meson does not install package data there (Directory not found)"
 msgstr "%files %{_datadir}/%{name}/ তালিকাভুক্ত করা হয়নি কিন্তু Meson এখানে প্যাকেজের তথ্য ইনস্টল করা হয়নি (ডিরেক্টরি পাওয়া যায়নি)"
 
-#: src/lint/rpm.py:554
+#: src/lint/rules/ZL0048/rule.py:65
 msgid "Remove the empty pkgdata line (Java template leftover). Or run `zfr ize`."
 msgstr "ফাঁকা pkgdata লাইন (Java টেমপ্লেট অবশিষ্ট) মুছে ফেলুন। অথবা `zfr ize` চালান।"
 
-#: src/lint/rpm.py:580
+#: src/lint/rules/ZL0049/rule.py:68
 #, python-format
 msgid "%files lists completion {listed!r} but Meson installs {want!r} (File not found)"
 msgstr "%files সমাপ্তির তালিকা {listed!r} কিন্তু Meson ইনস্টল করা হচ্ছে {want!r} (নথিপত্র পাওয়া যায়নি)"
 
-#: src/lint/rpm.py:586
+#: src/lint/rules/ZL0049/rule.py:74
 msgid "Use the installed basename ({}). Or run `zfr ize`."
 msgstr "ইনস্টল করা বেসনাম ({}) ব্যবহার করুন। অথবা `zfr ize` চালু করুন।"
 
-#: src/lint/scripts_check.py:171
+#: src/lint/rules/ZL0050/rule.py:42
+#, python-format
+msgid "l10n level %s: no locale coverage required"
+msgstr "l10n স্তর %s: কোনো লোকেল কভারেজ প্রয়োজন নেই"
+
+#: src/lint/rules/ZL0050/rule.py:49
+#, python-format
+msgid "l10n level %(level)s (%(count)d locales)"
+msgstr "l10n স্তর %(level)s (%(count)d লোকেল)"
+
+#: src/lint/rules/ZL0051/rule.py:48
+msgid "no po/ directory (optional unless the project uses gettext)"
+msgstr "po/ ডিরেক্টরি নেই (ঐচ্ছিক, প্রকল্প gettext ব্যবহার না করলে)"
+
+#: src/lint/rules/ZL0051/rule.py:50
+#, python-format
+msgid "If the app is translated, add po/ with LINGUAS + *.po and i18n.gettext() in meson.build. Required locales at %(level)s: %(locales)s (source language %(source)s)."
+msgstr "অ্যাপ অনুবাদিত হলে meson.build-এ i18n.gettext() সহ po/-তে LINGUAS + *.po যোগ করুন। %(level)s-এ প্রয়োজনীয় লোকেল: %(locales)s (উৎস ভাষা %(source)s)।"
+
+#: src/lint/rules/ZL0052/rule.py:49
+msgid "po/ exists but po/LINGUAS is missing or empty"
+msgstr "po/ আছে কিন্তু po/LINGUAS নেই বা খালি"
+
+#: src/lint/rules/ZL0052/rule.py:52
+#, python-format
+msgid ""
+"Create po/LINGUAS listing at least:\n"
+"%(locales)s\n"
+"(English/%(source)s is the msgid source and is not listed.)"
+msgstr ""
+"অন্তত এগুলো তালিকাভুক্ত করে po/LINGUAS তৈরি করুন:\n"
+"%(locales)s\n"
+"(ইংরেজি/%(source)s msgid-এর উৎস, তালিকায় থাকে না।)"
+
+#: src/lint/rules/ZL0053/rule.py:54
+#, python-format
+msgid "po/LINGUAS missing %(level)s locale(s): %(locales)s"
+msgstr "po/LINGUAS-এ %(level)s লোকেল নেই: %(locales)s"
+
+#: src/lint/rules/ZL0053/rule.py:58
+#, python-format
+msgid "Level %(level)s requires primaries: %(locales)s (source %(source)s; legacy es→es_MX, pt→pt_BR). Run `zfr i18n -b` to auto-generate child locales."
+msgstr "স্তর %(level)s প্রয়োজন: %(locales)s (উৎস %(source)s; zh-cn→zh_CN, zh-tw→zh_TW)। অনুপস্থিত লাইন LINGUAS-এ যোগ করুন এবং মিলিয়ে po/<locale>.po রাখুন।"
+
+#: src/lint/rules/ZL0053/rule.py:73
+#, python-format
+msgid "po/LINGUAS covers %s primary locale set"
+msgstr "po/LINGUAS %s লোকেল সেট কভার করে"
+
+#: src/lint/rules/ZL0054/rule.py:59
+#, python-format
+msgid "LINGUAS entries without po/<locale>.po: %s"
+msgstr "po/<locale>.po ছাড়া LINGUAS এন্ট্রি: %s"
+
+#: src/lint/rules/ZL0054/rule.py:62
+msgid "For each locale: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U --no-wrap po/<locale>.po <domain>.pot"
+msgstr "প্রতিটি লোকেলের জন্য: msginit -i <domain>.pot -o po/<locale>.po -l <locale> --no-translator && msgmerge -U po/<locale>.po <domain>.pot"
+
+#: src/lint/rules/ZL0054/rule.py:79
+#, python-format
+msgid "%(level)s locale .po files present (%(count)d)"
+msgstr "%(level)s লোকেলের .po ফাইল আছে (%(count)d)"
+
+#: src/lint/rules/ZL0055/rule.py:60
+msgid "no po/: man locale translations not required"
+msgstr "po/ নেই: মান লোকেইল অনুবাদ প্রয়োজন না"
+
+#: src/lint/rules/ZL0055/rule.py:80
+#, python-format
+msgid "missing whole-document man translations for %(level)s: %(files)s"
+msgstr "%(level)s-এর জন্য পূর্ণ নথি man অনুবাদ নেই: %(files)s"
+
+#: src/lint/rules/ZL0055/rule.py:84
+#, python-format
+msgid "Hand-translate man/<locale>/<name>.adoc (full document, not po4a). %(level)s requires: %(locales)s."
+msgstr "হাতে অনুবাদ করুন docs/<locale>/<name>.adoc (সম্পূর্ণ নথি, po4a নয়)। %(level)s প্রয়োজন: %(locales)s।"
+
+#: src/lint/rules/ZL0055/rule.py:94
+#, python-format
+msgid "%s whole-document man translations present"
+msgstr "%s-এর পূর্ণ নথি man অনুবাদ আছে"
+
+#: src/lint/rules/ZL0056/rule.py:73
+#, python-format
+msgid "man translation still contains the English Name line: %s"
+msgstr "man অনুবাদে এখনও ইংরেজি Name লাইন আছে: %s"
+
+#: src/lint/rules/ZL0056/rule.py:77
+msgid "Translate the Name line; do not leave the English wording. For long adoc, googletranslator with http-proxy http://localhost:8118 can help (not for gettext)."
+msgstr "নেম লাইন অনুবাদ করুন; ইংরেজি শব্দগুলো না রাখবেন না। দীর্ঘ অ্যাডক-এর জন্য, googletranslator সঙ্গে http-proxy http://localhost:8118 সাহায্য করতে পারে (gettext-এর জন্য নয়)।"
+
+#: src/lint/rules/ZL0057/rule.py:68 src/lint/rules/ZL0058/rule.py:46
+#: src/lint/rules/ZL0060/rule.py:49
+#, python-format
+msgid "%(label)s is %(val)r, expected %(expected)r (directory name)"
+msgstr "%(label)s হলো %(val)r, প্রত্যাশিত %(expected)r (ডিরেক্টরির নাম)"
+
+#: src/lint/rules/ZL0057/rule.py:72 src/lint/rules/ZL0058/rule.py:54
+#: src/lint/rules/ZL0060/rule.py:57
+#, python-format
+msgid "Set %(label)s to %(expected)r, or rename the directory. Use `zfr rename %(expected)s` if leftover template names remain."
+msgstr "%(label)s-কে %(expected)r করুন, অথবা ডিরেক্টরির নাম বদলান। টেমপ্লেট নাম বাকি থাকলে `zfr rename %(expected)s` ব্যবহার করুন।"
+
+#: src/lint/rules/ZL0057/rule.py:80 src/lint/rules/ZL0058/rule.py:64
+#: src/lint/rules/ZL0060/rule.py:67
+#, python-format
+msgid "%(label)s=%(val)s"
+msgstr "%(label)s=%(val)s"
+
+#: src/lint/rules/ZL0058/rule.py:72
+#, python-format
+msgid "meson project name=%s"
+msgstr "meson প্রকল্পের নাম=%s"
+
+#: src/lint/rules/ZL0059/rule.py:46
+#, python-format
+msgid "debian Source=%(source)r != meson project=%(meson)r"
+msgstr "debian Source=%(source)r != meson প্রকল্প=%(meson)r"
+
+#: src/lint/rules/ZL0059/rule.py:49
+msgid "Keep Source, Package, and meson project() name identical."
+msgstr "Source, Package এবং meson project() নাম একই রাখুন।"
+
+#: src/lint/rules/ZL0060/rule.py:72
+#, python-format
+msgid "Source=%s"
+msgstr "Source=%s"
+
+#: src/lint/rules/ZL0061/rule.py:51
+#, python-format
+msgid "spec Name=%(spec)r != debian/meson name %(want)r"
+msgstr "spec Name=%(spec)r != debian/meson নাম %(want)r"
+
+#: src/lint/rules/ZL0061/rule.py:55
+#, python-format
+msgid "Set Name: %s in the spec (same as debian Source)."
+msgstr "spec-এ Name: %s সেট করুন (debian Source-এর মতো)।"
+
+#: src/lint/rules/ZL0061/rule.py:63
+#, python-format
+msgid "spec Name=%s"
+msgstr "spec Name=%s"
+
+#: src/lint/rules/ZL0062/rule.py:43
+#, python-format
+msgid "legacy example module %s; use commons or a specific name"
+msgstr "পুরনো উদাহরণ মডিউল %s; commons বা নির্দিষ্ট নাম ব্যবহার করুন"
+
+#: src/lint/rules/ZL0062/rule.py:46
+msgid "Rename to src/commons.* (template convention) or a project-specific module name."
+msgstr "src/commons.* (টেমপ্লেট রীতি) বা প্রকল্প-নির্দিষ্ট মডিউল নামে পাল্টান।"
+
+#: src/lint/rules/ZL0063/rule.py:50
+#, python-format
+msgid "%s is only a template example; can be removed if unnecessary"
+msgstr "%s শুধু ভাগ করা সহায়কের টেমপ্লেট উদাহরণ"
+
+#: src/lint/rules/ZL0063/rule.py:53
+msgid "commons.* is only a template example for shared helpers and can be removed if unnecessary. Prefer a concrete module name in real projects (e.g. stream_copy.py, bulk.h). clib/cpplib keep lib.c/lib.cpp as their shared library entry."
+msgstr "common_lib / commons মানে “পুনর্ব্যবহারযোগ্য অংশ আলাদা করা”, কিন্তু ফাইলনাম হতে হবে সুনির্দিষ্ট। বাস্তব প্রকল্পে নির্দিষ্ট মডিউলে নাম বদলান (যেমন stream_copy.py, bulk.h)। clib/cpplib ভাগ করা লাইব্রেরির প্রবেশ হিসেবে lib.c/lib.cpp রাখে।"
+
+#: src/lint/rules/ZL0064/rule.py:41
+#, python-format
+msgid "src scripts: %s"
+msgstr "src স্ক্রিপ্ট: %s"
+
+#: src/lint/rules/ZL0064/rule.py:53
+#, python-format
+msgid "root scripts: %s"
+msgstr "src স্ক্রিপ্ট: %s"
+
+#: src/lint/rules/ZL0064/rule.py:64
+#, python-format
+msgid "setup-only package (%s); no bindir script puffs"
+msgstr "-only প্যাকেজ (%s); bindir স্ক্রিপ্ট পিফ্ নেই"
+
+#: src/lint/rules/ZL0064/rule.py:76
+msgid "Meson executable + .c present; script .in not required"
+msgstr "Meson executable + .c প্রদর্শন; স্ক্রিপ্ট .in আবশ্যক নয়"
+
+#: src/lint/rules/ZL0064/rule.py:84
+msgid "no configure_file/executable; script .in not required"
+msgstr "configure_file/executable; স্ক্রিপ্ট .in প্রয়োজন নেই"
+
+#: src/lint/rules/ZL0064/rule.py:91
+msgid "no src/*.in or root *.in scripts"
+msgstr "src/*.in স্ক্রিপ্ট নেই"
+
+#: src/lint/rules/ZL0064/rule.py:94
+msgid "Keep configured scripts as src/<puff>.in (preferred) or <puff>.in with @PACKAGE@/@VERSION@ and meson configure_file + install_mode rwxr-xr-x."
+msgstr "কনফিগার করা স্ক্রিপ্ট src/<puff>.in হিসেবে রাখুন, @PACKAGE@/@VERSION@ এবং meson configure_file + install_mode rwxr-xr-x সহ।"
+
+#: src/lint/rules/ZL0065/rule.py:33 src/lint/rules/ZL0066/rule.py:34
+#: src/lint/rules/ZL0067/rule.py:34 src/lint/rules/ZL0068/rule.py:34
+#: src/lint/rules/ZL0069/rule.py:34 src/lint/rules/ZL0070/rule.py:34
+#: src/lint/rules/ZL0071/rule.py:34 src/lint/rules/ZL0072/rule.py:34
+#: src/lint/rules/ZL0073/rule.py:34
+msgid "tests/ present"
+msgstr "tests/ উপস্থিত"
+
+#: src/lint/rules/ZL0065/rule.py:38
+msgid "no tests/ directory"
+msgstr "tests/ ডিরেক্টরি নেই"
+
+#: src/lint/rules/ZL0065/rule.py:40
+msgid "Add tests/ and meson test() entries like the C family templates."
+msgstr "C পরিবারের টেমপ্লেটের মতো tests/ এবং meson test() এন্ট্রি যোগ করুন।"
+
+#: src/lint/rules/ZL0066/rule.py:39
+msgid "no tests/ (cobol template uses cobc + meson test)"
+msgstr "tests/ নেই (cobol টেমপ্লেট cobc + meson test ব্যবহার করে)"
+
+#: src/lint/rules/ZL0066/rule.py:41
+msgid "Add tests/test_commons.sh or similar smoke test for cobc."
+msgstr "cobc-এর জন্য tests/test_commons.sh বা অনুরূপ স্মোক টেস্ট যোগ করুন।"
+
+#: src/lint/rules/ZL0067/rule.py:39
+msgid "no tests/ (fortran template uses gfortran + meson test)"
+msgstr "tests/ নেই (fortran টেমপ্লেট gfortran + meson test ব্যবহার করে)"
+
+#: src/lint/rules/ZL0067/rule.py:41
+msgid "Add tests/test_commons.f90 and meson test() executable."
+msgstr "tests/test_commons.f90 এবং meson test() এক্সিকিউটেবল যোগ করুন।"
+
+#: src/lint/rules/ZL0068/rule.py:39
+msgid "no tests/ (pascal template uses fpc + meson test)"
+msgstr "tests/ নেই (pascal টেমপ্লেট fpc + meson test ব্যবহার করে)"
+
+#: src/lint/rules/ZL0068/rule.py:41
+msgid "Add tests/test_commons.pas and meson test() with fpc."
+msgstr "fpc সহ tests/test_commons.pas এবং meson test() যোগ করুন।"
+
+#: src/lint/rules/ZL0069/rule.py:39
+msgid "no tests/ (D template uses ldc/dmd + meson test)"
+msgstr "tests/ নেই (D টেমপ্লেট ldc/dmd + meson test ব্যবহার করে)"
+
+#: src/lint/rules/ZL0069/rule.py:41
+msgid "Add tests/test_commons.d and meson test() executable."
+msgstr "tests/test_commons.d এবং meson test() এক্সিকিউটেবল যোগ করুন।"
+
+#: src/lint/rules/ZL0070/rule.py:39
+msgid "no tests/ (kotlin template uses kotlinc + meson test)"
+msgstr "tests/ নেই (kotlin টেমপ্লেট kotlinc + meson test ব্যবহার করে)"
+
+#: src/lint/rules/ZL0070/rule.py:41
+msgid "Add tests/Test*.kt and meson test() compiling with kotlinc."
+msgstr "kotlinc দিয়ে কম্পাইল করা tests/Test*.kt এবং meson test() যোগ করুন।"
+
+#: src/lint/rules/ZL0071/rule.py:39
+msgid "no tests/ (nim template uses unittest + meson test)"
+msgstr "tests/ নেই (nim টেমপ্লেট unittest + meson test ব্যবহার করে)"
+
+#: src/lint/rules/ZL0071/rule.py:41
+msgid "Add tests/test_*.nim and meson test() with nim r."
+msgstr "nim r সহ tests/test_*.nim এবং meson test() যোগ করুন।"
+
+#: src/lint/rules/ZL0072/rule.py:39
+msgid "no tests/ (lua template uses lua tests + meson test)"
+msgstr "tests/ নেই (lua টেমপ্লেট lua টেস্ট + meson test ব্যবহার করে)"
+
+#: src/lint/rules/ZL0072/rule.py:41
+msgid "Add tests/test_*.lua and meson test() invoking lua with LUA_PATH=src/?.lua."
+msgstr "LUA_PATH=src/?.lua দিয়ে lua চালানো tests/test_*.lua এবং meson test() যোগ করুন।"
+
+#: src/lint/rules/ZL0073/rule.py:39
+msgid "no tests/ (python template uses unittest + meson test)"
+msgstr "tests/ নেই (python টেমপ্লেট unittest + meson test ব্যবহার করে)"
+
+#: src/lint/rules/ZL0073/rule.py:41
+msgid "Add tests/test_*.py and meson test() with PYTHONPATH=src."
+msgstr "PYTHONPATH=src সহ tests/test_*.py এবং meson test() যোগ করুন।"
+
+#: src/lint/rules/ZL0074/rule.py:38
+msgid "missing build.zig"
+msgstr "build.zig অনুপস্থিত"
+
+#: src/lint/rules/ZL0074/rule.py:40
+msgid "Add build.zig; meson should invoke `zig build -Doptimize=ReleaseFast`."
+msgstr "build.zig যোগ করুন; meson-কে `zig build -Doptimize=ReleaseFast` চালাতে হবে।"
+
+#: src/lint/rules/ZL0075/rule.py:38
+msgid "missing Cargo.toml"
+msgstr "Cargo.toml অনুপস্থিত"
+
+#: src/lint/rules/ZL0075/rule.py:40
+msgid "Rust zephyr projects keep Cargo.toml plus meson custom_target for the binary."
+msgstr "Rust zephyr প্রকল্পে বাইনারির জন্য Cargo.toml এবং meson custom_target রাখা হয়।"
+
+#: src/lint/rules/ZL0076/rule.py:38
+msgid "missing go.mod"
+msgstr "go.mod অনুপস্থিত"
+
+#: src/lint/rules/ZL0076/rule.py:40
+msgid "Add go.mod; meson should `go build` with -X main.buildVersion from meson.project_version()."
+msgstr "go.mod যোগ করুন; meson-কে meson.project_version() থেকে -X main.buildVersion দিয়ে `go build` চালাতে হবে।"
+
+#: src/lint/rules/ZL0077/rule.py:40
+#, python-format
+msgid "%s tree may contain zephyr/some_puff1 placeholders (expected)"
+msgstr "%s ট্রিতে zephyr/some_puff1 স্থানধারক থাকতে পারে (প্রত্যাশিত)"
+
+#: src/lint/rules/ZL0078/rule.py:67 src/lint/rules/ZL0079/rule.py:114
+#: src/lint/rules/ZL0079/rule.py:130 src/lint/rules/ZL0079/rule.py:136
+#: src/lint/rules/ZL0089/rule.py:76 src/lint/rules/ZL0089/rule.py:93
+#: src/lint/rules/ZL0090/rule.py:71 src/lint/rules/ZL0093/rule.py:68
+#, python-format
+msgid " (+%d more)"
+msgstr " (+%d আরও)"
+
+#: src/lint/rules/ZL0078/rule.py:72
+#, python-format
+msgid "found %(hits)d leftover template token(s) (zephyr/%(token)s): %(preview)s%(more)s"
+msgstr "%(hits)dটি অবশিষ্ট টেমপ্লেট টোকেন পাওয়া গেছে (zephyr/%(token)s): %(preview)s%(more)s"
+
+#: src/lint/rules/ZL0078/rule.py:75
+msgid "Run `zfr rename <project> [puff ...]` or replace remaining zephyr/some_puff1 identifiers. After create, leftover tokens mean instantiation failed."
+msgstr "`zfr rename <project> [puff ...]` চালান অথবা অবশিষ্ট zephyr/some_puff1 শনাক্তকারী প্রতিস্থাপন করুন। তৈরির পর অবশিষ্ট টোকেন মানে ইনস্ট্যান্টেশন ব্যর্থ।"
+
+#: src/lint/rules/ZL0078/rule.py:80
+msgid "no leftover zephyr/some_puff1 tokens"
+msgstr "কোনো অবশিষ্ট zephyr/some_puff1 টোকেন নেই"
+
+#: src/lint/rules/ZL0079/rule.py:53
+msgid "zfr CLI package is not a language template"
+msgstr "zfr CLI প্যাকেজ ভাষা টেমপ্লেট নয়"
+
+#: src/lint/rules/ZL0079/rule.py:110
+msgid "structural files from the language template are present"
+msgstr "ভাষা টেমপ্লেটের কাঠামোগত ফাইল উপস্থিত"
+
+#: src/lint/rules/ZL0079/rule.py:119
+#, python-format
+msgid "language template %(lang)s optional scaffolding not in this tree: %(preview)s%(more)s"
+msgstr "ভাষা টেমপ্লেট %(lang)s-এ এই ট্রিতে নেই এমন অতিরিক্ত কাঠামো আছে: %(preview)s%(more)s"
+
+#: src/lint/rules/ZL0079/rule.py:122
+msgid "Optional only (safe to omit): non-rpm packaging/*, src/Makefile, and language helpers such as clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Do not copy build/ or debian leftover stamp files."
+msgstr "শুধুমাত্র ঐচ্ছিক (বাদ দেওয়া নিরাপদ): নন-আরপিএম প্যাকেজিং / *, এসআরসি / মেকফাইল এবং ভাষা সহায়ক যেমন clib src / {bulk.h,c_pch.h, lib.c, lib.h}। বিল্ড / বা ডেবিয়ান অবশিষ্ট স্ট্যাম্প ফাইলগুলি অনুলিপি করবেন না।"
+
+#: src/lint/rules/ZL0079/rule.py:134
+#, python-format
+msgid " Also absent (optional, not required): %(opts)s."
+msgstr "এছাড়াও অনুপস্থিত (ঐচ্ছিক, প্রয়োজন নয়): %(opts)s।"
+
+#: src/lint/rules/ZL0079/rule.py:142
+#, python-format
+msgid "language template %(lang)s has extra scaffolding not in this tree: %(preview)s%(more)s"
+msgstr "ভাষা টেমপ্লেট %(lang)s-এ এই ট্রিতে নেই এমন অতিরিক্ত কাঠামো আছে: %(preview)s%(more)s"
+
+#: src/lint/rules/ZL0079/rule.py:146
+#, python-format
+msgid "Compare with the %(lang)s template under pkgdatadir. Copy missing [required] debian/man/docs/src/tests/packaging/rpm files (packaging/rpm/ uses %(name)s.spec, not zephyr.spec; debian/%(name)s.substvars not zephyr.substvars), or `zfr add` puffs. [optional] items (non-rpm packaging/*, src/Makefile, clib/cpplib bulk/pch/lib helpers, …) may be omitted. Do not copy build/ or debian leftover stamp files. Example commons modules are optional."
+msgstr "pkgdatadir-এর অধীনে %(lang)s টেমপ্লেটের সাথে তুলনা করুন। অনুপস্থিত debian/docs/src/rpm ফাইল কপি করুন (rpm/ ব্যবহার করে %(name)s.spec, zephyr.spec নয়), অথবা `zfr add` puff। build/ বা debian অবশিষ্ট স্ট্যাম্প ফাইল কপি করবেন না। উদাহরণ commons মডিউল ঐচ্ছিক।"
+
+#: src/lint/rules/ZL0080/rule.py:62
+#, python-format
+msgid "%s keeps the template placeholder banner (apps must rewrite it)"
+msgstr "%s টেমপ্লেটের স্থানধারক ব্যানার রাখে (অ্যাপগুলিকে এটি পুনর্লিখন করতে হবে)"
+
+#: src/lint/rules/ZL0080/rule.py:66
+msgid "After `zfr create`/`zfr rename`, rewrite this README and remove the generated-from-template banner. Templates should keep this banner."
+msgstr "`zfr create`/`zfr rename` এর পর এই README পুনর্লিখন করুন এবং generated-from-template ব্যানার সরান। টেমপ্লেটগুলিকে এই ব্যানার রাখতে হবে।"
+
+#: src/lint/rules/ZL0080/rule.py:76
+#, python-format
+msgid "%s still has the template placeholder banner"
+msgstr "%s-এ এখনও টেমপ্লেটের স্থানধারক ব্যানার আছে"
+
+#: src/lint/rules/ZL0080/rule.py:80
+#, python-format
+msgid "Rewrite %s for this project. Remove the generated-from-template banner and describe the real commands, build, and license."
+msgstr "এই প্রকল্পের জন্য %s পুনর্লিখন করুন। generated-from-template ব্যানার সরান এবং প্রকৃত কমান্ড, বিল্ড ও লাইসেন্স বর্ণনা করুন।"
+
+#: src/lint/rules/ZL0081/rule.py:56
+#, python-format
+msgid "%s has no template banner"
+msgstr "%s-এ টেমপ্লেট ব্যানার নেই"
+
+#: src/lint/rules/ZL0082/rule.py:47
+#, python-format
+msgid "gettext catalogs use line wrapping: %s"
+msgstr "gettext ক্যাটালগ লাইন বিভাজন ব্যবহার করা হবে: %s"
+
+#: src/lint/rules/ZL0082/rule.py:50
+msgid "Run `zfr ize` (ZI0016) or `msgcat --no-wrap -o file.po file.po` on each catalog; use msgmerge --no-wrap when updating from .pot."
+msgstr "প্রতিটি ক্যাটালগের মধ্যে `zfr ize` (ZI0016) অথবা `msgcat --no-wrap -o file.po file.po` চালু করুন; .pot থেকে --no-wrap আপডেট করার সময় msgmerge ব্যবহার করুন।"
+
+#: src/lint/rules/ZL0082/rule.py:60
+msgid "gettext catalogs use --no-wrap (no line wrapping)"
+msgstr "gettext ক্যাটালগ ব্যবহার করা হবে --no-wrap (লাইন বিভাজন নেই)"
+
+#: src/lint/rules/ZL0083/rule.py:56
+msgid "missing root .gitignore"
+msgstr "Cargo.toml অনুপস্থিত"
+
+#: src/lint/rules/ZL0083/rule.py:59
+msgid "Add a root .gitignore covering node_modules/, dist/, and other build artifacts. Component dirs (backend/, web/, …) should get their own .gitignore too."
+msgstr "একটি রুট .gitignore যোগ করুন node_modules/, dist/ এবং অন্যান্য বিন্যাস ব্যবস্থা। অংশের ডিরেক্টরি (backend/, web/, ...) তাদের নিজস্ব .gitignore প্রাপ্ত করা হবে।"
+
+#: src/lint/rules/ZL0083/rule.py:68
+msgid "root .gitignore present"
+msgstr "রুট .gitignore উপস্থিত"
+
+#: src/lint/rules/ZL0083/rule.py:77
+#, python-format
+msgid "root .gitignore missing common patterns: %s"
+msgstr "root .gitignore সাধারণ প্যাটার্ন অনুপস্থিত: %s"
+
+#: src/lint/rules/ZL0083/rule.py:79
+#, python-format
+msgid "Add %s to the project-root .gitignore."
+msgstr "প্রকল্পের মধ্যে %s যোগ করুন -root .gitignore।"
+
+#: src/lint/rules/ZL0083/rule.py:87
+msgid "root .gitignore covers node_modules/ and dist/"
+msgstr "root .gitignore node_modules/ ও dist/ কোরফ করা হয়"
+
+#: src/lint/rules/ZL0083/rule.py:97
+#, python-format
+msgid "root .gitignore could also ignore: %s"
+msgstr "root .gitignore এমনকি অগ্রাহ্য করা সম্ভব: %s"
+
+#: src/lint/rules/ZL0083/rule.py:114
+#, python-format
+msgid "missing %s (component directory exists)"
+msgstr "অনুপস্থিত %s (সম্পন্ন ডিরেক্টরি বর্তমানে উপস্থিত)"
+
+#: src/lint/rules/ZL0083/rule.py:116
+#, python-format
+msgid "Add %s covering: %s"
+msgstr "%s কুপার যোগ করুন: %s"
+
+#: src/lint/rules/ZL0083/rule.py:127
+#, fuzzy, python-format
+msgid "%s missing patterns: %s"
+msgstr "%s অনুপস্থিত"
+
+#: src/lint/rules/ZL0083/rule.py:129
+#, python-format
+msgid "Add to %s: %s"
+msgstr "%s-এ যোগ করুন: %s"
+
+#: src/lint/rules/ZL0083/rule.py:137
+#, python-format
+msgid "%s covers required patterns"
+msgstr "%s প্রয়োজনীয় প্যাটার্ন আবর্জনা"
+
+#: src/lint/rules/ZL0084/rule.py:44
+#, python-format
+msgid "meson.build has %s foreach puff man loops; keep exactly one"
+msgstr "meson.build-র মধ্যে প্রতিটি পিফ মান লুপের জন্য %s রয়েছে; একটা রাখুন"
+
+#: src/lint/rules/ZL0084/rule.py:47
+msgid "Merge into a single `foreach puff : puffs` (or apps.keys()) loop. `zfr ize` consolidates duplicate puffs foreach blocks (legacy man_puffs is rewritten to puffs)."
+msgstr "একটি `foreach puff : man_puffs` (অথবা apps.keys()) লুপের মধ্যে একত্রিত করা হবে। `zfr ize` প্রতিটি ব্লকের জন্য প্রতিনিধি man_puffs ডিপ্লিট সংরক্ষণ করা হয়।"
+
+#: src/lint/rules/ZL0084/rule.py:58
+msgid "single foreach puff man loop"
+msgstr "প্রতিটি পিফ মান লুপের একক"
+
+#: src/lint/rules/ZL0089/rule.py:53
+#, python-format
+msgid "gettext catalog(s) effectively untranslated (≤20%%): %s"
+msgstr "gettext ক্যাটালগ(গুলি) কার্যকরভাবে অনুবাদহীন (≤20%%): %s"
+
+#: src/lint/rules/ZL0089/rule.py:57
+#, python-format
+msgid "Empty msgstr and msgid→msgstr copies count as untranslated (English variants en_AU/en_GB/… are exempt when msgid is English). At ≤20%% completion, rewrite the whole .po by hand — do not write patch/sed scripts. %(poedit)s"
+msgstr "খালি msgstr এবং msgid→msgstr কপি অনূদিত হিসাবে গণনা করা হয় (যখন msgid ইংরেজি হয়, ইংরেজি ভ্যারিয়েন্ট en_AU/en_GB/… অব্যাহত থাকে)। ≤20%% সম্পূর্ণতার সময় পুরো .po ফাইল হাতে লিখুন — প্যাচ/সেড স্ক্রিপ্ট ব্যবহার করবেন না। %(poedit)s"
+
+#: src/lint/rules/ZL0089/rule.py:70
+#, python-format
+msgid "gettext catalogs have usable translation coverage (%s)"
+msgstr "gettext ক্যাটালগ লাইন বিভাজন ব্যবহার করা হবে: %s"
+
+#: src/lint/rules/ZL0089/rule.py:87
+#, python-format
+msgid "gettext catalogs above 20%% completion (%s)"
+msgstr "gettext ক্যাটালগ লাইন বিভাজন ব্যবহার করা হবে: %s"
+
+#: src/lint/rules/ZL0090/rule.py:66
+#, python-format
+msgid "hardcoded install path %(sample)s in %(rel)s"
+msgstr "হার্ডকোড করা ইনস্টল পাথ %(sample)s এ %(rel)s"
+
+#: src/lint/rules/ZL0090/rule.py:80
+msgid "Replace with meson configure_file placeholders (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): rename to *.in and run `zfr ize`."
+msgstr "মেসন configure_file প্লেসহোল্ডারগুলোর সাথে প্রতিস্থাপন করুন (@PREFIX@, @DATADIR@, @BINDIR@, @LIBDIR@, @LOCALEDIR@, @PKGDATADIR@): *.in এ পুনঃনামকরণ করুন এবং `zfr ize` চালান।"
+
+#: src/lint/rules/ZL0091/rule.py:61
+#, python-format
+msgid "hardcoded version %(sample)s in %(rel)s"
+msgstr "হার্ডকোডেড সংস্করণ %(sample)s ইন %(rel)s"
+
+#: src/lint/rules/ZL0091/rule.py:66
+msgid "Use @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h (C/C++). Run `zfr ize`."
+msgstr "সিভি/সি++ এ config.h থেকে @VERSION@ (scripts → *.in + configure_file) বা PROJECT_VERSION ব্যবহার করুন। `zfr ize` চালান।"
+
+#: src/lint/rules/ZL0092/rule.py:51
+msgid "zfr CLI package uses configure_file wrappers for install paths"
+msgstr "zfr CLI প্যাকেজ পাথ ইনস্টল করার জন্য configure_file র ্যাপার ব্যবহার করে"
+
+#: src/lint/rules/ZL0092/rule.py:88
+msgid "no hardcoded install paths or project version strings in sources"
+msgstr "সোর্সে কোনো হার্ডকোড করা ইনস্টল পাথ বা প্রকল্পের সংস্করণের স্ট্রিং নেই"
+
+#: src/lint/rules/ZL0093/rule.py:53
+#, python-format
+msgid " (%d packaging field/snippet msgids are keep-English and not counted)"
+msgstr "(%d প্যাকেজিং ফিল্ড/স্নিপেট msgids ইংরেজিতে রাখা হয় এবং গণনা করা হয় না)"
+
+#: src/lint/rules/ZL0093/rule.py:63
+#, python-format
+msgid "gettext catalog(s) have empty msgstr or omitted translations: %s"
+msgstr "gettext ক্যাটালগ(গুলি) তে খালি msgstr বা বাদ দেওয়া অনুবাদ রয়েছে: %s"
+
+#: src/lint/rules/ZL0093/rule.py:73
+#, python-format
+msgid "Empty msgstr and msgstr identical to msgid are omissions when a primary locale (zh_CN) translated the same msgid. Packaging field literals and code snippets that zh_CN also leaves in English do not need translation. %(poedit)s"
+msgstr "খালি msgstr এবং msgstr যেগুলি msgid এর সাথে অভিন্ন, তা বাদ দেওয়া হয় যখন একটি প্রাথমিক লোকেল (zh_CN) একই msgid অনুবাদ করেছে। প্যাকেজিং ফিল্ড লিটারাল এবং কোড স্নিপেট যেগুলো zh_CN এছাড়াও ইংরেজিতে রাখে সেগুলোকে অনুবাদ করার প্রয়োজন নেই। %(poedit)s"
+
+#: src/lint/rules/ZL0094/rule.py:51
 #, python-format
 msgid "VERSION/PROJECT_VERSION substituted and used in %s"
 msgstr "VERSION/PROJECT_VERSION %s-এ পরিবর্তিত এবং ব্যবহৃত হয়েছে"
 
-#: src/lint/scripts_check.py:180
+#: src/lint/rules/ZL0094/rule.py:60
 msgid "meson configures VERSION/PROJECT_VERSION but no source uses it"
 msgstr "Meson VERSION/PROJECT_VERSION কনফিগার করে কিন্তু কোনো সোর্স এটি ব্যবহার করে না"
 
-#: src/lint/scripts_check.py:183
+#: src/lint/rules/ZL0094/rule.py:63
 msgid "Reference @VERSION@ (scripts → *.in + configure_file) or PROJECT_VERSION from config.h in at least one source. Or run `zfr ize`."
 msgstr "রেফারেন্স @VERSION@ (scripts → *.in + configure_file) অথবা 최소 একটি উৎসে config.h থেকে PROJECT_VERSION। অথবা `zfr ize` চালান।"
 
-#: src/lint/scripts_check.py:194
+#: src/lint/rules/ZL0094/rule.py:74
 msgid "sources use @VERSION@/PROJECT_VERSION but meson does not substitute it"
 msgstr "উৎসগুলো @VERSION@/PROJECT_VERSION ব্যবহার করে কিন্তু মেসন এটি প্রতিস্থাপন করে না"
 
-#: src/lint/scripts_check.py:197
+#: src/lint/rules/ZL0094/rule.py:77
 msgid "Add configuration_data set('VERSION', …) / set_quoted('PROJECT_VERSION', …) and configure_file. Or run `zfr ize`."
 msgstr "configuration_data set('VERSION', …) / set_quoted('PROJECT_VERSION', …) এবং configure_file যোগ করুন। অথবা `zfr ize` চালান।"
 
-#: src/lint/scripts_check.py:208
+#: src/lint/rules/ZL0094/rule.py:87
 msgid "no Meson VERSION/PROJECT_VERSION substitution found"
 msgstr "কোনো Meson VERSION/PROJECT_VERSION প্রতিস্থাপন পাওয়া যায়নি"
 
-#: src/lint/scripts_check.py:211
+#: src/lint/rules/ZL0094/rule.py:90
 msgid "Wire meson configuration_data for VERSION and use it in a source. Or run `zfr ize`."
 msgstr "সংস্করণের জন্য মেসন configuration_data তারযুক্ত করুন এবং এটি একটি উত্সে ব্যবহার করুন। অথবা `zfr ize` চালান।"
 
-#: src/lint/scripts_check.py:243
+#: src/lint/rules/ZL0095/rule.py:56
 msgid "po/ present but no run_target('posync')"
 msgstr "পো/ উপস্থিত কিন্তু কোন run_target('posync') নেই"
 
-#: src/lint/scripts_check.py:246
+#: src/lint/rules/ZL0095/rule.py:59
 msgid "Add run_target posync calling `zfr translate --sync` (or scripts/posync.sh). Or run `zfr ize`."
 msgstr "রান_টার্গেট posync কল করুন scripts/posync.sh. অথবা রান করুন `zfr ize`।"
 
-#: src/lint/scripts_check.py:257
+#: src/lint/rules/ZL0095/rule.py:71
 msgid "posync uses zfr translate --sync"
 msgstr "posync zfr translate --sync ব্যবহার করে"
 
-#: src/lint/scripts_check.py:267
+#: src/lint/rules/ZL0095/rule.py:81
 msgid "posync externalized as scripts/posync.sh"
 msgstr "posync বাইরের হিসেবে প্রকাশিত হয়েছে scripts/posync.sh"
 
-#: src/lint/scripts_check.py:276
+#: src/lint/rules/ZL0095/rule.py:90
 msgid "scripts/posync.sh exists but meson posync does not call it"
 msgstr "scripts/posync.sh বিদ্যমান আছে কিন্তু মেসন পসিনক এটি কল করে না"
 
-#: src/lint/scripts_check.py:279
+#: src/lint/rules/ZL0095/rule.py:93
 msgid "Point run_target('posync') at `zfr translate --sync` or scripts/posync.sh. Or run `zfr ize`."
 msgstr "scripts/posync.sh. এ run_target('posync') পয়েন্ট করুন বা `zfr ize` চালান।"
 
-#: src/lint/scripts_check.py:288
+#: src/lint/rules/ZL0095/rule.py:102
 msgid "posync is inline in meson.build; use zfr translate --sync"
 msgstr "posync meson.build-এ ইনলাইন করা হয়েছে; scripts/posync.sh-এ এক্সটার্নালাইজ করুন"
 
-#: src/lint/scripts_check.py:291
+#: src/lint/rules/ZL0095/rule.py:105
 msgid "Replace the inline posync body with `zfr translate --sync` (Python import inside zfr). Or run `zfr ize`."
 msgstr "ইনলাইন posync বডি `zfr translate --sync` দিয়ে বদলান (zfr-এর ভিতরে Python ইমপোর্ট)। অথবা `zfr ize` চালান।"
 
-#: src/lint/scripts_check.py:318
+#: src/lint/rules/ZL0096/rule.py:66
 #, python-format
 msgid "maintenance script %s should live under scripts/"
 msgstr "রক্ষণাবেক্ষণ স্ক্রিপ্ট %s scripts/ এর অধীনে থাকা উচিত"
 
-#: src/lint/scripts_check.py:320
+#: src/lint/rules/ZL0096/rule.py:68
+#, fuzzy, python-format
 msgid "Move to scripts/%s and update callers. Or run `zfr ize`."
 msgstr "ফাঁকা pkgdata লাইন (Java টেমপ্লেট অবশিষ্ট) মুছে ফেলুন। অথবা `zfr ize` চালান।"
 
-#: src/lint/scripts_check.py:347
+#: src/lint/rules/ZL0096/rule.py:93
 msgid "run_target('look') should use zfr build --look"
 msgstr "run_target('look')-এর zfr build --look ব্যবহার করা উচিত"
 
-#: src/lint/scripts_check.py:350
+#: src/lint/rules/ZL0096/rule.py:96
 msgid "Replace the inline look body with `zfr build --look`. Or run `zfr ize`."
 msgstr "ইনলাইন look বডি `zfr build --look` দিয়ে বদলান। অথবা `zfr ize` চালান।"
 
-#: src/lint/scripts_check.py:360
+#: src/lint/rules/ZL0096/rule.py:106
 #, python-format
 msgid "run_target('%s') should call scripts/%s.sh"
 msgstr "run_target('%s')কে scripts/%s.shকে কল করা উচিত"
 
-#: src/lint/scripts_check.py:363
+#: src/lint/rules/ZL0096/rule.py:109
 #, python-format
 msgid "Extract the inline script to scripts/%s.sh and reference it from meson. Or run `zfr ize`."
 msgstr "ইনলাইন স্ক্রিপ্টটি scripts/%s.sh তে বের করুন এবং মেসন থেকে এটি রেফারেন্স করুন। অথবা `zfr ize` চালান।"
 
-#: src/lint/scripts_check.py:377
+#: src/lint/rules/ZL0096/rule.py:123
 msgid "build/deploy/maintenance scripts under scripts/ (or none)"
 msgstr "scripts/ (অথবা কোনোটি নয়) এর অধীনে নির্মাণ/প্রদায়ন/রক্ষণাবেক্ষণ স্ক্রিপ্ট"
+
+#: src/lint/rules/ZL0097/rule.py:42
+msgid "extended Description present"
+msgstr "প্রসারণ করা Description উপস্থিত"
+
+#: src/lint/rules/ZL0097/rule.py:47
+msgid "Description missing extended paragraph"
+msgstr "Description এক্সটেন্ডেশন অনুচ্ছেদ অনুযায়ী"
+
+#: src/lint/rules/ZL0097/rule.py:49
+msgid "Add an indented continuation line after the synopsis (run `zfr ize`)."
+msgstr "সিনোপসির পরে একটি অবস্থিত অবস্থান যোগ করুন (`zfr ize` চালু করুন)।"
+
+#: src/lint/rules/ZL0098/rule.py:43
+msgid "Priority: extra is deprecated"
+msgstr "Priority: অতিরিক্ত অবচিত"
+
+#: src/lint/rules/ZL0098/rule.py:45
+msgid "Priority: optional (run `zfr ize` to fix)."
+msgstr "Priority: ব্যবকল্পিক (সংকলন করার জন্য `zfr ize` চালু করুন)।"
+
+#: src/lint/rules/ZL0098/rule.py:49
+#, python-format
+msgid "Priority: %s"
+msgstr "ভূমিকা: %s"
+
+#: src/lint/rules/ZL0099/rule.py:38
+msgid "release workflow verifies matrix packages on the GitHub Release"
+msgstr "রিলিজ ওয়ার্কফ্লো GitHub Release-এ ম্যাট্রিক্স প্যাকেজ যাচাই করে"
+
+#: src/lint/rules/ZL0099/rule.py:46
+msgid "release workflow does not run verify-release-assets.sh"
+msgstr "রিলিজ ওয়ার্কফ্লো verify-release-assets.sh চালায় না"
+
+#: src/lint/rules/ZL0099/rule.py:48
+msgid "After downloading release assets (before private publish), run `./scripts/ci/verify-release-assets.sh \"$TAG\"` so a green matrix job that failed to upload still fails the release."
+msgstr "রিলিজ সম্পদ নামানোর পর (ব্যক্তিগত প্রকাশের আগে) `./scripts/ci/verify-release-assets.sh \"$TAG\"` চালান, যাতে আপলোড ব্যর্থ সবুজ ম্যাট্রিক্স কাজও রিলিজ ব্যর্থ করে।"
+
+#: src/lint/rules/ZL0099/rule.py:62
+msgid "release workflow overlays scripts/ci from the workflow commit"
+msgstr "রিলিজ ওয়ার্কফ্লো ওয়ার্কফ্লো কমিট থেকে scripts/ci ওভারলে করে"
+
+#: src/lint/rules/ZL0099/rule.py:70
+msgid "release workflow does not overlay scripts/ci onto the release tag"
+msgstr "রিলিজ ওয়ার্কফ্লো রিলিজ ট্যাগে scripts/ci ওভারলে করে না"
+
+#: src/lint/rules/ZL0099/rule.py:72
+msgid "When packaging `github.event.release.tag_name` / `inputs.tag`, sparse-checkout scripts/ci from github.sha and copy onto the tag tree so older tags still get current build-script fixes."
+msgstr "`github.event.release.tag_name` / `inputs.tag` প্যাকেজ করার সময় github.sha থেকে scripts/ci sparse-checkout করে ট্যাগ গাছে কপি করুন, যাতে পুরনো ট্যাগও বর্তমান বিল্ড স্ক্রিপ্ট সংশোধন পায়।"
+
+#: src/lint/rules/ZL0099/rule.py:84
+msgid "release upload steps skip empty artifact dirs (nullglob)"
+msgstr "রিলিজ আপলোড ধাপ খালি আর্টিফ্যাক্ট ডিরেক্টরি এড়ায় (nullglob)"
+
+#: src/lint/rules/ZL0099/rule.py:92
+msgid "release upload should use nullglob and skip when no zips exist"
+msgstr "রিলিজ আপলোডে nullglob ব্যবহার করা উচিত এবং zip না থাকলে এড়ানো উচিত"
+
+#: src/lint/rules/ZL0099/rule.py:94
+msgid "Use `shopt -s nullglob` and exit 0 when the dist/* glob is empty so skipped arches do not fail `gh release upload`."
+msgstr "`shopt -s nullglob` ব্যবহার করুন এবং dist/* গ্লব খালি হলে 0 দিয়ে প্রস্থান করুন, যাতে এড়ানো আর্ক `gh release upload` ব্যর্থ না করে।"
+
+#: src/lint/rules/ZL0099/rule.py:120
+#, python-format
+msgid "missing %(path)s (multi-distro release package builds)"
+msgstr "%(path)s অনুপস্থিত (একাধিক ডিস্ট্রোর রিলিজ প্যাকেজ বিল্ড)"
+
+#: src/lint/rules/ZL0099/rule.py:123
+msgid "Run `zfr ize` or `zfr create` to install the shared CI scaffold from zfr share/ci (ubuntu-latest + Docker; no build4/zfr in YAML). In a monorepo the workflow is installed at the git root with working-directory set to the package."
+msgstr "`zfr ize` বা `zfr create` চালিয়ে zfr share/ci থেকে ভাগ করা CI কাঠামো ইনস্টল করুন (ubuntu-latest + Docker; YAML-এ build4/zfr নেই)। মনোরেপোতে ওয়ার্কফ্লো git মূলে ইনস্টল হয় এবং working-directory প্যাকেজে সেট থাকে।"
+
+#: src/lint/rules/ZL0099/rule.py:138
+#, python-format
+msgid "%(path)s should trigger on release published"
+msgstr "%(path)s-এর release published-এ ট্রিগার হওয়া উচিত"
+
+#: src/lint/rules/ZL0099/rule.py:140
+msgid "Keep `on: release: types: [published]` in the workflow."
+msgstr "ওয়ার্কফ্লোতে `on: release: types: [published]` রাখুন।"
+
+#: src/lint/rules/ZL0099/rule.py:150
+#, python-format
+msgid "%(path)s should not reference %(token)s"
+msgstr "%(path)s-এর %(token)s উল্লেখ করা উচিত নয়"
+
+#: src/lint/rules/ZL0099/rule.py:152
+msgid "Build with stock Docker images and dpkg-buildpackage/rpmbuild only."
+msgstr "শুধু স্টক Docker ইমেজ এবং dpkg-buildpackage/rpmbuild দিয়ে বিল্ড করুন।"
+
+#: src/lint/rules/ZL0099/rule.py:161
+msgid "release workflow still uses apt component contrib"
+msgstr "রিলিজ ওয়ার্কফ্লো এখনও apt উপাদান contrib ব্যবহার করে"
+
+#: src/lint/rules/ZL0099/rule.py:162
+msgid "Use REPODEB_COMPONENT: main (repodeb_aptly default component)."
+msgstr "REPODEB_COMPONENT: main ব্যবহার করুন (repodeb_aptly-এর ডিফল্ট উপাদান)।"
+
+#: src/lint/rules/ZL0099/rule.py:170
+msgid "release workflow uses apt component main"
+msgstr "রিলিজ ওয়ার্কফ্লো apt উপাদান main ব্যবহার করে"
+
+#: src/lint/rules/ZL0099/rule.py:181
+msgid "release-packages GitHub Actions workflow is present"
+msgstr "release-packages GitHub Actions ওয়ার্কফ্লো উপস্থিত"
+
+#: src/lint/rules/ZL0100/rule.py:44
+msgid "verify-release-assets.sh resolves package name from debian/control"
+msgstr "verify-release-assets.sh debian/control থেকে প্যাকেজ নাম নির্ধারণ করে"
+
+#: src/lint/rules/ZL0100/rule.py:52
+msgid "verify-release-assets.sh should use debian Source name, not dirname"
+msgstr "verify-release-assets.sh-এর ডিরেক্টরি নাম নয়, debian Source নাম ব্যবহার করা উচিত"
+
+#: src/lint/rules/ZL0100/rule.py:54
+msgid "Match build-deb.sh: read `Source:` from debian/control so monorepo dirs (e.g. zfr/) still expect zephyr-debian-*.zip assets."
+msgstr "build-deb.sh-এর মতো: debian/control থেকে `Source:` পড়ুন যাতে মনোরেপো ডিরেক্টরি (যেমন zfr/) এখনও zephyr-debian-*.zip সম্পদ আশা করে।"
+
+#: src/lint/rules/ZL0100/rule.py:85
+#, python-format
+msgid "build-deb.sh missing CI hardenings: %(items)s"
+msgstr "build-deb.sh-এ CI শক্তকরণ অনুপস্থিত: %(items)s"
+
+#: src/lint/rules/ZL0100/rule.py:88
+msgid "Sync from zfr share/ci: bullseye uses snapshot + allow-downgrades + apt retry; loong64 remaps sources to deb.debian.org sid."
+msgstr "zfr share/ci থেকে সিঙ্ক করুন: bullseye snapshot + allow-downgrades + apt পুনঃচেষ্টা ব্যবহার করে; loong64 উৎসকে deb.debian.org sid-এ ম্যাপ করে।"
+
+#: src/lint/rules/ZL0100/rule.py:99
+msgid "build-deb.sh has bullseye snapshot/retry and loong64 official mirrors"
+msgstr "build-deb.sh-এ bullseye snapshot/পুনঃচেষ্টা এবং loong64 সরকারি মিরর আছে"
+
+#: src/lint/rules/ZL0100/rule.py:109
+msgid "build-deb.sh may embed apostrophes inside bash -lc '…'"
+msgstr "build-deb.sh bash -lc '…'-এর ভিতরে অ্যাপোস্ট্রফি বসাতে পারে"
+
+#: src/lint/rules/ZL0100/rule.py:111
+msgid "Avoid `'` inside the docker `bash -lc '…'` block (use double quotes or rephrase); a truncated remote script fails obscurely."
+msgstr "docker `bash -lc '…'` ব্লকের ভিতরে `'` এড়ান (দ্বৈত উদ্ধৃতি বা পুনর্লিখন); কাটা দূরবর্তী স্ক্রিপ্ট অস্পষ্টভাবে ব্যর্থ হয়।"
+
+#: src/lint/rules/ZL0100/rule.py:134
+msgid "build-rpm.sh falls back to gem asciidoctor when needed"
+msgstr "প্রয়োজনে build-rpm.sh gem asciidoctor-এ ফিরে যায়"
+
+#: src/lint/rules/ZL0100/rule.py:142
+msgid "build-rpm.sh should gem-install asciidoctor when the RPM lacks it"
+msgstr "RPM-এ asciidoctor না থাকলে build-rpm.sh-এর gem দিয়ে ইনস্টল করা উচিত"
+
+#: src/lint/rules/ZL0100/rule.py:144
+msgid "On el9/arm64 and similar, `dnf install asciidoctor` may be absent — `gem install --no-document asciidoctor || true`."
+msgstr "el9/arm64 ও অনুরূপে `dnf install asciidoctor` নাও থাকতে পারে — `gem install --no-document asciidoctor || true`।"
+
+#: src/lint/rules/ZL0100/rule.py:166
+msgid "build-mingw.sh sets PYTHONUTF8 for Windows console encoding"
+msgstr "build-mingw.sh উইন্ডোজ কনসোল এনকোডিংয়ের জন্য PYTHONUTF8 সেট করে"
+
+#: src/lint/rules/ZL0100/rule.py:174
+msgid "build-mingw.sh should export PYTHONUTF8=1"
+msgstr "build-mingw.sh-এর PYTHONUTF8=1 রপ্তানি করা উচিত"
+
+#: src/lint/rules/ZL0100/rule.py:176
+msgid "MinGW/MSYS Python defaults to a legacy code page; set PYTHONUTF8=1 (and prefer UTF-8 locale) before meson/ninja."
+msgstr "MinGW/MSYS পাইথন ডিফল্টে পুরনো কোড পৃষ্ঠা ব্যবহার করে; meson/ninja-এর আগে PYTHONUTF8=1 সেট করুন (এবং UTF-8 লোকেল পছন্দ করুন)।"
+
+#: src/lint/rules/ZL0100/rule.py:205
+#, python-format
+msgid "missing CI helper scripts: %(paths)s"
+msgstr "CI সহায়ক স্ক্রিপ্ট অনুপস্থিত: %(paths)s"
+
+#: src/lint/rules/ZL0100/rule.py:207
+msgid "Install scripts/ci/* from zfr share/ci via `zfr ize`."
+msgstr "`zfr ize` দিয়ে zfr share/ci থেকে scripts/ci/* ইনস্টল করুন।"
+
+#: src/lint/rules/ZL0100/rule.py:216
+msgid "release CI helper scripts under scripts/ci/ are present"
+msgstr "scripts/ci/-এর অধীনে রিলিজ CI সহায়ক স্ক্রিপ্ট উপস্থিত"
+
+#: src/lint/rules/ZL0101/rule.py:54
+#, python-format
+msgid "scripts/ci/matrix.json is not valid JSON: %(err)s"
+msgstr "scripts/ci/matrix.json বৈধ JSON নয়: %(err)s"
+
+#: src/lint/rules/ZL0101/rule.py:55
+msgid "Fix JSON syntax in scripts/ci/matrix.json."
+msgstr "scripts/ci/matrix.json-এ JSON সিনট্যাক্স ঠিক করুন।"
+
+#: src/lint/rules/ZL0101/rule.py:80
+#, python-format
+msgid "raspi cell %(label)s should use platform linux/arm/v6 (ARMv6+VFPv2)"
+msgstr "raspi ঘর %(label)s-এর প্ল্যাটফর্ম linux/arm/v6 হওয়া উচিত (ARMv6+VFPv2)"
+
+#: src/lint/rules/ZL0101/rule.py:85
+msgid "Set platform to linux/arm/v6 for raspi_* (not linux/arm/v7 Debian armhf)."
+msgstr "raspi_*-এর platform linux/arm/v6 করুন (Debian armhf-এর linux/arm/v7 নয়)।"
+
+#: src/lint/rules/ZL0101/rule.py:97
+#, python-format
+msgid "debian armhf cell %(label)s should use linux/arm/v7"
+msgstr "debian armhf ঘর %(label)s-এর linux/arm/v7 ব্যবহার করা উচিত"
+
+#: src/lint/rules/ZL0101/rule.py:101
+msgid "Set platform to linux/arm/v7 for Debian armhf."
+msgstr "Debian armhf-এর platform linux/arm/v7 করুন।"
+
+#: src/lint/rules/ZL0101/rule.py:124
+#, python-format
+msgid "armhf is debian or raspi only; unexpected cells: %(cells)s"
+msgstr "armhf শুধু debian বা raspi-এর জন্য; অপ্রত্যাশিত ঘর: %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:127
+msgid "Debian armhf uses linux/arm/v7; raspi_bookworm uses linux/arm/v6. Do not add armhf to ubuntu/uos/kylin."
+msgstr "Debian armhf linux/arm/v7 ব্যবহার করে; raspi_bookworm linux/arm/v6 ব্যবহার করে। ubuntu/uos/kylin-এ armhf যোগ করবেন না।"
+
+#: src/lint/rules/ZL0101/rule.py:137
+#, python-format
+msgid "loong64 is uos/kylin-only; unexpected cells: %(cells)s"
+msgstr "loong64 শুধু uos/kylin-এর জন্য; অপ্রত্যাশিত ঘর: %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:140
+msgid "Keep loong64 only for uos_* / kylin_* (and those families should be loong64-only)."
+msgstr "uos_* / kylin_*-এর জন্যই loong64 রাখুন (এবং সেই পরিবারগুলো শুধু loong64 হওয়া উচিত)।"
+
+#: src/lint/rules/ZL0101/rule.py:150
+#, python-format
+msgid "EL8 cells are unsupported (Python 3.6): %(cells)s"
+msgstr "EL8 ঘর সমর্থিত নয় (Python 3.6): %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:153
+msgid "Drop el8 from matrix.json; use el9+ (and install asciidoctor via gem when the distro package is missing)."
+msgstr "matrix.json থেকে el8 বাদ দিন; el9+ ব্যবহার করুন (এবং ডিস্ট্রো প্যাকেজ না থাকলে gem দিয়ে asciidoctor ইনস্টল করুন)।"
+
+#: src/lint/rules/ZL0101/rule.py:163
+#, python-format
+msgid "Ubuntu i386 cells have no Docker images: %(cells)s"
+msgstr "Ubuntu i386 ঘরের Docker ইমেজ নেই: %(cells)s"
+
+#: src/lint/rules/ZL0101/rule.py:165
+msgid "Drop Ubuntu i386 from matrix.json (use Debian i386 instead)."
+msgstr "matrix.json থেকে Ubuntu i386 বাদ দিন (পরিবর্তে Debian i386 ব্যবহার করুন)।"
+
+#: src/lint/rules/ZL0101/rule.py:174
+msgid "matrix.json arch policy: debian armhf/v7, raspi armhf/v6, uos/kylin=loong64; no el8 / Ubuntu i386"
+msgstr "matrix.json আর্ক নীতি: debian armhf/v7, raspi armhf/v6, uos/kylin=loong64; el8 / Ubuntu i386 নেই"
+
+#: src/lint/rules/ZL0102/rule.py:64
+#, python-format
+msgid "build-rpm.sh mutates bash-builtins.pc; use packaging/rpm/*.patch + %%patch / %%autosetup instead"
+msgstr "build-rpm.sh bash-builtins.pc বদলায়; পরিবর্তে packaging/rpm/*.patch + %%patch / %%autosetup ব্যবহার করুন"
+
+#: src/lint/rules/ZL0102/rule.py:68
+msgid "Ship an RPM-only patch under packaging/rpm/ (PatchN + %autosetup -p1). Copy *.patch into SOURCES; do not sed/cp system .pc files in the container."
+msgstr "packaging/rpm/-এর অধীনে শুধু RPM প্যাচ রাখুন (PatchN + %autosetup -p1)। *.patch SOURCES-এ কপি করুন; কন্টেইনারে সিস্টেম .pc ফাইলে sed/cp করবেন না।"
+
+#: src/lint/rules/ZL0102/rule.py:80
+#, python-format
+msgid "build-rpm.sh maps bash-builtins→bash and copies packaging/rpm/*.patch for %%patch"
+msgstr "build-rpm.sh bash-builtins→bash ম্যাপ করে এবং %%patch-এর জন্য packaging/rpm/*.patch কপি করে"
+
+#: src/lint/rules/ZL0102/rule.py:90
+msgid "build-rpm.sh maps bash-builtins→bash but does not copy *.patch"
+msgstr "build-rpm.sh bash-builtins→bash ম্যাপ করে কিন্তু *.patch কপি করে না"
+
+#: src/lint/rules/ZL0102/rule.py:92
+msgid "Copy packaging/rpm/*.patch into rpmbuild SOURCES so the spec can apply them with %autosetup / %patch."
+msgstr "packaging/rpm/*.patch rpmbuild SOURCES-এ কপি করুন যাতে spec %autosetup / %patch দিয়ে প্রয়োগ করতে পারে।"
+
+#: src/lint/rules/ZL0102/rule.py:103
+#, python-format
+msgid "build-rpm.sh should map Debian bash-builtins → bash and apply RPM-only patches via %%patch"
+msgstr "build-rpm.sh-এর Debian bash-builtins → bash ম্যাপ করা এবং %%patch দিয়ে শুধু RPM প্যাচ প্রয়োগ করা উচিত"
+
+#: src/lint/rules/ZL0102/rule.py:107
+msgid "Map bash-builtins to the bash package; put Meson/pkg-config tweaks in packaging/rpm/*.patch and %autosetup -p1. See zfr share/ci/scripts/ci/build-rpm.sh."
+msgstr "bash-builtins-কে bash প্যাকেজে ম্যাপ করুন; Meson/pkg-config সমন্বয় packaging/rpm/*.patch এবং %autosetup -p1-এ রাখুন। দেখুন zfr share/ci/scripts/ci/build-rpm.sh।"
+
+#: src/lint/rules/ZL0103/rule.py:44
+#, fuzzy
+msgid "no packaging/rpm/*.patch (optional RPM-only diffs)"
+msgstr "rpm/*.spec নেই (ঐচ্ছিক, কিন্তু zephyr শৈলী debian/-এর পাশে RPM রাখে)"
+
+#: src/lint/rules/ZL0103/rule.py:69
+#, python-format
+msgid "RPM-only patches %(names)s need PatchN: + %%autosetup/%%patch in %(spec)s"
+msgstr "শুধু RPM প্যাচ %(names)s-এর জন্য %(spec)s-এ PatchN: + %%autosetup/%%patch দরকার"
+
+#: src/lint/rules/ZL0103/rule.py:75
+#, python-brace-format
+msgid "List each packaging/rpm/*.patch as PatchN: after Source0, and use `%autosetup -n %{name}-%{srcversion} -p1` in %prep (or `%patch -PN -p1`). Run `zfr ize`."
+msgstr "Source0-এর পর প্রতিটি packaging/rpm/*.patch কে PatchN: হিসেবে তালিকাভুক্ত করুন এবং %prep-এ `%autosetup -n %{name}-%{srcversion} -p1` (বা `%patch -PN -p1`) ব্যবহার করুন। `zfr ize` চালান।"
+
+#: src/lint/rules/ZL0103/rule.py:87
+#, fuzzy, python-format
+msgid "packaging/rpm/Makefile should copy *.patch into %%_topdir/SOURCES for rpmbuild"
+msgstr "packaging/rpm/Makefile TOPDIR ব্যবহৃত %_topdir / $HOME/rpmbuild"
+
+#: src/lint/rules/ZL0103/rule.py:92
+msgid "In the dist target, `cp -a *.patch $(TOPDIR)/SOURCES/` so PatchN: files are present beside the tarball."
+msgstr "dist লক্ষ্যে `cp -a *.patch $(TOPDIR)/SOURCES/` চালান যাতে PatchN: ফাইল টারবলের পাশে থাকে।"
+
+#: src/lint/rules/ZL0103/rule.py:103
+#, python-format
+msgid "RPM-only patches wired via PatchN + %%autosetup (%(n)d)"
+msgstr "PatchN + %%autosetup দিয়ে যুক্ত শুধু RPM প্যাচ (%(n)d)"
 
 #: src/lint/severity.py:27
 #, python-format
 msgid "invalid severity level %r (want note, warn, or error)"
 msgstr "অবৈধ তীব্রতার স্তর %r (দরকার নোট, সতর্কতা, বা ত্রুটি)"
 
-#: src/lint/source_size.py:85
-#, python-format
-msgid "Extract cohesive sections into package subdirectory %(subdir)s (e.g. %(example)s) and keep a thin %(rel)s entry point."
-msgstr "প্যাকেজ সাব-ডিরেক্টরির মধ্যে cohesive অংশ সম্প্রসারণ করুন %(subdir)s (উদাহরণস্বরূপ %(example)s) এবং একটি লন্স %(rel)s এন্ট্রি বিন্দু রাখুন।"
-
-#: src/lint/source_size.py:105
-#, python-format
-msgid "%(rel)s is %(lines)d lines (>%(limit)d); file is very long"
-msgstr "%(rel)s %(lines)d লাইন (>%(limit)d); ফাইল খুব লম্বা"
-
-#: src/lint/source_size.py:117
-#, python-format
-msgid "%(rel)s is %(lines)d lines (>%(limit)d); consider splitting soon"
-msgstr "%(rel)s %(lines)d লাইন (>%(limit)d); শিগগির মডিউল ভাঙার কথা ভাবুন"
-
-#: src/lint/source_size.py:129
-msgid "no source files exceed length thresholds"
-msgstr "কোনো উৎস ফাইল দৈর্ঘ্যের সীমা অতিক্রম করে না"
-
-#: src/lint/source_size.py:133
-msgid "no oversized source files"
-msgstr "অতিরিক্ত বড় উৎস ফাইল নেই"
-
-#: src/lint/template.py:129
-msgid "zfr CLI package is not a language template"
-msgstr "zfr CLI প্যাকেজ ভাষা টেমপ্লেট নয়"
-
-#: src/lint/template.py:189
-msgid "structural files from the language template are present"
-msgstr "ভাষা টেমপ্লেটের কাঠামোগত ফাইল উপস্থিত"
-
-#: src/lint/template.py:199
-#, python-format
-msgid "language template %(lang)s optional scaffolding not in this tree: %(preview)s%(more)s"
-msgstr "ভাষা টেমপ্লেট %(lang)s-এ এই ট্রিতে নেই এমন অতিরিক্ত কাঠামো আছে: %(preview)s%(more)s"
-
-#: src/lint/template.py:201
-msgid "Optional only (safe to omit): non-rpm packaging/*, src/Makefile, and language helpers such as clib src/{bulk.h,c_pch.h,lib.c,lib.h}. Do not copy build/ or debian leftover stamp files."
-msgstr "শুধুমাত্র ঐচ্ছিক (বাদ দেওয়া নিরাপদ): নন-আরপিএম প্যাকেজিং / *, এসআরসি / মেকফাইল এবং ভাষা সহায়ক যেমন clib src / {bulk.h,c_pch.h, lib.c, lib.h}। বিল্ড / বা ডেবিয়ান অবশিষ্ট স্ট্যাম্প ফাইলগুলি অনুলিপি করবেন না।"
-
-#: src/lint/template.py:213
-#, python-format
-msgid " Also absent (optional, not required): %(opts)s."
-msgstr "এছাড়াও অনুপস্থিত (ঐচ্ছিক, প্রয়োজন নয়): %(opts)s।"
-
-#: src/lint/template.py:221
-#, python-format
-msgid "language template %(lang)s has extra scaffolding not in this tree: %(preview)s%(more)s"
-msgstr "ভাষা টেমপ্লেট %(lang)s-এ এই ট্রিতে নেই এমন অতিরিক্ত কাঠামো আছে: %(preview)s%(more)s"
-
-#: src/lint/template.py:224
-#, python-format
-msgid "Compare with the %(lang)s template under pkgdatadir. Copy missing [required] debian/man/docs/src/tests/packaging/rpm files (packaging/rpm/ uses %(name)s.spec, not zephyr.spec; debian/%(name)s.substvars not zephyr.substvars), or `zfr add` puffs. [optional] items (non-rpm packaging/*, src/Makefile, clib/cpplib bulk/pch/lib helpers, …) may be omitted. Do not copy build/ or debian leftover stamp files. Example commons modules are optional."
-msgstr "pkgdatadir-এর অধীনে %(lang)s টেমপ্লেটের সাথে তুলনা করুন। অনুপস্থিত debian/docs/src/rpm ফাইল কপি করুন (rpm/ ব্যবহার করে %(name)s.spec, zephyr.spec নয়), অথবা `zfr add` puff। build/ বা debian অবশিষ্ট স্ট্যাম্প ফাইল কপি করবেন না। উদাহরণ commons মডিউল ঐচ্ছিক।"
-
 #: src/lintsel.py:22
 msgid "interactively select lint rules to ignore or force"
 msgstr "অন্তঃসম্পর্কভাবে লিন্ট নিয়ম গুলি উপেক্ষা বা বাধ্য করার জন্য নির্বাচন করুন"
 
 #: src/lintsel.py:24
-msgid "Open a TUI to toggle lint rule overrides for this project (.config/zfr/lint.options). Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
+#, fuzzy
+msgid "Open a TUI to toggle lint rule overrides for this project (.config/zfr/lint.options). Lists only rules that match this tree (plus any already overridden). Space=default/ignored, Y=always, N/-=ignored, ~=invert, Ctrl+S save, Ctrl+D save&quit, Ctrl+Q quit."
 msgstr "এই প্রকল্পের জন্য লিন্ট নিয়ম ওভাররাইড করতে একটি টিইউআই খুলুন (.config/zfr/lint.options)। স্থান=ডিফল্ট/উপেক্ষা করা, ওয়াই=সর্বদা, এন/-=উপেক্ষা করা, ~=invert, Ctrl+S সংরক্ষণ, Ctrl+D সংরক্ষণ করুন এবং প্রস্থান করুন, Ctrl+Q প্রস্থান করুন।"
 
-#: src/lintsel.py:153
+#: src/lintsel.py:180
 msgid "zfr-lintsel requires an interactive TTY"
 msgstr "zfr-lintsel একটি অন্তঃক্রিয় টিটিওয়াই প্রয়োজন"
 
@@ -2230,9 +2766,9 @@ msgstr "বিল্ডের পরে প্যাকেজ আপলোড �
 msgid "do not upload (skip dput / registry publish)"
 msgstr "আপলোড করবেন না (ছাড়ুন dput / রেজিস্ট্রি প্রকাশ করুন)"
 
-#: src/package.py:59 src/release/__init__.py:72
-msgid "dput upload host for .changes (debian)"
-msgstr ".changes-এর জন্য dput আপলোড হোস্ট (debian)"
+#: src/package.py:59
+msgid "deprecated: configure ~/.config/zfr/scripts/upload_deb instead"
+msgstr "অপ্রচলিত: পরিবর্তে ~/.config/zfr/scripts/upload_deb কনফিগার করুন"
 
 #: src/package.py:65
 msgid "skip Debian debuild"
@@ -2276,11 +2812,13 @@ msgid "print detected packaging kinds and exit"
 msgstr "সনাক্ত করা প্যাকেজিং প্রকারগুলি মুদ্রণ করুন এবং প্রস্থান করুন"
 
 #: src/publish.py:23
-msgid "release then publish to marketplaces (npm / VSIX)"
+#, fuzzy
+msgid "release then publish to marketplaces (npm / VSIX / PyPI)"
 msgstr "রিলিজ তারপর মার্কেটপ্লেসে প্রকাশ করুন (npm / VSIX)"
 
 #: src/publish.py:25
-msgid "Run the full zfr release pipeline, then publish to public marketplaces when defined for this project (currently npm and VSIX). Also available as the zfr-publish wrapper."
+#, fuzzy
+msgid "Run the full zfr release pipeline, then publish to public marketplaces when defined for this project (currently npm, VSIX, and PyPI). Also available as the zfr-publish wrapper."
 msgstr "পূর্ণ zfr রিলিজ পাইপলাইন চালান, তারপর এই প্রজেক্টের জন্য নির্ধারিত হলে প্রকাশ্য মার্কেটপ্লেসে প্রকাশ করুন (বর্তমানে npm এবং VSIX)। এটি zfr-publish র‍্যাপার হিসেবে ও উপলব্ধ।"
 
 #: src/release/__init__.py:25
@@ -2306,6 +2844,10 @@ msgstr "বিদ্যমান নির্মাণফল আবার ব্
 #: src/release/__init__.py:65
 msgid "Build unsigned packages"
 msgstr "স্বাক্ষরহীন প্যাকেজ তৈরি করো"
+
+#: src/release/__init__.py:72
+msgid "dput upload host for .changes (debian)"
+msgstr ".changes-এর জন্য dput আপলোড হোস্ট (debian)"
 
 #: src/release/__init__.py:78
 msgid "Build debian package with build4 (Docker)"
@@ -2407,497 +2949,6 @@ msgstr "packagedir/repodir/role stderr-এ দেখাও"
 #, python-format
 msgid "bool threshold 0-100 (default: %s)"
 msgstr "বুলিয়ান সীমা ০–১০০ (ডিফল্ট: %s)"
-
-#: src/std/ize_rules.py:11
-msgid "Convert Autotools/CMake with 2meson"
-msgstr "2meson দিয়ে Autotools/CMake রূপান্তর করুন"
-
-#: src/std/ize_rules.py:12
-msgid "Add missing language-template scaffold files"
-msgstr "অনুপস্থিত ভাষা-টেমপ্লেট কাঠামো ফাইল যোগ করুন"
-
-#: src/std/ize_rules.py:13
-msgid "Patch debian/control for zephyr style"
-msgstr "zephyr রীতিতে debian/control সংশোধন করুন"
-
-#: src/std/ize_rules.py:14
-msgid "Align debian/rules with Meson dh helper"
-msgstr "Meson dh সহায়কের সঙ্গে debian/rules মিলান"
-
-#: src/std/ize_rules.py:15
-msgid "Sync debian/docs with installed mans"
-msgstr "ইনস্টল করা man পৃষ্ঠার সঙ্গে debian/docs সমলয় করুন"
-
-#: src/std/ize_rules.py:16
-msgid "Ensure debian/changelog and VERSION file"
-msgstr "debian/changelog ও VERSION ফাইল নিশ্চিত করুন"
-
-#: src/std/ize_rules.py:17
-msgid "Refresh LICENSE, .githooks, .cursor/rules from shipped zfr copies"
-msgstr "সরবরাহ করা zfr অনুলিপি থেকে LICENSE, .githooks, .cursor/rules নবায়ন করুন"
-
-#: src/std/ize_rules.py:18
-msgid "Patch meson.build (version, license, docs, completion)"
-msgstr "meson.build সংশোধন করুন (সংস্করণ, লাইসেন্স, নথি, completion)"
-
-#: src/std/ize_rules.py:19
-msgid "Convert groff man pages to man/*.adoc"
-msgstr "groff .1 ম্যানুয়াল পাতাকে docs/*.adoc করো না"
-
-#: src/std/ize_rules.py:20
-msgid "Create AsciiDoc man page stubs"
-msgstr "asciidoctor ম্যান পাতা"
-
-#: src/std/ize_rules.py:21
-msgid "Add Meson asciidoctor man page targets"
-msgstr "asciidoctor ম্যান পাতা"
-
-#: src/std/ize_rules.py:22
-msgid "Add bash-completion stubs for command puffs"
-msgstr "command puff-এর জন্য bash-completion কাঠামো যোগ করুন"
-
-#: src/std/ize_rules.py:23
-msgid "Align packaging/rpm/Makefile and RPM spec with debian/Meson"
-msgstr "rpm/Makefile-এ সুবিধাজনক টার্গেট নেই"
-
-#: src/std/ize_rules.py:24
-msgid "Replace hardcoded versions/paths with @VERSION@/@PREFIX@ / config.h"
-msgstr "হার্ডকোড সংস্করণকে @VERSION@ / config.h করো না"
-
-#: src/std/ize_rules.py:25
-msgid "Meson build+install derived locale catalogs"
-msgstr "%d প্রাপ্ত স্থানীয় ফাইল(গুলি) নির্মাণ করা হবে"
-
-#: src/std/ize_rules.py:26
-msgid "Rewrite source .po catalogs without line wrapping"
-msgstr "gettext ক্যাটালগ লাইন বিভাজন ব্যবহার করা হবে: %s"
-
-#: src/std/ize_rules.py:27
-msgid "Bump patch version and git commit (--commit)"
-msgstr "প্যাচ সংস্করণ বাড়িয়ে git commit করুন (--commit)"
-
-#: src/std/ize_rules.py:28
-msgid "Ensure LINGUAS + .po for lint l10n level"
-msgstr "lint l10n স্তরের জন্য LINGUAS ও .po নিশ্চিত করুন"
-
-#: src/std/ize_rules.py:32
-msgid "Do not scaffold man/<locale>/*.adoc (missing man translations are lint-only)"
-msgstr "man/<locale>/*.adoc তৈরি করবেন না (অনুপস্থিত man অনুবাদ শুধু lint)"
-
-#: src/std/ize_rules.py:34
-msgid "Remove project-local rpmbuild/ leftover tree"
-msgstr "অবশিষ্ট প্রকল্প-স্থানীয় rpmbuild/ গাছ সরান"
-
-#: src/std/ize_rules.py:38
-msgid "C-family bas i18n/logger/LOCALEDIR and gettext spacing"
-msgstr "C-family bas i18n/logger/LOCALEDIR ও gettext ফাঁক"
-
-#: src/std/ize_rules.py:43
-msgid "Externalize posync run_target to scripts/posync.sh"
-msgstr "posync বাইরের হিসেবে প্রকাশিত হয়েছে scripts/posync.sh"
-
-#: src/std/ize_rules.py:48
-msgid "Move build/deploy/maintenance scripts under scripts/"
-msgstr "scripts/ (অথবা কোনোটি নয়) এর অধীনে নির্মাণ/প্রদায়ন/রক্ষণাবেক্ষণ স্ক্রিপ্ট"
-
-#: src/std/lint_rules.py:12
-msgid "Source file length; extract to package subdirectory"
-msgstr "উৎস ফাইলের দৈর্ঘ্য; প্যাকেজের উপ-ডিরেক্টরিতে আলাদা করুন"
-
-#: src/std/lint_rules.py:13
-msgid "No oversized source files"
-msgstr "অতিরিক্ত বড় উৎস ফাইল নেই"
-
-#: src/std/lint_rules.py:14
-msgid "Required layout file present or missing"
-msgstr "প্রয়োজনীয় বিন্যাস ফাইল উপস্থিত বা অনুপস্থিত"
-
-#: src/std/lint_rules.py:15
-msgid "AsciiDoc man page sources under man/"
-msgstr "AsciiDoc ম্যান উৎস: %s"
-
-#: src/std/lint_rules.py:16
-msgid "Bash completion script at project root"
-msgstr "প্রকল্পের মূলতে কোনো *.bash bash-completion স্ক্রিপ্ট নেই"
-
-#: src/std/lint_rules.py:17
-msgid "VERSION file synced with changelog"
-msgstr "VERSION চেঞ্জলগ %s-এর সাথে মিলেছে"
-
-#: src/std/lint_rules.py:18
-msgid "Git pre-commit hook syncs VERSION"
-msgstr "Git pre-commit হুক VERSION সমলয় করে"
-
-#: src/std/lint_rules.py:19
-msgid "debian/control Build-Depends entry"
-msgstr "debian/control-এর Build-Depends এন্ট্রি"
-
-#: src/std/lint_rules.py:20
-msgid "debhelper-compat in Build-Depends"
-msgstr "debhelper-compat উপস্থিত"
-
-#: src/std/lint_rules.py:21
-msgid "debian/control Architecture field"
-msgstr "debian/control-এর Architecture ক্ষেত্র"
-
-#: src/std/lint_rules.py:22
-msgid "ELF binary vs Architecture: all"
-msgstr "Architecture: all"
-
-#: src/std/lint_rules.py:23
-msgid "debian/control Homepage field"
-msgstr "debian/control-এর Homepage ক্ষেত্র"
-
-#: src/std/lint_rules.py:24
-msgid "debian/rules uses dh meson debian/build"
-msgstr "dh meson debian/build ব্যবহার করছে"
-
-#: src/std/lint_rules.py:25
-msgid "debian/copyright mentions AGPL"
-msgstr "কপিরাইটে AGPL উল্লেখ আছে"
-
-#: src/std/lint_rules.py:26
-msgid "debian/source/format native 3.0"
-msgstr "debian/source/format যোগ করুন (সাধারণত '3.0 (native)')।"
-
-#: src/std/lint_rules.py:27
-msgid "VERSION matches debian/changelog"
-msgstr "VERSION চেঞ্জলগ %s-এর সাথে মিলেছে"
-
-#: src/std/lint_rules.py:28
-msgid "bash package Depends includes bash-shlib"
-msgstr "Depends-এ bash-shlib আছে"
-
-#: src/std/lint_rules.py:29
-msgid "meson.build project() call"
-msgstr "meson.build-এ project() কল নেই"
-
-#: src/std/lint_rules.py:30
-msgid "meson license AGPL-3.0-or-later"
-msgstr "meson লাইসেন্স AGPL-3.0-or-later নয়"
-
-#: src/std/lint_rules.py:31
-msgid "meson project_author/email/year"
-msgstr "meson প্রকল্পের নাম=%s"
-
-#: src/std/lint_rules.py:32
-msgid "Meson version from zfr version"
-msgstr "সংস্করণ `zfr version` ব্যবহার করে"
-
-#: src/std/lint_rules.py:33
-msgid "Meson 0.0.0 version fallback"
-msgstr "Meson 0.0.0 বিকল্প সংস্করণ"
-
-#: src/std/lint_rules.py:34
-msgid "Meson invokes asciidoctor for man pages"
-msgstr "asciidoctor ম্যান পাতা"
-
-#: src/std/lint_rules.py:35
-msgid "Meson run_target look DESTDIR preview"
-msgstr "run_target('look') DESTDIR পূর্বরূপ নেই"
-
-#: src/std/lint_rules.py:36
-msgid "Meson installs bash-completion"
-msgstr "bash-completion ইনস্টল করে"
-
-#: src/std/lint_rules.py:37
-msgid "Optional packaging/rpm/*.spec next to debian/"
-msgstr "rpm/*.spec নেই (ঐচ্ছিক, কিন্তু zephyr শৈলী debian/-এর পাশে RPM রাখে)"
-
-#: src/std/lint_rules.py:38
-msgid "packaging/rpm/Makefile uses project-local rpmbuild"
-msgstr "packaging/rpm/Makefile TOPDIR ব্যবহৃত %_topdir / $HOME/rpmbuild"
-
-#: src/std/lint_rules.py:39
-msgid "packaging/rpm/Makefile TOPDIR uses %_topdir"
-msgstr "packaging/rpm/Makefile TOPDIR ব্যবহৃত %_topdir / $HOME/rpmbuild"
-
-#: src/std/lint_rules.py:40
-msgid "packaging/rpm/Makefile clean removes entire TOPDIR"
-msgstr "rpm/Makefile-এ সুবিধাজনক টার্গেট নেই"
-
-#: src/std/lint_rules.py:41
-msgid "Project-local rpmbuild/ directory"
-msgstr "প্রকল্প-স্থানীয় rpmbuild/ ডিরেক্টরি"
-
-#: src/std/lint_rules.py:42
-msgid "RPM spec Version from zfr version"
-msgstr "spec-এর Version গতিশীল %{version}"
-
-#: src/std/lint_rules.py:43
-msgid "RPM spec License AGPL-3.0-or-later"
-msgstr "spec-এর License AGPL-3.0-or-later নয়"
-
-#: src/std/lint_rules.py:44
-msgid "RPM spec URL matches debian Homepage"
-msgstr "spec URL=%(url)r != debian Homepage=%(homepage)r"
-
-#: src/std/lint_rules.py:45
-msgid "RPM spec Summary matches debian Description"
-msgstr "spec-এর Summary debian Description-এর প্রথম লাইনের সাথে মেলে না"
-
-#: src/std/lint_rules.py:46
-msgid "RPM spec builds with Meson not autotools"
-msgstr "spec Meson ব্যবহার করে (autotools নয়)"
-
-#: src/std/lint_rules.py:47
-msgid "packaging/rpm/Makefile calls zfr version"
-msgstr "rpm/Makefile `zfr version` ডাকে না"
-
-#: src/std/lint_rules.py:48
-msgid "packaging/rpm/Makefile convenience targets"
-msgstr "rpm/Makefile-এ সুবিধাজনক টার্গেট নেই"
-
-#: src/std/lint_rules.py:49
-msgid "bash RPM spec Requires bash-shlib"
-msgstr "bash RPM spec-এর Requires-এ bash-shlib"
-
-#: src/std/lint_rules.py:50
-msgid "RPM Requires without Debian substvars"
-msgstr "Debian substvars ছাড়া RPM Requires"
-
-#: src/std/lint_rules.py:51
-msgid "noarch RPM with Meson executable()"
-msgstr "Architecture: %s (বাশ + Meson executable)"
-
-#: src/std/lint_rules.py:52
-#, python-brace-format
-msgid "debug_package %{nil} on ELF package"
-msgstr "ELF প্যাকেজের জন্য %global debug_package %{nil} ফেলুন।"
-
-#: src/std/lint_rules.py:53
-msgid "Script-only RPM needs BuildArch: noarch"
-msgstr "শুধু স্ক্রিপ্টের RPM-এ BuildArch: noarch প্রয়োজন"
-
-#: src/std/lint_rules.py:54
-#, python-format
-msgid "RPM %files lists template puff placeholder"
-msgstr "RPM %files এখনো টেমপ্লেট জুফ {}"
-
-#: src/std/lint_rules.py:55
-#, python-format
-msgid "RPM %files covers gettext .mo catalogs"
-msgstr "%files gettext .mo ক্যাটালগ Meson ইনস্টল করা হয়"
-
-#: src/std/lint_rules.py:56
-#, python-format
-msgid "RPM %files covers locale man pages"
-msgstr "%files লোকেইল man পৃষ্ঠা Meson ইনস্টল করা হয়"
-
-#: src/std/lint_rules.py:57
-#, python-format
-msgid "RPM %files covers datadir/setup scripts"
-msgstr "%files datadir/setup স্ক্রিপ্ট Meson ইনস্টল করা হচ্ছে"
-
-#: src/std/lint_rules.py:58
-#, python-format
-msgid "RPM %files covers Meson install paths"
-msgstr "%filesকভারMesonইনস্টল সেট ({}এন্ট্রি)"
-
-#: src/std/lint_rules.py:59
-#, python-format
-msgid "RPM %files spurious package data path"
-msgstr "RPM %files-এ অপ্রয়োজনীয় প্যাকেজ ডেটা পথ"
-
-#: src/std/lint_rules.py:60
-msgid "RPM completion basename matches Meson"
-msgstr "RPM completion-এর মূল নাম Meson-এর সঙ্গে মেলে"
-
-#: src/std/lint_rules.py:61
-msgid "Configured l10n coverage level"
-msgstr "কনফিগার করা l10n কভারেজ স্তর"
-
-#: src/std/lint_rules.py:62
-msgid "Optional po/ gettext directory"
-msgstr "tests/ ডিরেক্টরি নেই"
-
-#: src/std/lint_rules.py:63
-msgid "po/LINGUAS present when po/ exists"
-msgstr "po/ থাকলে po/LINGUAS উপস্থিত"
-
-#: src/std/lint_rules.py:64
-msgid "LINGUAS covers required locales"
-msgstr "po/LINGUAS %s লোকেল সেট কভার করে"
-
-#: src/std/lint_rules.py:65
-msgid "LINGUAS entries have matching .po files"
-msgstr "LINGUAS এন্ট্রির সঙ্গে মেলা .po ফাইল"
-
-#: src/std/lint_rules.py:66
-msgid "Whole-document man translations for level"
-msgstr "%s-এর পূর্ণ নথি man অনুবাদ আছে"
-
-#: src/std/lint_rules.py:67
-msgid "Translated man still has English Name line"
-msgstr "man অনুবাদে এখনও ইংরেজি Name লাইন আছে: %s"
-
-#: src/std/lint_rules.py:68
-msgid "Directory name matches packaging identity"
-msgstr "ডিরেক্টরির নাম প্যাকেজ পরিচয়ের সঙ্গে মেলে"
-
-#: src/std/lint_rules.py:69
-msgid "meson project name"
-msgstr "meson প্রকল্পের নাম=%s"
-
-#: src/std/lint_rules.py:70
-msgid "debian Source matches meson project name"
-msgstr "debian Source=%(source)r != meson প্রকল্প=%(meson)r"
-
-#: src/std/lint_rules.py:71
-msgid "debian Source field"
-msgstr "Debian Source ক্ষেত্র"
-
-#: src/std/lint_rules.py:72
-msgid "RPM spec Name matches package name"
-msgstr "RPM spec Name প্যাকেজ নামের সঙ্গে মেলে"
-
-#: src/std/lint_rules.py:73
-msgid "Legacy example shared module name"
-msgstr "পুরোনো উদাহরণ shared module-এর নাম"
-
-#: src/std/lint_rules.py:74
-msgid "Template-only shared example module"
-msgstr "শুধু টেমপ্লেটে থাকা shared example module"
-
-#: src/std/lint_rules.py:75
-msgid "Bash src/*.in scripts"
-msgstr "src/*.in স্ক্রিপ্ট নেই"
-
-#: src/std/lint_rules.py:76
-msgid "tests/ directory for C/C++ templates"
-msgstr "C/C++ টেমপ্লেটের tests/ ডিরেক্টরি"
-
-#: src/std/lint_rules.py:77
-msgid "COBOL tests/ directory"
-msgstr "tests/ ডিরেক্টরি নেই"
-
-#: src/std/lint_rules.py:78
-msgid "Fortran tests/ directory"
-msgstr "tests/ ডিরেক্টরি নেই"
-
-#: src/std/lint_rules.py:79
-msgid "Pascal tests/ directory"
-msgstr "tests/ ডিরেক্টরি নেই"
-
-#: src/std/lint_rules.py:80
-msgid "D tests/ directory"
-msgstr "tests/ ডিরেক্টরি নেই"
-
-#: src/std/lint_rules.py:81
-msgid "Kotlin tests/ directory"
-msgstr "tests/ ডিরেক্টরি নেই"
-
-#: src/std/lint_rules.py:82
-msgid "Nim tests/ directory"
-msgstr "tests/ ডিরেক্টরি নেই"
-
-#: src/std/lint_rules.py:83
-msgid "Lua tests/ directory"
-msgstr "tests/ ডিরেক্টরি নেই"
-
-#: src/std/lint_rules.py:84
-msgid "Python tests/ directory"
-msgstr "tests/ ডিরেক্টরি নেই"
-
-#: src/std/lint_rules.py:85
-msgid "Zig build.zig present"
-msgstr "build.zig অনুপস্থিত"
-
-#: src/std/lint_rules.py:86
-msgid "Rust Cargo.toml present"
-msgstr "run_target look উপস্থিত"
-
-#: src/std/lint_rules.py:87
-msgid "Go go.mod present"
-msgstr "রুট .gitignore উপস্থিত"
-
-#: src/std/lint_rules.py:88
-msgid "Template puff tokens expected in meta/template"
-msgstr "meta/template-এ প্রত্যাশিত puff টেমপ্লেট টোকেন"
-
-#: src/std/lint_rules.py:89
-msgid "No leftover zephyr/some_puff1 tokens in apps"
-msgstr "কোনো অবশিষ্ট zephyr/some_puff1 টোকেন নেই"
-
-#: src/std/lint_rules.py:90
-msgid "Language template structural files present"
-msgstr "ভাষা-টেমপ্লেট প্রত্যাশা"
-
-#: src/std/lint_rules.py:91
-msgid "README still has template placeholder banner"
-msgstr "%s-এ এখনও টেমপ্লেটের স্থানধারক ব্যানার আছে"
-
-#: src/std/lint_rules.py:92
-msgid "README has no template banner"
-msgstr "%s-এ টেমপ্লেট ব্যানার নেই"
-
-#: src/std/lint_rules.py:96
-msgid "gettext .po catalogs use --no-wrap (no line wrapping)"
-msgstr "gettext ক্যাটালগ ব্যবহার করা হবে --no-wrap (লাইন বিভাজন নেই)"
-
-#: src/std/lint_rules.py:103
-msgid "Root and component .gitignore coverage (node_modules/, dist/, backend/src/generated/, …)"
-msgstr "root .gitignore node_modules/ ও dist/ কোরফ করা হয়"
-
-#: src/std/lint_rules.py:109
-msgid "At most one foreach puff man-page loop in meson.build"
-msgstr "প্রতিটি পিফ মান লুপের একক"
-
-#: src/std/lint_rules.py:116
-msgid "C-family main uses bas i18n.h/env.h, self_exe, init_i18n(LOCALEDIR)"
-msgstr "C-family main bas i18n.h/env.h, self_exe, init_i18n(LOCALEDIR) ব্যবহার করে"
-
-#: src/std/lint_rules.py:123
-msgid "C-family sources define_logger() via bas/log/deflog.h"
-msgstr "define_logger() #include <bas/log/deflog.h> বিনা"
-
-#: src/std/lint_rules.py:130
-msgid "meson config.h defines LOCALEDIR for init_i18n"
-msgstr "meson config.h init_i18n-এর জন্য LOCALEDIR নির্ধারণ করে"
-
-#: src/std/lint_rules.py:137
-msgid "gettext _() strings must not have leading/trailing spaces"
-msgstr "gettext () পংক্তির leading/trailing স্পেস উপস্থিত নেই (__)"
-
-#: src/std/lint_rules.py:144
-msgid "gettext .po completion (msgid-copy counts as untranslated; ≤20% ≈ missing)"
-msgstr "gettext .po সম্পূর্ণতা (msgid অনুলিপি অনূদিত নয়; ≤20% অনুপস্থিত ধরা হয়)"
-
-#: src/std/lint_rules.py:150
-msgid "Hardcoded FHS install paths in sources (use @DATADIR@ / configure_file)"
-msgstr "উৎসে স্থির FHS ইনস্টল পথ (@DATADIR@ / configure_file ব্যবহার করুন)"
-
-#: src/std/lint_rules.py:157
-msgid "Hardcoded project version in sources (use @VERSION@ / PROJECT_VERSION)"
-msgstr "উৎসে স্থির প্রকল্প সংস্করণ (@VERSION@ / PROJECT_VERSION ব্যবহার করুন)"
-
-#: src/std/lint_rules.py:164
-msgid "No hardcoded install paths or project version strings"
-msgstr "সোর্সে কোনো হার্ডকোড করা ইনস্টল পাথ বা প্রকল্পের সংস্করণের স্ট্রিং নেই"
-
-#: src/std/lint_rules.py:170
-msgid "gettext .po empty msgstr or omitted msgid-copy (keep-English field literals exempt)"
-msgstr "gettext .po-তে ফাঁকা msgstr বা বাদ দেওয়া msgid অনুলিপি (ইংরেজি ক্ষেত্র বাদ)"
-
-#: src/std/lint_rules.py:176
-msgid "Project version substituted by Meson config and used in at least one source"
-msgstr "Meson কনফিগে প্রতিস্থাপিত ও অন্তত একটি উৎসে ব্যবহৃত প্রকল্প সংস্করণ"
-
-#: src/std/lint_rules.py:188
-msgid "posync run_target is externalized as scripts/posync.sh"
-msgstr "posync বাইরের হিসেবে প্রকাশিত হয়েছে scripts/posync.sh"
-
-#: src/std/lint_rules.py:199
-msgid "Build/deploy/maintenance scripts live under scripts/"
-msgstr "scripts/ (অথবা কোনোটি নয়) এর অধীনে নির্মাণ/প্রদায়ন/রক্ষণাবেক্ষণ স্ক্রিপ্ট"
-
-#: src/std/lint_rules.py:211
-msgid "debian/control extended Description present"
-msgstr "প্রসারণ করা Description উপস্থিত"
-
-#: src/std/lint_rules.py:218
-msgid "debian/control Priority field"
-msgstr "debian/control-এর Priority ক্ষেত্র"
 
 #: src/terminal.py:75
 msgid "enable AI-oriented hints (default for AI terminals and non-interactive stdout)"

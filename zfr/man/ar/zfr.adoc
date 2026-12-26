@@ -154,6 +154,52 @@ zfr add myapp another_app
   وإصلاح ملموس. الطرفيات التفاعلية تستخدم ألوان CSR ما لم يُضبط
   *NO_COLOR*.
 
+*issues*::
+  يستعلم عن issues المشروع الحالي (يصعد من cwd نحو الآباء). الافتراضي
+  مخزن SQLite عند *.config/zfr/issues.sqlite* في جذر المستودع.
+  لا تُدمَج issues GitHub إلا بعد *issues pull* (من GitHub إلى SQLite)
+  أو *issues push* (من SQLite إلى GitHub).
+  *-r* / *--repo* يختار issues GitHub لمشروع آخر (*zephyr* أو *owner/name*).
+  الافتراضي سرد issues ذات الحالة *open*. وسيط رقمي (*#* اختياري) يعرض
+  issue واحدة مع النص والتعليقات. الكلمات المتبقية تبحث في العناوين والنصوص.
+  يمكن أن تكون الكلمة الأولى *list* / *query* / *search* / *view* / *show*.
+  *issues report* يسجّل issue محلية.
+  *zfr report* هو *issues --repo zephyr report*.
+  *issues close N* يعلّم issue *N* كمعالَجة (كلمات تعليق اختيارية).
+  *issues comment N* يضيف تعليقاً. *issues pending* يسرد issues المفتوحة
+  ويخرج بـ *1* ما دام بقي منها شيء. يتطلب release معالجة issues المحلية؛
+  ويتطلب publish أيضاً معالجة issues GitHub. *--state* هو *open* أو *closed* أو
+  *all* (الافتراضي *open*). *-L* / *--limit* يحد القائمة (الافتراضي *30*).
+  *-l* / *--label* يصفّي (قابل للتكرار). *--json* يطبع سجلات منظّمة
+  للسكربتات وأدوات الذكاء الاصطناعي. إذا لم يكن stdout طرفية TTY فالقائمة
+  مفصولة بعلامات جدولة (*number*، *state*، *title*، *labels*).
+  *-q* / *--quiet* يحذف تلميح الذكاء الاصطناعي. وأيضاً *zfr-issues*.
+
+*report*::
+  يسجّل issue في مشروع zephyr. اختصار لـ
+  *zfr issues --repo zephyr report*. العنوان من *-t* / *--title* أو الوسائط المتبقية.
+  النص من *-b* / *--body* أو *--body-file* (*-* لـ stdin) أو stdin عندما
+  لا يكون stdin طرفية TTY (حتى يتمكن وكلاء الذكاء الاصطناعي من تمرير النص).
+  استخدمه لتقارير متعلقة بـ zephyr مثل سكربتات CI واقتراحات قواعد lint/ize.
+  *-l* / *--label* يضيف تسميات (قابل للتكرار). *-n* / *--dry-run* يطبع
+  الـ issue دون إنشائها. *--json* يطبع السجل المُنشأ. وأيضاً *zfr-report*.
+
+*ci*::
+  يجلب تشغيلات GitHub Actions وبيانات المهام وسجلات الفشل إلى
+  *.config/zfr/ci/* في جذر المستودع. الافتراضي: الجلب (ما لم يُستخدم
+  *--no-fetch* أو *ZFR_CI_NO_FETCH*) ثم طباعة الحالة.
+  *fetch* ينزّل التشغيلات الأخيرة. *status* يعرض المخزن.
+  *errors* يطبع المقتطفات المحفوظة. *check* يصنّف الإخفاقات:
+  أخطاء سكربتات/workflow المشتركة للـ CI (YAML الخاص بـ Actions و
+  *scripts/ci* المنسوخة من القالب) مع نجاح *zfr build* محلياً تُبلَّغ
+  عبر *zfr report* إلى zephyr. *pending* يخرج بالحالة *1* ما دامت
+  إخفاقات CI غير معالجة. *close RUN* يعلّم إخفاقاً محلياً للمشروع
+  كمعالَج. عالج أخطاء CI السابقة قبل الإصدار التالي
+  (انظر *.cursor/rules/ci-errors.mdc*).
+  *-L* / *--limit* يحد عدد التشغيلات المجلوبة (الافتراضي *8*).
+  *--json* يطبع سجلات منظّمة. *-q* / *--quiet* يحذف تلميح الذكاء الاصطناعي.
+  وأيضاً *zfr-ci*.
+
 *shape*::
   يطبع درجة *zephyr shape* من 0–100 لـ *packagedir* الحالي (مدى
   تطابق الشجرة مع أسلوب تعبئة zephyr). في monorepo قد يختلف
@@ -378,7 +424,7 @@ zfr add myapp another_app
 *unittest* لـ CLI. *meson test* (مجلد البناء */build*) يكتشف
 *tests/test_*.py*. الاختبارات تنشئ مشاريع مثال مؤقتة وتمرّ على
 كل أمر فرعي (*create*, *add*, *remove*, *rename*, *about*,
-*version*, *lint*, *shape*, *dist*, *ize*, *release*, *detect*,
+*version*, *lint*, *issues*, *report*, *shape*, *dist*, *ize*, *release*, *detect*,
 *help*)، غلافات *zfr-**، تسجيل ثقة اللغة، فهارس gettext،
 والأدلة *man/<lang>/zfr.adoc* لكل locale. بدون Meson، اضبط
 *ZFR_PKGDATADIR* على جذر checkout لـ zephyr (الأب لـ *zfr/*) و

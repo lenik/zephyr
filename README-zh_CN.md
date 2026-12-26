@@ -30,8 +30,8 @@ sudo ninja -C /build install
 | 路径 | 用途 |
 |------|------|
 | `/usr/share/zephyr/<lang>/` | 语言模板目录 |
-| `/usr/bin/zfr` | 主命令（`create`、`rename`、`add`、`remove`、`about`、`version`、`lint`、`shape`、`dist`、`ize`、`release`、`detect`） |
-| `/usr/bin/zfr-{create,rename,add,remove,about,version,lint,shape,dist,ize,release}` | 薄封装 |
+| `/usr/bin/zfr` | 主命令（`create`、`rename`、`add`、`remove`、`about`、`version`、`lint`、`issues`、`report`、`shape`、`dist`、`ize`、`release`、`detect`） |
+| `/usr/bin/zfr-{create,rename,add,remove,about,version,lint,issues,report,shape,dist,ize,release}` | 薄封装 |
 | `man 1 zfr` | 手册页（本地化页面在 `share/man/<locale>/man1/`） |
 
 支持的语言包括：**bash**、**c**、**clib**、**cpp**、**cpplib**、**csharp**、**erlang**、
@@ -68,6 +68,21 @@ zfr create -l c widgets hello world
 （git 根目录用 `meson dist`，否则只打包当前工程），供 `packaging/rpm/Makefile` 与
 `ninja srcdist` 复用。`zfr ize` 把已有工程升级到当前 zephyr 风格（补
 debian/packaging、Meson 目标、AsciiDoc 手册、Meson 版本替换）。
+`zfr issues` 查询当前工程的 SQLite issue 库（`.config/zfr/issues.sqlite`；
+`--json` 供 AI 工具使用）。`-r` / `--repo` 指定其他工程的 GitHub issue
+（`zephyr` 或 `owner/name`）。除非执行 `zfr issues pull` 或
+`zfr issues push`，否则不会把 GitHub issue 合并进本地库。
+`zfr issues report` 在当前工程提交本地 issue。`zfr report` 等同于
+`zfr issues --repo zephyr report`（CI 脚本、lint/ize 规则建议等
+zephyr 相关问题报到 zephyr）。标题来自 `-t` 或参数；正文来自 `-b`、
+`--body-file` 或 stdin。`zfr issues close N` 把 issue 标为已处理；
+`zfr issues pending` 在仍有本地未关闭 issue 时以状态 1 退出。
+发布（release）须处理完本地 issue；publish 还须处理完 GitHub issue。
+`zfr ci` 把 GitHub Actions 的运行记录、作业元数据和失败日志存到
+`.config/zfr/ci/`。`zfr ci check` 处理上次 CI 错误：若失败来自公共
+workflow / 模板复制的 `scripts/ci`，且本地 `zfr build` 无错误，则用
+`zfr report` 报到 zephyr。`zfr ci pending` 在仍有未处理 CI 失败时以
+状态 1 退出；下次发布前须处理完毕。
 
 ## 测试
 

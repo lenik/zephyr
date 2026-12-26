@@ -1,0 +1,40 @@
+---
+description: Handle previous GitHub Actions CI errors before the next release
+alwaysApply: true
+---
+
+# Previous CI errors
+
+Zephyr projects created with `zfr create` share GitHub Actions workflows and
+`scripts/ci` from the template. Before the next **version.mdc** Release, handle
+failures from the previous CI run.
+
+`zfr ci fetch` stores workflow runs, job metadata, and failed logs under
+`.config/zfr/ci/` (repo root). `zfr ci errors` prints the stored excerpts.
+`zfr ci pending` exits 1 while unhandled failures remain.
+
+Local issues live in `.config/zfr/issues.sqlite`. `zfr issues` manages that
+store; GitHub issues stay separate until `zfr issues pull` / `push`.
+`zfr report` files zephyr-related issues (CI scripts, lint/ize rule
+suggestions) on zephyr.
+
+## Before Release
+
+Do **not** start the **version.mdc** Release steps (`zfr lint -w`, `[release]`,
+`zfr publish -f`) until previous CI errors and local issues are handled:
+
+1. Run `zfr issues pending`. Process every open local issue, then
+   `zfr issues close N`, until it exits 0.
+2. Run `zfr ci check` (fetches Actions logs unless `--no-fetch`).
+3. If `zfr ci pending` fails:
+   - **Project-local** failures: fix the tree, then `zfr ci close RUN`.
+   - **Common CI** failures (GitHub Actions workflow, `scripts/ci`, other
+     files copied from the zephyr template) **and** local `zfr build` has no
+     error: `zfr ci check` files the issue with `zfr report` against zephyr.
+4. Repeat until `zfr issues pending` and `zfr ci pending` both exit 0.
+5. **Publish** also requires GitHub issues processed
+   (`zfr issues -r owner/name pending`).
+6. Only then follow **version.mdc** Release. Do not bump the version.
+
+No previous Actions runs: `zfr ci pending` succeeds. Do not release while
+unhandled CI failures or open local issues remain.

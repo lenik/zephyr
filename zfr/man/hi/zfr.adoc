@@ -162,6 +162,54 @@ zephyr आकार वाला पैकेज वृक्ष है (उद�
   के लिए: प्रत्येक finding में code, path और ठोस fix। इंटरैक्टिव
   टर्मिनल *NO_COLOR* न हो तो CSR रंग।
 
+*issues*::
+  वर्तमान परियोजना के issue पूछता है (cwd से पितरों की ओर चलता है)।
+  डिफ़ॉल्ट रिपॉज़िटरी मूल का SQLite *.config/zfr/issues.sqlite* है।
+  GitHub issue तब तक नहीं मिलाए जाते जब तक आप *issues pull* (GitHub से
+  SQLite) या *issues push* (SQLite से GitHub) न चलाएँ।
+  *-r* / *--repo* किसी अन्य परियोजना के GitHub issue चुनता है
+  (*zephyr* या *owner/name*)।
+  डिफ़ॉल्ट: *open* issue सूचीबद्ध करता है। संख्यात्मक तर्क (वैकल्पिक *#*)
+  एक issue को मुख्य भाग और टिप्पणियों सहित दिखाता है। शेष शब्द शीर्षक और
+  मुख्य भाग खोजते हैं। पहला शब्द *list* / *query* / *search* / *view* /
+  *show* हो सकता है। *issues report* स्थानीय issue दर्ज करता है।
+  *zfr report* *issues --repo zephyr report* है। *issues close N* issue *N* को संसाधित चिह्नित करता है (वैकल्पिक
+  टिप्पणी शब्द)। *issues comment N* टिप्पणी जोड़ता है। *issues pending*
+  खुले issue सूचीबद्ध करता है और जब तक कोई शेष हो *1* से बाहर निकलता है।
+  release स्थानीय issue संसाधित माँगता है; publish GitHub issue भी।
+  *--state* *open*, *closed* या *all* है (डिफ़ॉल्ट *open*)।
+  *-L* / *--limit* सूची सीमित करता है (डिफ़ॉल्ट *30*)।
+  *-l* / *--label* फ़िल्टर करता है (दोहराया जा सकता है)। *--json*
+  स्क्रिप्ट और AI उपकरणों के लिए संरचित रिकॉर्ड छापता है। यदि stdout TTY
+  नहीं है तो सूची टैब से अलग होती है (*number*, *state*, *title*,
+  *labels*)। *-q* / *--quiet* AI संकेत छोड़ता है। *zfr-issues* भी।
+
+*report*::
+  zephyr परियोजना पर issue दर्ज करता है।
+  *zfr issues --repo zephyr report* का शॉर्टकट। शीर्षक *-t* / *--title* या शेष तर्कों
+  से। मुख्य भाग *-b* / *--body*, *--body-file* (stdin के लिए *-*) या
+  stdin जब stdin TTY नहीं है (ताकि AI एजेंट मुख्य भाग पाइप कर सकें)।
+  CI स्क्रिप्ट और lint/ize नियम सुझाव जैसी zephyr-संबंधित रिपोर्ट के लिए उपयोग करें।
+  *-l* / *--label* लेबल जोड़ता है (दोहराया जा सकता है)।
+  *-n* / *--dry-run* बनाए बिना issue छापता है। *--json* बनाया गया
+  रिकॉर्ड छापता है। *zfr-report* भी।
+
+*ci*::
+  GitHub Actions वर्कफ़्लो रन, जॉब मेटाडेटा और विफल लॉग को रिपॉज़िटरी
+  जड़ के *.config/zfr/ci/* में लाता है। डिफ़ॉल्ट: लाना (*--no-fetch* या
+  *ZFR_CI_NO_FETCH* को छोड़कर) और स्थिति छापना। *fetch* हाल के रन
+  डाउनलोड करता है। *status* संग्रह दिखाता है। *errors* सहेजे अंश छापता
+  है। *check* विफलताओं को वर्गीकृत करता है: साझा CI स्क्रिप्ट/वर्कफ़्लो
+  त्रुटियाँ (टेम्पलेट से कॉपी YAML और *scripts/ci*) और साफ़ स्थानीय
+  *zfr build* होने पर *zfr report* से zephyr को भेजी जाती हैं।
+  *pending* तब तक *1* से बाहर निकलता है जब तक बिना निपटाई CI विफलताएँ
+  रहती हैं। *close RUN* परियोजना-स्थानीय विफलता को निपटाया चिह्नित
+  करता है। अगली रिलीज़ से पहले पिछली CI त्रुटियाँ निपटाएँ
+  (*.cursor/rules/ci-errors.mdc* देखें)।
+  *-L* / *--limit* लाए गए रन सीमित करता है (डिफ़ॉल्ट *8*)।
+  *--json* संरचित रिकॉर्ड छापता है। *-q* / *--quiet* AI संकेत छोड़ता है।
+  *zfr-ci* भी।
+
 *shape*::
   वर्तमान *packagedir* के लिए 0–100 *zephyr shape* स्कोर प्रिंट
   करता है (वृक्ष zephyr पैकेजिंग शैली से कितना मेल खाता)। monorepo
@@ -385,7 +433,7 @@ zephyr आकार वाला पैकेज वृक्ष है (उद�
 कवरेज वाला *tests/* है। *meson test* (build */build*)
 *tests/test_*.py* खोजता है। tests अस्थायी उदाहरण परियोजनाएँ बनाकर
 प्रत्येक उप-आदेश (*create*, *add*, *remove*, *rename*, *about*,
-*version*, *lint*, *shape*, *dist*, *ize*, *release*, *detect*,
+*version*, *lint*, *issues*, *report*, *shape*, *dist*, *ize*, *release*, *detect*,
 *help*), *zfr-** wrappers, भाषा confidence scoring, gettext
 catalogs, और प्रति-locale *man/<lang>/zfr.adoc* manuals चलाते हैं।
 Meson के बिना *ZFR_PKGDATADIR* zephyr checkout मूल (*zfr/* के

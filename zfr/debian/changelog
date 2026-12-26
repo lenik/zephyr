@@ -1,3 +1,29 @@
+zephyr (2.10.2) testing; urgency=medium
+
+  * zfr issues: query the current project's SQLite store
+    (.config/zfr/issues.sqlite; list/search/view, --json for AI).
+    -r/--repo selects another project's GitHub issues (zephyr or
+    owner/name). GitHub issues are not merged unless zfr issues pull
+    or zfr issues push. zfr issues report files a local issue;
+    zfr report is zfr issues --repo zephyr report. zfr issues close
+    marks an issue processed; zfr issues pending exits 1 while any
+    local open issue remains.
+  * release: process local issues before version.mdc Release.
+    publish also requires GitHub issues processed.
+  * zfr report / zfr ci check: zephyr-related reports (CI scripts,
+    lint/ize rule suggestions, common CI failures with a clean local
+    build) are filed on zephyr.
+  * zfr ci: fetch GitHub Actions runs, job metadata, and failed logs
+    into .config/zfr/ci/; check/pending/close handle previous CI errors
+    before the next release.
+  * create/ize: ship .cursor/rules/ci-errors.mdc so zephyr projects
+    handle previous CI errors and local issues before Release.
+  * CI: Debian i386 containers retry apt after DNS failures (qemu
+    often cannot use Docker embedded DNS); require build-essential
+    indexes before treating apt-get update as success.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sat, 26 Dec 2026 10:57:42 +0800
+
 zephyr (2.10.1) testing; urgency=medium
 
   * package/upload: scope .changes and RPM discovery to debian/control

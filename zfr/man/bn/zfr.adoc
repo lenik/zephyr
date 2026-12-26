@@ -149,6 +149,55 @@ zfr add myapp another_app
   প্রতিটি অনুসন্ধানে কোড, পথ ও স্পষ্ট সারাই থাকে।
   ইন্টারঅ্যাকটিভ টার্মিনাল CSR রং ব্যবহার করে, *NO_COLOR* সেট থাকলে নয়।
 
+*issues*::
+  বর্তমান প্রকল্পের issue জিজ্ঞাসা করে (cwd থেকে পিতৃ ডিরেক্টরিতে ওঠে)।
+  ডিফল্ট সংগ্রহস্থলের মূলের SQLite *.config/zfr/issues.sqlite*।
+  *issues pull* (GitHub থেকে SQLite) বা *issues push* (SQLite থেকে GitHub)
+  না চালালে GitHub issue মেশানো হয় না।
+  *-r* / *--repo* অন্য প্রকল্পের GitHub issue বেছে নেয়
+  (*zephyr* বা *owner/name*)।
+  ডিফল্ট: *open* issue তালিকা করে। সংখ্যাসূচক আর্গুমেন্ট (ঐচ্ছিক *#*)
+  একটি issue-এর মূল অংশ ও মন্তব্য দেখায়। বাকি শব্দ শিরোনাম ও মূল অংশ খোঁজে।
+  প্রথম শব্দ *list* / *query* / *search* / *view* / *show* হতে পারে।
+  *issues report* স্থানীয় issue জমা দেয়।
+  *zfr report* হলো *issues --repo zephyr report*।
+  *issues close N* issue *N*-কে প্রক্রিয়াজাত চিহ্নিত করে (ঐচ্ছিক মন্তব্য শব্দ)।
+  *issues comment N* মন্তব্য যোগ করে। *issues pending* খোলা issue তালিকা
+  করে এবং যতক্ষণ বাকি থাকে *1* দিয়ে বের হয়।
+  release স্থানীয় issue প্রক্রিয়া চায়; publish GitHub issue-ও চায়।
+  *--state* হলো *open*, *closed* বা *all* (ডিফল্ট *open*)।
+  *-L* / *--limit* তালিকা সীমিত করে (ডিফল্ট *30*)।
+  *-l* / *--label* ফিল্টার করে (পুনরাবৃত্তিযোগ্য)। *--json* স্ক্রিপ্ট ও
+  AI সরঞ্জামের জন্য কাঠামোবদ্ধ রেকর্ড ছাপে। stdout TTY না হলে তালিকা
+  ট্যাব দিয়ে আলাদা (*number*, *state*, *title*, *labels*)।
+  *-q* / *--quiet* AI ইঙ্গিত বাদ দেয়। *zfr-issues*-ও।
+
+*report*::
+  zephyr প্রকল্পে issue জমা দেয়।
+  *zfr issues --repo zephyr report*-এর সংক্ষিপ্ত রূপ। শিরোনাম *-t* / *--title* বা বাকি
+  আর্গুমেন্ট থেকে। মূল অংশ *-b* / *--body*, *--body-file* (stdin-এর জন্য
+  *-*) বা stdin যখন stdin TTY নয় (যাতে AI এজেন্ট মূল অংশ পাইপ করতে পারে)।
+  CI স্ক্রিপ্ট ও lint/ize নিয়ম প্রস্তাবের মতো zephyr-সম্পর্কিত প্রতিবেদনে ব্যবহার করুন।
+  *-l* / *--label* লেবেল যোগ করে (পুনরাবৃত্তিযোগ্য)।
+  *-n* / *--dry-run* তৈরি না করে issue ছাপে। *--json* তৈরি রেকর্ড ছাপে।
+  *zfr-report*-ও।
+
+*ci*::
+  GitHub Actions ওয়ার্কফ্লো রান, জব মেটাডেটা ও ব্যর্থ লগ
+  রিপোজিটরির মূলের *.config/zfr/ci/*-এ আনে। ডিফল্ট: আনা
+  (*--no-fetch* বা *ZFR_CI_NO_FETCH* ছাড়া) এবং অবস্থা ছাপা।
+  *fetch* সাম্প্রতিক রান নামায়। *status* ভাণ্ডার দেখায়।
+  *errors* সংরক্ষিত উদ্ধৃতি ছাপে। *check* ব্যর্থতা শ্রেণীবদ্ধ করে:
+  সাধারণ CI স্ক্রিপ্ট/ওয়ার্কফ্লো ত্রুটি (টেমপ্লেট থেকে কপি করা
+  Actions YAML ও *scripts/ci*) এবং পরিষ্কার স্থানীয় *zfr build*
+  থাকলে *zfr report* দিয়ে zephyr-এ জানানো হয়। *pending* অমীমাংসিত
+  CI ব্যর্থতা থাকলে *1* দিয়ে বের হয়। *close RUN* প্রকল্প-স্থানীয়
+  ব্যর্থতাকে মীমাংসিত চিহ্নিত করে। পরের রিলিজের আগে আগের CI
+  ত্রুটি মীমাংসা করুন (*.cursor/rules/ci-errors.mdc* দেখুন)।
+  *-L* / *--limit* আনা রানের সীমা (ডিফল্ট *8*)।
+  *--json* কাঠামোবদ্ধ রেকর্ড ছাপে। *-q* / *--quiet* AI ইঙ্গিত বাদ দেয়।
+  *zfr-report*-এর মতো *zfr-ci*-ও।
+
 *shape*::
   বর্তমান *packagedir*-এর জন্য ০–১০০ *zephyr shape* স্কোর (zephyr প্যাকেজিং রীতির কতটা কাছাকাছি)।
   একই রিপোতে *packagedir* *repodir* (গিট / মেটা মূল) থেকে আলাদা হতে পারে;
@@ -359,7 +408,7 @@ zfr add myapp another_app
 উৎস বৃক্ষে (স্থাপিত প্যাকেজে নয়) CLI-এর জন্য Python *unittest* সহ *tests/* আছে।
 *meson test* (বিল্ড ডিরেক্টরি */build*) *tests/test_*.py* খুঁজে পায়।
 পরীক্ষাগুলো অস্থায়ী নমুনা প্রকল্প তৈরি করে প্রতিটি উপ-আদেশ
-(*create*, *add*, *remove*, *rename*, *about*, *version*, *lint*, *shape*,
+(*create*, *add*, *remove*, *rename*, *about*, *version*, *lint*, *issues*, *report*, *shape*,
 *dist*, *ize*, *release*, *detect*, *help*), *zfr-** সংক্ষিপ্ত নাম,
 ভাষা আত্মবিশ্বাস স্কোর, gettext ক্যাটালগ, locale অনুযায়ী *man/<lang>/zfr.adoc*
 ম্যানুয়াল চালায়। Meson ছাড়া চালালে *ZFR_PKGDATADIR* zephyr
