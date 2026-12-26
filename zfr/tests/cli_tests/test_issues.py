@@ -334,6 +334,37 @@ class QueryDispatchTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 check_local_issues(root)
 
+    def test_release_gate_fresh_process_without_nested_zfr(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _project(tmp)
+            (root / ".cursor" / "rules").mkdir(parents=True)
+            (root / ".cursor" / "rules" / "version.mdc").write_text(
+                "# Version\n", encoding="utf-8"
+            )
+            src = Path(__file__).resolve().parents[2] / "src"
+            code = (
+                "import sys\n"
+                "from pathlib import Path\n"
+                "sys.path.insert(0, sys.argv[1])\n"
+                "from release.prereqs import check_local_issues\n"
+                "from issues_store import create_issue, issues_db_path\n"
+                "root = Path(sys.argv[2])\n"
+                "check_local_issues(root)\n"
+                "create_issue(issues_db_path(root), title='block release', body='')\n"
+                "try:\n"
+                "    check_local_issues(root)\n"
+                "except SystemExit:\n"
+                "    sys.exit(0)\n"
+                "sys.exit(3)\n"
+            )
+            proc = subprocess.run(
+                [sys.executable, "-c", code, str(src), str(root)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            self.assertIn("open local issues remain", proc.stdout + proc.stderr)
+
     def test_release_gate_skips_unrelated_project(self) -> None:
         from release.prereqs import check_local_issues
         from issues_store import create_issue, issues_db_path

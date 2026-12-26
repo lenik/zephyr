@@ -307,6 +307,9 @@ def rewrite_tree(
 
 def _is_zfr_meta_repo(root: Path) -> bool:
     """True if root is the multi-language zephyr template meta-repo."""
+    # Module-level __getattr__ only serves external attribute access.
+    from lang import LANGS
+
     lang_meson = sum(
         1 for lang in LANGS if (root / lang / "meson.build").is_file()
     )
