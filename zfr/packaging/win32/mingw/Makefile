@@ -28,7 +28,7 @@ stage:
 	cd "$(SRCDIR)"; \
 	_setup() { \
 		if [ -n "$$OS" ] && [ "$$OS" = Windows_NT ]; then \
-			meson setup "$(BUILD)" --prefix=/ --buildtype=release; \
+			MSYS2_ARG_CONV_EXCL='--prefix=' meson setup "$(BUILD)" --prefix=/ --buildtype=release; \
 		elif [ -n "$(MINGW_CC)" ]; then \
 			meson setup "$(BUILD)" --cross-file "$(CROSS)" --prefix=/ --buildtype=release; \
 		else \

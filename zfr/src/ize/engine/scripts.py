@@ -76,14 +76,14 @@ def _uses_scripts(command: str, name: str) -> bool:
 def _scripts_command_snippet(name: str) -> str:
     if name == "posync":
         return (
-            "\n        find_program('zfr'),\n"
+            "\n        zfr,\n"
             "        'translate',\n"
             "        '--sync',\n"
             "        '-C', meson.project_source_root(),\n    "
         )
     if name == "look":
         return (
-            "\n        find_program('zfr'),\n"
+            "\n        zfr,\n"
             "        'build',\n"
             "        '--look',\n"
             "        '-C', meson.project_source_root(),\n"
@@ -214,10 +214,88 @@ def ensure_scripts_externalized(
             rule=rule,
         )
 
+    wrapped = _ensure_optional_zfr_helpers(new_text)
+    if wrapped != new_text:
+        new_text = wrapped
+        changed = True
+        ize.note(
+            "update",
+            "meson.build",
+            _("posync/look run only when zfr is installed"),
+            rule="ize.scripts",
+        )
+
     if changed and new_text != text:
         ize.write_text(meson, new_text, "run_target scripts/ externalization")
 
     _move_root_shells(ize, wanted)
+
+
+_ZFR_HELPER_TARGET_RE = re.compile(
+    r"(?ms)^(?P<indent>[ \t]*)run_target\s*\(\s*['\"](?P<name>posync|look)['\"].*?^(?P=indent)\)[ \t]*$",
+)
+
+
+def _command_uses_zfr_helper(block: str) -> bool:
+    return bool(
+        re.search(r"(?m)^\s*zfr\s*,", block)
+        or "find_program('zfr'" in block
+    )
+
+
+def _indent_block(block: str, extra: str = "    ") -> str:
+    return "".join(
+        ((extra + line) if line.strip() else line) for line in block.splitlines(keepends=True)
+    )
+
+
+def _ensure_optional_zfr_helpers(text: str) -> str:
+    """Register posync/look only when the zfr program is present."""
+    if "find_program('zfr')" in text:
+        text = text.replace("find_program('zfr')", "zfr")
+    matches = [
+        m
+        for m in _ZFR_HELPER_TARGET_RE.finditer(text)
+        if _command_uses_zfr_helper(m.group(0))
+    ]
+    if not matches:
+        return text
+    if (
+        "find_program('zfr', required: false)" in text
+        and "if zfr.found()" in text
+    ):
+        return text
+
+    first = matches[0]
+    insert = (
+        f"{first.group('indent')}zfr = find_program('zfr', required: false)\n"
+        f"{first.group('indent')}if zfr.found()\n"
+    )
+    text = text[: first.start()] + insert + text[first.start() :]
+
+    pieces: list[str] = []
+    last = 0
+    last_end = 0
+    for m in _ZFR_HELPER_TARGET_RE.finditer(text):
+        if not _command_uses_zfr_helper(m.group(0)):
+            continue
+        pieces.append(text[last : m.start()])
+        pieces.append(_indent_block(m.group(0)))
+        last = m.end()
+        last_end = m.end()
+    pieces.append(text[last:])
+    text = "".join(pieces)
+    if last_end:
+        # last_end shifted by inserted declaration + per-block indent; find endif spot
+        helper_end = None
+        for m in _ZFR_HELPER_TARGET_RE.finditer(text):
+            if _command_uses_zfr_helper(m.group(0)):
+                helper_end = m.end()
+        if helper_end is not None and not re.search(
+            r"(?m)^[ \t]*endif\s*$", text[helper_end : helper_end + 16]
+        ):
+            text = text[:helper_end] + "\nendif" + text[helper_end:]
+    return text
 
 
 def _move_root_shells(ize: "Ize", wanted: set[str]) -> None:

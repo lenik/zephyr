@@ -97,23 +97,26 @@ custom_target(
     install_dir: mandir / 'man1',
 )
 
-run_target(
-    'posync',
-    command: [
-        find_program('zfr'),
-        'translate',
-        '--sync',
-        '-C', meson.project_source_root(),
-    ],
-)
+zfr = find_program('zfr', required: false)
+if zfr.found()
+    run_target(
+        'posync',
+        command: [
+            zfr,
+            'translate',
+            '--sync',
+            '-C', meson.project_source_root(),
+        ],
+    )
 
-run_target(
-    'look',
-    command: [
-        find_program('zfr'),
-        'build',
-        '--look',
-        '-C', meson.project_source_root(),
-        '-b', meson.project_build_root(),
-    ],
-)
+    run_target(
+        'look',
+        command: [
+            zfr,
+            'build',
+            '--look',
+            '-C', meson.project_source_root(),
+            '-b', meson.project_build_root(),
+        ],
+    )
+endif

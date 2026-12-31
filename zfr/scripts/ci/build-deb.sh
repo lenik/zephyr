@@ -134,6 +134,16 @@ if [ "$ARCH" = "i386" ] || [ "$PLATFORM" = "linux/386" ]; then
       fi
     done
   fi
+  # Docker Engine 29.4.2 (GitHub ubuntu-26.04) denies socketcall in the
+  # default seccomp profile. Debian i386 glibc uses socketcall for every
+  # socket(), so apt fails with ENOSYS unless the container uses a profile
+  # that still allows it (moby seccomp v0.2.3).
+  _seccomp="$(cd "$(dirname "$0")" && pwd)/seccomp-i386.json"
+  if [ -f "$_seccomp" ]; then
+    DNS_ARGS+=(--security-opt "seccomp=${_seccomp}")
+  else
+    echo "build-deb: missing ${_seccomp}; i386 apt may fail under Docker 29.4.2" >&2
+  fi
 fi
 
 docker run --rm --platform "$PLATFORM" \
@@ -236,6 +246,11 @@ fi
 # qemu i386 also hits transient DNS failures resolving the Debian mirrors.
 _apt_extra=()
 [ "${BUILD_SUITE:-}" = "bullseye" ] && _apt_extra+=(--allow-downgrades)
+# uos/kylin loong64 sid images can mix libssl3t64 and openssl-provider-legacy
+# builds that both ship legacy.so.
+if [ "${BUILD_ARCH:-}" = "loong64" ] || [ "${BUILD_ARCH:-}" = "loongarch64" ]; then
+  _apt_extra+=(-o Dpkg::Options::=--force-overwrite)
+fi
 _apt_ok=0
 for _try in 1 2 3 4 5 6 7 8; do
   _ensure_dns

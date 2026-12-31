@@ -1,6 +1,14 @@
 zephyr (2.10.4) testing; urgency=medium
 
   * Stamp Debian binary packages with XB-Build-Date.
+  * Template meson: register posync/look only when zfr is installed.
+  * ize: wrap posync/look so configure succeeds without zfr.
+  * CI: run i386 Debian builds with a seccomp profile that allows
+    socketcall.
+  * CI: loong64 apt uses dpkg force-overwrite for mixed openssl
+    legacy.so.
+  * MinGW: keep meson --prefix=/ from MSYS path conversion.
+  * issues: create missing GitHub labels before filing reports.
 
  -- Lenik (谢继雷) <lenik@bodz.net>  Fri, 01 Jan 2027 03:59:05 +0800
 

@@ -123,17 +123,20 @@ custom_target(
 
 subdir('tests')
 
-run_target(
-    'look',
-    command: [
-        find_program('zfr'),
-        'build',
-        '--look',
-        '-C', meson.project_source_root(),
-        '-b', meson.project_build_root(),
-    ],
-)
+zfr = find_program('zfr', required: false)
+if zfr.found()
+    run_target(
+        'look',
+        command: [
+            zfr,
+            'build',
+            '--look',
+            '-C', meson.project_source_root(),
+            '-b', meson.project_build_root(),
+        ],
+    )
 
+endif
 run_target(
     'install-symlinks',
     command: [

@@ -266,8 +266,15 @@ def create_github_issue(
 ) -> dict[str, Any]:
     cmd = ["issue", "create", "-R", repo, "--title", title, "--body", body or ""]
     for label in labels or []:
-        if str(label).strip():
-            cmd.extend(["--label", str(label).strip()])
+        name = str(label).strip()
+        if not name:
+            continue
+        # gh refuses --label when the repo has never defined that label.
+        _gh(
+            ["label", "create", name, "-R", repo, "--force", "--color", "ededed"],
+            check=False,
+        )
+        cmd.extend(["--label", name])
     proc = _gh(cmd)
     url = (proc.stdout or "").strip().splitlines()[-1] if proc.stdout else ""
     number = _number_from_url(url)

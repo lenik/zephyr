@@ -278,17 +278,20 @@ custom_target(
 
 # look task: list what installed files looks like
 # ninja install <tmpdir> && tree <tmpdir> && rm -fr <tmpdir>
-run_target(
-    'look',
-    command: [
-        find_program('zfr'),
-        'build',
-        '--look',
-        '-C', meson.project_source_root(),
-        '-b', meson.project_build_root(),
-    ],
-)
+zfr = find_program('zfr', required: false)
+if zfr.found()
+    run_target(
+        'look',
+        command: [
+            zfr,
+            'build',
+            '--look',
+            '-C', meson.project_source_root(),
+            '-b', meson.project_build_root(),
+        ],
+    )
 
+endif
 # Fast local debugging against the active installation prefix:
 # symlink installed paths to project/build outputs.
 run_target(
