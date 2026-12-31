@@ -103,13 +103,35 @@ def _write_text(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def _debsign(path: Path) -> None:
+def changelog_signing_key(root: Path) -> str | None:
+    """Return a debsign key id from the environment or debian/changelog trailer."""
+    for env in ("DEBSIGN_KEYID", "DEBKEY", "DEBEMAIL"):
+        val = (os.environ.get(env) or "").strip()
+        if val:
+            return val
+    path = root / "debian" / "changelog"
+    if not path.is_file():
+        return None
+    for line in reversed(path.read_text(encoding="utf-8", errors="replace").splitlines()):
+        if not line.startswith(" -- "):
+            continue
+        match = re.search(r"<([^>]+)>", line)
+        if match:
+            return match.group(1).strip()
+    return None
+
+
+def _debsign(path: Path, *, key: str | None = None) -> None:
     if not shutil.which("debsign"):
         raise SystemExit(f"zfr package: debsign is required to re-sign {path.name}")
-    subprocess.run(["debsign", str(path)], check=True)
+    cmd = ["debsign", "--re-sign"]
+    if key:
+        cmd.append(f"-k{key}")
+    cmd.append(str(path))
+    subprocess.run(cmd, check=True, stdin=subprocess.DEVNULL)
 
 
-def rewrite_metadata(path: Path, updates: dict[str, Path]) -> None:
+def rewrite_metadata(path: Path, updates: dict[str, Path], *, key: str | None = None) -> None:
     if not path.is_file():
         return
     body, signed = clearsign_body(_read_text(path))
@@ -120,7 +142,7 @@ def rewrite_metadata(path: Path, updates: dict[str, Path]) -> None:
         return
     _write_text(path, new if new.endswith("\n") else new + "\n")
     if signed:
-        _debsign(path)
+        _debsign(path, key=key)
 
 
 def stamp_deb(deb: Path, stamp: str) -> None:
@@ -189,13 +211,14 @@ def stamp_project_debs(root: Path, *, dry_run: bool = False) -> list[Path]:
     for deb in debs:
         stamp_deb(deb, stamp)
     updates = {deb.name: deb for deb in debs}
+    key = changelog_signing_key(root)
     # Re-sign .buildinfo before .changes so the parent file can pick up the
     # new child checksums when debsign refreshes referenced metadata.
     for meta in _matching_artifacts(parent, names, versions, (".buildinfo",)):
-        rewrite_metadata(meta, updates)
+        rewrite_metadata(meta, updates, key=key)
         updates[meta.name] = meta
     for meta in _matching_artifacts(parent, names, versions, (".changes",)):
-        rewrite_metadata(meta, updates)
+        rewrite_metadata(meta, updates, key=key)
     return debs
 
 
