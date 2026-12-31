@@ -124,6 +124,7 @@ def install_ci_scaffold(dest: Path) -> list[Path]:
         ("scripts/ci/deps.conf.example", 0o644),
         ("scripts/ci/filter-build-depends.py", 0o644),
         ("scripts/ci/patch-py39-aliases.py", 0o644),
+        ("scripts/ci/stamp-deb-build-date.py", 0o755),
     ]
     for rel, mode in script_files:
         src = src_root / rel

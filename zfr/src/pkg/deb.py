@@ -8,6 +8,7 @@ import shutil
 from cmd_run import merge_env, run_cmd
 from jobs import deb_build_options_parallel, debuild_jobs_args
 from pkg_docker import build4_debian, build4_debian_remote
+from .build_date import stamp_project_debs
 from .provider import PackagerContext
 
 
@@ -39,6 +40,7 @@ class DebPackager:
                     jobs=jobs,
                     dry_run=ctx.dry_run,
                 )
+            stamp_project_debs(ctx.root, dry_run=ctx.dry_run)
             return True
         env = merge_env()
         parallel = deb_build_options_parallel(
@@ -52,6 +54,7 @@ class DebPackager:
         else:
             cmd = ["dpkg-buildpackage", *jargs, *opts]
         run_cmd(cmd, cwd=ctx.root, env=env, dry_run=ctx.dry_run)
+        stamp_project_debs(ctx.root, dry_run=ctx.dry_run)
         return True
 
 

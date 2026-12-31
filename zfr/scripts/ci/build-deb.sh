@@ -331,6 +331,9 @@ if [ -n "$dpkg_arch" ] && [ "$dpkg_arch" != "$native" ]; then
 else
   dpkg-buildpackage -us -uc -b
 fi
+if [ -f /work/zfr/scripts/ci/stamp-deb-build-date.py ]; then
+  python3 /work/zfr/scripts/ci/stamp-deb-build-date.py /work
+fi
 # Changelog says "stable"; aptly must receive the real build suite.
 suite=${BUILD_SUITE:-}
 if [ -n "$suite" ]; then
